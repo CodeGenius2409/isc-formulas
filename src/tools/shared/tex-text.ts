@@ -51,7 +51,7 @@ class Reader {
 }
 
 /** Brackets a fraction's part when it has more than one term, as one writes "(x + 1)/2". */
-const wrap = (t: string) => (/^[\w.′'⁻¹²³√αβγθλμπ]+$|^\(.*\)$|^-?\d+$/u.test(t.trim()) ? t.trim() : `(${t.trim()})`);
+const wrap = (t: string) => (/^[\w.′'⁻¹²³√αβγθλμπ]+$|^\(.*\)$|^\|[^|]*\|$|^-?\d+$/u.test(t.trim()) ? t.trim() : `(${t.trim()})`);
 
 function script(text: string, map: Record<string, string>, mark: string): string {
   const t = text.trim();
@@ -95,7 +95,9 @@ function convert(tex: string): string {
         out += HATS[inner] ?? `${inner}̂`;
       } else if (name === 'vec' || name === 'overrightarrow') {
         out += `${convert(r.arg()).trim()}⃗`;
-      } else if (name === 'text' || name === 'textrm' || name === 'textit' || name === 'mathrm' || name === 'mathbf' || name === 'boldsymbol' || name === 'mathit' || name === 'operatorname') {
+      } else if (name === 'operatorname') {
+        out += ` ${convert(r.arg())} `;
+      } else if (name === 'text' || name === 'textrm' || name === 'textit' || name === 'mathrm' || name === 'mathbf' || name === 'boldsymbol' || name === 'mathit') {
         out += convert(r.arg());
       } else if (name === 'begin') {
         const env = r.arg();
@@ -139,6 +141,7 @@ function convert(tex: string): string {
 
 export function texToText(tex: string): string {
   return convert(tex)
+    .replace(/\s*([=×÷±≠≤≥⇒⇔→≈])\s*/g, ' $1 ')
     .replace(/[ \t]+/g, ' ')
     .replace(/ ?([,;]) ?/g, '$1 ')
     .replace(/\( /g, '(')

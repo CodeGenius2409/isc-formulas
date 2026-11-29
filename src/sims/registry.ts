@@ -25,6 +25,7 @@ const cs = () => import('./cs');
 
 export const SIMS: SimInfo[] = [
   // The v9 tools, each its own chunk. Their names and chapters are in src/tools/catalog.ts.
+  { id: 'matrices', title: 'Matrix calculator', desc: 'Determinants, adjoints, inverses and simultaneous equations, worked in exact fractions as an ISC answer is.', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
   { id: 'boolean', title: 'Boolean algebra toolkit', desc: 'Expressions, truth tables, K-maps with every grouping explained, and logic circuits you can build.', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
 
   // The four major tools
@@ -66,8 +67,6 @@ export const SIMS: SimInfo[] = [
   { id: 'trig', title: 'Trigonometric ratios', desc: 'sin, cos and tan of any angle, on the unit circle.', subject: 'mathematics', load: from(maths, 'Trig') },
   { id: 'complex', title: 'Complex numbers', desc: 'Modulus, argument and polar form.', subject: 'mathematics', load: from(maths, 'ComplexLab') },
   { id: 'vectors', title: 'Vectors in 2-D', desc: 'Resultant, dot product and the angle between.', subject: 'mathematics', load: from(maths, 'Vectors') },
-  { id: 'matrix', title: '2×2 matrix', desc: 'Determinant and inverse.', subject: 'mathematics', load: from(mathsCalc, 'Matrix2') },
-  { id: 'det3', title: '3×3 determinant', desc: 'Determinant by cofactor expansion.', subject: 'mathematics', load: from(mathsCalc, 'Det3') },
   { id: 'derivative', title: 'Derivative at a point', desc: 'The slope of x², sin x and eˣ, with the tangent.', subject: 'mathematics', load: from(mathsCalc, 'DerivativeTool') },
   { id: 'integral', title: 'Area under a curve', desc: 'Definite integrals of x², sin x and eˣ.', subject: 'mathematics', load: from(mathsCalc, 'IntegralTool') },
   { id: 'limits', title: 'Limit explorer', desc: 'Approach x → a from both sides.', subject: 'mathematics', load: from(mathsCalc, 'Limits') },
@@ -92,4 +91,7 @@ export const SIM_ALIASES: Record<string, string> = {
   phscale: 'ph',
   trigcalc: 'trig',
   halfadder: 'adder',
+  // The 2×2 matrix and 3×3 determinant tools are part of the Matrix calculator now.
+  matrix: 'matrices',
+  det3: 'matrices',
 };
