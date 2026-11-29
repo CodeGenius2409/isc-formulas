@@ -26,6 +26,7 @@ const cs = () => import('./cs');
 export const SIMS: SimInfo[] = [
   // The v9 tools, each its own chunk. Their names and chapters are in src/tools/catalog.ts.
   { id: 'matrices', title: 'Matrix calculator', desc: 'Determinants, adjoints, inverses and simultaneous equations, worked in exact fractions as an ISC answer is.', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
+  { id: 'optics', title: 'Optics bench', desc: 'Lenses and mirrors on a centimetre bench, with the principal rays, the image, and the u–v experiment.', subject: 'physics', load: from(() => import('../tools/optics/OpticsBench'), 'OpticsBench') },
   { id: 'lines-planes', title: '3D lines and planes', desc: 'Lines, planes and vectors you can turn in space, with shortest distances, angles and images worked out.', subject: 'mathematics', load: from(() => import('../tools/space/SpaceTool'), 'SpaceTool') },
   { id: 'boolean', title: 'Boolean algebra toolkit', desc: 'Expressions, truth tables, K-maps with every grouping explained, and logic circuits you can build.', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
 
@@ -46,7 +47,6 @@ export const SIMS: SimInfo[] = [
   { id: 'spring', title: 'Spring force and energy', desc: "Hooke's law and stored energy.", subject: 'physics', load: from(mech, 'Spring') },
   { id: 'lcr', title: 'Series LCR resonance', desc: 'Impedance, resonant frequency and quality factor.', subject: 'physics', load: from(elec, 'Lcr') },
   { id: 'capacitor', title: 'Capacitor energy', desc: 'Charge and stored energy from C and V.', subject: 'physics', load: from(elec, 'Capacitor') },
-  { id: 'lens', title: 'Lens and mirror formula', desc: 'Image distance and magnification, with a ray diagram.', subject: 'physics', load: from(opt, 'Lens') },
   { id: 'snell', title: "Snell's law", desc: 'Refraction and the critical angle.', subject: 'physics', load: from(opt, 'Snell') },
   { id: 'ydse', title: "Young's double slit", desc: 'Fringe width and the interference pattern.', subject: 'physics', load: from(opt, 'Ydse') },
   { id: 'bohr', title: 'Bohr model', desc: 'Energy levels and orbit radii of hydrogen.', subject: 'physics', load: from(mod, 'Bohr') },
@@ -95,4 +95,6 @@ export const SIM_ALIASES: Record<string, string> = {
   // The 2×2 matrix and 3×3 determinant tools are part of the Matrix calculator now.
   matrix: 'matrices',
   det3: 'matrices',
+  // The lens and mirror formula tool is the Optics bench now; bank questions still open it as 'lens'.
+  lens: 'optics',
 };

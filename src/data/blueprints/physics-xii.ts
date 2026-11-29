@@ -814,7 +814,7 @@ const blueprints: Blueprint[] = [
       ['added the distances', v.U + v.F],
     ],
     diagram: (v) => ({ kind: 'lens', lens: 'convex', f: v.F, u: v.U, fLabel: `f = ${v.F} cm`, uLabel: `${v.U} cm` }),
-    sim: (v) => ({ id: 'lens', preset: { f: v.F, u: -v.U } }),
+    sim: (v) => ({ id: 'optics', preset: { f: v.F, u: -v.U } }),
   }),
   num('lens-image', [6, 'a', 3, 2], {
     variants: [
@@ -825,7 +825,7 @@ const blueprints: Blueprint[] = [
     when: (v) => v.U > v.F * 1.2,
     diagram: (v) => ({ kind: 'lens', lens: 'convex', f: v.F, u: v.U, fLabel: 'f', uLabel: `${v.U} cm` }),
     answerDiagram: (v) => ({ kind: 'lens', lens: 'convex', f: v.F, u: v.U, fLabel: 'f', uLabel: `${v.U} cm`, rays: 1 }),
-    sim: (v) => ({ id: 'lens', preset: { f: v.F, u: -v.U } }),
+    sim: (v) => ({ id: 'optics', preset: { f: v.F, u: -v.U } }),
   }),
   num('mirror', [6, 'a', 3, 2], {
     text: 'An object is {U} cm in front of a concave mirror of focal length {F} cm.',
