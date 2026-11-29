@@ -26,6 +26,7 @@ const cs = () => import('./cs');
 export const SIMS: SimInfo[] = [
   // The v9 tools, each its own chunk. Their names and chapters are in src/tools/catalog.ts.
   { id: 'matrices', title: 'Matrix calculator', desc: 'Determinants, adjoints, inverses and simultaneous equations, worked in exact fractions as an ISC answer is.', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
+  { id: 'lines-planes', title: '3D lines and planes', desc: 'Lines, planes and vectors you can turn in space, with shortest distances, angles and images worked out.', subject: 'mathematics', load: from(() => import('../tools/space/SpaceTool'), 'SpaceTool') },
   { id: 'boolean', title: 'Boolean algebra toolkit', desc: 'Expressions, truth tables, K-maps with every grouping explained, and logic circuits you can build.', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
 
   // The four major tools
