@@ -2,6 +2,7 @@
 // can prepare documents without loading MiniSearch, which only the worker needs.
 import { parseBodyExpr } from '../data/expr';
 import type { ClassLevel, Formula, SubjectId } from '../data/types';
+import type { ToolEntry } from '../tools/catalog';
 
 export interface SearchDoc {
   id: string;
@@ -77,5 +78,25 @@ export function toSearchDoc(f: Formula): SearchDoc {
     alsoSubjects: [...new Set(placements.map((p) => p.subject))],
     alsoClasses: [...new Set(placements.map((p) => p.classLevel))],
     custom: Boolean(f.custom),
+  };
+}
+
+/** Tools are indexed beside the formulas, under ids that can't clash with a formula's. */
+export const TOOL_PREFIX = 'tool:';
+
+export function toolSearchDoc(t: ToolEntry): SearchDoc {
+  return {
+    id: `${TOOL_PREFIX}${t.id}`,
+    name: t.title,
+    aka: t.keywords.join(' '),
+    topic: t.covers,
+    symbols: '',
+    latexText: '',
+    note: t.desc,
+    subject: t.subject,
+    classLevel: t.places[0]?.level ?? 'XII',
+    alsoSubjects: [...new Set(t.places.map((p) => p.subject))],
+    alsoClasses: [...new Set(t.places.map((p) => p.level))],
+    custom: false,
   };
 }

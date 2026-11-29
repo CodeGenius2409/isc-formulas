@@ -24,6 +24,9 @@ const mathsCalc = () => import('./maths-calc');
 const cs = () => import('./cs');
 
 export const SIMS: SimInfo[] = [
+  // The v9 tools, each its own chunk. Their names and chapters are in src/tools/catalog.ts.
+  { id: 'boolean', title: 'Boolean algebra toolkit', desc: 'Expressions, truth tables, K-maps with every grouping explained, and logic circuits you can build.', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
+
   // The four major tools
   { id: 'projectile', title: 'Projectile motion', desc: 'Launch angle, speed and height, optional air drag, and side-by-side comparison.', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
   { id: 'circuits', title: 'DC circuit builder', desc: "Build series and parallel networks with cells, and solve by Kirchhoff's laws.", subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },

@@ -11,6 +11,9 @@ import { lastReadStore, rememberClass } from '../state/library';
 import { FormulaList, type ListItem } from '../components/FormulaList';
 import { STATUS_LABEL } from '../components/shell/Contents';
 import { SyllabusNote } from '../components/SyllabusNote';
+import { toolsForUnit } from '../tools/catalog';
+import '../tools/links.css';
+import { Wrench } from 'lucide-react';
 
 interface Props {
   subject: SubjectId;
@@ -118,6 +121,17 @@ export default function UnitView({ subject, level, unitIndex, subtopicIndex, nav
         </p>
         {STATUS_LABEL[meta.status] && <p className="status-label">{STATUS_LABEL[meta.status]}</p>}
         <SyllabusNote subject={subject} level={level} number={Number(splitUnitName(meta.name).number)} />
+        {toolsForUnit(subject, level, Number(splitUnitName(meta.name).number)).length > 0 && (
+          <p className="unit-tools no-print">
+            <Wrench size={14} aria-hidden /> Tools for this chapter:{' '}
+            {toolsForUnit(subject, level, Number(splitUnitName(meta.name).number)).map((t, i) => (
+              <span key={t.id}>
+                {i > 0 && ', '}
+                <a href={href(`tools/${t.id}`)}>{t.title}</a>
+              </span>
+            ))}
+          </p>
+        )}
       </header>
 
       {state.status === 'loading' && <p className="spinner-line page-loading" data-loading>Opening {unitTitle(meta.name)}</p>}

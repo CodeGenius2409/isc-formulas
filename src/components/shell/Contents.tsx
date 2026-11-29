@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
+import { lazyRetry } from '../../lib/retry-import';
 import { Search } from 'lucide-react';
 import { additions } from '../../custom/merge';
 import { customStore } from '../../custom/store';
@@ -12,6 +13,9 @@ import { openPalette } from '../../state/ui';
 export const STATUS_LABEL: Partial<Record<UnitStatus, string>> = {
   practical: 'Practical, no theory marks',
 };
+
+// The subject's tools, at the foot of its contents, loaded after the contents themselves.
+const ContentsTools = lazyRetry<{ subject: SubjectId; onNavigate?: () => void }>(() => import('./ContentsTools'));
 
 /** Room left around the current item, so its neighbours show too. */
 const TOC_MARGIN = 48;
@@ -119,6 +123,9 @@ export function Contents({ subject, level, unitIndex, subtopicIndex, onNavigate 
             </div>
           );
         })}
+        <Suspense fallback={null}>
+          <ContentsTools subject={subject} onNavigate={onNavigate} />
+        </Suspense>
       </nav>
     </>
   );
