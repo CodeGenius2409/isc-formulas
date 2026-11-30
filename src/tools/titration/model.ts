@@ -240,6 +240,17 @@ export function makeExperiment(sc: Scenario, seed: number, pipette: 20 | 25): Ex
   throw new Error('No experiment fits');
 }
 
+/**
+ * An experiment with given masses and a given true titre, as a practice question sets it: the hidden
+ * concentration is the one that titre implies.
+ */
+export function experimentFrom(sc: Scenario, burettePerL: number, flaskPerL: number | null, titre: number, pipette: 20 | 25): Experiment {
+  const mb = burettePerL / sc.burette.mr;
+  const trueFlaskM = (sc.b * mb * titre) / (sc.a * pipette);
+  const truePurity = sc.flaskGiven === 'impure' && flaskPerL ? Math.round(((trueFlaskM * sc.flask.mr) / flaskPerL) * 1000) / 10 : undefined;
+  return { scenario: sc, pipette, burettePerL, flaskPerL, trueFlaskM, truePurity, trueTitre: titre };
+}
+
 /** Each run's own end point: the pipette drains a little differently each time, by up to a drop. */
 export function trialEndpoint(exp: Experiment, trial: number, seed: number): number {
   const r = rng(seed * 31 + trial * 977 + 5);

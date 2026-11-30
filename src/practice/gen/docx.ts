@@ -7,6 +7,7 @@ import { loadStructures } from '../../data/structures';
 import { isMarkedGenerated } from '../bank/define';
 import type { BankItem } from '../bank/types';
 import { answerSpace, type PaperItem, type TeacherPaper, printedItems } from './teacher';
+import { href } from '../../lib/router';
 
 /** LaTeX as text a person can read and edit in Word. */
 export function plainMaths(text: string): string {
@@ -148,6 +149,8 @@ async function figuresOf(item: BankItem, withFigures: boolean): Promise<Png[]> {
 
 export const STUDENT_FOOTER = 'This paper contains generated questions, which are not official ISC questions and may contain mistakes.';
 
+const NEWLINE = /\n/;
+
 export function answerLines(item: BankItem): string[] {
   switch (item.form) {
     case 'mcq':
@@ -157,7 +160,7 @@ export function answerLines(item: BankItem): string[] {
     case 'numeric':
       return item.parts.map((p) => `${plainMaths(p.ask)}: ${plainMaths(p.question.answerText)} [${p.marks}]`);
     case 'theory':
-      return [...item.points.map((p) => `${plainMaths(p.text)} [${p.marks}]`), ...(item.model ? [item.model] : [])];
+      return [...item.points.map((p) => `${plainMaths(p.text)} [${p.marks}]`), ...(item.model ? item.model.split(NEWLINE).map(plainMaths) : [])];
   }
 }
 
@@ -203,6 +206,8 @@ export async function buildDocx(paper: TeacherPaper, kind: DocKind): Promise<Blo
     if (kind === 'key') {
       body.push(new Paragraph({ spacing: { before: 200 }, children: [run(`Question ${n}${tag}`, { bold: true })] }));
       for (const line of answerLines(q)) body.push(new Paragraph({ children: [run(line)] }));
+      // A question built on a v9 tool: the address that opens the tool on it, for the teacher to show the class.
+      if (q.simulator?.query && typeof location !== 'undefined') body.push(new Paragraph({ children: [run(`Open in tool: ${location.origin}${location.pathname}${href(`tools/${q.simulator.id}`, q.simulator.query)}`)] }));
       if (q.answerDiagram) {
         const png = await figurePng(q.answerDiagram).catch(() => null);
         if (png) body.push(picture({ ...png, alt: describe(q.answerDiagram) }, `The diagram for question ${n}`));

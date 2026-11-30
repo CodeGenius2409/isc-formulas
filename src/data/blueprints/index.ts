@@ -19,6 +19,15 @@ const files: Record<string, BlueprintFile> = {
   'computerscience-xii': () => import('./computerscience-xii'),
 };
 
+/** The v9 tool-based blueprints, which reuse a tool's solver. Each subject loads only its own tools' solvers. */
+const toolFiles: Record<string, () => Promise<Blueprint[]>> = {
+  'computerscience-xii': () => import('./tools-cs').then((m) => m.csTools),
+  'mathematics-xii': () => import('./tools-maths').then((m) => m.mathsTools),
+  'physics-xii': () => import('./tools-physics').then((m) => m.physicsTools),
+  'chemistry-xi': () => import('./tools-chemistry').then((m) => m.chemistryToolsXI),
+  'chemistry-xii': () => import('./tools-chemistry').then((m) => m.chemistryToolsXII),
+};
+
 const reviewFiles: Record<string, ReviewFile> = {
   'physics-xi': () => import('./reviews/physics-xi'),
   'physics-xii': () => import('./reviews/physics-xii'),
@@ -66,8 +75,8 @@ export function loadBlueprints(subject: SubjectId, level: ClassLevel): Promise<L
   let loader = loaded.get(key);
   if (!loader) {
     loader = loadOnce(async () => {
-      const [module, reviews, syllabus, variety] = await Promise.all([files[key](), reviewFiles[key](), loadSyllabus(subject), import('./variety')]);
-      const blueprints = [...module.default, ...variety.varietyFor(subject, level)];
+      const [module, reviews, syllabus, variety, tools] = await Promise.all([files[key](), reviewFiles[key](), loadSyllabus(subject), import('./variety'), toolFiles[key]?.() ?? Promise.resolve([] as Blueprint[])]);
+      const blueprints = [...module.default, ...variety.varietyFor(subject, level), ...tools.map((bp) => ({ ...bp, family: bp.family ?? 'tool' }))];
       applyReviews(blueprints, reviews.default);
       const names = new Map<string, string>();
       for (const unit of syllabus.classes.find((c) => c.level === level)?.units ?? []) {

@@ -16,6 +16,7 @@ import {
   averageOf,
   concordant,
   diagnose,
+  experimentFrom,
   differenceOk,
   fadeRate,
   fillLevel,
@@ -69,6 +70,8 @@ interface State {
   checked: boolean[];
   started: number | null;
   handedIn: boolean;
+  /** Set by a practice question's "Open in tool": its given masses and titre, instead of random ones. */
+  fixed?: { b: number; f: number | null; v: number };
 }
 
 const EMPTY_RUN: Current = { phase: 'empty', a: '', b: '', d: '', added: 0, flaskIn: false, reagentIn: false, warmed: false, end: null };
@@ -85,16 +88,21 @@ export function TitrationLab() {
       const sc = scenarioById(p.get('s') ?? '');
       const seed = qNum(p, 'seed');
       if (!sc && seed === null && !p.get('mode')) return null;
-      return fresh(sc?.id ?? 'kmno4-oxalic', seed ?? undefined, p.get('mode') === 'exam' ? 'exam' : 'guided');
+      const base = fresh(sc?.id ?? 'kmno4-oxalic', seed ?? undefined, p.get('mode') === 'exam' ? 'exam' : 'guided');
+      const b = qNum(p, 'b');
+      const v = qNum(p, 'v');
+      const pip = qNum(p, 'pip') === 25 ? 25 : 20;
+      if (b !== null && v !== null && b > 0 && v > 1 && v < 49) return { ...base, pipette: pip, fixed: { b, f: qNum(p, 'f'), v } };
+      return base;
     },
-    write: (x) => ({ s: x.sc, seed: String(x.seed), mode: x.mode === 'exam' ? 'exam' : null }),
+    write: (x) => ({ s: x.sc, seed: String(x.seed), mode: x.mode === 'exam' ? 'exam' : null, b: x.fixed ? String(x.fixed.b) : null, f: x.fixed?.f != null ? String(x.fixed.f) : null, v: x.fixed ? String(x.fixed.v) : null, pip: x.fixed ? String(x.pipette) : null }),
     valid: (v): v is State => typeof v === 'object' && v !== null && 'cur' in v && 'rows' in v && Boolean(scenarioById((v as State).sc)),
   });
   const set = useCallback((patch: Partial<State> | ((x: State) => Partial<State>)) => setS((x) => ({ ...x, ...(typeof patch === 'function' ? patch(x) : patch) })), [setS]);
   const setCur = (patch: Partial<Current>) => set((x) => ({ cur: { ...x.cur, ...patch } }));
 
   const sc = scenarioById(s.sc)!;
-  const exp = useMemo(() => makeExperiment(sc, s.seed, s.pipette), [sc, s.seed, s.pipette]);
+  const exp = useMemo(() => (s.fixed ? experimentFrom(sc, s.fixed.b, s.fixed.f, s.fixed.v, s.pipette) : makeExperiment(sc, s.seed, s.pipette)), [sc, s.seed, s.pipette, s.fixed]);
   const exam = s.mode === 'exam';
   const trial = s.rows.length;
   const effects = prepEffects(sc, s.prep);
@@ -323,15 +331,17 @@ export function TitrationLab() {
         <section className="tool-section tit-setup" aria-labelledby="tit-setup">
           <h2 id="tit-setup">Before you start</h2>
           <div className="tit-setup-grid">
-            <Choice
-              label="Pipette"
-              value={String(s.pipette)}
-              options={[
-                { id: '20', label: '20 ml' },
-                { id: '25', label: '25 ml' },
-              ]}
-              onChange={(v) => set({ pipette: v === '25' ? 25 : 20 })}
-            />
+            {!s.fixed && (
+              <Choice
+                label="Pipette"
+                value={String(s.pipette)}
+                options={[
+                  { id: '20', label: '20 ml' },
+                  { id: '25', label: '25 ml' },
+                ]}
+                onChange={(v) => set({ pipette: v === '25' ? 25 : 20 })}
+              />
+            )}
             <Choice
               label={`Rinse the burette with`}
               value={s.prep.buretteRinse}
