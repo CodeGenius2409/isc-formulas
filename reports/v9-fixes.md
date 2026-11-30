@@ -163,3 +163,17 @@ The notes were used as a reference only, as you asked.
 - `tests/unit/v9-fixes-space.test.ts` covers every new calculation, with hand-checked textbook examples and the edge cases: parallel and coincident lines, a line in a plane, a point on a line and on a plane, and three planes through one line.
 - `tests/unit/v9-fixes-space-labels.test.ts` covers the labels.
 - `tests/e2e/space-more.spec.ts` covers the relationship summary, the λ slider, hover, measure, Fit view, the switches, the download, hiding, and every example reaching an answer.
+
+## 6. Boolean algebra toolkit: buttons that did nothing
+
+**Bug.** On the Expression tab, "Letters for a bare list" and "Variables in a list" applied only to a list with no variables named. With F(A,B,C,D) = Σ(…) entered, every one of their buttons did nothing. A row too big for a chosen count (15 with 3 variables) was ignored without a word.
+
+**Fix.**
+- Each group now says, under it, what it affects.
+- **A list that names its variables:** a letter set renames them; a count rewrites the list with that many variables. The truth table, K-map and circuit follow.
+- **A row too big for the count:** a warning ("Row 15 is too big for 3 variables, which have rows 0 to 7. Remove it from the list first, or choose more variables.") that changes nothing.
+- **An expression:** both groups are disabled, with the reason ("An expression uses its own letters…").
+- **XYZW:** kept, because it is the ISC papers' order (the 2025 paper reduces F(X, Y, Z, W)). WXYZ, the textbooks' order, is added beside it.
+- **"Cardinal form":** this was ISC's correct name for the Σ list. It is now typeset with KaTeX in both Σ and π, with two new rows: "Canonical SOP" and "Canonical POS", the full minterm and maxterm forms, also typeset.
+
+**Tests.** `tests/e2e/boolean-options.spec.ts`: 3, 4 and 5 rewrite a named list, and the truth table follows (32 rows for 5 variables); the too-big warning; the letter sets; the disabled state for an expression; the typeset forms. Every button on every tab is also covered by mouse, touch and keyboard in the control sweep (part 7).

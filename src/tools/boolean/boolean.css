@@ -781,3 +781,17 @@
   font-family: var(--font-mono);
   font-size: 10px;
 }
+
+/* Each choice says what it affects, or why it does not apply. */
+.bool-option {
+  max-width: 26rem;
+}
+
+.bool-option-hint {
+  margin-top: 0.25rem;
+}
+
+.bool-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}

@@ -637,7 +637,7 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 
 ## v9 fixes
 
-**Progress.** Working on `v9-fixes`. Done: parts 1 (sidebar tools), 2 (titration flow), 3 (titration apparatus), 4 (salt analysis to the lab notes) and 5 (3D lines and planes). Next: 6 (Boolean), 7 (sweep), 8 (final checks).
+**Progress.** Working on `v9-fixes`. Done: parts 1 (sidebar tools), 2 (titration flow), 3 (titration apparatus), 4 (salt analysis to the lab notes) 5 (3D lines and planes) and 6 (Boolean). Next: 7 (find and fix everything else), then 8 (final checks).
 
 - **Sidebar tools: one list.** The Tools page, the subject's own page and the contents sidebar all read `simsForSubject()` in `src/sims/registry.ts`, so they show the same tools, in the same order, with the same names. Before, the sidebar and the subject page read the v9 catalog, which only knows the seven study tools.
 - **Sidebar tools: classes.** Tools belong to a subject, not a class: the registry has no class on a simulator, and the Tools page groups by subject. So Class XI and Class XII show the same Tools group. A tool that fits one class better (the titration simulator, Bohr model) is still useful in the other, and splitting would hide tools for no gain.
@@ -672,3 +672,11 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 
   This fixes the isometric x-axis numbers crowding at the origin, and the clipped labels at the bottom edge. A line's name used to go at the far end of its drawn range, which is often off the canvas; it now goes on the last part of the line that is on screen. A unit test draws the scene in every preset view and nine turned ones, at 360 px and 820 px, and checks that no two labels overlap and none leaves the canvas.
 - **3D: measure mode and view controls.** In measure mode you tap two objects in the view (or choose them under it), and their distance and angle show at once, by the same exact arithmetic. Double-clicking the view resets it to the isometric view. "Fit view" zooms and pans to fit every object. "Download picture" saves the view as a PNG on the page's own colour, so it matches the theme.
+- **Boolean: the letter and count buttons.** They applied only to a bare list, so with F(A,B,C,D) = Σ(…) they did nothing, and a row too big for a chosen count was quietly ignored. Now:
+  - **A bare list** takes the letters and the count as before. A row too big for the count is an error, shown at the row.
+  - **A list that names its variables** is rewritten: a letter set renames them (A, B, C, D to P, Q, R, S); a count adds or drops variables, unless a row is too big for it, which is a warning that changes nothing.
+  - **An expression** names its own variables, so both groups are disabled, with the reason under them.
+
+  Each group says under it what it affects.
+- **Boolean: XYZW.** The ISC papers use F(X, Y, Z, W): the 2025 board paper reduces F(X, Y, Z, W) by a K-map, and no paper writes W, X, Y, Z. So XYZW stays, as the papers write it, and WXYZ, the textbooks' order with W most significant, is added beside it.
+- **Boolean: "Cardinal form" was the right name** for what it showed. ISC uses both terms: the cardinal form is the numbered list, Σ(0, 2, 5) or π(…), and the canonical form is the full expression in minterms or maxterms. The 2024 paper, for example, says "the following cardinal expression to its canonical form". So the row stays "Cardinal form", now typeset with KaTeX in both Σ and π, and two rows are added: "Canonical SOP" (every minterm) and "Canonical POS" (every maxterm), both typeset, not monospace.

@@ -360,10 +360,15 @@ function varsForRows(rows: number[], letters: string[]): string[] {
   return letters.slice(0, Math.min(n, MAX_VARS));
 }
 
+/**
+ * Letters for a list that doesn't name its variables. XYZW is the order the ISC papers use (the 2025
+ * paper reduces F(X, Y, Z, W)); WXYZ, with W the most significant, is the textbooks' order.
+ */
 export const LETTER_SETS: Record<string, string[]> = {
   ABCD: ['A', 'B', 'C', 'D', 'E'],
   PQRS: ['P', 'Q', 'R', 'S', 'T'],
   XYZW: ['X', 'Y', 'Z', 'W', 'V'],
+  WXYZ: ['W', 'X', 'Y', 'Z', 'V'],
 };
 
 /**
@@ -407,8 +412,12 @@ export function parseInput(raw: string, letters: string[] = LETTER_SETS.ABCD, co
     const dcAt = listForm[3] !== undefined ? bodyAt + body.lastIndexOf('(') + 1 : 0;
     const dcProvisional = listForm[3] !== undefined ? readList(listForm[3], dcAt, 2 ** MAX_VARS) : [];
     const all = [...provisional, ...dcProvisional];
-    let useVars = vars ?? (count ? letters.slice(0, count) : varsForRows(all, letters));
-    if (!vars && count && Math.max(0, ...all) >= 2 ** count) useVars = varsForRows(all, letters);
+    const useVars = vars ?? (count ? letters.slice(0, count) : varsForRows(all, letters));
+    // A row too big for the chosen count is an error to show, never one to ignore.
+    if (!vars && count && Math.max(0, ...all) >= 2 ** count) {
+      const big = Math.max(...all);
+      throw new ParseError(`Row ${big} is too big for ${count} variables, which have rows 0 to ${2 ** count - 1}. Remove it, or choose more variables.`, listAt + listForm[2].indexOf(String(big)));
+    }
     const limit = 2 ** useVars.length;
     const rows = readList(listForm[2], listAt, limit);
     const dcs = listForm[3] !== undefined ? readList(listForm[3], dcAt, limit) : [];
