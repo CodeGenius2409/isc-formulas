@@ -28,6 +28,7 @@ export const SIMS: SimInfo[] = [
   { id: 'matrices', title: 'Matrix calculator', desc: 'Determinants, adjoints, inverses and simultaneous equations, worked in exact fractions as an ISC answer is.', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
   { id: 'optics', title: 'Optics bench', desc: 'Lenses and mirrors on a centimetre bench, with the principal rays, the image, and the u–v experiment.', subject: 'physics', load: from(() => import('../tools/optics/OpticsBench'), 'OpticsBench') },
   { id: 'lines-planes', title: '3D lines and planes', desc: 'Lines, planes and vectors you can turn in space, with shortest distances, angles and images worked out.', subject: 'mathematics', load: from(() => import('../tools/space/SpaceTool'), 'SpaceTool') },
+  { id: 'periodic', title: 'Periodic table', desc: 'Every element with its configuration and orbital boxes, coloured by any trend, with the anomalies explained, graphs, comparisons and a quiz.', subject: 'chemistry', load: from(() => import('../tools/periodic/PeriodicTool'), 'PeriodicTool') },
   { id: 'boolean', title: 'Boolean algebra toolkit', desc: 'Expressions, truth tables, K-maps with every grouping explained, and logic circuits you can build.', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
 
   // The four major tools
