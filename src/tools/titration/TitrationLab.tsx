@@ -3,7 +3,7 @@
 // titrate to the end point, read again, record and refill), the observation table with its
 // concordant readings, and the calculations, checked and marked. In exam mode there are no hints and
 // a clock runs. The run itself is bench.ts: this file only shows it and passes on what is pressed.
-import { Check, Droplet, RefreshCw, RotateCw, X } from 'lucide-react';
+import { Check, Droplet, RefreshCw, RotateCw, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Math as MathTex } from '../../components/Math';
 import { prefersReducedMotion } from '../../lib/motion';
@@ -11,7 +11,8 @@ import { Choice, Toggle } from '../../sims/lib/ui';
 import { qNum, useToolState } from '../shared/state';
 import { Describe, ToolBar } from '../shared/ui';
 import { CopyWorking, WorkingLines, type Step } from '../shared/Working';
-import { Burette, makeRunStore, Meniscus } from './Apparatus';
+import { Bench, makeRunStore, MeniscusGuide, ReadingLens, type FlaskPlace } from './Apparatus';
+import { drip, rememberSound, soundWanted, swish } from './sound';
 import { addTitrant, blocks, claimEndpoint, describeBench, DRIP_SECONDS, DROP_ML, FAST_ML_PER_S, flaskLook, guide, settle, type Env, type Live, type RunFlags, type Tap } from './bench';
 import {
   answerOk,
@@ -118,32 +119,45 @@ export function TitrationLab() {
   const frame = useRef({ id: 0, last: 0, drip: 0 });
   const envRef = useRef(env);
   envRef.current = env;
+  const flaskMl = (s.cur.flaskIn ? s.pipette : 0) + (s.cur.reagentIn ? (sc.indicator === 'self' ? 20 : 0.1) : 0);
+  const benchRef = useRef({ flaskMl, indicatorIn: s.cur.reagentIn });
+  benchRef.current = { flaskMl, indicatorIn: s.cur.reagentIn };
+  const visible = useRef(true);
+  const [sound, setSound] = useState(soundWanted);
+  const soundRef = useRef(sound);
+  soundRef.current = sound;
+  const [happened, setHappened] = useState('');
   const keepRef = useRef(keepSwirling);
   keepRef.current = keepSwirling;
   const examRef = useRef(exam);
   examRef.current = exam;
-  const [look, setLook] = useState(() => flaskLook(sc, prepNow, live.current, endpoint));
+  const [look, setLook] = useState(() => flaskLook(sc, prepNow, live.current, endpoint, s.cur.reagentIn));
   const [message, setMessage] = useState<Message | null>(null);
   const [rowNotes, setRowNotes] = useState<string[]>([]);
 
-  const store = useMemo(() => makeRunStore({ level: null, fill: look.fill, cloudFill: look.cloudFill, cloud: 0, flaskIn: s.cur.flaskIn, tap: 'closed', swirling: false }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const store = useMemo(() => makeRunStore({ level: null, fill: look.fill, cloudFill: look.cloudFill, cloud: 0, flaskMl, tap: 'closed', swirling: false, drops: 0 }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const swirlingNow = () => (keepRef.current && (tapRef.current !== 'closed' || live.current.cloud > 0)) || performance.now() < swirlUntil.current;
 
   const paint = useCallback(() => {
     const e = envRef.current;
-    const l = flaskLook(e.sc, e.prep, live.current, e.endpoint);
-    store.set({ fill: l.fill, cloudFill: l.cloudFill, cloud: l.cloud, tap: tapRef.current, swirling: swirlingNow() && !prefersReducedMotion() });
+    const b = benchRef.current;
+    const l = flaskLook(e.sc, e.prep, live.current, e.endpoint, b.indicatorIn);
+    store.set({ fill: l.fill, cloudFill: l.cloudFill, cloud: l.cloud, flaskMl: b.flaskMl + live.current.added, tap: tapRef.current, swirling: swirlingNow() && !prefersReducedMotion() });
     setLook((old) => (old.words === l.words && old.permanent === l.permanent && old.fill === l.fill ? old : l));
   }, [store]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Titrant in, by whatever route: the one place the volume, the burette and the colour change. */
   const pour = useCallback(
-    (ml: number) => {
+    (ml: number, asDrop = false) => {
       const e = envRef.current;
       const before = flaskLook(e.sc, e.prep, live.current, e.endpoint).state;
       const r = addTitrant(live.current, ml, e);
       live.current = r.live;
+      if (asDrop && r.added > 0) {
+        store.set({ drops: store.get().drops + 1 });
+        if (soundRef.current) drip();
+      }
       const after = flaskLook(e.sc, e.prep, live.current, e.endpoint).state;
       if (!examRef.current && before !== 'over' && after === 'over')
         setMessage({ tone: 'bad', text: 'Past the end point: this titre will be too large. Press End point reached to record it as an overshot run, then repeat, going drop by drop near the end.' });
@@ -154,7 +168,7 @@ export function TitrationLab() {
       }
       return r.added;
     },
-    [],
+    [store],
   );
 
   const loop = useCallback(
@@ -167,13 +181,14 @@ export function TitrationLab() {
         f.drip += dt;
         while (f.drip >= DRIP_SECONDS && tapRef.current === 'drop') {
           f.drip -= DRIP_SECONDS;
-          pour(DROP_ML);
+          pour(DROP_ML, true);
         }
       }
       live.current = settle(live.current, dt, envRef.current, swirlingNow());
       paint();
       const busy = tapRef.current !== 'closed' || (swirlingNow() && live.current.cloud > 0) || performance.now() < swirlUntil.current;
-      if (busy) f.id = requestAnimationFrame(loop);
+      // Off screen, the run keeps time on a slow timer and draws nothing it needn't.
+      if (busy) f.id = visible.current ? requestAnimationFrame(loop) : window.setTimeout(() => loop(performance.now()), 200);
       else {
         f.id = 0;
         f.last = 0;
@@ -189,7 +204,16 @@ export function TitrationLab() {
       frame.current.id = requestAnimationFrame(loop);
     }
   }, [loop]);
-  useEffect(() => () => cancelAnimationFrame(frame.current.id), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current.id);
+      window.clearTimeout(frame.current.id);
+    },
+    [],
+  );
+  const onVisible = useCallback((v: boolean) => {
+    visible.current = v;
+  }, []);
 
   // A new run, a reset, a link or a saved state arriving: the bench follows, but never while the tap runs.
   const runKey = `${s.sc}|${s.seed}|${trial}|${s.cur.phase === 'empty'}`;
@@ -199,9 +223,9 @@ export function TitrationLab() {
     const changedRun = lastKey.current !== runKey;
     if (changedRun || Math.abs(live.current.added - s.cur.added) > 1e-9) live.current = { added: s.cur.added, cloud: changedRun ? 0 : live.current.cloud };
     lastKey.current = runKey;
-    store.set({ level: filled ? trueA + s.cur.added : null, flaskIn: s.cur.flaskIn });
+    store.set({ level: filled ? trueA + s.cur.added : null });
     paint();
-  }, [runKey, s.cur.added, s.cur.flaskIn, filled, trueA, prepNow, endpoint, store, paint]);
+  }, [runKey, s.cur.added, s.cur.flaskIn, s.cur.reagentIn, filled, trueA, prepNow, endpoint, store, paint]);
 
   // The level follows the run every frame too.
   useEffect(() => {
@@ -218,6 +242,7 @@ export function TitrationLab() {
       setMessage({ tone: 'note', text: can.titrate });
       return;
     }
+    if (t !== 'closed' && tapRef.current === 'closed' && keepRef.current && soundRef.current) swish();
     tapRef.current = t;
     setTap(t);
     if (t === 'closed') {
@@ -229,7 +254,7 @@ export function TitrationLab() {
   const oneDrop = () => {
     if (can.titrate) return setMessage({ tone: 'note', text: can.titrate });
     if (tapRef.current !== 'closed') return setMessage({ tone: 'note', text: 'Close the tap to add single drops.' });
-    pour(DROP_ML);
+    pour(DROP_ML, true);
     setCur({ added: live.current.added });
     paint();
     kick();
@@ -238,6 +263,8 @@ export function TitrationLab() {
   const swirlOnce = () => {
     if (!s.cur.flaskIn) return setMessage({ tone: 'note', text: 'There is nothing in the flask to swirl yet.' });
     swirlUntil.current = performance.now() + 1500;
+    if (soundRef.current) swish();
+    if (prefersReducedMotion()) setHappened('Swirled: the solution is mixed.');
     kick();
   };
 
@@ -301,6 +328,9 @@ export function TitrationLab() {
   const allSteps: Step[] = work ? work.flatMap((w, i) => [{ say: `(${['i', 'ii', 'iii', 'iv'][i]}) ${w.part.ask}` }, ...w.steps]) : [];
   const showWorking = !exam || s.handedIn;
 
+  /** Under reduced motion the drawing simply changes, so a line says what happened. */
+  const note = (text: string) => setHappened(prefersReducedMotion() ? text : '');
+
   const stopBench = () => {
     cancelAnimationFrame(frame.current.id);
     frame.current = { id: 0, last: 0, drip: 0 };
@@ -310,6 +340,7 @@ export function TitrationLab() {
     swirlUntil.current = 0;
     setMessage(null);
     setRowNotes([]);
+    setHappened('');
   };
 
   const newExperiment = (patch: Partial<State> = {}) => {
@@ -324,6 +355,21 @@ export function TitrationLab() {
   };
 
   const step = !exam && !s.handedIn ? guide(sc, s.cur, prepNow, trial, Boolean(conc)) : null;
+
+  // Where the flask stands: filled and made up at the side, warmed on the tripod, then under the
+  // burette once it is ready, or as soon as the student starts titrating it.
+  const [onTripod, setOnTripod] = useState(false);
+  useEffect(() => {
+    if (!s.cur.warmed || s.cur.added > 0 || prefersReducedMotion()) {
+      setOnTripod(false);
+      return undefined;
+    }
+    setOnTripod(true);
+    const t = window.setTimeout(() => setOnTripod(false), 2800);
+    return () => window.clearTimeout(t);
+  }, [s.cur.warmed, s.cur.added, trial]);
+  const ready = s.cur.reagentIn && (!sc.warm || s.cur.warmed);
+  const flaskAt: FlaskPlace = onTripod ? 'warm' : s.cur.phase === 'done' || s.cur.added > 0 || tap !== 'closed' || ready ? 'under' : 'prep';
   const level = filled ? trueA + (tap === 'closed' ? s.cur.added : live.current.added) : null;
 
   return (
@@ -446,11 +492,31 @@ export function TitrationLab() {
         )}
         <div className="tool-split tit-split">
           <div className="tit-stage">
-            <Burette store={store} liquid={liquid} label={describeBench(level, tap, s.cur.flaskIn, look)} />
-            <figure className="tit-zoom-fig">
-              <Meniscus store={store} liquid={liquid} label={`A close view of the burette at the liquid level, divided to 0.1 ml. ${liquid === 'kmno4' ? 'Read the upper meniscus.' : 'Read the bottom of the meniscus.'}`} />
-              <figcaption>{liquid === 'kmno4' ? 'Read the upper meniscus: KMnO₄ is too dark to see the bottom.' : 'Read the bottom of the meniscus, eye level with it.'}</figcaption>
-            </figure>
+            <Bench
+              store={store}
+              liquid={liquid}
+              label={describeBench(level, tap, s.cur.flaskIn, look)}
+              filled={filled}
+              funnel={Boolean(s.cur.funnel)}
+              flaskIn={s.cur.flaskIn}
+              flaskAt={flaskAt}
+              reagent={sc.indicator === 'self' ? 'acid' : 'indicator'}
+              reagentIn={s.cur.reagentIn}
+              warmed={s.cur.warmed}
+              tapLive={!can.titrate}
+              onTap={setTapTo}
+              onDrop={oneDrop}
+              onVisible={onVisible}
+            />
+            <div className="tit-stage-side">
+              <ReadingLens store={store} liquid={liquid} />
+              <MeniscusGuide />
+            </div>
+            {happened && (
+              <p className="tit-happened" aria-live="polite">
+                {happened}
+              </p>
+            )}
           </div>
           <div className="tit-panel">
             <ol className="tit-steps">
@@ -458,28 +524,41 @@ export function TitrationLab() {
                 <Act why={can.fill} done={filled} onWhy={setMessage} onClick={() => {
                   setMessage(trial === 0 && !exam ? { tone: 'note', text: 'Tip: a first run done quickly finds roughly where the end point is. In the next runs, let it run fast to about 1 ml before that, then go drop by drop, swirling.' } : null);
                   set((x) => ({ cur: { ...EMPTY_RUN, phase: 'filled', funnel: true }, started: x.mode === 'exam' && !x.started ? Date.now() : x.started }));
+                  note('The burette is filled through the funnel, to just below the zero mark.');
                 }}>
                   Fill the burette with C-10
                 </Act>
               </li>
               <li>
-                <Act why={can.funnel} done={filled && !s.cur.funnel} onWhy={setMessage} onClick={() => setCur({ funnel: false })}>
+                <Act why={can.funnel} done={filled && !s.cur.funnel} onWhy={setMessage} onClick={() => {
+                  setCur({ funnel: false });
+                  note('The funnel is taken out of the burette.');
+                }}>
                   Remove the funnel
                 </Act>
               </li>
               <li>
-                <Act why={can.pipette} done={s.cur.flaskIn} onWhy={setMessage} onClick={() => setCur({ flaskIn: true })}>
+                <Act why={can.pipette} done={s.cur.flaskIn} onWhy={setMessage} onClick={() => {
+                  setCur({ flaskIn: true });
+                  note(`${s.pipette} ml of C-11 is pipetted into the conical flask.`);
+                }}>
                   Pipette {s.pipette} ml of C-11 into the flask
                 </Act>
               </li>
               <li>
-                <Act why={can.reagent} done={s.cur.reagentIn} onWhy={setMessage} onClick={() => setCur({ reagentIn: true })}>
+                <Act why={can.reagent} done={s.cur.reagentIn} onWhy={setMessage} onClick={() => {
+                  setCur({ reagentIn: true });
+                  note(sc.indicator === 'self' ? '20 ml of dilute sulphuric acid is added to the flask.' : `2 drops of ${s.prep.indicator === 'methyl-orange' ? 'methyl orange are added: the flask turns yellow' : 'phenolphthalein are added: the flask turns pink'}.`);
+                }}>
                   Add {sc.indicator === 'self' ? sc.addFirst : `2 drops of ${s.prep.indicator === 'methyl-orange' ? 'methyl orange' : 'phenolphthalein'}`}
                 </Act>
               </li>
               {sc.warm && (
                 <li>
-                  <Act why={can.warm} done={s.cur.warmed} onWhy={setMessage} onClick={() => setCur({ warmed: true })}>
+                  <Act why={can.warm} done={s.cur.warmed} onWhy={setMessage} onClick={() => {
+                  setCur({ warmed: true });
+                  note('The flask is warmed on the gauze to 65 °C, then put under the burette.');
+                }}>
                     Warm the flask to 60–70 °C
                   </Act>
                 </li>
@@ -504,6 +583,19 @@ export function TitrationLab() {
                     keepRef.current = v;
                     kick();
                   }} />
+                  <Toggle
+                    label={
+                      <>
+                        <Volume2 size={16} aria-hidden /> Sound
+                      </>
+                    }
+                    checked={sound}
+                    onChange={(v) => {
+                      setSound(v);
+                      rememberSound(v);
+                      if (v) drip();
+                    }}
+                  />
                 </div>
                 <Act solid why={can.endpoint} onWhy={setMessage} onClick={endPoint}>
                   End point reached
@@ -706,7 +798,7 @@ function ObservationTable({ s, exam, onCur, initialWhy }: { s: State; exam: bool
   return (
     <section className="tool-section" aria-labelledby="tit-table">
       <h2 id="tit-table">Observation table</h2>
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="Observation table">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Burette readings">
         <table className="isc-table tit-table">
           <thead>
             <tr>

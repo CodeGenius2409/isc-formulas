@@ -2,7 +2,7 @@
 // shared path for a single drop, a slow drip and a fast run), swirling, the colour in the flask and
 // what it looks like in words, judging a claimed end point, what each button needs before it can be
 // used, and the step-by-step guidance. The page and its tests both drive the bench through these.
-import { flaskBaseColour, type Prep, type Scenario } from './model';
+import { CLEAR_CSS, flaskBaseColour, type Prep, type Scenario } from './model';
 
 /** The tap: shut, slightly open (drop by drop) or fully open (a thin stream). */
 export type Tap = 'closed' | 'drop' | 'fast';
@@ -89,7 +89,7 @@ export interface Look {
 /** What the flask looks like now. Before an indicator is added, an acid–base flask is just colourless. */
 export function flaskLook(sc: Scenario, prep: Prep, live: Live, endpoint: number, indicatorIn = true): Look {
   const state = endState(live.added, endpoint);
-  if (!indicatorIn && sc.indicator !== 'self') return { fill: 'rgb(226 236 240)', cloudFill: 'rgb(226 236 240)', cloud: 0, words: 'colourless', state, permanent: false };
+  if (!indicatorIn && sc.indicator !== 'self') return { fill: CLEAR_CSS, cloudFill: CLEAR_CSS, cloud: 0, words: 'colourless', state, permanent: false };
   const c = flaskBaseColour(sc, prep, live.added - endpoint);
   const cloud = state === 'before' ? live.cloud : 0;
   const visibleCloud = cloud > 0.15;

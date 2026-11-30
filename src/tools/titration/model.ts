@@ -320,6 +320,8 @@ const rgb = (c: [number, number, number]) => `rgb(${c[0]} ${c[1]} ${c[2]})`;
 // Real colours, not theme colours: a solution looks the same on any bench. Each is checked against
 // both themes' page colours in the tests, so the flask never vanishes into the page.
 const CLEAR: [number, number, number] = [226, 236, 240];
+/** A colourless solution, as `flaskBaseColour` gives it; the drawing shows it as a faint tint of the page. */
+export const CLEAR_CSS = 'rgb(226 236 240)';
 const PALE_YELLOW: [number, number, number] = [238, 236, 196];
 const PALE_PINK: [number, number, number] = [246, 190, 220];
 const DARK_PINK: [number, number, number] = [214, 84, 160];
