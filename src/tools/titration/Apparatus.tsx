@@ -1,16 +1,20 @@
 // The bench: a 50 ml burette, a close view of its meniscus to read, and the conical flask. While the
 // tap runs, the level and the colour change every frame straight in the SVG, without React.
 import { useEffect, useRef } from 'react';
+import type { Tap } from './bench';
 import type { Liquid } from './model';
 
 export interface LiveRun {
-  /** The burette reading now, in ml (0 at the top). */
-  level: number;
-  /** The flask liquid's colour. */
+  /** The burette reading now, in ml (0 at the top), or null when it is empty. */
+  level: number | null;
+  /** The flask solution's colour. */
   fill: string;
+  /** The colour where drops land and how strong it is, 0 to 1. */
+  cloudFill: string;
+  cloud: number;
   /** Whether the flask has anything in it. */
   flaskIn: boolean;
-  dropping: boolean;
+  tap: Tap;
   swirling: boolean;
 }
 
@@ -50,13 +54,13 @@ export function Burette({ store, liquid, label }: { store: LiveStore; liquid: Li
   useEffect(() => {
     const draw = () => {
       const s = store.get();
-      const y = TOP + s.level * PX;
+      const y = TOP + (s.level ?? 60) * PX;
       liquidRef.current?.setAttribute('y', String(y));
       liquidRef.current?.setAttribute('height', String(Math.max(0, TOP + 50 * PX + 30 - y)));
       if (flaskRef.current) {
-        flaskRef.current.style.fill = s.flaskIn ? s.fill : 'transparent';
+        flaskRef.current.style.fill = s.flaskIn ? `color-mix(in srgb, ${s.cloudFill} ${Math.round(s.cloud * 70)}%, ${s.fill})` : 'transparent';
       }
-      if (dropRef.current) dropRef.current.style.visibility = s.dropping ? 'visible' : 'hidden';
+      if (dropRef.current) dropRef.current.style.visibility = s.tap !== 'closed' ? 'visible' : 'hidden';
       flaskGroup.current?.classList.toggle('swirling', s.swirling);
     };
     draw();
@@ -119,7 +123,7 @@ export function Meniscus({ store, liquid, label }: { store: LiveStore; liquid: L
   const PXZ = 60;
   useEffect(() => {
     const draw = () => {
-      const v = store.get().level;
+      const v = store.get().level ?? 60;
       scale.current?.setAttribute('transform', `translate(0 ${-(v * PXZ)})`);
       // Below the scale means empty: no liquid to see.
       fluid.current?.setAttribute('visibility', v > 50 ? 'hidden' : 'visible');
