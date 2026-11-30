@@ -1,0 +1,414 @@
+/* The titration bench: glassware drawn in ink lines, the liquids in their own colours. */
+
+.titration-lab {
+  min-width: 0;
+}
+
+.tit-scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tit-scenario .field {
+  width: auto;
+  max-width: 100%;
+}
+
+.tit-clock {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--margin);
+  background: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.75rem;
+}
+
+.tit-question {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.25rem 0;
+}
+
+.tit-question > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.5rem 0;
+  min-height: 2.25rem;
+}
+
+.tit-question-body {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  max-width: var(--measure);
+}
+
+.tit-eq {
+  display: grid;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding-block: 0.25rem;
+  font-size: var(--step--1);
+}
+
+.tit-setup-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tit-split {
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 1.1fr);
+}
+
+@container (max-width: 47.5em) {
+  .tit-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tit-stage {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tit-bench {
+  width: 9.5rem;
+  height: auto;
+  flex: none;
+}
+
+.tit-zoom-fig {
+  margin: 0;
+  max-width: 11rem;
+}
+
+.tit-zoom {
+  display: block;
+  width: 11rem;
+  height: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+}
+
+.tit-zoom-fig figcaption {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  margin-top: 0.375rem;
+}
+
+@container (max-width: 30em) {
+  .tit-bench {
+    width: 7.5rem;
+  }
+
+  .tit-zoom {
+    width: 9.5rem;
+  }
+}
+
+.tit-glass {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.tit-glass-line {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.tit-stand {
+  stroke: var(--ink-3);
+  stroke-width: 3;
+}
+
+.tit-stand-foot {
+  fill: var(--ink-3);
+}
+
+.tit-tap {
+  fill: var(--paper-3);
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
+
+.tit-tick {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.tit-tick-major {
+  stroke-width: 1.5;
+}
+
+.tit-halo {
+  stroke: var(--paper);
+  stroke-width: 3;
+}
+
+.tit-num {
+  font-size: 10px;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tit-znum {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+}
+
+.tit-meniscus {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+}
+
+.tit-meniscus-dark {
+  fill: none;
+  stroke: #2a0838;
+  stroke-width: 2;
+}
+
+.tit-eye {
+  fill: var(--paper);
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
+
+.tit-eye-pupil {
+  fill: var(--ink);
+}
+
+.tit-drop {
+  animation: tit-fall 0.45s linear infinite;
+}
+
+@keyframes tit-fall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(26px);
+    opacity: 0.2;
+  }
+}
+
+.tit-flask-liquid {
+  stroke: none;
+}
+
+.tit-flask {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.tit-flask.swirling {
+  animation: tit-swirl 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tit-swirl {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tit-drop,
+  .tit-flask.swirling {
+    animation: none;
+  }
+}
+
+.tit-panel {
+  min-width: 0;
+}
+
+.tit-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.tit-steps > li::marker {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.tit-titrate {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.tit-done {
+  color: var(--good);
+}
+
+.tit-read-for-me {
+  list-style: none;
+  margin-left: -1.25rem;
+}
+
+.tit-messages p {
+  margin-top: 0.5rem;
+  max-width: var(--measure);
+}
+
+.tit-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.tit-table td.num {
+  white-space: nowrap;
+}
+
+.tit-table svg,
+.tit-steps svg,
+.tit-parts svg,
+.tit-conc svg {
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.tit-th-num {
+  text-align: right !important;
+  font-weight: 600;
+}
+
+.tit-step-hint {
+  margin-top: 0.25rem;
+}
+
+@container (max-width: 30em) {
+  .tit-table input.field {
+    width: 4.75rem !important;
+  }
+
+  .tit-table th,
+  .tit-table td {
+    padding-inline: 0.3rem;
+  }
+}
+
+.tit-table input.field {
+  width: 6.5rem;
+  min-height: 2.25rem;
+  text-align: right;
+}
+
+.tit-table tr[data-concordant] td {
+  background: var(--paper-2);
+}
+
+.tit-conc-mark {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--good);
+}
+
+.tit-ok {
+  color: var(--good);
+  vertical-align: -0.15em;
+}
+
+.tit-bad {
+  color: var(--bad);
+  vertical-align: -0.15em;
+}
+
+.tit-observe {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+
+.tit-field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.tit-input-unit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.tit-input-unit .field {
+  width: 9rem;
+}
+
+.tit-input-unit .tit-answer {
+  width: 12rem;
+}
+
+.tit-conc {
+  margin-top: 0.5rem;
+}
+
+.tit-parts {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.75rem;
+  list-style: lower-roman;
+  max-width: 44rem;
+}
+
+.tit-ask {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.tit-marks {
+  margin-top: 1rem;
+  max-width: 28rem;
+}
+
+.tit-marks-total {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tit-prep-notes {
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--margin);
+  max-width: var(--measure);
+}
+
+.tit-prep-notes h3 {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 700;
+}
