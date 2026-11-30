@@ -1,0 +1,126 @@
+# v9 fixes
+
+What was found and fixed after v9, part by part. Every bug below has a Playwright test that failed before the fix and passes now; they stay in the suite.
+
+## 1. The subject sidebar lists every tool
+
+**Bug.** The Tools group at the foot of a subject's contents listed only the seven v9 tools (Physics showed only "Optics bench"), while the Tools page listed all of them.
+
+**Fix.** One list for all three places: `simsForSubject()` in `src/sims/registry.ts` is read by the Tools page, the subject's own page and the sidebar, in the same order and with the same names. Tools belong to a subject, not a class, so Class XI and Class XII show the same group. More than six fold to the first five, with "Show all N tools" (remembered on the device); the open tool is always shown and marked; on a tool's page the contents show that tool's subject.
+
+**Tests.** `tests/e2e/contents-tools.spec.ts`: every subject and both classes match the Tools page; every tool in the registry appears; the fold, remembered; the keyboard; the open tool marked on a phone; scrolling with the chapters on a short screen.
+
+## 2. The titration can be finished
+
+**Bugs.**
+- "One drop" added titrant, but the drop's temporary colour was wiped at once: an effect that re-synced the run whenever the saved volume changed also reset the colour.
+- The cold-oxalic slowing never happened: it read the set-up's "warmed" (always true), not the run's.
+- "End point reached" before the end point closed the tap and put its "not yet" note where it was easy to miss; "Record" needed the readings typed first but said so only in a hint. So a run seemed impossible to finish.
+- "Mark" in practice mode checked an exam clock that practice never starts.
+
+**Fix.** The run is now `src/tools/titration/bench.ts`, plain functions the page and the tests share:
+- `addTitrant`: one path for a single drop, a slow drip and a fast run. The volume, the burette level and the colour all change there.
+- `settle`: swirling fades the colour where drops land, quickly far from the end point and slowly near it, hardly at all in cold oxalic acid; with swirling off, the colour stays until the student swirls (a "Swirl" button does one).
+- `claimEndpoint`: at the permanent end-point colour it accepts and closes the tap, then asks for the final reading and the record; before it, "Not yet: the colour still disappears on swirling. Add more, drop by drop, swirling after each." and nothing changes; past it (dark pink), "Overshot", recorded as overshot, with a suggestion to repeat. In the exam the student's word is taken, as in a real exam.
+- `blocks`: what each button needs first. A button that can't be used yet is marked unavailable and, pressed, says why.
+- "Record this run and refill" saves the run, refills the burette (funnel off), washes the flask and starts the next run at a new initial reading.
+
+**Tests.** `tests/e2e/titration-flow.spec.ts` finishes whole practicals to the marks screen: three runs to concordant readings by "One drop" only (practice and exam, KMnO₄ against oxalic acid; practice with methyl orange), and "Drop by drop" then single drops (practice, KMnO₄ against Mohr's salt; exam, HCl against NaOH with phenolphthalein). Others check "not yet", "says why" and the overshoot. `tests/unit/v9-fixes-titration-bench.test.ts`: one drop equals one drip; swirling; the end point; every titration and indicator reaching a permanent end point by single drops, with words that match the colour.
+
+## 3. The titration apparatus, redrawn
+
+A scientific illustration in the handbook's ink (`src/tools/titration/Apparatus.tsx`):
+- **Stand and glassware.** A retort stand with a heavy base, an upright rod and a boss-head clamp gripping the burette above its zero. The burette has two-line glass with highlights, a 0–50 ml scale with rings every 0.1 ml, longer every 0.5 and 1 ml, and numbers every 5. Its stopcock key turns: flat when shut, a third open for drops, upright for a stream. Below it, a tapered jet sits inside the neck of an Erlenmeyer flask on a white tile.
+- **Liquids.** Each is its real colour, with a curved meniscus: KMnO₄ is nearly opaque; a colourless liquid is a faint tint with visible edges.
+- **Drops and swirling.** Drops form at the jet, grow and fall, with a ripple where they land; "Run fast" is a thin stream. The flask swirls about its neck, and its surface tilts. A cloud of colour forms where the drops land and spreads as it fades.
+- **The steps, shown happening.** The funnel sits in the burette while it fills, and is lifted out after. A pipette with its rubber filler drains into the flask at the side bench. A measuring cylinder is tipped to pour the acid, and a dropper adds the indicator. The flask is warmed on a tripod and gauze over a burner, with a thermometer climbing to 65 °C and steam rising. Then the flask is carried under the burette.
+- **Reading lens.** A close view of the same scale, with the glass, the meniscus and the eye's level. The eye can be dragged, moved with the arrow keys, or set with Higher / Level / Lower. Off level, it shows the parallax misreading in the red pen and in words. A small diagram shows which edge of the meniscus to read: the bottom for a clear solution, the top for KMnO₄.
+- **Controls.** The tap can be dragged on the drawing or turned with the arrow keys, and Space adds a drop. In practice mode a line reads "Step 6 of 9: Warm the flask to 60–70 °C"; the exam has none. Sound is off by default (drip and swirl).
+- **Layout.** On a desktop or tablet the bench is large, with the controls beside it. On a phone the bench is full width, with the lens and the meniscus diagram under it, and there is no sideways scrolling.
+- **Motion and screen readers.** Only transform and opacity move. Nothing moves after a key or under reduced motion; then a short line says what happened. The animations pause off screen. A screen reader hears the whole state, for example "Burette at 18.40 ml, tap closed. Flask pale pink, and it stays."
+
+**Tests.** `tests/e2e/titration-bench.spec.ts`: snapshots at filled, mid-titration, end point and overshoot in both themes (with axe); the keyboard tap and Space; the screen-reader label; reduced motion; the lens's parallax; and smoothness with the CPU slowed 4× (median frame 16.7 ms).
+
+## 4. Salt analysis vs lab notes
+
+The tool now follows the laboratory notes ("Scheme of systematic salt analysis"). Where the notes and v9 differed, the notes won. Every change:
+
+1. **Ions.** v9 had the syllabus's 12 anions and 13 cations. The notes test 5 anions (carbonate, acetate, chloride, nitrate, sulphate) and 8 cations (ammonium, lead, aluminium, zinc, barium, strontium, calcium, magnesium); copper appears only as "absent" in Group II. Only those are offered now, in the conclusion too.
+2. **Salts.** 50 became 23. Removed: every salt of copper, iron, manganese, nickel and cobalt (no tests in the notes); nitrites, sulphides, sulphites, bromides, iodides, oxalates and phosphates (no tests in the notes); and the carbonates of zinc, barium, strontium, calcium and magnesium, which don't dissolve in water, while the notes make the original solution in water only. Every salt left is colourless, as the notes' first test expects.
+3. **Headings.** v9's "Preliminary tests / Anion / Cation" are now the notes' own headings, in the notes' order:
+   - I. Preliminary examination
+   - Systematic analysis of anions
+   - Confirmatory test for anions, with one sub-heading per anion, as "Confirmatory test for carbonate (CO₃²⁻)"
+   - Analysis of cations, containing: Analysis of zero group cation; Preparation of the original solution; General group analysis of cations; and Analysis of Group I, III, IV, V and VI cations.
+
+   Both the record table and the list of experiments are set out this way.
+4. **Preliminary examination.**
+   - **v9:** colour, smell, solubility in water, and a flame test on a platinum wire.
+   - **Now (the notes):** colour and appearance; odour of a paste with dil. H₂SO₄ in a watch glass; odour on heating with NaOH; solubility in water; solubility in dil. HCl; a flame test with a paste in conc. HCl on a glass rod.
+   - The notes' inferences, such as "May be Pb²⁺, Al³⁺, Zn²⁺, Ca²⁺, Mg²⁺ or NH₄⁺" and "Presence of group I cation / Pb²⁺".
+5. **Systematic analysis of anions.**
+   - **v9:** dilute H₂SO₄, conc. H₂SO₄ (with copper), then the sodium carbonate extract for the wet tests.
+   - **Now (the notes):** action with dil. HCl; then 1 drop of conc. H₂SO₄ in a dry tube, with a paper ball for nitrate; then BaCl₂ on the salt solution.
+   - The notes use no sodium carbonate extract, so it is gone.
+   - The inferences carry the notes' "(Moist blue litmus turns red: acidic gas)".
+6. **Confirmatory tests for anions.** Now as in the notes, on the salt or its solution:
+   - Carbonate: dil. HCl, effervescence that turns lime water milky.
+   - Acetate: neutral ferric chloride ("Deep red colouration, which changes to a reddish brown precipitate") and the ester test ("Pleasant fruity smell").
+   - Chloride: conc. H₂SO₄ and MnO₂ ("Greenish yellow gas with a pungent smell evolved"), and AgNO₃ ("White curdy precipitate, soluble in excess NH₄OH").
+   - Nitrate: the brown ring, and copper turnings ("Reddish brown irritating gas evolved").
+   - Sulphate: acetic acid and lead acetate ("White precipitate, soluble in excess ammonium acetate").
+7. **Zero group.** The action of NaOH now has the notes' two parts: moist red litmus turns blue, and dense white fumes with a rod dipped in conc. HCl. Then Nessler's reagent followed by excess NaOH ("A brown precipitate", "Ammonium is confirmed").
+8. **Original solution.** v9 let it be made in dil. HCl for insoluble salts. The notes make it in water only, and so does the tool now.
+9. **General group analysis.**
+   - **Steps removed:** v9's separate "boil off H₂S and boil with conc. HNO₃" step, its "NH₄OH without NH₄Cl" variant, and their warnings. None of them is in the notes.
+   - **Now, as in the notes:**
+     - Group I: dil. HCl.
+     - Group II: H₂S; "No residue" means "Absence of Copper ion".
+     - Group III: boil off H₂S and heat; 1 spatula of solid NH₄Cl, then excess NH₄OH until red litmus turns blue.
+     - Group IV: H₂S, giving a white precipitate.
+     - Group V: boil off H₂S, then NH₄OH and (NH₄)₂CO₃.
+   - Each group is tested on "the above solution", in order.
+10. **Confirmatory tests for cations.**
+    - **Group I:** boil the precipitate with 2 ml of water and filter while hot; then acetic acid and K₂CrO₄, and KI.
+    - **Group III:** dissolve in dil. HCl; NaOH, and the blue lake test (with blue or red litmus, as the notes say).
+    - **Group IV:** the dirty white precipitate in dil. HCl; NaOH, and potassium ferrocyanide.
+    - **Group V:** dissolve in hot dil. acetic acid, in three parts: K₂CrO₄ for Ba²⁺, ammonium sulphate for Sr²⁺, NH₄OH with ammonium oxalate for Ca²⁺. Barium and strontium also precipitate in the later tests, as they really do; the right inference then says so.
+    - **Group VI:** concentrate, add NH₄Cl and NH₄OH, then ammonium hydrogen phosphate, and scratch. This is the confirmatory test for Mg²⁺, as in the notes; v9's magneson test and its flame test on the Group V precipitate are gone.
+11. **Wording.** Observations and inferences are the notes' own, for example "Pale green flame" (v9 said "apple-green") and "Presence of Chloride confirmed". The only edits: "Con." became "conc.", and a few slips of grammar were mended.
+12. **Result.** The conclusion is headed "Result" and reads as the notes do: "The given salt contains … as the cation and … as the anion."
+13. **Dry heating test.** The notes have none, so it stays out.
+14. **Kept from v9, though not in the notes:**
+    - "Show chemistry" with balanced equations, and the safety notes.
+    - What a test shows when done on a salt it isn't meant for (the notes give only the positive result); for example, silver carbonate with AgNO₃.
+    - The marks out of 4, now counting the notes' tests.
+
+**Tests.** In `tests/unit/v9-salt.test.ts`:
+- every salt gives a result for every test in the notes;
+- every salt is identified from the notes' tests alone, and no two salts give the same observations;
+- the headings and columns match the notes word for word (in capitals, as the notes print them);
+- the result sentence; no dry heating test; the order rules; the marking; balanced equations.
+
+In `tests/e2e/salt-notes.spec.ts`:
+- following "Next" fills the notes' table, in the notes' order;
+- the one-ion sheet;
+- only the notes' ions are offered.
+
+### Titration: what I took from the notes, and what I kept
+
+The notes were used as a reference only, as you asked.
+
+| Point | The notes | The simulator now | Why |
+| --- | --- | --- | --- |
+| Indicator, strong alkalis | Phenolphthalein, acid in the burette, until "the pink colour just disappears" | Adopted for HCl against NaOH and H₂SO₄ against KOH | The notes' practice, and right for a strong acid and a strong base |
+| Indicator, carbonates | Phenolphthalein for Na₂CO₃ against H₂SO₄, with the full equation | Kept methyl orange | Phenolphthalein loses its pink at the hydrogencarbonate stage, half way, so with the full equation it gives half the titre. The simulator still lets you choose phenolphthalein and explains what it does. **Worth checking with your teacher.** |
+| Warming oxalic acid | "Heat … to about 60 °C" | Kept "60–70 °C" | The ISC papers' wording; it agrees with the notes |
+| End-point colours | KMnO₄: "permanent pale pink" (Mohr's salt), "permanent pink" (oxalic acid) | Already the same: permanent pale pink | |
+| Dilute acid | About 20 ml (1 test tube full) of dil. H₂SO₄ | Already 20 ml | |
+| Pipette | Always 20 ml | 20 ml by default; 25 ml still offered | The papers allow either |
+| Concordance | "At least two concordant readings" | Kept: two consecutive runs with exactly the same titre | The syllabus's definition, and the same rule |
+| Reading precision, decimal places | Not given | Kept: readings to 0.1 ml (0.05 between marks), molarity to 4 places | The papers' convention |
+| Table layout | Not shown | Kept: S. No., (A), (B), (B − A) | The papers' table |
+| Calculation steps | Molarity of each solution, strength in g/litre, percentage purity or water of crystallisation; state the pipette and the titre | Already the same parts, and "State" is already asked | |
+| Relative atomic masses | Na 23, O 16, C 12, H 1, S 32, K 39, Mn 55, N 14, Fe 56 | Already the same | |
+
+**Not added.** The notes have titrations the simulator doesn't: KMnO₄'s percentage purity against Mohr's salt (4 g per litre), the water of crystallisation of oxalic acid (against NaOH, and against KMnO₄ at 3.2 g per litre), and the percentage purity of Na₂CO₃. Adding them is easy now that the bench is separate; I left them out because the brief said not to rebuild the titration to the notes.

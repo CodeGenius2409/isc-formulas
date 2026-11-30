@@ -19,7 +19,7 @@ const TOOLS: { route: string; what: string }[] = [
   { route: 'tools/periodic?t=quiz', what: 'periodic quiz' },
   { route: 'tools/titration-lab?s=kmno4-oxalic&seed=42', what: 'titration' },
   { route: 'tools/salt-analysis?n=12', what: 'salt analysis' },
-  { route: 'tools/salt-analysis?mode=ion&ion=Fe', what: 'one-ion sheet' },
+  { route: 'tools/salt-analysis?mode=ion&ion=Zn', what: 'one-ion sheet' },
 ];
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];

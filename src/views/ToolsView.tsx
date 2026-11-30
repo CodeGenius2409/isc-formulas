@@ -7,7 +7,7 @@ import { SIM_ALIASES, SIMS, simsForSubject } from '../sims/registry';
 import { openToolStore } from '../state/ui';
 import { toolById } from '../tools/catalog';
 
-export default function ToolsView({ toolId }: { toolId: string | null }) {
+export default function ToolsView({ toolId, visit = 0 }: { toolId: string | null; visit?: number }) {
   const id = toolId ? (SIM_ALIASES[toolId] ?? toolId) : null;
   const sim = id ? SIMS.find((s) => s.id === id) : null;
 
@@ -25,7 +25,8 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
       </div>
     );
   }
-  if (sim) return <ToolPage key={sim.id} simId={sim.id} path={toolId ?? sim.id} />;
+  // A new visit (a link to this tool with another set-up, or Back) opens the tool afresh from its link.
+  if (sim) return <ToolPage key={`${sim.id}-${visit}`} simId={sim.id} path={toolId ?? sim.id} />;
 
   return (
     <div className="page">

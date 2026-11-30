@@ -98,7 +98,7 @@ function View({ route, place, scrollRef }: { route: Route; place: BookPlace; scr
       if (a === 'edit' && route.path[2]) return <FormulaEditor key={route.path[2]} editId={route.path[2]} />;
       return <MyFormulas scrollRef={scrollRef} />;
     case 'tools':
-      return <ToolsView toolId={a ?? null} />;
+      return <ToolsView toolId={a ?? null} visit={route.navigation} />;
     case 'find':
       return <SearchView scrollRef={scrollRef} />;
     default:

@@ -72,7 +72,9 @@ window.addEventListener('hashchange', () => {
   historyIndex = index;
   // Opening the working area changes the hash too, and that must not move the page.
   const pathMoved = next.path.join('/') !== current.path.join('/');
-  const moved = pathMoved || next.query.get('s') !== current.query.get('s');
+  // A link to the same tool with a different set-up is a move too: the tool opens again from the link.
+  // Its own changes never get here, as writeToolQuery replaces the entry without a hashchange.
+  const moved = pathMoved || next.query.get('s') !== current.query.get('s') || (next.path[0] === 'tools' && setUp(next.query) !== setUp(current.query));
   const from = current.path;
   current = { ...next, navigation: current.navigation + (moved ? 1 : 0) };
   rememberWork(current);
@@ -82,6 +84,15 @@ window.addEventListener('hashchange', () => {
   if (pathMoved && (traversal || pointedJustNow())) pageChange(notify, { from, to: next.path, back: wentBack });
   else notify();
 });
+
+/** A tool's set-up in its query, without the working area's keys. */
+function setUp(query: URLSearchParams): string {
+  const q = new URLSearchParams(query);
+  q.delete('work');
+  q.delete('wf');
+  q.sort();
+  return q.toString();
+}
 
 /** Writes the section being read to the URL. It replaces the entry, so Back still leaves the unit. */
 export function trackSection(section: number | null): void {
