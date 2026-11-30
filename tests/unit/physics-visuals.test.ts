@@ -5,7 +5,7 @@ import { loadBlueprints } from '../../src/data/blueprints';
 import type { ClassLevel } from '../../src/data/types';
 import { generateItem } from '../../src/practice/gen/engine';
 import type { DiagramSpec } from '../../src/practice/bank/diagram';
-import { SIMS } from '../../src/sims/registry';
+import { SIM_ALIASES, SIMS } from '../../src/sims/registry';
 
 // BankDiagram's describe() is a pure function, but its file also holds components, so it's imported the same way.
 import { describe as describeFigure } from '../../src/components/bank/BankDiagram';
@@ -85,7 +85,8 @@ for (const level of ['XI', 'XII'] as ClassLevel[]) {
         for (let seed = 0; seed < 20; seed++) {
           const item = generateItem(bp, seed, set.names(bp));
           if (!item.simulator) break;
-          expect(SIMS.some((s) => s.id === item.simulator!.id), `${bp.id}: ${item.simulator.id}`).toBe(true);
+          // An old name, kept as an alias, still opens its simulator (frozen bank questions keep 'lens').
+          expect(SIMS.some((s) => s.id === (SIM_ALIASES[item.simulator!.id] ?? item.simulator!.id)), `${bp.id}: ${item.simulator.id}`).toBe(true);
           for (const value of Object.values(item.simulator.preset)) expect(Number.isFinite(value)).toBe(true);
         }
       }

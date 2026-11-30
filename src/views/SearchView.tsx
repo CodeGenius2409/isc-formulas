@@ -36,6 +36,21 @@ export default function SearchView({ scrollRef }: { scrollRef: RefObject<HTMLEle
           </a>
         </div>
       </header>
+      {state.status === 'ready' && state.value.tools.length > 0 && (
+        <section className="page-pad pt-0" aria-labelledby="find-tools">
+          <h2 id="find-tools" className="text-step-1 font-display font-bold">
+            Tools
+          </h2>
+          <div className="tool-index mt-1">
+            {state.value.tools.map((t) => (
+              <a key={t.id} className="tool-link" data-subject={t.subject} href={href(`tools/${t.id}`)}>
+                <b>{t.title}</b>
+                <span>{t.desc}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       <h2 className="sr-only">Results</h2>
       {items.length > 0 && <FormulaList items={items} scrollRef={scrollRef} showWhere />}
     </div>

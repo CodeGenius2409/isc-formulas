@@ -330,6 +330,9 @@ test('a Word file draws a compound that a question asks about', async ({ page },
   await page.getByRole('button', { name: 'Generate the questions' }).click();
   await expect(page.getByTestId('review-item').first()).toBeVisible();
   const drawn = page.getByTestId('review-item').filter({ has: page.locator('svg.molecule') });
+  // The structures load after the questions appear, so count once they have drawn.
+  await expect(drawn.first()).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(500);
   const count = await drawn.count();
   const waiting = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Word: the paper' }).click();

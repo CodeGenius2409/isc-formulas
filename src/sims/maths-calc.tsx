@@ -1,71 +1,8 @@
-// Matrices, calculus tools and counting. The other maths tools are in maths.tsx.
+// Calculus tools and counting. The other maths tools are in maths.tsx; matrices are in src/tools/matrix.
 import { useState } from 'react';
 import { binomialCoefficient, integrate } from './lib/calculus';
 import { Plot } from './lib/plot';
-import { Choice, Equation, fmt, num, Readouts, Slider, ToolLayout } from './lib/ui';
-
-const Warn = ({ text }: { text: string }) => <p className="var-warn">{text}</p>;
-
-function CellGrid({ size, values, onChange }: { size: number; values: string[]; onChange: (i: number, v: string) => void }) {
-  return (
-    <div className="grid-input" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
-      {values.map((v, i) => (
-        <input key={i} className="field" inputMode="decimal" autoComplete="off" aria-label={`Row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}`} value={v} onChange={(e) => onChange(i, e.target.value)} />
-      ))}
-    </div>
-  );
-}
-
-export function Matrix2() {
-  const [cells, setCells] = useState(['1', '2', '3', '4']);
-  const [a, b, c, d] = cells.map((x) => num(x));
-  const valid = [a, b, c, d].every(Number.isFinite);
-  const det = a * d - b * c;
-  const inverse = det !== 0 ? [d / det, -b / det, -c / det, a / det] : null;
-  const mat = (m: number[]) => `\\begin{pmatrix}${fmt(m[0])}&${fmt(m[1])}\\\\${fmt(m[2])}&${fmt(m[3])}\\end{pmatrix}`;
-  return (
-    <ToolLayout
-      controls={
-        <>
-          <span className="lbl">Matrix A</span>
-          <CellGrid size={2} values={cells} onChange={(i, v) => setCells((list) => list.map((x, j) => (j === i ? v : x)))} />
-          {valid ? <Readouts items={[['|A|', fmt(det)], ['Trace', fmt(a + d)]]} /> : <Warn text="All entries must be numbers." />}
-        </>
-      }
-    >
-      {valid && (inverse ? <Equation latex={`A^{-1}=\\frac{1}{|A|}\\operatorname{adj}A=${mat(inverse)}`} /> : <p className="notice">This matrix is singular, because |A| = 0, so it has no inverse.</p>)}
-      <Equation latex="|A|=ad-bc,\quad A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}" />
-    </ToolLayout>
-  );
-}
-
-export function Det3() {
-  const [cells, setCells] = useState(['1', '2', '3', '0', '1', '4', '5', '6', '0']);
-  const a = cells.map((x) => num(x));
-  const valid = a.every(Number.isFinite);
-  const m1 = a[4] * a[8] - a[5] * a[7];
-  const m2 = a[3] * a[8] - a[5] * a[6];
-  const m3 = a[3] * a[7] - a[4] * a[6];
-  const det = a[0] * m1 - a[1] * m2 + a[2] * m3;
-  return (
-    <ToolLayout
-      controls={
-        <>
-          <span className="lbl">Matrix A</span>
-          <CellGrid size={3} values={cells} onChange={(i, v) => setCells((list) => list.map((x, j) => (j === i ? v : x)))} />
-          {valid ? <Readouts items={[['|A|', fmt(det, 6)]]} /> : <Warn text="All entries must be numbers." />}
-        </>
-      }
-    >
-      {valid && (
-        <>
-          <p className="lbl">Expanding along the first row</p>
-          <Equation latex={`|A|=${fmt(a[0])}(${fmt(m1)})-${fmt(a[1])}(${fmt(m2)})+${fmt(a[2])}(${fmt(m3)})=${fmt(det, 6)}`} />
-        </>
-      )}
-    </ToolLayout>
-  );
-}
+import { Choice, Equation, fmt, Readouts, Slider, ToolLayout } from './lib/ui';
 
 const FNS = {
   x2: { f: (x: number) => x * x, df: (x: number) => 2 * x, tex: 'x^2' },

@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { manifest } from '../data/book';
 import { href } from '../lib/router';
 import { SIM_ALIASES, SIMS } from '../sims/registry';
+import { toolById } from '../tools/catalog';
 
 export default function ToolsView({ toolId }: { toolId: string | null }) {
   const id = toolId ? (SIM_ALIASES[toolId] ?? toolId) : null;
@@ -36,10 +37,12 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
               {subject.label}
             </h2>
             <div className="tool-index">
-              {SIMS.filter((s) => s.subject === subject.id).map((s) => (
+              {SIMS.filter((s) => s.subject === subject.id)
+                .sort((a, b) => Number(Boolean(toolById(b.id))) - Number(Boolean(toolById(a.id))))
+                .map((s) => (
                 <a key={s.id} className="tool-link" data-morph-scope href={href(`tools/${s.id}`)}>
                   <b data-morph={`tool:${s.id}`}>{s.title}</b>
-                  <span>{s.desc}</span>
+                  <span>{toolById(s.id)?.desc ?? s.desc}</span>
                 </a>
               ))}
             </div>
@@ -52,6 +55,7 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
 
 function ToolPage({ simId }: { simId: string }) {
   const sim = SIMS.find((s) => s.id === simId)!;
+  const entry = toolById(sim.id);
   const Component = useMemo(() => lazy(() => retryImport(() => sim.load()).then((c) => ({ default: c }))), [sim]);
   return (
     <div className="page" data-subject={sim.subject}>
@@ -62,7 +66,8 @@ function ToolPage({ simId }: { simId: string }) {
         <h1 className="mt-1 text-step-3" data-morph-hero={`tool:${sim.id}`} style={{ color: 'var(--subject)' }}>
           {sim.title}
         </h1>
-        <p className="mb-4 mt-1 text-ink-2">{sim.desc}</p>
+        <p className={`${entry ? 'mb-1' : 'mb-4'} mt-1 max-w-(--measure) text-ink-2`}>{entry?.desc ?? sim.desc}</p>
+        {entry && <p className="mb-4 text-step--1 text-ink-3">Syllabus: {entry.covers}.</p>}
         <Suspense fallback={<p className="text-ink-3">Opening</p>}>
           <Component />
         </Suspense>

@@ -10,11 +10,11 @@ web
 
 Primary: ISC Class XI and XII students (Physics, Chemistry, Mathematics, Computer Science) revising, looking up formulas, solving problems and practising, very often on a phone, and often with no connection.
 
-Second: teachers, who build question papers with the teacher generator (sets A, B and C, answer keys, Word export).
+Second: teachers, who build question papers with the teacher generator (sets A, B and C, answer keys, Word export), and show the study tools to a class from a link.
 
 ## Product Purpose
 
-Every ISC 2028 formula in one installable book that works offline, with the tools to use them: a problem solver, spaced-repetition practice, exam-style questions and timed mock papers, simulators, and step-through tracers for Java and Python. Success is a student finding the right formula fast, understanding it, and practising it until it sticks.
+Every ISC 2028 formula in one installable book that works offline, with the tools to use them: a problem solver, spaced-repetition practice, exam-style questions and timed mock papers, seven interactive study tools (a Boolean algebra toolkit, a matrix calculator, a 3D lines-and-planes viewer, an optics bench, a periodic table, and titration and salt-analysis practicals), simulators, and step-through tracers for Java and Python. Success is a student finding the right formula fast, understanding it, and practising it until it sticks.
 
 ## Positioning
 
@@ -46,6 +46,7 @@ The formula data, question bank, blueprints, syllabus map and reports in `report
 2. Works offline, on a phone, without waiting.
 3. Correct before clever: answers are checked by machine wherever possible, and uncertainty is said, not hidden.
 4. Honest about what is generated, unreviewed or outside the syllabus.
+5. Tools work the way the exam is written: ISC layouts, tables and conventions, with working set out as an answer is.
 
 ## Accessibility & Inclusion
 

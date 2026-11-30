@@ -74,7 +74,7 @@ const GENERATOR: Step = {
 const TOOLS: Step = {
   id: 'tools',
   title: 'Simulators and tracers',
-  text: 'Tools has 42 simulators, with tracers that step through Java and Python programs a line at a time.',
+  text: 'Tools has seven study tools, from K-maps to a titration bench, and 39 simulators, with tracers that step through Java and Python programs a line at a time.',
   route: '',
   targets: [
     { selector: '.rail-link', text: 'Tools' },

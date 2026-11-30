@@ -19,6 +19,15 @@ const files: Record<string, BlueprintFile> = {
   'computerscience-xii': () => import('./computerscience-xii'),
 };
 
+/** The v9 tool-based blueprints, which reuse a tool's solver. Each subject loads only its own tools' solvers. */
+const toolFiles: Record<string, () => Promise<Blueprint[]>> = {
+  'computerscience-xii': () => import('./tools-cs').then((m) => m.csTools),
+  'mathematics-xii': () => import('./tools-maths').then((m) => m.mathsTools),
+  'physics-xii': () => import('./tools-physics').then((m) => m.physicsTools),
+  'chemistry-xi': () => import('./tools-chemistry').then((m) => m.chemistryToolsXI),
+  'chemistry-xii': () => import('./tools-chemistry').then((m) => m.chemistryToolsXII),
+};
+
 const reviewFiles: Record<string, ReviewFile> = {
   'physics-xi': () => import('./reviews/physics-xi'),
   'physics-xii': () => import('./reviews/physics-xii'),
@@ -43,6 +52,9 @@ function familyReview(bp: Blueprint): ReviewRow | undefined {
   return undefined;
 }
 
+/** The v9 tool blueprints were read in the app on samples of each, and a test re-checks every answer another way. */
+const TOOL_REVIEWS = (tools: Blueprint[]): Reviews => Object.fromEntries(tools.map((bp) => [bp.id, ['2026-11-30', 'A v9 tool blueprint: its answer is the tool’s own solver’s. Read in the app on samples; tests/unit/v9-tool-blueprints.test.ts re-checks every answer by another route.'] as ReviewRow]));
+
 /** Marks each blueprint reviewed or not, from its class's review file. A flagged one counts as not reviewed. */
 export function applyReviews(blueprints: Blueprint[], reviews: Reviews): void {
   for (const bp of blueprints) {
@@ -66,9 +78,9 @@ export function loadBlueprints(subject: SubjectId, level: ClassLevel): Promise<L
   let loader = loaded.get(key);
   if (!loader) {
     loader = loadOnce(async () => {
-      const [module, reviews, syllabus, variety] = await Promise.all([files[key](), reviewFiles[key](), loadSyllabus(subject), import('./variety')]);
-      const blueprints = [...module.default, ...variety.varietyFor(subject, level)];
-      applyReviews(blueprints, reviews.default);
+      const [module, reviews, syllabus, variety, tools] = await Promise.all([files[key](), reviewFiles[key](), loadSyllabus(subject), import('./variety'), toolFiles[key]?.() ?? Promise.resolve([] as Blueprint[])]);
+      const blueprints = [...module.default, ...variety.varietyFor(subject, level), ...tools];
+      applyReviews(blueprints, { ...TOOL_REVIEWS(tools), ...reviews.default });
       const names = new Map<string, string>();
       for (const unit of syllabus.classes.find((c) => c.level === level)?.units ?? []) {
         names.set(String(unit.number), unit.name);

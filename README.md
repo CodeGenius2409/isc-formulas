@@ -1,10 +1,26 @@
 # ISC Formula Book
 
 Every ISC 2028 formula for Physics, Chemistry, Mathematics and Computer Science, with a
-problem solver, practice with spaced repetition, and simulators. It installs as an app
+problem solver, practice with spaced repetition, study tools and simulators. It installs as an app
 and works with no network after the first visit.
 
-7,822 formulas mapped to the official 2028 syllabus, with Computer Science written as Java, verified bond-line structures for organic chemistry, about 28,000 fixed exam-style questions, about 5,500 question blueprints that generate new ones offline, your own formulas alongside the printed ones, timed mock papers, 448 solvable for any variable, and 42 simulators, including step-through tracers for Java and for real Python.
+7,822 formulas mapped to the official 2028 syllabus, with Computer Science written as Java, verified bond-line structures for organic chemistry, about 28,000 fixed exam-style questions, about 5,500 question blueprints that generate new ones offline, your own formulas alongside the printed ones, timed mock papers, 448 solvable for any variable, seven interactive study tools, and 39 simulators, including step-through tracers for Java and for real Python.
+
+## The study tools
+
+Seven tools, each under Tools, under its subject, and linked from the chapters they serve. Each keeps its state in the address, so a link reproduces it, works offline, and loads only when opened. See `reports/v9-tools.md`.
+
+| Tool | Address | What it does |
+| --- | --- | --- |
+| Boolean algebra toolkit | `#/tools/boolean` | Truth tables, K-maps in the ISC layout with every grouping explained, and circuits you can build, in basic, NAND-only or NOR-only gates |
+| Matrix calculator | `#/tools/matrices` | Determinants, adjoints, inverses, identities and the matrix method, worked in exact fractions as an ISC answer is |
+| 3D lines and planes | `#/tools/lines-planes` | Lines, planes and vectors you can turn in space, with shortest distances, angles, feet and images worked out exactly |
+| Optics bench | `#/tools/optics` | Lenses and mirrors on a bench, rays and image following every drag, the u–v practical and the prism |
+| Periodic table | `#/tools/periodic` | Every element, coloured by any trend, with the anomalies explained, orbital boxes, graphs, comparisons and a quiz |
+| Titration simulator | `#/tools/titration-lab` | The volumetric practical from burette to calculation, with the ISC table, concordance and an exam mode |
+| Salt analysis | `#/tools/salt-analysis` | Identify an unknown salt by the formal procedure, writing the inferences yourself, with practice and exam modes |
+
+Twelve practice blueprints reuse the tools' solvers, and each such question has an "Open in tool" link to its exact set-up.
 
 ## Run it
 
@@ -124,6 +140,10 @@ the generated files is lost the next time that runs.
 
 **A simulator.** Add a component in `src/sims/` and one line in `src/sims/registry.ts`.
 
+**A study tool.** Put it in `src/tools/<name>/`, using `src/tools/shared/` for its state (address and IndexedDB), working and controls. Add a line to `src/sims/registry.ts` and an entry to `src/tools/catalog.ts` (names, search words, and the chapters it serves). See `DECISIONS.md` under v9.
+
+**The periodic table's data.** Edit the source files in `scripts/data/elements/` and run `node scripts/build-elements.mjs`.
+
 **A bank question.** Add it to the file for its chapter in `src/practice/bank/written/`, named `<subject>-<level>-<unit>.ts`, using `mcq`, `ar`, `theory`, `num` or `output` from `define.ts`. A numerical names its solver entry, and a program is run by a test. Then, after any change to facts or blueprints, rebuild the rest of the bank's data, in PowerShell:
 
     $env:BANK_COMPILE=1; npx vitest run tests/unit/bank-compile.test.ts
@@ -183,6 +203,8 @@ doesn't need this.
 | `src/custom/` | Your own formulas: IndexedDB storage, placing them in the book, backup files, and SMILES |
 | `src/data/lewis/` | Structures with lone pairs as data, and the automated check every one must pass |
 | `src/sims/` | The simulators |
+| `src/tools/` | The v9 study tools, one folder each, with `shared/` and `catalog.ts` |
+| `scripts/data/elements/` | The periodic table's sources, one per property, built by `scripts/build-elements.mjs` |
 | `src/java/` | The Java lexer, parser, interpreter and samples |
 | `src/python/` | The Python tracer: `tracer.py`, which runs in Pyodide, its worker, loading and offline storage, and samples |
 | `scripts/lib/pyodide-files.mjs` | Which of Pyodide's files are served, and the cut-down standard library |
@@ -195,4 +217,5 @@ doesn't need this.
 - `DESIGN.md`: the design system, for keeping additions consistent.
 - `DECISIONS.md`: the calls made while building, and what could not be done or tested.
 - `reports/dedupe-review.md`: the uncertain duplicates that are waiting for your decision.
+- `reports/v9-tools.md` and `reports/v9-sources.md`: the study tools, what they cover and leave out, and where every value and observation comes from.
 - `reports/question-analysis.md`, `reports/question-quality.md`, `reports/physics-visuals.md`: what the papers contain, how far the generator covers them, how its questions were checked, and how Physics questions are drawn.

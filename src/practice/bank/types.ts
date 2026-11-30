@@ -181,6 +181,8 @@ export type BankDef = McqDef | TheoryDef | OutputDef | NumericDef;
 export interface SimulatorRef {
   id: string;
   preset: Record<string, number>;
+  /** For a v9 tool: the address query that opens it on this exact question, as "Open in tool" does. */
+  query?: Record<string, string>;
 }
 
 interface InstanceTags extends Omit<Tags, 'structure' | 'diagram'> {

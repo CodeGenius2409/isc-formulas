@@ -173,3 +173,30 @@ the first 10 rows at 180 ms, and never after a keyboard action.
 I walked the main path at 375, 768 and 1440 px in both themes, looking at the screenshots
 rather than relying on the tests. That turned up the misaligned names, the clipped plot
 labels and the awkward "Start practising" link, all of which automated checks had passed.
+
+## v9: the seven tools
+
+**How this was done.** `impeccable`'s detector ran on the tools' source (`src/tools`, 55 files) and on each tool rendered from a production build at 1280 × 800 and 390 × 844. Every finding was checked against the page. axe ran on twelve tool states in both themes at 375 and 1280 px (`tests/e2e/tools.spec.ts`), keyboard and reduced-motion checks ran there too, and drags were timed with the CPU slowed four times. Then every tool was screenshotted in Paper and Blackboard at 390, 820 and 1280 px and read against `DESIGN.md`.
+
+### Health score
+
+| # | Dimension | Score | Key finding |
+|---|-----------|------:|-------------|
+| 1 | Accessibility | 3 | axe passes on every tool in both themes. Fixed in the audit: periodic and K-map cells named by an `aria-label` that their visible digits didn't match (now named by hidden text, with the visible text hidden from readers); five scrolling tables and the equations box not focusable; skipped heading levels in the Matrix and 3D tools. No AAA work. |
+| 2 | Performance | 4 | Each tool is its own lazy chunk (largest 19 KB gzipped of its own code). With the CPU slowed four times, dragging on the bench and turning the 3D view run at a median of 16.7 ms a frame, after the bench's KaTeX working was made to wait for the drag to pause. The first load is 0.3 KB smaller than v8's. |
+| 3 | Theming | 3 | Tokens throughout, plus colours the tools need and the tokens don't have: the pencils and the periodic scale, each contrast-checked in both themes and documented in `DESIGN.md`, and the liquids' real colours, always named in words too. |
+| 4 | Responsive design | 3 | Every tool stacks its controls under its drawing on a phone. Fixed in the audit: the periodic legend now leaves the table's gap wherever the table has to scroll sideways (below about 1056 px), and salt analysis's long list of experiments now stays beside the record and scrolls within itself on wide screens. The Matrix calculator's working wraps long lines on a tablet; it reads, but a single column there would be calmer. |
+| 5 | Implementation integrity | 4 | The remaining detector findings are checked false positives (below). |
+| | **Total** | **17/20, Good** | |
+
+### Detector findings, checked
+
+- **"Side tab" on the truth table's output column** (source): the 2 px rule before the output column of a truth table, as textbooks draw it; a table column divider, not a card's edge.
+- **"Purple/violet text on a heading"** (rendered, Matrix and 3D): the Mathematics subject colour the whole app has used since v1, in the Blackboard theme.
+- **"Repeating-gradient stripes"** (advisory, periodic table): the hatching that marks "no reliable value", so a missing value can't be read as the lightest step of the scale. It carries meaning.
+- **"First-viewport column overflow"** (salt analysis): fixed, as above.
+- **"Cramped padding"** (titration table on a phone): fixed, the cells now have 8 px either side.
+
+### By eye, against `DESIGN.md`
+
+The tools keep the book's language: ruled tables for every ISC answer format (truth tables, the observation tables, Experiment–Observation–Inference), hairlines instead of cards, the red pen (yellow chalk on the board) only for what must be noticed (groups being explained, anomalies, the end point, warnings), Besley for the big symbols and Atkinson for the rest. Fixed by eye: the burette showed liquid before it was filled.

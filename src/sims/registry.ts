@@ -24,6 +24,16 @@ const mathsCalc = () => import('./maths-calc');
 const cs = () => import('./cs');
 
 export const SIMS: SimInfo[] = [
+  // The v9 tools, each its own chunk. Their descriptions, words and chapters are in src/tools/catalog.ts, which loads
+  // later; repeating the descriptions here would put them on the first load.
+  { id: 'matrices', title: 'Matrix calculator', desc: '', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
+  { id: 'optics', title: 'Optics bench', desc: '', subject: 'physics', load: from(() => import('../tools/optics/OpticsBench'), 'OpticsBench') },
+  { id: 'lines-planes', title: '3D lines and planes', desc: '', subject: 'mathematics', load: from(() => import('../tools/space/SpaceTool'), 'SpaceTool') },
+  { id: 'salt-analysis', title: 'Salt analysis', desc: '', subject: 'chemistry', load: from(() => import('../tools/salt/SaltLab'), 'SaltLab') },
+  { id: 'titration-lab', title: 'Titration simulator', desc: '', subject: 'chemistry', load: from(() => import('../tools/titration/TitrationLab'), 'TitrationLab') },
+  { id: 'periodic', title: 'Periodic table', desc: '', subject: 'chemistry', load: from(() => import('../tools/periodic/PeriodicTool'), 'PeriodicTool') },
+  { id: 'boolean', title: 'Boolean algebra toolkit', desc: '', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
+
   // The four major tools
   { id: 'projectile', title: 'Projectile motion', desc: 'Launch angle, speed and height, optional air drag, and side-by-side comparison.', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
   { id: 'circuits', title: 'DC circuit builder', desc: "Build series and parallel networks with cells, and solve by Kirchhoff's laws.", subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },
@@ -41,7 +51,6 @@ export const SIMS: SimInfo[] = [
   { id: 'spring', title: 'Spring force and energy', desc: "Hooke's law and stored energy.", subject: 'physics', load: from(mech, 'Spring') },
   { id: 'lcr', title: 'Series LCR resonance', desc: 'Impedance, resonant frequency and quality factor.', subject: 'physics', load: from(elec, 'Lcr') },
   { id: 'capacitor', title: 'Capacitor energy', desc: 'Charge and stored energy from C and V.', subject: 'physics', load: from(elec, 'Capacitor') },
-  { id: 'lens', title: 'Lens and mirror formula', desc: 'Image distance and magnification, with a ray diagram.', subject: 'physics', load: from(opt, 'Lens') },
   { id: 'snell', title: "Snell's law", desc: 'Refraction and the critical angle.', subject: 'physics', load: from(opt, 'Snell') },
   { id: 'ydse', title: "Young's double slit", desc: 'Fringe width and the interference pattern.', subject: 'physics', load: from(opt, 'Ydse') },
   { id: 'bohr', title: 'Bohr model', desc: 'Energy levels and orbit radii of hydrogen.', subject: 'physics', load: from(mod, 'Bohr') },
@@ -63,8 +72,6 @@ export const SIMS: SimInfo[] = [
   { id: 'trig', title: 'Trigonometric ratios', desc: 'sin, cos and tan of any angle, on the unit circle.', subject: 'mathematics', load: from(maths, 'Trig') },
   { id: 'complex', title: 'Complex numbers', desc: 'Modulus, argument and polar form.', subject: 'mathematics', load: from(maths, 'ComplexLab') },
   { id: 'vectors', title: 'Vectors in 2-D', desc: 'Resultant, dot product and the angle between.', subject: 'mathematics', load: from(maths, 'Vectors') },
-  { id: 'matrix', title: '2×2 matrix', desc: 'Determinant and inverse.', subject: 'mathematics', load: from(mathsCalc, 'Matrix2') },
-  { id: 'det3', title: '3×3 determinant', desc: 'Determinant by cofactor expansion.', subject: 'mathematics', load: from(mathsCalc, 'Det3') },
   { id: 'derivative', title: 'Derivative at a point', desc: 'The slope of x², sin x and eˣ, with the tangent.', subject: 'mathematics', load: from(mathsCalc, 'DerivativeTool') },
   { id: 'integral', title: 'Area under a curve', desc: 'Definite integrals of x², sin x and eˣ.', subject: 'mathematics', load: from(mathsCalc, 'IntegralTool') },
   { id: 'limits', title: 'Limit explorer', desc: 'Approach x → a from both sides.', subject: 'mathematics', load: from(mathsCalc, 'Limits') },
@@ -89,4 +96,9 @@ export const SIM_ALIASES: Record<string, string> = {
   phscale: 'ph',
   trigcalc: 'trig',
   halfadder: 'adder',
+  // The 2×2 matrix and 3×3 determinant tools are part of the Matrix calculator now.
+  matrix: 'matrices',
+  det3: 'matrices',
+  // The lens and mirror formula tool is the Optics bench now; bank questions still open it as 'lens'.
+  lens: 'optics',
 };

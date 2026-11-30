@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Search, X } from 'lucide-react';
+import { Search, Wrench, X } from 'lucide-react';
+import type { ToolEntry } from '../tools/catalog';
 import { getSubject, manifest, unitTitle } from '../data/book';
 import type { ClassLevel, Formula, SubjectId } from '../data/types';
 import { useVisibleViewport } from '../lib/hooks';
@@ -12,6 +13,7 @@ import { Math as MathTex } from './Math';
 
 type Option =
   | { kind: 'quantity'; key: string; match: QuantityMatch; formula: Formula | undefined }
+  | { kind: 'tool'; key: string; tool: ToolEntry }
   | { kind: 'formula'; key: string; formula: Formula; terms: string[] };
 
 function escapeRegExp(s: string): string {
@@ -91,7 +93,8 @@ export function FindPalette() {
       if (cancelled || request !== requestRef.current) return;
       const seen = new Set(quantityOptions.map((o) => (o.kind === 'quantity' ? o.match.entry.id : '')));
       const formulaOptions: Option[] = quantity ? [] : results.hits.filter((h) => !seen.has(h.formula.id)).map((h) => ({ kind: 'formula', key: h.formula.id, formula: h.formula, terms: h.terms }));
-      setOptions([...quantityOptions, ...formulaOptions]);
+      const toolOptions: Option[] = quantity ? [] : results.tools.slice(0, 3).map((tool) => ({ kind: 'tool', key: `tool-${tool.id}`, tool }));
+      setOptions([...quantityOptions, ...toolOptions, ...formulaOptions]);
       setTotal(quantity ? quantityOptions.length : results.total);
       setActive(0);
     })();
@@ -105,6 +108,8 @@ export function FindPalette() {
     closePalette();
     if (option.kind === 'quantity') {
       navigateToSolver(option.match.entry.id, option.match.unknown);
+    } else if (option.kind === 'tool') {
+      navigate(`tools/${option.tool.id}`);
     } else {
       navigate(`f/${option.formula.id}`);
     }
@@ -213,6 +218,13 @@ export function FindPalette() {
         {options.map((option, i) =>
           option.kind === 'quantity' ? (
             <QuantityOption key={option.key} id={`${baseId}-${option.key}`} option={option} selected={i === active} onChoose={() => choose(option)} />
+          ) : option.kind === 'tool' ? (
+            <div key={option.key} id={`${baseId}-${option.key}`} role="option" aria-selected={i === active} className="palette-row palette-tool" data-subject={option.tool.subject} onClick={() => choose(option)}>
+              <div className="palette-name">
+                <Wrench size={15} aria-hidden /> {option.tool.title}
+              </div>
+              <div className="palette-where">Tool: {option.tool.desc}</div>
+            </div>
           ) : (
             <div key={option.key} id={`${baseId}-${option.key}`} role="option" aria-selected={i === active} className="palette-row" data-subject={option.formula.subject} onClick={() => choose(option)}>
               <div className="palette-name">

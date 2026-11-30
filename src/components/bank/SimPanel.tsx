@@ -4,7 +4,7 @@ import { retryImport } from '../../lib/retry-import';
 import { href } from '../../lib/router';
 import type { SimulatorRef } from '../../practice/bank/types';
 import { SimQuestionContext } from '../../sims/lib/question-mode';
-import { SIMS } from '../../sims/registry';
+import { SIM_ALIASES, SIMS } from '../../sims/registry';
 import { RetryBoundary } from '../RetryBoundary';
 
 /**
@@ -15,10 +15,22 @@ const SAFE_BEFORE_ANSWER = new Set(['projectile', 'atwood', 'inclined', 'spring'
 
 export function SimPanel({ simulator, answered }: { simulator: SimulatorRef; answered: boolean }) {
   const [open, setOpen] = useState(false);
-  const sim = SIMS.find((s) => s.id === simulator.id);
+  // A simulator merged into another keeps working under its old name, such as the lens one in the Optics bench.
+  const sim = SIMS.find((s) => s.id === (SIM_ALIASES[simulator.id] ?? simulator.id));
   const Component = useMemo(() => (sim ? lazy(() => retryImport(() => sim.load()).then((c) => ({ default: c }))) : null), [sim]);
   const context = useMemo(() => ({ preset: simulator.preset, hide: !answered }), [simulator.preset, answered]);
   if (!sim || !Component) return null;
+  // A v9 tool opens on the question's own set-up, full size. Its working is the answer, so only once answered.
+  if (simulator.query) {
+    if (!answered) return null;
+    return (
+      <div className="sim-panel no-print" data-testid="tool-link">
+        <a className="btn btn-line" href={href(`tools/${sim.id}`, simulator.query)}>
+          <ExternalLink size={15} aria-hidden /> Open in tool: {sim.title}
+        </a>
+      </div>
+    );
+  }
   const canOpen = answered || SAFE_BEFORE_ANSWER.has(sim.id);
   if (!canOpen) return null;
   return (

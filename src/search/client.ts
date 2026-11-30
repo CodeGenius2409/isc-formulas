@@ -4,12 +4,15 @@ import type MiniSearch from 'minisearch';
 import { customStore } from '../custom/store';
 import { loadAllFormulas } from '../data/book';
 import type { Formula } from '../data/types';
-import { toSearchDoc, type SearchDoc, type SearchFilters, type SearchHit } from './doc';
+import { TOOL_PREFIX, toolSearchDoc, toSearchDoc, type SearchDoc, type SearchFilters, type SearchHit } from './doc';
+import { toolById, TOOLS, type ToolEntry } from '../tools/catalog';
 import type { WorkerRequest, WorkerResponse } from './worker';
 
 export interface SearchResults {
   hits: { formula: Formula; terms: string[] }[];
   total: number;
+  /** Tools whose name, words or chapters match, shown before the formulas. */
+  tools: ToolEntry[];
 }
 
 let formulas: Map<string, Formula> | null = null;
@@ -41,7 +44,7 @@ export function prepareSearch(): Promise<void> {
   ready ??= (async () => {
     const all = await loadAllFormulas();
     formulas = new Map(all.map((f) => [f.id, f]));
-    const docs = all.map(toSearchDoc);
+    const docs = [...all.map(toSearchDoc), ...TOOLS.map(toolSearchDoc)];
     try {
       worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     } catch {
@@ -85,8 +88,10 @@ export async function search(query: string, filters: SearchFilters = {}, limit =
   } else {
     result = fallback ? fallback(query, filters, limit) : { hits: [], total: 0 };
   }
+  const tools = result.hits.flatMap((h) => (h.id.startsWith(TOOL_PREFIX) ? [toolById(h.id.slice(TOOL_PREFIX.length))].filter((t): t is ToolEntry => Boolean(t)) : []));
   return {
-    total: result.total,
+    total: result.total - tools.length,
+    tools,
     hits: result.hits.flatMap((h) => {
       const formula = formulas?.get(h.id);
       return formula ? [{ formula, terms: h.terms }] : [];

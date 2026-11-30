@@ -108,6 +108,23 @@ export function dropQuery(name: string): void {
   listeners.forEach((l) => l());
 }
 
+/**
+ * A tool writes what it shows into the URL, so a link reproduces it. It replaces the entry and
+ * tells no one: a drag would otherwise redraw the whole app on every move.
+ */
+export function writeToolQuery(entries: Record<string, string | null>): void {
+  const params = new URLSearchParams(current.query);
+  for (const [k, v] of Object.entries(entries)) {
+    if (v == null || v === '') params.delete(k);
+    else params.set(k, v);
+  }
+  const q = params.toString();
+  const next = `#/${current.path.map(encodeURIComponent).join('/')}${q ? `?${q}` : ''}`;
+  if (next === window.location.hash) return;
+  window.history.replaceState(window.history.state, '', next);
+  current = { ...parseHash(next), navigation: current.navigation };
+}
+
 /** A link to where the URL already points fires no hashchange, but the reader still wants to go there. */
 export function goAgainIfHere(target: string): void {
   if (window.location.hash !== target) return;
