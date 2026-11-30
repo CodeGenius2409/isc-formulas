@@ -124,3 +124,42 @@ The notes were used as a reference only, as you asked.
 | Relative atomic masses | Na 23, O 16, C 12, H 1, S 32, K 39, Mn 55, N 14, Fe 56 | Already the same | |
 
 **Not added.** The notes have titrations the simulator doesn't: KMnO₄'s percentage purity against Mohr's salt (4 g per litre), the water of crystallisation of oxalic acid (against NaOH, and against KMnO₄ at 3.2 g per litre), and the percentage purity of Na₂CO₃. Adding them is easy now that the bench is separate; I left them out because the brief said not to rebuild the titration to the notes.
+
+## 5. 3D lines and planes
+
+**Already there, and kept:** shortest distance between skew or parallel lines, coplanarity, angles, a point and a plane (distance, foot, image), a point and a line (foot, distance), where a line meets a plane, the line where two planes meet, direction cosines, and dot and cross products.
+
+**New.** Each has ISC-style working (exact surds and fractions, then decimals), is drawn in the view, and is in the Work out menu, now grouped:
+- **Intersections.**
+  - The point where two lines meet: equate the coordinates, solve two equations for λ and μ, then check the third. If they don't meet, it says "skew" or "parallel".
+  - The point where three planes meet, by Cramer's rule, or a statement that they share a line or have no common point.
+  - The line where two planes meet is now drawn.
+- **Distances.** Between two parallel planes, after writing them with the same normal. The foot of the perpendicular from O to a plane.
+- **Images and projections.** The image of a point in a line. The projection of a line on a plane, which is a single point when the line is perpendicular to the plane. The image of a line in a plane, marked "beyond the syllabus".
+- **Making planes.**
+  - Through three points, or "collinear" when they are.
+  - Through a point and a line.
+  - Containing two lines that meet or are parallel; for skew lines it says no plane exists.
+  - Through the line where two planes meet and a point (π₁ + kπ₂ = 0).
+  - Through a point, parallel to a plane.
+  - Through a point, perpendicular to two planes.
+- **Making lines.** Through two points; through a point parallel to a line; through a point perpendicular to two lines (b₁ × b₂); through a point perpendicular to a plane.
+- **Intercepts and crossings.** Where a plane cuts the axes, and where a line crosses the coordinate planes, both marked on the view.
+- **Relationship summary.** Under the objects, one line for each pair: "L₁ and L₂ are skew", "L₁ and L₂ intersect at (−1, −1, −1)", "L lies in π", "π₁ and π₂ are perpendicular", and so on.
+- **Moving point.** A λ slider (keyboard too) moves a point along a chosen line, with its coordinates live.
+- **Labels on hover or tap.** Any object or marked point shows its equation or coordinates.
+- **Visibility and style.** Each object can be shown or hidden, and given a colour and a line style. "Show labels" and "Show grid" switches.
+- **Measure mode.** Tap two objects to get their distance and angle at once.
+- **Fit view, reset and download.** Fit view; double-click to reset; "Download picture" saves a PNG in the current theme.
+- **Examples.** 28 of them, covering every feature and the common ISC question types.
+
+**Fixed from your screenshot.**
+- **Crowded x-axis numbers** near the origin in the isometric view: a number is now left out when it would crowd the one before it, or any label.
+- **Broken coloured labels and dashes along the bottom edge**: these were the lines' names, placed at the far end of each drawn line (often off the canvas), and the edge of the long dashed L₂. A name now goes on the last part of its line that is on screen.
+- **Overlaps**: no label overlaps another or leaves the canvas, in any preset view or while turning. A unit test checks the four preset views and nine turned ones at two sizes.
+- **Themes**: the dashed L₂ and the axes were checked in both themes.
+
+**Tests.**
+- `tests/unit/v9-fixes-space.test.ts` covers every new calculation, with hand-checked textbook examples and the edge cases: parallel and coincident lines, a line in a plane, a point on a line and on a plane, and three planes through one line.
+- `tests/unit/v9-fixes-space-labels.test.ts` covers the labels.
+- `tests/e2e/space-more.spec.ts` covers the relationship summary, the λ slider, hover, measure, Fit view, the switches, the download, hiding, and every example reaching an answer.

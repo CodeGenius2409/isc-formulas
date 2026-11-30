@@ -637,7 +637,7 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 
 ## v9 fixes
 
-**Progress.** Working on `v9-fixes`. Done: parts 1 (sidebar tools), 2 (titration flow), 3 (titration apparatus) and 4 (salt analysis to the lab notes). Next: 5 (3D lines and planes), 6 (Boolean), 7 (sweep), 8 (final checks).
+**Progress.** Working on `v9-fixes`. Done: parts 1 (sidebar tools), 2 (titration flow), 3 (titration apparatus), 4 (salt analysis to the lab notes) and 5 (3D lines and planes). Next: 6 (Boolean), 7 (sweep), 8 (final checks).
 
 - **Sidebar tools: one list.** The Tools page, the subject's own page and the contents sidebar all read `simsForSubject()` in `src/sims/registry.ts`, so they show the same tools, in the same order, with the same names. Before, the sidebar and the subject page read the v9 catalog, which only knows the seven study tools.
 - **Sidebar tools: classes.** Tools belong to a subject, not a class: the registry has no class on a simulator, and the Tools page groups by subject. So Class XI and Class XII show the same Tools group. A tool that fits one class better (the titration simulator, Bohr model) is still useful in the other, and splitting would hide tools for no gain.
@@ -656,3 +656,19 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 - **Lab notes: salts.** Only salts made of the notes' ions that dissolve in water, because the notes prepare the original solution "by dissolving a little of the salt in water" and nothing else. That leaves 23 of v9's 50. Ammonium carbonate is the only carbonate left.
 - **Lab notes: tests done on the wrong salt.** The notes give only each test's positive result. When a student runs a test on a salt it isn't meant for, the tool shows that salt's real chemistry where it is well known (barium carbonate from BaCl₂ dissolving in conc. HCl with effervescence; silver carbonate with AgNO₃; lead chloride with lead acetate; barium and strontium also precipitating in the strontium and calcium tests), and otherwise plain "No precipitate" or "no … gas". The right inference is then the ion's absence, or that the earlier test already accounts for it.
 - **A link to a tool now always opens what it describes.** Found while testing the one-ion sheet: following a link to the tool already open, with a different set-up (from sulphate's sheet to zinc's), changed the address but not the page, because a tool reads its link once, when it opens. The router now counts a change of a tool's set-up from outside (a link, Back or Forward) as a move, and the tool opens again from the link. Its own changes never count, as they replace the address without a hashchange.
+- **3D: what was there.** Already in the Work out menu: shortest distance (including lines that meet and parallel lines), coplanarity, angles, point and plane (distance, foot, image), point and line (foot, distance), a line meeting a plane ("parallel" and "lies in" included), the line where two planes meet, direction cosines, and vector products.
+  New:
+  - where two lines meet, with its own working (equate, solve two equations, check the third);
+  - three planes; the distance between parallel planes; the foot from O;
+  - the image of a point in a line, the projection of a line on a plane, the image of a line in a plane;
+  - six ways to make a plane, four to make a line; intercepts and crossings;
+  - the relationship summary, the λ point, labels on hover and tap, show/hide and style, measure, fit, download.
+
+  The menu is grouped: intersections, distances, images and projections, angles, make a plane, make a line, intercepts and crossings, vectors.
+- **3D: the image of a line in a plane** is marked "beyond the syllabus". ISC asks for the image of a point in a plane, not of a line. It is offered anyway because it follows from the image of a point, as the working says.
+- **3D: labels.** Every label in a frame is collected first, then placed:
+  - the objects' names first, each as near its anchor as possible, searching outward until it overlaps nothing and stays inside the canvas;
+  - then the tick numbers, only right beside their tick and only where there is room.
+
+  This fixes the isometric x-axis numbers crowding at the origin, and the clipped labels at the bottom edge. A line's name used to go at the far end of its drawn range, which is often off the canvas; it now goes on the last part of the line that is on screen. A unit test draws the scene in every preset view and nine turned ones, at 360 px and 820 px, and checks that no two labels overlap and none leaves the canvas.
+- **3D: measure mode and view controls.** In measure mode you tap two objects in the view (or choose them under it), and their distance and angle show at once, by the same exact arithmetic. Double-clicking the view resets it to the isometric view. "Fit view" zooms and pans to fit every object. "Download picture" saves the view as a PNG on the page's own colour, so it matches the theme.
