@@ -233,7 +233,7 @@ function LawCheck({ vars }: { vars: string[] }) {
               </>
             )}
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Truth table">
             <table className="isc-table truth-table law-table">
               <caption className="sr-only">Both sides, row by row</caption>
               <thead>

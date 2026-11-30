@@ -172,7 +172,7 @@ export function KmapTab({ fn, name, form, onForm, answer, onAnswer, onToggleCell
                   </div>
                 </div>
               )}
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Table of groups">
                 <table className="isc-table kmap-steps">
                   <caption className="sr-only">Groups, and the term each gives</caption>
                   <thead>

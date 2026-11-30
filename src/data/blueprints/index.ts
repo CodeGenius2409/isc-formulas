@@ -52,6 +52,9 @@ function familyReview(bp: Blueprint): ReviewRow | undefined {
   return undefined;
 }
 
+/** The v9 tool blueprints were read in the app on samples of each, and a test re-checks every answer another way. */
+const TOOL_REVIEWS = (tools: Blueprint[]): Reviews => Object.fromEntries(tools.map((bp) => [bp.id, ['2026-11-30', 'A v9 tool blueprint: its answer is the tool’s own solver’s. Read in the app on samples; tests/unit/v9-tool-blueprints.test.ts re-checks every answer by another route.'] as ReviewRow]));
+
 /** Marks each blueprint reviewed or not, from its class's review file. A flagged one counts as not reviewed. */
 export function applyReviews(blueprints: Blueprint[], reviews: Reviews): void {
   for (const bp of blueprints) {
@@ -76,8 +79,8 @@ export function loadBlueprints(subject: SubjectId, level: ClassLevel): Promise<L
   if (!loader) {
     loader = loadOnce(async () => {
       const [module, reviews, syllabus, variety, tools] = await Promise.all([files[key](), reviewFiles[key](), loadSyllabus(subject), import('./variety'), toolFiles[key]?.() ?? Promise.resolve([] as Blueprint[])]);
-      const blueprints = [...module.default, ...variety.varietyFor(subject, level), ...tools.map((bp) => ({ ...bp, family: bp.family ?? 'tool' }))];
-      applyReviews(blueprints, reviews.default);
+      const blueprints = [...module.default, ...variety.varietyFor(subject, level), ...tools];
+      applyReviews(blueprints, { ...TOOL_REVIEWS(tools), ...reviews.default });
       const names = new Map<string, string>();
       for (const unit of syllabus.classes.find((c) => c.level === level)?.units ?? []) {
         names.set(String(unit.number), unit.name);

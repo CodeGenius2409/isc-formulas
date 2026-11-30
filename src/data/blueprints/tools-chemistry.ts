@@ -66,7 +66,7 @@ const xii = blueprintsFor('chemistry', 'XII');
 
 export const chemistryToolsXI: Blueprint[] = [
   xi.custom('tool-trend', [3, 'a', 2, 2], { type: 'short', format: 'short' }, trendQuestion),
-  xi.custom('tool-titration', [10, 'a', 4, 2], { type: 'numerical', format: 'numerical' }, titrationQuestion('XI')),
+  xi.custom('tool-titration', [10, 'a', 4, 2], { type: 'short', format: 'numerical' }, titrationQuestion('XI')),
 ];
 
-export const chemistryToolsXII: Blueprint[] = [xii.custom('tool-titration', [11, 'a', 4, 2], { type: 'numerical', format: 'numerical' }, titrationQuestion('XII'))];
+export const chemistryToolsXII: Blueprint[] = [xii.custom('tool-titration', [11, 'a', 4, 2], { type: 'short', format: 'numerical' }, titrationQuestion('XII'))];

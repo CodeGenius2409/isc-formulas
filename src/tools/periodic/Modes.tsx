@@ -103,7 +103,7 @@ export function CompareMode({ picked, onRemove }: { picked: number[]; onRemove: 
   if (els.length < 2) return <p className="tool-note">{els.length === 0 ? 'Pick two to four elements in the table to compare them.' : `${els[0].name} is picked. Pick one to three more.`}</p>;
   return (
     <div className="pt-compare">
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Comparison table">
         <table className="isc-table">
           <caption className="sr-only">Comparing {els.map((e) => e.name).join(', ')}</caption>
           <thead>

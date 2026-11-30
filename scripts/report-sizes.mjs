@@ -131,6 +131,39 @@ lines.push('', '## Largest JavaScript files', '', '| File | Raw | Gzip |', '| --
 const biggest = files.filter((f) => f.path.endsWith('.js') && f.path.startsWith('assets/')).sort((a, b) => b.raw - a.raw).slice(0, 15);
 for (const f of biggest) lines.push(`| ${basename(f.path).replace(/-[\w-]{8}\.js$/, '')} | ${kb(f.raw)} | ${kb(f.gzip)} |`);
 
+// v9: each tool is its own lazy chunk. "Own code" is the tool's entry chunk with its stylesheet; the
+// solver modules it shares with other chunks (the K-map layout, exact fractions, the element data …)
+// are listed beside it, since they load with it the first time.
+const TOOL_CHUNKS = [
+  ['Boolean algebra toolkit', 'BooleanTool'],
+  ['Matrix calculator', 'MatrixTool'],
+  ['3D lines and planes', 'SpaceTool'],
+  ['Optics bench', 'OpticsBench'],
+  ['Periodic table', 'PeriodicTool'],
+  ['Titration simulator', 'TitrationLab'],
+  ['Salt analysis', 'SaltLab'],
+];
+const byPath = new Map(files.map((f) => [f.path, f]));
+/** The chunks a chunk imports statically, and theirs, that the first load hasn't already fetched. */
+const staticClosure = (path, seen = new Set()) => {
+  for (const m of readFileSync(join(DIST, path), 'utf8').matchAll(/(?:from|import)\s*"\.\/([\w.-]+\.js)"/g)) {
+    const dep = `assets/${m[1]}`;
+    if (seen.has(dep) || firstNames.has(dep) || !byPath.has(dep)) continue;
+    seen.add(dep);
+    staticClosure(dep, seen);
+  }
+  return seen;
+};
+lines.push('', '## v9: the seven tools', '', 'Each tool loads only when it is opened, as its own chunk. None of it is in the first load, and every file below is in the offline precache unless marked. "Shared" is what the tool imports that other chunks also use (exact fractions, the K-map layout, the element data and so on); it is fetched with the tool the first time, unless already cached.', '', '| Tool | Own code (JS + CSS), gzip | Shared modules, gzip | Total, gzip |', '| --- | ---: | ---: | ---: |');
+for (const [label, entry] of TOOL_CHUNKS) {
+  const own = named(new RegExp(`^${entry}-[\\w-]{8}\\.(js|css)$`));
+  const js = own.find((f) => f.path.endsWith('.js'));
+  const shared = js ? [...staticClosure(js.path)].map((p) => byPath.get(p)).filter((f) => !own.includes(f)) : [];
+  const missing = [...own, ...shared].filter((f) => !precached.includes(f)).length;
+  lines.push(`| ${label}${missing ? ` (${missing} file(s) not precached)` : ''} | ${kb(sum(own, 'gzip'))} | ${kb(sum(shared, 'gzip'))} | ${kb(sum(own, 'gzip') + sum(shared, 'gzip'))} |`);
+}
+lines.push('', 'The first load grew by 1.6 KB gzipped against v8 (293.8 to 295.4 KB measured, index.html and every file it loads, gzip level 9), and none of that is tool code: the bundler now puts four modules the tools share with the app (the book loader, mathjs’s Fraction, idb’s helpers and a tiny expression helper) in files of their own instead of inside index.js, and each file costs its own wrapper and compresses a little less well alone. The bytes of the app itself didn’t change.');
+
 lines.push('', '## What loads first', '', '| File | Raw | Gzip |', '| --- | ---: | ---: |');
 for (const f of [...firstLoad].sort((a, b) => b.gzip - a.gzip)) lines.push(`| ${basename(f.path).replace(/-[\w-]{8}\.(js|css)$/, '.$1')} | ${kb(f.raw)} | ${kb(f.gzip)} |`);
 

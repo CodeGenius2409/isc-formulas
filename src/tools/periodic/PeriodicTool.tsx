@@ -286,12 +286,13 @@ function ElementList({ view, edges, selected, picked, onPick }: { view: ViewKey;
           const v = view === 'block' ? `${e.block}-block` : formatValue(view, e);
           return (
             <li key={e.z}>
-              <button type="button" className="pt-list-row" aria-pressed={on} onClick={() => onPick(e.z)} aria-label={`${e.name}, ${e.symbol}, ${e.z}, ${view === 'block' ? `${e.block}-block` : spokenValue(view, e)}`}>
-                <span className="pt-list-z">{e.z}</span>
+              <button type="button" className="pt-list-row" aria-pressed={on} onClick={() => onPick(e.z)}>
+                <span className="sr-only">{`${e.name}, ${e.symbol}, ${e.z}, ${view === 'block' ? `${e.block}-block` : spokenValue(view, e)}`}</span>
+                <span className="pt-list-z" aria-hidden>{e.z}</span>
                 <span className="pt-swatch" data-step={view === 'block' ? undefined : (stepOf(view, e, edges) ?? undefined)} data-none={view !== 'block' && stepOf(view, e, edges) === null ? '' : undefined} data-block={view === 'block' ? e.block : undefined} aria-hidden />
-                <span className="pt-list-sym">{e.symbol}</span>
-                <span className="pt-list-name">{e.name}</span>
-                <span className="pt-list-val">{v === null ? <span className="pt-none">no value</span> : `${v}${view !== 'block' && PROPS[view].unit ? ` ${PROPS[view].unit}` : ''}`}</span>
+                <span className="pt-list-sym" aria-hidden>{e.symbol}</span>
+                <span className="pt-list-name" aria-hidden>{e.name}</span>
+                <span className="pt-list-val" aria-hidden>{v === null ? <span className="pt-none">no value</span> : `${v}${view !== 'block' && PROPS[view].unit ? ` ${PROPS[view].unit}` : ''}`}</span>
               </button>
             </li>
           );

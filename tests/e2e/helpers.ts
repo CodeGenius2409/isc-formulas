@@ -41,7 +41,7 @@ export function bookRoutes(): { contents: string[]; units: UnitRoute[] } {
 
 export function simulatorIds(): string[] {
   const source = readFileSync('src/sims/registry.ts', 'utf8');
-  return [...source.matchAll(/\{ id: '([a-z0-9]+)', title:/g)].map((m) => m[1]);
+  return [...source.matchAll(/\{ id: '([a-z0-9-]+)', title:/g)].map((m) => m[1]);
 }
 
 /** Collects console errors, page errors, failed requests and off-site requests. */

@@ -307,12 +307,12 @@
 
 @container (max-width: 30em) {
   .tit-table input.field {
-    width: 4.75rem !important;
+    width: 4.25rem !important;
   }
 
   .tit-table th,
   .tit-table td {
-    padding-inline: 0.3rem;
+    padding-inline: 0.5rem;
   }
 }
 

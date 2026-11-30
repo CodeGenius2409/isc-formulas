@@ -82,7 +82,6 @@ export function PeriodicTable({ view, edges, values, anomalies, selected, picked
           data-none={view !== 'block' && step === null ? '' : undefined}
           data-block={view === 'block' ? e.block : undefined}
           data-anomaly={anomaly ? '' : undefined}
-          aria-label={spoken}
           aria-pressed={picked ? order >= 0 : selected === e.z}
           tabIndex={e.z === focusZ ? 0 : -1}
           onFocus={() => onFocusZ(e.z)}
@@ -109,6 +108,7 @@ export function PeriodicTable({ view, edges, values, anomalies, selected, picked
               !
             </span>
           )}
+          <span className="sr-only">{spoken}</span>
         </button>
       </td>
     );

@@ -21,6 +21,16 @@
   grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr);
 }
 
+/* On a wide page the bench stays beside the record as it grows, and scrolls within itself. */
+.salt-bench {
+  position: sticky;
+  top: 0.75rem;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+}
+
 @container (max-width: 47.5em) {
   .salt-split {
     grid-template-columns: minmax(0, 1fr);
@@ -29,6 +39,9 @@
   /* On a phone the bench comes first: choose, then read the record under it. */
   .salt-bench {
     order: -1;
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 }
 

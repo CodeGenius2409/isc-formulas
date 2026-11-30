@@ -112,7 +112,7 @@ export function Practical() {
 
       <section className="tool-section" aria-labelledby="uv-table">
         <h3 id="uv-table">Observation table</h3>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Table of readings">
           <table className="isc-table">
             <thead>
               <tr>

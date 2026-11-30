@@ -166,7 +166,6 @@ export function KmapView({ fn, form, groups, drawKey, picked, ownGroups, mode, o
                     data-own={ownSet.has(m) || undefined}
                     className="kmap-cell"
                     tabIndex={r === 0 && c === 0 ? 0 : -1}
-                    aria-label={`Cell ${m}, ${lay.rowVars.join('')} = ${binary(lay.rowCodes[r], lay.rowVars.length)}, ${lay.colVars.join('')} = ${binary(lay.colCodes[c], lay.colVars.length)}: ${v === 'X' ? "don't care" : v}${isPicked ? ', picked' : ''}`}
                     aria-selected={mode === 'pick' ? Boolean(isPicked) : undefined}
                     onFocus={() => (focus.current = { r, c })}
                     onClick={(e) => {
@@ -175,8 +174,14 @@ export function KmapView({ fn, form, groups, drawKey, picked, ownGroups, mode, o
                       if (mode !== 'view') onCell?.(m);
                     }}
                   >
-                    <small className="kmap-index">{m}</small>
-                    <span className="kmap-value">{v}</span>
+                    <small className="kmap-index" aria-hidden>
+                      {m}
+                    </small>
+                    <span className="kmap-value" aria-hidden>
+                      {v}
+                    </span>
+                    {/* Named by words a screen reader says in full, rather than an aria-label the visible digits don't match. */}
+                    <span className="sr-only">{`Cell ${m}, ${lay.rowVars.join('')} = ${binary(lay.rowCodes[r], lay.rowVars.length)}, ${lay.colVars.join('')} = ${binary(lay.colCodes[c], lay.colVars.length)}: ${v === 'X' ? "don't care" : v}${isPicked ? ', picked' : ''}`}</span>
                   </button>
                 );
               })}

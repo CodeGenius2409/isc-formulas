@@ -4,6 +4,7 @@
 import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Math as MathTex } from '../../components/Math';
+import { prefersReducedMotion } from '../../lib/motion';
 import { stepsReveal } from '../../lib/motion-kit';
 import { copyText } from '../../state/toast';
 import { texToText } from './tex-text';
@@ -32,7 +33,8 @@ export function WorkingLines({ steps, revealKey }: { steps: Step[]; revealKey?: 
   const ref = useRef<HTMLOListElement>(null);
   const key = revealKey ?? steps.map(stepText).join('|');
   useEffect(() => {
-    if (ref.current) stepsReveal(Array.from(ref.current.children));
+    // The tools snap under reduced motion: the working is simply there.
+    if (ref.current && !prefersReducedMotion()) stepsReveal(Array.from(ref.current.children));
   }, [key]);
   return (
     <ol className="working-lines" ref={ref}>

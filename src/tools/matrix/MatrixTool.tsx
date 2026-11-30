@@ -282,7 +282,7 @@ export function MatrixTool() {
                 </p>
               )}
               <section className="tool-section" aria-label="Working">
-                <h3>Working</h3>
+                <h2 className="tool-subhead">Working</h2>
                 <WorkingLines steps={outcome.steps} />
                 <div className="tool-actions">
                   <CopyWorking title={outcome.title} steps={outcome.steps} />
@@ -480,7 +480,7 @@ function EquationsResult({ src, solve }: { src: string; solve: 'matrix' | 'crame
       </div>
       {sys.vars.length === 2 && <LinesGraph A={sys.A} B={sys.B} vars={sys.vars} x={sol.x} />}
       <section className="tool-section" aria-label="Working">
-        <h3>Working</h3>
+        <h2 className="tool-subhead">Working</h2>
         <WorkingLines steps={steps} />
         <div className="tool-actions">
           <CopyWorking title={`Solving ${sys.A.map((_, i) => equationTex(sys, i)).join(', ').replace(/\\/g, '')} by ${solve === 'cramer' ? 'Cramer’s rule' : 'the matrix method'}`} steps={steps} />

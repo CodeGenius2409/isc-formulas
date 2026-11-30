@@ -217,7 +217,7 @@ export function SaltLab() {
 
 function RecordTable({ s, salt, exam, onInfer }: { s: State; salt: Salt; exam: boolean; onInfer: (id: string, v: string) => void }) {
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Experiment, observation and inference">
       <table className="isc-table salt-table">
         <thead>
           <tr>
@@ -429,7 +429,7 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
             : `Group ${['0', 'I', 'II', 'III', 'IV', 'V', 'VI'][CATIONS[ion as Cation].group]}${ion === 'Pb' ? ' (and partly Group II)' : ''}.`}{' '}
           Set out as in the answer, with {lc(nameOf(example.cation, example.anion))} ({formulaOf(example.cation, example.anion)}) as the example salt.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Experiment, observation and inference">
           <table className="isc-table salt-table">
             <thead>
               <tr>

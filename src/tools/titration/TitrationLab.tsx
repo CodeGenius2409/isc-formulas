@@ -76,6 +76,8 @@ interface State {
 
 const EMPTY_RUN: Current = { phase: 'empty', a: '', b: '', d: '', added: 0, flaskIn: false, reagentIn: false, warmed: false, end: null };
 const EXAM_MINUTES = 60;
+/** Below the scale: an empty burette shows no liquid. */
+const EMPTY_LEVEL = 60;
 
 const fresh = (sc: ScenarioId, seed = Math.floor(Math.random() * 1e6) + 1, mode: State['mode'] = 'guided'): State => {
   const s = scenarioById(sc)!;
@@ -114,20 +116,21 @@ export function TitrationLab() {
   const F = 'C-11';
 
   // The run at the burette, frame by frame. Kept in a ref: React hears only when the tap closes.
-  const store = useMemo(() => makeRunStore({ level: trueA + s.cur.added, fill: flaskColour(sc, s.prep, s.cur.added - endpoint, 0).fill, flaskIn: s.cur.flaskIn, dropping: false, swirling: false }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const store = useMemo(() => makeRunStore({ level: s.cur.phase === 'empty' ? EMPTY_LEVEL : trueA + s.cur.added, fill: flaskColour(sc, s.prep, s.cur.added - endpoint, 0).fill, flaskIn: s.cur.flaskIn, dropping: false, swirling: false }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const run = useRef({ added: s.cur.added, flash: 0, tap: 'closed' as Tap, dropClock: 0, last: 0, frame: 0 });
   const [tap, setTap] = useState<Tap>('closed');
   const [swirl, setSwirl] = useState(true);
   const [words, setWords] = useState('');
   const [message, setMessage] = useState<{ tone: 'good' | 'bad' | 'note'; text: string } | null>(null);
-  const ctx = useRef({ sc, prep: s.prep, endpoint, trueA, swirl, exam });
-  ctx.current = { sc, prep: s.prep, endpoint, trueA, swirl, exam };
+  const filled = s.cur.phase !== 'empty';
+  const ctx = useRef({ sc, prep: s.prep, endpoint, trueA, swirl, exam, filled });
+  ctx.current = { sc, prep: s.prep, endpoint, trueA, swirl, exam, filled };
 
   const paint = useCallback(() => {
     const r = run.current;
     const c = ctx.current;
     const colour = flaskColour(c.sc, c.prep, r.added - c.endpoint, r.flash);
-    store.set({ level: c.trueA + r.added, fill: colour.fill, dropping: r.tap !== 'closed' && !prefersReducedMotion(), swirling: c.swirl && r.tap !== 'closed' && !prefersReducedMotion() });
+    store.set({ level: c.filled ? c.trueA + r.added : EMPTY_LEVEL, fill: colour.fill, dropping: r.tap !== 'closed' && !prefersReducedMotion(), swirling: c.swirl && r.tap !== 'closed' && !prefersReducedMotion() });
     setWords((w) => (w === colour.words ? w : colour.words));
   }, [store]);
 
@@ -189,7 +192,7 @@ export function TitrationLab() {
     run.current.flash = 0;
     store.set({ flaskIn: s.cur.flaskIn });
     paint();
-  }, [s.cur.added, s.cur.flaskIn, s.seed, s.sc, trial, store, paint]);
+  }, [s.cur.added, s.cur.flaskIn, s.cur.phase, s.seed, s.sc, trial, store, paint]);
 
   const setTapTo = (t: Tap) => {
     run.current.tap = t;
@@ -564,7 +567,7 @@ function Question({ exp }: { exp: ReturnType<typeof makeExperiment> }) {
           Fill the burette with C-10. Pipette 20 ml or 25 ml of C-11 into a clean conical flask and add {sc.addFirst}
           {sc.warm ? ', then warm the flask to 60–70 °C' : ''}. Titrate until {sc.endColour}. Repeat to get at least two concordant readings, and tabulate them.
         </p>
-        <div className="tit-eq">
+        <div className="tit-eq" tabIndex={0} role="region" aria-label="Equations">
           <MathTex latex={`\\mathrm{${sc.equation}}`} />
           {sc.ionic && <MathTex latex={`\\mathrm{${sc.ionic}}`} />}
         </div>
@@ -664,7 +667,7 @@ function ObservationTable({ s, exam, onCur }: { s: State; exam: boolean; onCur: 
   return (
     <section className="tool-section" aria-labelledby="tit-table">
       <h2 id="tit-table">Observation table</h2>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Observation table">
         <table className="isc-table tit-table">
           <thead>
             <tr>

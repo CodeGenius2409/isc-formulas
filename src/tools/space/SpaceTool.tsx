@@ -243,9 +243,9 @@ export function SpaceTool() {
 
         <div className="space-panel">
           <section aria-labelledby="space-objs">
-            <h3 id="space-objs" className="space-h">
+            <h2 id="space-objs" className="space-h">
               Objects
-            </h3>
+            </h2>
             <ol className="space-objs">
               {parsed.map((p, i) => (
                 <ObjectRow key={i} p={p} index={i} onChange={(src) => setObj(i, { src })} onRemove={() => removeObj(i)} />
@@ -263,9 +263,9 @@ export function SpaceTool() {
           </section>
 
           <section className="tool-section" aria-labelledby="space-calc">
-            <h3 id="space-calc" className="space-h">
+            <h2 id="space-calc" className="space-h">
               Work out
-            </h3>
+            </h2>
             <label>
               <span className="sr-only">Calculation</span>
               <select

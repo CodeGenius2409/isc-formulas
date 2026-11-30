@@ -108,6 +108,16 @@ The first-visit tour is a note on the page, like a teacher's slip tucked into a 
 
 Physics figures are line drawings from `src/components/bank/BankDiagram.tsx`, in `currentColor` so they follow both themes, with `--paper` to mask lines behind labels and `--paper-3` for water and glass. No other fill. Each has a text description as its accessible name. On screen, it opens larger when tapped, and it scales to the page's width up to 20rem. In a Word file, it's a black PNG on white.
 
+### The study tools' colours (v9)
+
+The tools need things told apart and values ordered, which the tokens don't give, so they add colours of their own, kept in the tools' lazy stylesheets and never in `tokens.css`:
+
+- **Pencils** (`--pencil-1` to `--pencil-4`, `src/tools/shared/tools.css`): four Okabe–Ito hues, darkened for Paper and lightened for the Blackboard until each passes 4.5:1, with high-contrast versions. For K-map groups, objects in 3D, rays and blocks. Never the only sign: each thing also has a dash style, a label or a letter.
+- **The periodic scale** (`--pt-s1` to `--pt-s7`, with a text colour per step, `src/tools/periodic/periodic.css`): one hue, lightness only, darker for "more" on Paper and lighter for "more" on the Blackboard; every step's text passes 4.7:1. "No reliable value" is hatched, never a step.
+- **Liquids** in the titration bench are their real colours (permanganate, methyl orange), as a drawing of the thing itself, always with the colour said in words beside it.
+
+Tools follow the rest of this file otherwise: ruled tables for ISC answer formats, hairlines not cards, the red pen for what the student must notice, and reduced motion that snaps.
+
 ## Type
 
 Chosen with the `ui-ux-pro-max` data. Its "Academic" pairing proposed Atkinson

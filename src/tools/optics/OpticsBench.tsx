@@ -219,9 +219,20 @@ function Readouts({ s }: { s: BenchState }) {
   );
 }
 
+/** The value once it has stopped changing for a moment: a drag's end, not every step of it. */
+function useSettled<T>(value: T, ms: number): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSettled(value), ms);
+    return () => window.clearTimeout(t);
+  }, [value, ms]);
+  return settled;
+}
+
 function BenchWorking({ s }: { s: BenchState }) {
-  // The working is set in KaTeX, which is slow to lay out; it follows a drag a moment behind.
-  const d = useDeferredValue(s);
+  // The working is set in KaTeX, which is slow to lay out. Typesetting it on every step of a drag
+  // stole frames from the drag on a slow phone, so it follows once the drag pauses.
+  const d = useDeferredValue(useSettled(s, 160));
   const f = signedF(d.kind, d.f);
   const u = d.obj - d.el;
   const steps = useMemo(() => {

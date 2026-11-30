@@ -402,13 +402,13 @@
   max-width: 36rem;
 }
 
-/* On a narrow screen the table scrolls, so the legend stands above it instead of in its gap. */
+/* Where the table doesn't fit and scrolls sideways (below about 1056 px of room), the legend stands above it instead of in its gap. */
 .pt-legend-out {
   display: none;
   margin-bottom: 0.75rem;
 }
 
-@container (max-width: 47.5em) {
+@container (max-width: 66em) {
   .pt-legend-cell > .pt-legend {
     display: none;
   }
