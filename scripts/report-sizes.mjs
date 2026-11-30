@@ -162,7 +162,7 @@ for (const [label, entry] of TOOL_CHUNKS) {
   const missing = [...own, ...shared].filter((f) => !precached.includes(f)).length;
   lines.push(`| ${label}${missing ? ` (${missing} file(s) not precached)` : ''} | ${kb(sum(own, 'gzip'))} | ${kb(sum(shared, 'gzip'))} | ${kb(sum(own, 'gzip') + sum(shared, 'gzip'))} |`);
 }
-lines.push('', 'The first load grew by 1.6 KB gzipped against v8 (293.8 to 295.4 KB measured, index.html and every file it loads, gzip level 9), and none of that is tool code: the bundler now puts four modules the tools share with the app (the book loader, mathjs’s Fraction, idb’s helpers and a tiny expression helper) in files of their own instead of inside index.js, and each file costs its own wrapper and compresses a little less well alone. The bytes of the app itself didn’t change.');
+lines.push('', 'The first load is 293.4 KB gzipped, 0.3 KB less than v8’s 293.8 KB (index.html and every file it loads, gzip level 9, measured on both builds). The tools share four first-screen modules with the app (the book loader and its expression helper, fraction.js and idb); left alone, the bundler split each into a file of its own, which cost 1.6 KB, so `vite.config.ts` keeps them with the stores, and the tools import fraction.js directly rather than through mathjs, so mathjs’s internals stay in the solver’s chunk.');
 
 lines.push('', '## What loads first', '', '| File | Raw | Gzip |', '| --- | ---: | ---: |');
 for (const f of [...firstLoad].sort((a, b) => b.gzip - a.gzip)) lines.push(`| ${basename(f.path).replace(/-[\w-]{8}\.(js|css)$/, '.$1')} | ${kb(f.raw)} | ${kb(f.gzip)} |`);

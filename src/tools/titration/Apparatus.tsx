@@ -112,6 +112,7 @@ export function Burette({ store, liquid, label }: { store: LiveStore; liquid: Li
 /** A close view of the meniscus, about 3 ml of the tube, divided to 0.1 ml. Read it as on the bench. */
 export function Meniscus({ store, liquid, label }: { store: LiveStore; liquid: Liquid; label: string }) {
   const scale = useRef<SVGGElement>(null);
+  const fluid = useRef<SVGGElement>(null);
   const W = 180;
   const H = 230;
   const C = H / 2;
@@ -120,6 +121,8 @@ export function Meniscus({ store, liquid, label }: { store: LiveStore; liquid: L
     const draw = () => {
       const v = store.get().level;
       scale.current?.setAttribute('transform', `translate(0 ${-(v * PXZ)})`);
+      // Below the scale means empty: no liquid to see.
+      fluid.current?.setAttribute('visibility', v > 50 ? 'hidden' : 'visible');
     };
     draw();
     return store.subscribe(draw);
@@ -155,7 +158,7 @@ export function Meniscus({ store, liquid, label }: { store: LiveStore; liquid: L
           <rect x={46} y={0} width={80} height={H} />
         </clipPath>
       </defs>
-      <g clipPath="url(#tit-zoom-tube)">
+      <g clipPath="url(#tit-zoom-tube)" ref={fluid}>
         <path d={`${surface} L126 ${H} L46 ${H} Z`} style={{ fill: LIQUID[liquid] }} />
         <path d={surface} className={dark ? 'tit-meniscus-dark' : 'tit-meniscus'} />
       </g>

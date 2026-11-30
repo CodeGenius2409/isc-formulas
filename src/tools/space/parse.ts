@@ -2,7 +2,8 @@
 //   points and vectors   (1, 2, −3)   or   î + 2ĵ − 3k̂   (also i + 2j − 3k)
 //   lines                r = (î + 2ĵ) + λ(3î − ĵ + 2k̂)   (x − 1)/3 = (y − 2)/(−1) = (z + 1)/2   through (1,2,3) and (4,5,6)
 //   planes               r · (2î − ĵ + k̂) = 5   2x − y + z = 5   x/2 + y/3 + z/4 = 1   through P, Q, R   through P normal n
-import { Fraction } from 'mathjs';
+// fraction.js is the class mathjs's Fraction is; importing it directly keeps mathjs's internals out of the tools' chunks.
+import Fraction from 'fraction.js';
 import { cross, isZ, isZero, planeThrough3, q, sub, Z, type Line, type Plane, type Q, type V } from './geom';
 
 export class InputError extends Error {}

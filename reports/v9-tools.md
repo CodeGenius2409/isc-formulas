@@ -68,7 +68,7 @@ Seven study tools, each at its own address under Tools, listed first under its s
 ## What was reused
 
 - The app's design system, Tabs, buttons, fields, the plotter's `Plot` (u–v graph, i–δ graph, periodic graphs, two-unknown equations), KaTeX, the motion helpers, the router and the simulator registry.
-- mathjs's own `Fraction` for exact arithmetic (matrices, 3D, optics working), imported alone; `idb` for the saved state; `lucide-react` icons. No new dependency was added. three.js wasn't needed: the 3D view is its own small renderer.
+- `fraction.js`, the class mathjs's `Fraction` is, for exact arithmetic (matrices, 3D, optics working), imported directly so the tools don't pull in mathjs's internals; `idb` for the saved state; `lucide-react` icons. No new dependency was added. three.js wasn't needed: the 3D view is its own small renderer.
 - The existing Lens and mirror simulator, and the 2 × 2 matrix and 3 × 3 determinant simulators, were replaced by the new tools; their old addresses (and the bank questions that open them) now open the tools.
 - The practice generator, mock papers, teacher generator and Word export: twelve tool-based blueprints reuse the tools' solvers, with "Open in tool" links (see `DECISIONS.md`).
 
@@ -92,8 +92,8 @@ All in `DECISIONS.md` under "v9". The main ones: the tools live as lazy simulato
 
 ## Known issues
 
-- **First load +1.6 KB gzipped** (0.55%) against v8. None of it is tool code: the bundler now puts four modules the tools share with the app in files of their own. See `reports/bundle-sizes.md`.
-- **A pre-existing generator defect, now visible in a test.** `tests/unit/filter-stress.test.ts` builds every 97th filter combination. v9's new blueprints shifted which combinations are sampled, and one now sampled (Chemistry XI 9b, MCQ, difficulty 2, 100% generated, 10 questions) shows that capacity promises 11 exact matches while every build finds 9 and fills the tenth from a related subtopic. The same request gives the same result on `master` (checked in a separate worktree), so it isn't from v9: capacity probes fixed seeds per blueprint, while a build samples them randomly and can miss a rarely produced fact. It needs the build to try the probed seeds; left for a later version.
+- None on the first load: it is 0.3 KB smaller than v8's (see `reports/bundle-sizes.md`).
+- **Fixed on the way: a pre-existing generator defect.** v9's new blueprints shifted the filter stress test's sample onto a case where the teacher generator borrowed a question from a related subtopic although capacity had promised enough exact matches (the first random draw reported itself complete, so the exact retries never ran). It reproduced on `master`, and is fixed: a borrowed question now counts as a shortfall to retry for. See `DECISIONS.md`.
 - The salt list is fixed at fifty salts; a teacher can't add one.
 - The periodic table's oxidation states are PubChem's "common" ones, which are fewer than some textbooks list.
 

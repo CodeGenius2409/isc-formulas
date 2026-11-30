@@ -4,7 +4,8 @@
 //   Lens:   1/v − 1/u = 1/f,  m = v/u,   f > 0 convex, f < 0 concave
 //   Mirror: 1/v + 1/u = 1/f,  m = −v/u,  f < 0 concave, f > 0 convex, R = 2f
 // The working is exact (mathjs fractions), then rounded for the readouts.
-import { Fraction } from 'mathjs';
+// fraction.js is the class mathjs's Fraction is; importing it directly keeps mathjs's internals out of the tools' chunks.
+import Fraction from 'fraction.js';
 import type { Step } from '../shared/Working';
 
 export type ElementKind = 'convex-lens' | 'concave-lens' | 'concave-mirror' | 'convex-mirror' | 'plane-mirror';

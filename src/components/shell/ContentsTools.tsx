@@ -15,10 +15,9 @@ export default function ContentsTools({ subject, onNavigate, current }: { subjec
         <Wrench size={14} aria-hidden /> Tools
       </p>
       {tools.map((t) => (
-        <a key={t.id} className="toc-sub toc-tool" href={href(`tools/${t.id}`)} aria-current={current === t.id ? 'page' : undefined} onClick={onNavigate}>
-          <span className="toc-num" aria-hidden />
+        <a key={t.id} className="toc-tool" href={href(`tools/${t.id}`)} aria-current={current === t.id ? 'page' : undefined} onClick={onNavigate}>
+          <span aria-hidden />
           <span>{t.title}</span>
-          <span />
         </a>
       ))}
     </div>

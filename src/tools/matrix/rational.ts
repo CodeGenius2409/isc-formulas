@@ -1,6 +1,7 @@
 // Exact numbers for the matrix calculator: mathjs's own Fraction type, so 1/3 stays 1/3 and an
 // answer is never a rounded decimal.
-import { Fraction } from 'mathjs';
+// fraction.js is the class mathjs's Fraction is; importing it directly keeps mathjs's internals out of the tools' chunks.
+import Fraction from 'fraction.js';
 
 export type Q = Fraction;
 export type Mat = Q[][];

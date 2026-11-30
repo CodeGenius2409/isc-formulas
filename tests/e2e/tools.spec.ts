@@ -1,6 +1,8 @@
 // The seven v9 tools in the browser: they open cleanly, pass axe in both themes at phone and desktop
 // widths, work from the keyboard, snap under reduced motion, stay smooth while dragging on a slow
 // CPU, and draw their 3D scenes the same each time.
+import { readFileSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { openRoute, setTheme, watchProblems } from './helpers';
@@ -183,3 +185,49 @@ for (const theme of ['paper', 'board'] as const) {
     await context.close();
   });
 }
+
+/** One file out of a .docx, which is a zip. */
+function zipEntry(buffer: Buffer, name: string): string {
+  let end = buffer.length - 22;
+  while (end >= 0 && buffer.readUInt32LE(end) !== 0x06054b50) end--;
+  let at = buffer.readUInt32LE(end + 16);
+  for (let i = 0; i < buffer.readUInt16LE(end + 10); i++) {
+    const nameLength = buffer.readUInt16LE(at + 28);
+    const fileName = buffer.toString('utf8', at + 46, at + 46 + nameLength);
+    if (fileName === name) {
+      const offset = buffer.readUInt32LE(at + 42);
+      const start = offset + 30 + buffer.readUInt16LE(offset + 26) + buffer.readUInt16LE(offset + 28);
+      const raw = buffer.subarray(start, start + buffer.readUInt32LE(at + 20));
+      return (buffer.readUInt16LE(at + 10) === 8 ? inflateRawSync(raw) : raw).toString('utf8');
+    }
+    at += 46 + nameLength + buffer.readUInt16LE(at + 30) + buffer.readUInt16LE(at + 32);
+  }
+  throw new Error(`No ${name}`);
+}
+
+test('a teacher’s Word key writes tool questions in plain maths, with their Open in tool line', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await page.goto('/#/generate');
+  await page.locator('#gen-subject').selectOption('computerscience');
+  await page.getByLabel('Class XII', { exact: true }).check();
+  await page.getByTestId('chapter-picker').locator('summary').click();
+  await page.getByLabel('Boolean Algebra', { exact: false }).first().check();
+  await page.getByLabel('Boolean algebra and Karnaugh maps', { exact: true }).check();
+  await page.getByLabel('Long answer', { exact: true }).check();
+  await page.getByTestId('share-slider').locator('input[type="range"]').evaluate((el) => {
+    const input = el as HTMLInputElement;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '100');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.locator('#gen-amount').fill('4');
+  await page.getByRole('button', { name: 'Generate the questions' }).click();
+  await expect(page.getByTestId('review-item').first()).toBeVisible();
+  const ids = await page.getByTestId('review-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-key') ?? ''));
+  const waiting = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Word: the answer key' }).click();
+  const path = info.outputPath('tool-key.docx');
+  await (await waiting).saveAs(path);
+  const xml = zipEntry(readFileSync(path), 'word/document.xml');
+  expect(xml).not.toMatch(/\$|\\(frac|times|begin|mathrm|sqrt)/);
+  if (ids.some((id) => id.includes('-tool-'))) expect(xml).toContain('Open in tool:');
+});

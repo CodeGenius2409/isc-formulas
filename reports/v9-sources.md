@@ -52,7 +52,7 @@ Twenty values are checked against these sources in `tests/unit/v9-periodic.test.
 ## Matrix calculator and 3D lines and planes
 
 - Standard results of the Class XII syllabus: the adjoint inverse A⁻¹ = (1/|A|) adj A; the matrix method X = A⁻¹B and its consistency test with (adj A)B; Cayley–Hamilton for 2 × 2 (A² − (tr A)A + (det A)I = O); the shortest distance between skew lines |(a₂ − a₁)·(b₁ × b₂)| / |b₁ × b₂|; between parallel lines |b × (a₂ − a₁)| / |b|; the distance from a point to a plane |ax₁ + by₁ + cz₁ − d| / √(a² + b² + c²); the foot and image by the normal through the point (NCERT Mathematics, Class XII, Chapters 3, 4, 10 and 11).
-- Exact arithmetic: mathjs's `Fraction` (fraction.js v5).
+- Exact arithmetic: `fraction.js` v5, the library behind mathjs's `Fraction`.
 
 ## Boolean algebra toolkit
 

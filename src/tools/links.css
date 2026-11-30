@@ -16,10 +16,32 @@
   color: var(--subject);
 }
 
+/* Laid out like a section in the contents, but its own class: code that walks the sections never meets it. */
 .toc-tool {
-  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.25rem;
+  width: 100%;
+  padding: 0.3rem 1rem;
+  text-align: left;
+  text-decoration: none;
   color: var(--ink);
   font-size: var(--step-0);
+  transition: background-color var(--dur-quick) ease;
+}
+
+@media (hover: hover) {
+  .toc-tool:hover {
+    background: var(--paper-2);
+  }
+}
+
+@media (pointer: coarse) {
+  .toc-tool {
+    min-height: 2.75rem;
+    align-items: center;
+  }
 }
 
 .toc-tool[aria-current='page'] {

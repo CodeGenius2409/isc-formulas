@@ -104,7 +104,10 @@ export default defineConfig({
     // The motion core is shared by the first screen and by pages that load later. On its own it would be one
     // more file on the first load, so it travels with the stores, which every screen loads anyway.
     // Vite's preload helper goes with them for the same reason: v8's idle imports would otherwise split it out.
-    rolldownOptions: { output: { advancedChunks: { groups: [{ name: 'store', test: /src[\\/]lib[\\/](store|motion)\.ts$|preload-helper/ }] } } },
+    // v9's tools share four more first-screen modules (the book loader and its expression helper, mathjs's Fraction and
+    // idb). Shared, each would be split into a file of its own, and four more files cost 1.6 KB gzipped, so they go with
+    // the stores too.
+    rolldownOptions: { output: { advancedChunks: { groups: [{ name: 'store', test: /src[\\/]lib[\\/](store|motion)\.ts$|preload-helper|src[\\/]data[\\/](book|expr)\.ts$|node_modules[\\/](fraction\.js|idb)[\\/]/ }] } } },
   },
   test: {
     environment: 'node',

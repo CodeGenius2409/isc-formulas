@@ -42,7 +42,7 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
                 .map((s) => (
                 <a key={s.id} className="tool-link" data-morph-scope href={href(`tools/${s.id}`)}>
                   <b data-morph={`tool:${s.id}`}>{s.title}</b>
-                  <span>{s.desc}</span>
+                  <span>{toolById(s.id)?.desc ?? s.desc}</span>
                 </a>
               ))}
             </div>
@@ -66,7 +66,7 @@ function ToolPage({ simId }: { simId: string }) {
         <h1 className="mt-1 text-step-3" data-morph-hero={`tool:${sim.id}`} style={{ color: 'var(--subject)' }}>
           {sim.title}
         </h1>
-        <p className={`${entry ? 'mb-1' : 'mb-4'} mt-1 max-w-(--measure) text-ink-2`}>{sim.desc}</p>
+        <p className={`${entry ? 'mb-1' : 'mb-4'} mt-1 max-w-(--measure) text-ink-2`}>{entry?.desc ?? sim.desc}</p>
         {entry && <p className="mb-4 text-step--1 text-ink-3">Syllabus: {entry.covers}.</p>}
         <Suspense fallback={<p className="text-ink-3">Opening</p>}>
           <Component />

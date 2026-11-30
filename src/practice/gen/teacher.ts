@@ -346,29 +346,33 @@ async function drawQuestions(req: DrawRequest): Promise<{ items: PaperItem[]; sh
     usedBlueprints.clear();
     for (const x of startBlueprints) usedBlueprints.add(x);
   };
+  // How many questions came from the subtopics chosen. A question borrowed from a related subtopic fills a gap, but it is
+  // still a shortfall to retry for: a later try may find enough exact matches, as capacity promised.
+  const exact = (r: { items: PaperItem[] }) => r.items.filter((i) => !i.related).length;
+  const complete = (r: { items: PaperItem[]; short: number }) => r.short === 0 && exact(r) === r.items.length;
   const first = await drawOnce(req, usedBlueprints, seenText, seenFacts);
-  if (first.short === 0) return first;
+  if (complete(first)) return first;
   // Each try that falls short is kept with what it used, so the one returned leaves the sets as it found them.
   let best = { ...first, used: [new Set(seenText), new Set(seenFacts), new Set(usedBlueprints)] as const };
   const attempt = async (draw: () => Promise<{ items: PaperItem[]; short: number }>) => {
     restart();
     const next = await draw();
-    if (next.items.length > best.items.length) best = { ...next, used: [new Set(seenText), new Set(seenFacts), new Set(usedBlueprints)] as const };
+    if (next.items.length > best.items.length || (next.items.length === best.items.length && exact(next) > exact(best))) best = { ...next, used: [new Set(seenText), new Set(seenFacts), new Set(usedBlueprints)] as const };
   };
   // A matching question uses up several facts, so if that left it short, it starts again without them.
-  await attempt(() => drawOnce({ ...req, singleFact: true }, usedBlueprints, seenText, seenFacts));
+  if (!complete(best)) await attempt(() => drawOnce({ ...req, singleFact: true }, usedBlueprints, seenText, seenFacts));
   // Still short: generated questions took facts that the bank's fact-based questions needed. Capacity counts the bank first, so
   // these tries do too. The set then leans on the bank more than the slider asked, but has the number asked for.
   // They try with questions that use several facts at once, as capacity counts those too, and then without.
   if (req.filters.share > 0 && req.filters.share < 100) {
     for (const singleFact of [false, true]) {
-      if (best.short === 0) break;
+      if (complete(best)) break;
       await attempt(() => drawOnce({ ...req, singleFact, bankFirst: true }, usedBlueprints, seenText, seenFacts));
     }
   }
   // The random draws can still fall short of what capacity counted, by taking a question that blocks two others. The last try
   // takes questions in the order capacity counts them, so it reaches whatever capacity promised.
-  if (best.short > 0) await attempt(() => drawInOrder(req, usedBlueprints, seenText, seenFacts));
+  if (!complete(best)) await attempt(() => drawInOrder(req, usedBlueprints, seenText, seenFacts));
   const [text, facts, blueprints] = best.used;
   restart();
   for (const x of text) seenText.add(x);

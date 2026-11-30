@@ -338,11 +338,13 @@ test('the app’s first load is what it was before the libraries, and asks for n
   const html = readFileSync(join('dist', 'index.html'), 'utf8');
   const names = new Set([...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]));
   names.add('index.html');
-  expect(names.size).toBe(13);
+  // v9 made the first load smaller (fewer, merged files), so this holds the line rather than the exact bytes:
+  // no more files and no more bytes than before, and nothing of Python.
+  expect(names.size).toBeLessThanOrEqual(13);
   expect([...names].some((n) => /python|Python/.test(n))).toBe(false);
   let gzip = 0;
   for (const name of names) gzip += gzipSync(readFileSync(join('dist', name)), { level: 9 }).length;
-  expect(Math.abs(gzip - BEFORE_GZIP)).toBeLessThanOrEqual(64);
+  expect(gzip - BEFORE_GZIP).toBeLessThanOrEqual(64);
 
   const asked: string[] = [];
   page.on('request', (r) => asked.push(r.url()));

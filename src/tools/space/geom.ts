@@ -1,7 +1,8 @@
 // Exact 3D geometry for the lines-and-planes viewer. Inputs are rational, so feet of perpendiculars,
 // images and intersections are rational too, and every distance, cosine and length is a rational
 // over a square root. Answers are shown as ISC writes them (7/√6) with a decimal after.
-import { Fraction } from 'mathjs';
+// fraction.js is the class mathjs's Fraction is; importing it directly keeps mathjs's internals out of the tools' chunks.
+import Fraction from 'fraction.js';
 
 export type Q = Fraction;
 export type V = [Q, Q, Q];
