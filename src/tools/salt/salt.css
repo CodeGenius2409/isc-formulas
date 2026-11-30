@@ -1,0 +1,254 @@
+/* Salt analysis: the ISC answer table, ruled, with the bench of experiments beside it. */
+
+.salt-lab {
+  min-width: 0;
+}
+
+.salt-task {
+  max-width: var(--measure);
+  margin-bottom: 1rem;
+}
+
+.salt-clock {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--margin);
+  background: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.salt-split {
+  grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr);
+}
+
+@container (max-width: 47.5em) {
+  .salt-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the bench comes first: choose, then read the record under it. */
+  .salt-bench {
+    order: -1;
+  }
+}
+
+.salt-record h2,
+.salt-bench h2,
+.salt-conclusion h2 {
+  font-family: var(--font-body);
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.salt-last p {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper-2);
+  border-left: 3px solid var(--rule-2);
+}
+
+.salt-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.salt-group {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 0.5rem 0 0.75rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.salt-group legend {
+  font-weight: 700;
+  padding-right: 0.5rem;
+}
+
+.salt-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.salt-exp {
+  min-height: 2.5rem;
+  font-size: var(--step--1);
+}
+
+.salt-exp svg,
+.salt-table svg,
+.salt-conclusion svg,
+.salt-record svg {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.2rem;
+}
+
+.salt-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.salt-table td {
+  min-width: 8rem;
+}
+
+.salt-infer {
+  width: 100%;
+  min-width: 10rem;
+  font-size: var(--step--1);
+}
+
+.salt-safety,
+.salt-warning {
+  margin-top: 0.375rem;
+  font-size: var(--step--1);
+}
+
+.salt-safety {
+  color: var(--ink-2);
+}
+
+.salt-warning {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.salt-chem-btn {
+  margin-top: 0.25rem;
+  font-size: var(--step--1);
+  min-height: 2rem;
+  padding-inline: 0.25rem;
+}
+
+.salt-chem {
+  display: grid;
+  gap: 0.25rem;
+  overflow-x: auto;
+  font-size: var(--step--1);
+  padding-block: 0.25rem;
+}
+
+/* On a narrow screen the three columns stack inside each row, each labelled. */
+@container (max-width: 34em) {
+  .salt-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .salt-table,
+  .salt-table tbody,
+  .salt-table tr,
+  .salt-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .salt-table tr {
+    border-bottom: 2px solid var(--rule-2);
+  }
+
+  .salt-table td {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .salt-table td::before {
+    display: block;
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .salt-table td:nth-child(1)::before {
+    content: 'Experiment';
+  }
+
+  .salt-table td:nth-child(2)::before {
+    content: 'Observation';
+  }
+
+  .salt-table td:nth-child(3)::before {
+    content: 'Inference';
+  }
+}
+
+.salt-conc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.salt-conc-row label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.salt-formula {
+  font-size: var(--step-1);
+  margin-bottom: 0.75rem;
+}
+
+.salt-marks {
+  margin-top: 1rem;
+  max-width: var(--measure);
+}
+
+.salt-marks-total {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.salt-sheet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.salt-sheet-controls label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.salt-print h2 {
+  font-size: var(--step-2);
+  margin-bottom: 0.25rem;
+}
+
+.salt-print > .tool-note {
+  margin-bottom: 0.75rem;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .salt-print,
+  .salt-print * {
+    visibility: visible;
+  }
+
+  .salt-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+}
