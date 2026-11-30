@@ -14,10 +14,11 @@ interface Props {
   level: ClassLevel;
   unitIndex: number | null;
   subtopicIndex: number | null;
+  currentTool?: string | null;
 }
 
 /** The contents as a sheet, for screens with no room for a permanent column. */
-export function BookSheet({ subject, level, unitIndex, subtopicIndex }: Props) {
+export function BookSheet({ subject, level, unitIndex, subtopicIndex, currentTool }: Props) {
   const open = useStore(contentsSheetStore);
   const memory = useStore(classMemoryStore);
   return (
@@ -44,7 +45,7 @@ export function BookSheet({ subject, level, unitIndex, subtopicIndex }: Props) {
           </button>
         </div>
         <div className="toc-col min-h-0 flex-1" style={{ borderRight: 0 }}>
-          <Contents subject={subject} level={level} unitIndex={unitIndex} subtopicIndex={subtopicIndex} onNavigate={closeContentsSheet} />
+          <Contents subject={subject} level={level} unitIndex={unitIndex} subtopicIndex={subtopicIndex} onNavigate={closeContentsSheet} currentTool={currentTool} />
         </div>
       </div>
     </Sheet>

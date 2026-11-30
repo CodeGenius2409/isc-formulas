@@ -3,7 +3,8 @@ import { retryImport } from '../lib/retry-import';
 import { ArrowLeft } from 'lucide-react';
 import { manifest } from '../data/book';
 import { href } from '../lib/router';
-import { SIM_ALIASES, SIMS } from '../sims/registry';
+import { SIM_ALIASES, SIMS, simsForSubject } from '../sims/registry';
+import { openToolStore } from '../state/ui';
 import { toolById } from '../tools/catalog';
 
 export default function ToolsView({ toolId }: { toolId: string | null }) {
@@ -24,7 +25,7 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
       </div>
     );
   }
-  if (sim) return <ToolPage key={sim.id} simId={sim.id} />;
+  if (sim) return <ToolPage key={sim.id} simId={sim.id} path={toolId ?? sim.id} />;
 
   return (
     <div className="page">
@@ -37,9 +38,7 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
               {subject.label}
             </h2>
             <div className="tool-index">
-              {SIMS.filter((s) => s.subject === subject.id)
-                .sort((a, b) => Number(Boolean(toolById(b.id))) - Number(Boolean(toolById(a.id))))
-                .map((s) => (
+              {simsForSubject(subject.id).map((s) => (
                 <a key={s.id} className="tool-link" data-morph-scope href={href(`tools/${s.id}`)}>
                   <b data-morph={`tool:${s.id}`}>{s.title}</b>
                   <span>{toolById(s.id)?.desc ?? s.desc}</span>
@@ -53,10 +52,15 @@ export default function ToolsView({ toolId }: { toolId: string | null }) {
   );
 }
 
-function ToolPage({ simId }: { simId: string }) {
+function ToolPage({ simId, path }: { simId: string; path: string }) {
   const sim = SIMS.find((s) => s.id === simId)!;
   const entry = toolById(sim.id);
   const Component = useMemo(() => lazy(() => retryImport(() => sim.load()).then((c) => ({ default: c }))), [sim]);
+  // The contents beside or in the sheet show this tool's subject, with the tool marked.
+  useEffect(() => {
+    openToolStore.set({ path, id: sim.id, subject: sim.subject });
+    return () => openToolStore.set(null);
+  }, [sim, path]);
   return (
     <div className="page" data-subject={sim.subject}>
       <div className="page-pad">
