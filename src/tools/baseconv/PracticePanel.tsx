@@ -60,7 +60,7 @@ export function PracticePanel({ score, setScore, places }: { score: Score; setSc
             mark();
           }}
         >
-          <p className="bc-q-text">
+          <p className="bc-q-text" data-text={q.text} data-from={q.from} data-to={q.to}>
             Convert{' '}
             <span className="math-host">
               <MathTex latex={`(\\mathrm{${q.text}})_{${q.from}}`} />

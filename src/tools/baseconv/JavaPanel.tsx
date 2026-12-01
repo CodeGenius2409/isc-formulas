@@ -39,7 +39,7 @@ export function JavaPanel({ parsed, from, to, places }: { parsed: Parsed | null;
 
       <h3 className="tool-subhead bc-javasub">The library shortcuts</h3>
       <p className="tool-note">Java can do whole numbers in one call. Exam answers usually want the loop above, so learn both.</p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="The library shortcuts">
         <table className="isc-table">
           <thead>
             <tr>

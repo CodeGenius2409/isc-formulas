@@ -372,7 +372,7 @@ function Ranges({ width }: { width: number }) {
   const one = signedRange(width, 'ones');
   const two = signedRange(width, 'twos');
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="What these bits can hold">
       <table className="isc-table bc-ranges">
         <caption className="tool-note">What {width} bits can hold</caption>
         <thead>
@@ -654,7 +654,7 @@ export function CodesPanel({ state, set }: { state: State; set: Set }) {
         </label>
         <input id={`${id}-ch`} className="field bc-chars" autoComplete="off" spellCheck={false} value={state.ch} maxLength={32} onChange={(e) => set('ch', e.target.value)} />
         {chars.length > 0 && (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Character codes">
             <table className="isc-table bc-codes">
               <thead>
                 <tr>
@@ -716,7 +716,7 @@ export function CodesPanel({ state, set }: { state: State; set: Set }) {
             )}
           </p>
         )}
-        <pre className="bc-java-mini">
+        <pre className="bc-java-mini" tabIndex={0} aria-label="Java: a char and its code">
           <code>{`char c = 'A';\nint code = c;           // 65: a char is its Unicode code\nchar back = (char) 66;  // 'B'`}</code>
         </pre>
       </section>
@@ -805,7 +805,7 @@ export function RefTable({ open, onToggle }: { open: boolean; onToggle: (v: bool
       <summary>Quick reference: 0 to 15, and powers of 2</summary>
       {open && (
         <div className="bc-ref-body">
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="0 to 15 in four bases">
             <table className="isc-table bc-ref-table">
               <caption className="sr-only">0 to 15 in decimal, binary, octal and hexadecimal</caption>
               <thead>
@@ -836,7 +836,7 @@ export function RefTable({ open, onToggle }: { open: boolean; onToggle: (v: bool
               </tbody>
             </table>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Powers of 2">
             <table className="isc-table bc-ref-table">
               <caption className="sr-only">Powers of 2 from 2⁰ to 2¹⁶</caption>
               <thead>

@@ -909,7 +909,8 @@
   tab-size: 4;
 }
 
-.bc-java:focus-visible {
+.bc-java:focus-visible,
+.bc-java-mini:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
@@ -992,4 +993,10 @@
   :root[data-print='bc-ref'] .bc-ref-body .no-print {
     display: none;
   }
+}
+
+/* A wide table scrolls in its own box on a phone, and the box takes keyboard focus to scroll it. */
+.bc-tool .table-wrap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
 }
