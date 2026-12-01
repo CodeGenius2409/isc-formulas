@@ -4,6 +4,14 @@ import type { Page } from '@playwright/test';
 
 export const STUDY = ['boolean', 'baseconv', 'matrices', 'lines-planes', 'optics', 'periodic', 'titration-lab', 'salt-analysis'];
 
+/** The v10 simulators: upgraded to keep their set-up in the address, with Copy link and Reset. */
+export const UPGRADED = [
+  'atwood', 'inclined', 'collision', 'projectile', 'spring', 'shm', 'wave', 'circuits', 'capacitor', 'lcr', 'snell', 'ydse', 'bohr', 'photoelectric', 'radioactive',
+  'ph', 'molality', 'titration', 'gaslaw', 'equilibrium', 'kinetics', 'arrhenius', 'nernst',
+  'binomial', 'binomialprob', 'quadratic', 'complex', 'trig', 'combinatorics', 'derivative', 'integral', 'limits', 'vectors', 'plotter',
+  'logic', 'adder',
+];
+
 /** Controls that act outside the page, or are checked by their own tests (Reset, in the state tests). */
 export const SKIP = /download|print|word|export|reset|start again|new salt|copy link|share|save picture|install/i;
 

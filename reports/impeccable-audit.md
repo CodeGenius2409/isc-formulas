@@ -224,3 +224,26 @@ The tools keep the book's language: ruled tables for every ISC answer format (tr
 ### By eye
 
 The titration bench reads as a laboratory drawing in both themes: a clamp with lined jaws on a retort stand, the burette graduated every 0.1 ml with its numbers to the right, a red (Paper) or yellow (Blackboard) stopcock key, the conical flask on a white tile, and the reading lens at eye level with the upper meniscus for KMnO₄. Permanganate is a deep purple that stays distinct from the Blackboard ground. Across the other 45 tools, headings, rules, segmented controls and readouts are the same everywhere; nothing uses a card, a shadow at rest or a gradient.
+
+## v10: the upgraded simulators
+
+**How this was done.** `impeccable`'s `/audit`: the detector on the source of every new file (`src/sims/kit`, `physics`, `chem`, `maths`, `cs`, the circuit and titration tools; 46 files, no findings), then on every one of the 36 tools rendered by the dev server, and every finding checked on the page. axe ran on all 36 (and fourteen more set-ups) in both themes at 375 and 1280 px in `tests/e2e/v10-tools.spec.ts`, and every tool was screenshotted at both widths in both themes and looked at.
+
+### Health score
+
+| # | Dimension | Score | Key finding |
+|---|-----------|------:|-------------|
+| 1 | Accessibility | 3 | Every diagram has a text description and every slider a labelled number box; the working's headings skipped from h1 to h3 (fixed) |
+| 2 | Performance | 4 | Each tool its own 2 to 13 KB gzipped chunk; first load 59 bytes smaller than master; motion on its own clock, paused off screen; current arrows move by `transform` only |
+| 3 | Theming | 4 | Tokens throughout; the literal colours are content: indicator colours, light's colour by wavelength, the dark screen behind YDSE fringes |
+| 4 | Responsive design | 3 | Diagrams drawn to a 340–380 unit width so labels stay readable on a phone; draggable shapes set `touch-action: none`; a graph is moved by tap on a phone (dragging there scrolls the page, on purpose) |
+| 5 | Implementation integrity | 4 | One kit for state, working, diagrams, clock and graphs; the flags left are checked false positives |
+| | **Total** | **18/20, Excellent** | |
+
+### Findings, checked
+
+- **Skipped heading level** (30 tools): the page's h1 was followed by the working's h3 headings. **Fixed**: "Show working" is now an h2, set as the summary text, so the outline runs h1, h2, h3.
+- **"AI colour palette"** (the maths tools): `#d9abe7` is the Mathematics subject colour in Blackboard, set by `DESIGN.md`, as v7 found. False positive.
+- **"Repeating stripes"** (collisions, SHM, equilibrium): the hatched bar is the "after" or "total" bar beside a solid one, so the two differ by more than colour. It carries meaning; false positive.
+- **"Shape-assembled illustration"** (gas laws): the cylinder, piston and particles are the scientific diagram the brief asks for. False positive.
+

@@ -230,5 +230,5 @@ The notes were used as a reference only, as you asked.
 
 ## Not fixed yet
 
-- **The older simulators don't keep their settings in the address.** Only the seven study tools have Copy link and Reset, and keep their state in the link and on the device. The 39 older simulators (projectile, circuits, the chemistry calculators and so on) keep their sliders only while the page is open. This is a missing feature rather than a fault, and adding it means changing each simulator's state, so it is left for a later version.
+- **Fixed in v10 (see `reports/v10-tools.md`).** **The older simulators don't keep their settings in the address.** Only the seven study tools have Copy link and Reset, and keep their state in the link and on the device. The 39 older simulators (projectile, circuits, the chemistry calculators and so on) keep their sliders only while the page is open. This is a missing feature rather than a fault, and adding it means changing each simulator's state, so it is left for a later version.
   - **To see it:** open Tools → Projectile motion, move "Launch angle" to 60°, and reload. It is back at 45°, and the address has no `?angle=`.

@@ -379,3 +379,10 @@ button.pascal-cell {
   border: 1px solid var(--rule-2);
   padding: 0.05rem 0.35rem;
 }
+
+/* "Show working" is the section's heading (h2, so the outline runs h1, h2, h3), set as the summary text. */
+.sim-working-summary {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}

@@ -112,7 +112,7 @@ export function Binomial() {
           <div key={i} className="pascal-row" data-on={i === n || undefined}>
             {row.map((c, j) =>
               i === n ? (
-                <button key={j} type="button" className="pascal-cell" data-hot={j === lit || undefined} onPointerEnter={() => setHot(j)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(j)} onBlur={() => setHot(null)} onClick={() => set({ r: j })} aria-label={`${n}C${j} = ${c}, the coefficient in term ${j + 1}`}>
+                <button key={j} type="button" className="pascal-cell" aria-pressed={j === r} data-hot={j === lit || undefined} onPointerEnter={() => setHot(j)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(j)} onBlur={() => setHot(null)} onClick={() => set({ r: j })} aria-label={`${n}C${j} = ${c}, the coefficient in term ${j + 1}`}>
                   {c}
                 </button>
               ) : (
@@ -125,11 +125,11 @@ export function Binomial() {
         ))}
       </div>
       <h2 className="tool-subhead mt-2">The expansion</h2>
-      <p className="binomial-terms" aria-label="The expansion, term by term">
+      <p className="binomial-terms" role="group" aria-label="The expansion, term by term">
         {terms.map((t, i) => (
           <span key={i}>
             {i > 0 && (t.coefficient < 0 ? ' ' : ' + ')}
-            <button type="button" className="binomial-term" data-hot={i === lit || undefined} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} onClick={() => set({ r: i })} aria-label={`Term ${i + 1}: ${termText(t)}`}>
+            <button type="button" className="binomial-term" aria-pressed={i === r} data-hot={i === lit || undefined} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} onClick={() => set({ r: i })} aria-label={`Term ${i + 1}: ${termText(t)}`}>
               {termText(t)}
             </button>
           </span>

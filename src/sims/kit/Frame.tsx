@@ -74,7 +74,9 @@ export function ShowWorking({ title, blocks, note }: { title: string; blocks: Wo
   const all = blocks.flatMap((b) => [{ say: `${b.heading}:` } as Step, ...b.steps]);
   return (
     <details className="working sim-working" open>
-      <summary>Show working</summary>
+      <summary>
+        <h2 className="sim-working-summary">Show working</h2>
+      </summary>
       <div className="working-body">
         {note && <p className="tool-note mb-2">{note}</p>}
         {blocks.map((b) => (

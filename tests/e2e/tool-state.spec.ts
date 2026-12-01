@@ -4,7 +4,7 @@
 // - Reset gives exactly what a first visit gives.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { openRoute, watchProblems } from './helpers';
-import { controls, stateOf, STUDY, use } from './sweep-lib';
+import { controls, stateOf, STUDY, UPGRADED, use } from './sweep-lib';
 
 async function fresh(browser: Browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] });
@@ -34,7 +34,7 @@ async function settled(page: Page) {
   return stateOf(page);
 }
 
-for (const id of STUDY) {
+for (const id of [...STUDY, ...UPGRADED]) {
   test(`${id}: reload, Copy link and Reset`, async ({ browser }) => {
     test.setTimeout(120_000);
     const { context, page } = await fresh(browser);
