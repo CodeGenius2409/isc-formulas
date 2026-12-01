@@ -692,7 +692,7 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 
 ## v9.1 base converter
 
-**Progress.** Working on `v91-base-converter`. Done: parts 0 (syllabus and papers) and 1–4 (the tool, its working, its features and layout), except the Practice blueprints (3.9). Next: blueprints, then part 5 (tests) and 6 (finish).
+**Progress.** Working on `v91-base-converter`. Done: parts 0 (syllabus and papers) and 1–4 (the tool, its working, its features, its blueprints and layout). Next: part 5 (tests) and 6 (finish).
 
 ### Part 0: what ISC asks
 
@@ -722,3 +722,5 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 - **Practice** asks the papers' kinds of conversion (16 kinds, fractions in binary ones), checks at once, keeps a score for the session (not saved: a fresh session starts at 0), and names the likely slip: remainders read downwards, digits added without place values, groups from the wrong end, hexadecimal letters written as numbers, a letter read as 1, a fraction stopped early, a whole or fraction part wrong, the answer in another base, a digit too many or too few.
 - **Java:** the program is ISC style (a class with `fromDecimal` and `toDecimal` methods, loops with `%` and `/`, comments saying why), filled in with the number. "Open in Java tracer" sends it as a `code` link; the tracer lists it as "From the number base converter" and never overwrites the student's own program.
 - **Layout.** Desktop: the number and choices on the left, the working on the right; below, common mistakes and the quick reference, then tabs for the rest. Phone: all of it in one column, the number first (a converter is used by typing, so the boxes come before the result, unlike the older simulators). Wide ladders, tables, bit rows and code scroll inside their own focusable boxes.
+- **Blueprints** (`src/data/blueprints/tools-numbers.ts`, loaded with Class XI Computer Science like the v9 tools' files): conversions (2 marks), conversions with fractions (2 marks, only ones that end, as the papers set them), arithmetic in binary, octal or hexadecimal with a decimal check, and subtraction by 1's or 2's complement. Their answers are the tool's own working, each is re-checked another way in `tests/unit/v9-tool-blueprints.test.ts`, and "Open in tool" opens the converter on the exact question. The older Class XI number blueprints stay: they ask the same topics as MCQs and in other words. Writing these found a bug: a borrowed hexadecimal column worth 19 was named as a letter ("undefined"); now any value of the base or more is written as a number.
+- **The link format is `link.ts`**, apart from the component, so blueprints and tests read a link without a browser.

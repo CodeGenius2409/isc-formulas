@@ -21,6 +21,7 @@ const files: Record<string, BlueprintFile> = {
 
 /** The v9 tool-based blueprints, which reuse a tool's solver. Each subject loads only its own tools' solvers. */
 const toolFiles: Record<string, () => Promise<Blueprint[]>> = {
+  'computerscience-xi': () => import('./tools-numbers').then((m) => m.numberTools),
   'computerscience-xii': () => import('./tools-cs').then((m) => m.csTools),
   'mathematics-xii': () => import('./tools-maths').then((m) => m.mathsTools),
   'physics-xii': () => import('./tools-physics').then((m) => m.physicsTools),

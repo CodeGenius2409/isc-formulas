@@ -6,7 +6,7 @@ import { Math as MathTex } from '../../components/Math';
 import { Choice, Toggle } from '../../sims/lib/ui';
 import { BeyondSyllabus } from '../shared/ui';
 import { add, multiply, negative, signedAdd, signedRange, subtract, subtractByComplement, type Aligned, type PlusOne, type Sum } from './arith';
-import type { ArithOp, CompMode, State } from './BaseTool';
+import type { ArithOp, CompMode, State } from './link';
 import { baseName, BaseName, DIGITS, makeNum, parseNumber, sameNum, subscript, valueOf, wholeToBase, written, type Num } from './numbers';
 
 type Set = <K extends keyof State>(key: K, value: State[K]) => void;

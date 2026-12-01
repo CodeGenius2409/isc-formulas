@@ -213,6 +213,8 @@ describe('binary arithmetic against decimal', () => {
         expect(parseInt(add({ whole: A, frac: null }, { whole: B, frac: null }, base).result.whole, base)).toBe(a + b);
         const d = subtract({ whole: A, frac: null }, { whole: B, frac: null }, base);
         expect((d.neg ? -1 : 1) * parseInt(d.result.whole, base)).toBe(a - b);
+        expect(d.cols.map((c) => c.say).join(' ')).not.toMatch(/undefined|NaN/);
+        expect(add({ whole: A, frac: null }, { whole: B, frac: null }, base).cols.map((c) => c.say).join(' ')).not.toMatch(/undefined|NaN/);
         expect(parseInt(multiply(A, B, base).result, base)).toBe(a * b);
       }
     }

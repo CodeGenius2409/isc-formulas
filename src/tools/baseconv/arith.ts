@@ -138,7 +138,9 @@ export function subtract(a: Operand, b: Operand, base: number): Difference {
     const borrowed = t < sub;
     if (borrowed) t += base;
     const digit = t - sub;
-    const name = (x: number) => (base > 10 && x > 9 ? `${D(x)} (${x})` : base === 2 && x >= 2 ? wholeToBase(BigInt(x), 2) : String(x));
+    // A digit by its letter; a borrowed value of the base or more (3 + 16 = 19) as a number, except in
+    // binary, where 1 + 2 is written 11 as students do.
+    const name = (x: number) => (base === 2 && x >= 2 ? wholeToBase(BigInt(x), 2) : base > 10 && x > 9 && x < base ? `${D(x)} (${x})` : String(x));
     let say = '';
     if (lent) say += `It lent 1 to the column on its right, so ${name(orig)} is now ${orig - 1 < 0 ? '−1' : name(orig - 1)}. `;
     if (borrowed) say += `${orig - lend} − ${name(sub)} can’t be done, so borrow 1 from the next column, worth ${base} here: ${name(orig - lend)} + ${base} = ${name(t)}${base === 2 ? ` (${t})` : ''}. ${name(t)} − ${name(sub)} = ${name(digit)}: write ${D(digit)}`;
