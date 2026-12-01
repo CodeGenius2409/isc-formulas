@@ -38,7 +38,7 @@ export const SIMS: SimInfo[] = [
   // The four major tools
   { id: 'projectile', title: 'Projectile motion', desc: '', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
   { id: 'circuits', title: 'DC circuit builder', desc: '', subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },
-  { id: 'titration', title: 'Titration curves', desc: 'pH against volume, equivalence points, and which indicator to choose.', subject: 'chemistry', load: from(() => import('./Titration'), 'Titration') },
+  { id: 'titration', title: 'Titration curves', desc: '', subject: 'chemistry', load: from(() => import('./Titration'), 'Titration') },
   { id: 'plotter', title: 'Graph plotter', desc: 'Plot several functions, with tangents, areas and intersections.', subject: 'mathematics', load: from(() => import('./Plotter'), 'Plotter') },
   { id: 'java', title: 'Java program tracer', desc: 'Step through ISC-level Java, with variables, the call stack and a dry-run table.', subject: 'computerscience', load: from(() => import('./JavaTracer'), 'JavaTracer') },
   { id: 'python', title: 'Python program tracer', desc: 'Step through real Python, with variables, which names share a list, the call stack and a dry-run table.', subject: 'computerscience', load: from(() => import('./PythonEntry'), 'PythonEntry') },
@@ -59,13 +59,13 @@ export const SIMS: SimInfo[] = [
   { id: 'radioactive', title: 'Radioactive decay', desc: '', subject: 'physics', load: from(mod, 'Radioactive') },
 
   // Chemistry
-  { id: 'ph', title: 'pH and buffers', desc: 'Strong acids, and buffers by Henderson–Hasselbalch.', subject: 'chemistry', load: from(chem, 'Ph') },
-  { id: 'nernst', title: 'Nernst equation', desc: 'Cell potential away from standard conditions.', subject: 'chemistry', load: from(chem, 'Nernst') },
-  { id: 'kinetics', title: 'First-order kinetics', desc: 'Concentration against time, and half-life.', subject: 'chemistry', load: from(chem, 'Kinetics') },
-  { id: 'arrhenius', title: 'Arrhenius equation', desc: 'Rate constant from activation energy and temperature.', subject: 'chemistry', load: from(chem, 'Arrhenius') },
-  { id: 'equilibrium', title: 'Equilibrium solver', desc: 'Concentrations at equilibrium for A ⇌ B.', subject: 'chemistry', load: from(chem, 'Equilibrium') },
-  { id: 'gaslaw', title: 'Ideal gas law', desc: 'Pressure from n, T and V.', subject: 'chemistry', load: from(chem, 'GasLaw') },
-  { id: 'molality', title: 'Solution concentrations', desc: 'Moles, molarity and molality.', subject: 'chemistry', load: from(chem, 'Molality') },
+  { id: 'ph', title: 'pH and buffers', desc: '', subject: 'chemistry', load: from(chem, 'Ph') },
+  { id: 'nernst', title: 'Electrochemical cells', desc: '', subject: 'chemistry', load: from(chem, 'Nernst') },
+  { id: 'kinetics', title: 'Rate laws', desc: '', subject: 'chemistry', load: from(chem, 'Kinetics') },
+  { id: 'arrhenius', title: 'Arrhenius equation', desc: '', subject: 'chemistry', load: from(chem, 'Arrhenius') },
+  { id: 'equilibrium', title: 'Chemical equilibrium', desc: '', subject: 'chemistry', load: from(chem, 'Equilibrium') },
+  { id: 'gaslaw', title: 'Gas laws', desc: '', subject: 'chemistry', load: from(chem, 'GasLaw') },
+  { id: 'molality', title: 'Solution concentrations', desc: '', subject: 'chemistry', load: from(chem, 'Molality') },
 
   // Mathematics
   { id: 'quadratic', title: 'Quadratic solver', desc: 'Roots and discriminant, with the parabola.', subject: 'mathematics', load: from(maths, 'Quadratic') },

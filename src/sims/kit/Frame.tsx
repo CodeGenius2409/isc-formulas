@@ -1,7 +1,7 @@
 // What every simulator shares (v10): the bar with Copy link and Reset, "Try this" set-ups, the
 // controls beside the drawing, "Show working" in ISC answer style, playback controls, and links to the
 // book's sections and to practice.
-import { BookOpen, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
+import { BookMarked, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { loadPrintedUnits, getSubject } from '../../data/book';
 import type { ClassLevel, SubjectId } from '../../data/types';
@@ -184,7 +184,7 @@ export function SimLinks({ id }: { id: string }) {
         {rows.map(({ place, unit, sections }) => (
           <li key={`${place.subject}-${place.level}-${place.unit}`}>
             <span className="sim-links-unit">
-              <BookOpen size={15} aria-hidden /> {getSubject(place.subject as SubjectId).label} {LEVEL_WORD[place.level]},{' '}
+              <BookMarked size={15} aria-hidden /> {getSubject(place.subject as SubjectId).label} {LEVEL_WORD[place.level]},{' '}
               <a href={href(`book/${place.subject}/${place.level}/${unit.index}`)}>{unit.name.replace(/^\d+\.\s*/, '')}</a>
             </span>
             {sections.length > 0 && (

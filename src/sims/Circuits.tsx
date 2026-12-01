@@ -1,11 +1,12 @@
 // DC circuits (v10): build a loop of cells and resistors in series and parallel, or set up a Wheatstone
 // bridge, a metre bridge or a potentiometer. Current arrows move at a speed in proportion to the
 // current, each part shows its V and I, the meters read, and the working is Kirchhoff's laws.
-import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { labelBlocks, solveCircuit, toNetlist, type Block, type ElementResult } from './lib/circuit';
 import { blockCurrent, encodeBlock, equivalentSteps, parallelGroups, parseBlock, pathTerms, potentiometer, wheatstone, type LoopTerm } from './lib/circuit-v10';
 import { Label } from './kit/Fbd';
+import { Flow } from './kit/Flow';
 import { ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from './kit/Frame';
 import { sig, tex, texSub } from './kit/num';
 import { useSimState } from './kit/state';
@@ -87,42 +88,6 @@ const PRESETS: Preset<State>[] = [
 
 /** Part labels in KaTeX: R1 → R_{1}. */
 const texName = (label: string) => label.replace(/^([A-Za-z]+)(\d+)$/, '$1_{$2}');
-
-/* ---------- Moving current arrows ---------- */
-
-/**
- * Chevrons along a wire, moving with the conventional current at a speed in proportion to it (the
- * largest current in the circuit moves at 48 px/s). They stand still under reduced motion or when
- * paused, still showing the direction.
- */
-function Flow({ x1, y1, x2, y2, I, Imax }: { x1: number; y1: number; x2: number; y2: number; I: number; Imax: number }) {
-  const id = `flow${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  if (!(Math.abs(I) > Imax * 1e-6) || !(Imax > 0)) return null;
-  const [ax, ay, bx, by] = I > 0 ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
-  const len = Math.hypot(bx - ax, by - ay);
-  if (len < 8) return null;
-  const ux = (bx - ax) / len;
-  const uy = (by - ay) / len;
-  const gap = 20;
-  const speed = (48 * Math.abs(I)) / Imax;
-  const n = Math.floor(len / gap) + 2;
-  const d: string[] = [];
-  for (let k = -1; k < n; k++) {
-    const px = ax + ux * (k * gap + gap / 2);
-    const py = ay + uy * (k * gap + gap / 2);
-    d.push(`M${px - ux * 4 - uy * 4},${py - uy * 4 + ux * 4} L${px + ux * 2},${py + uy * 2} L${px - ux * 4 + uy * 4},${py - uy * 4 - ux * 4}`);
-  }
-  const pad = 7;
-  const style = { '--dx': `${ux * gap}px`, '--dy': `${uy * gap}px`, animationDuration: `${gap / Math.max(speed, 0.05)}s` } as CSSProperties;
-  return (
-    <g clipPath={`url(#${id})`} aria-hidden="true">
-      <clipPath id={id}>
-        <rect x={Math.min(x1, x2) - pad} y={Math.min(y1, y2) - pad} width={Math.abs(x2 - x1) + pad * 2} height={Math.abs(y2 - y1) + pad * 2} />
-      </clipPath>
-      <path className="flow-dots" d={d.join(' ')} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" style={style} />
-    </g>
-  );
-}
 
 function Wire({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
   return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--ink)" strokeWidth={1.5} />;
