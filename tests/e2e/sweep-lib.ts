@@ -2,7 +2,7 @@
 // and the state tests.
 import type { Page } from '@playwright/test';
 
-export const STUDY = ['boolean', 'matrices', 'lines-planes', 'optics', 'periodic', 'titration-lab', 'salt-analysis'];
+export const STUDY = ['boolean', 'baseconv', 'matrices', 'lines-planes', 'optics', 'periodic', 'titration-lab', 'salt-analysis'];
 
 /** Controls that act outside the page, or are checked by their own tests (Reset, in the state tests). */
 export const SKIP = /download|print|word|export|reset|start again|new salt|copy link|share|save picture|install/i;

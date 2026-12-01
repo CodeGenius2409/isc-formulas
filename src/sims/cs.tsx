@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Field, Readouts, Toggle, ToolLayout, Equation } from './lib/ui';
+import { Readouts, Toggle, ToolLayout, Equation } from './lib/ui';
+import { lazyRetry } from '../lib/retry-import';
 
 const GATES = {
   AND: { op: (a: boolean, b: boolean) => a && b, tex: 'Y=A\\cdot B' },
@@ -105,47 +106,8 @@ export function Adder() {
   );
 }
 
-const BASES = [
-  { id: 'dec', label: 'Decimal', radix: 10, pattern: /^[0-9]+$/ },
-  { id: 'bin', label: 'Binary', radix: 2, pattern: /^[01]+$/ },
-  { id: 'hex', label: 'Hexadecimal', radix: 16, pattern: /^[0-9a-fA-F]+$/ },
-  { id: 'oct', label: 'Octal', radix: 8, pattern: /^[0-7]+$/ },
-];
-
-export function BaseConverter() {
-  const [source, setSource] = useState<{ id: string; text: string }>({ id: 'dec', text: '255' });
-  const from = BASES.find((b) => b.id === source.id)!;
-  const valid = from.pattern.test(source.text.trim());
-  let value: bigint | null = null;
-  if (valid) {
-    value = 0n;
-    for (const ch of source.text.trim().toLowerCase()) value = value * BigInt(from.radix) + BigInt(parseInt(ch, 16));
-  }
-  return (
-    <ToolLayout
-      controls={
-        <>
-          {BASES.map((b) => (
-            <Field
-              key={b.id}
-              label={b.label}
-              inputMode="text"
-              value={b.id === source.id ? source.text : value !== null ? value.toString(b.radix).toUpperCase() : ''}
-              invalid={b.id === source.id && !valid && source.text !== ''}
-              onChange={(text) => setSource({ id: b.id, text })}
-            />
-          ))}
-          {!valid && source.text !== '' && <p className="var-warn">"{source.text}" is not a valid {from.label.toLowerCase()} number.</p>}
-        </>
-      }
-    >
-      <p className="text-ink-2">Type in any box to convert. To convert by hand from decimal, divide repeatedly by the base and read the remainders from the last to the first.</p>
-      {value !== null && value < 1024n && (
-        <>
-          <p className="lbl mt-3">Binary place values</p>
-          <p className="num">{[...value.toString(2)].map((d, i, all) => `${d}×2^${all.length - 1 - i}`).join(' + ')}</p>
-        </>
-      )}
-    </ToolLayout>
-  );
-}
+/**
+ * The number base converter (v9.1) is a study tool with its own chunk. It is reached through this
+ * group's chunk, so the list of files it needs stays out of the first load with it.
+ */
+export const BaseConverter = lazyRetry(() => import('../tools/baseconv/BaseTool'));

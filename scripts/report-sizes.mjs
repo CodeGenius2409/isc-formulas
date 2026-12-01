@@ -142,6 +142,7 @@ const TOOL_CHUNKS = [
   ['Periodic table', 'PeriodicTool'],
   ['Titration simulator', 'TitrationLab'],
   ['Salt analysis', 'SaltLab'],
+  ['Number base converter (v9.1)', 'BaseTool'],
 ];
 const byPath = new Map(files.map((f) => [f.path, f]));
 /** The chunks a chunk imports statically, and theirs, that the first load hasn't already fetched. */
@@ -163,6 +164,8 @@ for (const [label, entry] of TOOL_CHUNKS) {
   lines.push(`| ${label}${missing ? ` (${missing} file(s) not precached)` : ''} | ${kb(sum(own, 'gzip'))} | ${kb(sum(shared, 'gzip'))} | ${kb(sum(own, 'gzip') + sum(shared, 'gzip'))} |`);
 }
 lines.push('', 'The first load is 293.4 KB gzipped, 0.3 KB less than v8’s 293.8 KB (index.html and every file it loads, gzip level 9, measured on both builds). The tools share four first-screen modules with the app (the book loader and its expression helper, fraction.js and idb); left alone, the bundler split each into a file of its own, which cost 1.6 KB, so `vite.config.ts` keeps them with the stores, and the tools import fraction.js directly rather than through mathjs, so mathjs’s internals stay in the solver’s chunk.');
+
+lines.push('', 'v9.1 adds the number base converter without changing the first load: its index.html and every file it loads are the same code as v9’s, byte for byte (1,036,335 bytes raw), apart from the content hashes in chunk file names. Those hashes are random, so the gzipped total moves by a few dozen bytes from build to build whatever changes; compare raw bytes, or the code with the hashes taken out. The converter is reached through the Computer Science simulators’ chunk, so the list of files it needs stays out of the first load too.');
 
 lines.push('', '## What loads first', '', '| File | Raw | Gzip |', '| --- | ---: | ---: |');
 for (const f of [...firstLoad].sort((a, b) => b.gzip - a.gzip)) lines.push(`| ${basename(f.path).replace(/-[\w-]{8}\.(js|css)$/, '.$1')} | ${kb(f.raw)} | ${kb(f.gzip)} |`);

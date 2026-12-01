@@ -13,8 +13,10 @@ import { BY_SYMBOL } from '../../src/tools/periodic/data';
 import { experimentFrom, partsFor, scenarioById } from '../../src/tools/titration/model';
 import { image, signedF, type ElementKind } from '../../src/tools/optics/physics';
 import { SIMS } from '../../src/sims/registry';
+import { readState } from '../../src/tools/baseconv/link';
 
 const CLASSES: [SubjectId, ClassLevel, string[]][] = [
+  ['computerscience', 'XI', ['tool-convert', 'tool-convert-fraction', 'tool-arith', 'tool-complement']],
   ['computerscience', 'XII', ['tool-kmap', 'tool-truth', 'tool-circuit']],
   ['mathematics', 'XII', ['tool-inverse3', 'tool-matrix-method', 'tool-identity', 'tool-skew', 'tool-image']],
   ['physics', 'XII', ['tool-bench']],
@@ -148,5 +150,51 @@ describe('answers, checked another way', () => {
         expect(parts[1].exact).toBeCloseTo((sc.b * mb * Number(q.v)) / (sc.a * Number(q.pip)), 12);
         expect(sc.level).toBe(level);
       }
+  });
+});
+
+describe('number system answers, checked another way', () => {
+  /** A number in a base as a fraction of two integers, by JavaScript's own parseInt. */
+  const value = (text: string, base: number): [number, number] => {
+    const [w, f = ''] = text.split('.');
+    return [parseInt(w, base) * base ** f.length + (f ? parseInt(f, base) : 0), base ** f.length];
+  };
+  const sub = (s: string) => Number([...s].map((c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join(''));
+
+  it('conversions: both sides of the answer are the same number, and the link opens that question', async () => {
+    for (const key of ['tool-convert', 'tool-convert-fraction'])
+      for (const item of await items('computerscience', 'XI', key)) {
+        if (item.form !== 'theory') throw new Error('form');
+        const m = /^\(([0-9A-F.]+)\)([₀-₉]+) = \(([0-9A-F.]+)\)([₀-₉]+)\.$/.exec(item.points[1].text)!;
+        expect(m, item.points[1].text).not.toBeNull();
+        const [n1, d1] = value(m[1], sub(m[2]));
+        const [n2, d2] = value(m[3], sub(m[4]));
+        expect(n1 * d2, item.text).toBe(n2 * d1);
+        const state = readState(new URLSearchParams(item.simulator!.query))!;
+        expect([state.from, state.text, state.to]).toEqual([sub(m[2]), m[1], sub(m[4])]);
+      }
+  });
+
+  it('arithmetic: the answer agrees with the decimal sum, difference or product', async () => {
+    for (const item of await items('computerscience', 'XI', 'tool-arith')) {
+      if (item.form !== 'theory') throw new Error('form');
+      const q = item.simulator!.query!;
+      const [a, b, base] = [parseInt(q.a, Number(q.ab)), parseInt(q.b, Number(q.ab)), Number(q.ab)];
+      const want = { add: a + b, sub: a - b, mul: a * b }[q.op as 'add' | 'sub' | 'mul'];
+      const got = /= \(([0-9A-F]+)\)[₀-₉]+\. In decimal/.exec(item.points[1].text)![1];
+      expect(parseInt(got, base), item.text).toBe(want);
+      expect(readState(new URLSearchParams(q))).toMatchObject({ tab: 'arith', a: q.a, b: q.b, op: q.op, ab: base });
+    }
+  });
+
+  it('complements: the answer is the difference', async () => {
+    for (const item of await items('computerscience', 'XI', 'tool-complement')) {
+      if (item.form !== 'theory') throw new Error('form');
+      const q = item.simulator!.query!;
+      const m = /the answer is (−?)\(([01]+)\)₂/.exec(item.points[1].text) ?? /giving (−?)\(([01]+)\)₂/.exec(item.points[1].text)!;
+      const answer = (m[1] ? -1 : 1) * parseInt(m[2], 2);
+      expect(answer, item.text).toBe(parseInt(q.sa, 2) - parseInt(q.sb, 2));
+      expect(readState(new URLSearchParams(q))).toMatchObject({ tab: 'comp', cm: 'sub', sa: q.sa, sb: q.sb });
+    }
   });
 });

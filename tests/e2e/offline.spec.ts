@@ -1,5 +1,5 @@
 // Load once, go offline, reload, and confirm that everything still works.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { allFormulas, bookRoutes, openRoute, simulatorIds, waitForServiceWorker, watchProblems } from './helpers';
 import { controls, fingerprint, use } from './sweep-lib';
 
@@ -90,6 +90,15 @@ test('every formula opens and typesets with no connection', async ({ page, conte
   expect(problems).toEqual([]);
 });
 
+/** Whether the page changes within about a second: a lazy panel, a typeset formula or a redraw can take a few frames, more on a busy machine. */
+async function changedFrom(page: Page, before: string): Promise<boolean> {
+  for (let i = 0; i < 10; i++) {
+    await page.waitForTimeout(100);
+    if ((await fingerprint(page)) !== before) return true;
+  }
+  return false;
+}
+
 test('with no connection, every tool still answers its controls', async ({ page, context }) => {
   test.setTimeout(600_000);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -106,6 +115,10 @@ test('with no connection, every tool still answers its controls', async ({ page,
       await expect(page.locator('main')).toContainText('Keep Python for offline use');
       continue;
     }
+    // This tool's own page, not the last one still on screen: its heading, then its controls.
+    await expect(page.locator(`main [data-morph-hero="tool:${id}"]`)).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText('Opening', { exact: true })).toHaveCount(0, { timeout: 20_000 });
+    await expect.poll(async () => (await controls(page)).filter((c) => !c.why).length + (await page.locator('main input.num:visible, main input[type=number]:visible').count()), { timeout: 20_000, message: `${id} has controls` }).toBeGreaterThan(0);
     // The first three controls that can be used: at least one must change what is on the page. A
     // calculator with only number boxes has a new number typed into its first box instead.
     let changed = false;
@@ -114,18 +127,16 @@ test('with no connection, every tool still answers its controls', async ({ page,
       const before = await fingerprint(page);
       const now = Number(await box.inputValue()) || 1;
       await box.fill(String(now + 1), { timeout: 5_000 });
-      await page.waitForTimeout(150);
-      if ((await fingerprint(page)) !== before) changed = true;
+      if (await changedFrom(page, before)) changed = true;
     }
     const list = (await controls(page)).filter((c) => !c.why).slice(0, 3);
     for (const c of list) {
       const before = await fingerprint(page);
       await use(page, c.index, 'mouse');
-      await page.waitForTimeout(150);
-      if ((await fingerprint(page)) !== before) changed = true;
+      if (await changedFrom(page, before)) changed = true;
       if (!(await page.evaluate((r) => location.hash.startsWith(`#/tools/${r}`), id))) await openRoute(page, `tools/${id}`);
     }
-    if (!changed) dead.push(id);
+    if (!changed) dead.push(`${id}: ${list.map((c) => c.key).join(' | ')} (box: ${await box.count()})`);
   }
   expect(dead).toEqual([]);
   expect(problems).toEqual([]);
