@@ -2,7 +2,10 @@
 // button that opens the program in the Java tracer, filled in with this number.
 import { Copy, Play } from 'lucide-react';
 import { href } from '../../lib/router';
-import { JavaCode } from '../../components/JavaCode';
+// JavaTokens rather than JavaCode: JavaCode isn't otherwise used outside the first load, and using it
+// here would add an export to it.
+import { JavaTokens } from '../../components/JavaCode';
+import { tokenizeJava } from '../../java/tokens';
 import { copyText } from '../../state/toast';
 import { fitsLong, javaProgram, shortcuts } from './java';
 import { baseName, type Parsed } from './numbers';
@@ -26,7 +29,9 @@ export function JavaPanel({ parsed, from, to, places }: { parsed: Parsed | null;
       {big && <p className="bc-warn">This number is too big for Java’s long, so the program only works for numbers up to 9 223 372 036 854 775 807.</p>}
       {parsed.value.neg && <p className="bc-note">The program converts the number without its minus sign.</p>}
       <pre className="bc-java" tabIndex={0} aria-label="Java program">
-        <JavaCode code={code} />
+        <code className="java-code">
+          <JavaTokens tokens={tokenizeJava(code)} />
+        </code>
       </pre>
       <div className="tool-actions">
         <a className="btn btn-solid" href={href('tools/java', { code })}>
@@ -66,3 +71,5 @@ export function JavaPanel({ parsed, from, to, places }: { parsed: Parsed | null;
     </div>
   );
 }
+
+export default JavaPanel;

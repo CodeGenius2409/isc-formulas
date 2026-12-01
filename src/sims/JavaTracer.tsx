@@ -4,7 +4,6 @@ import { CircleAlert, Pencil, Play } from 'lucide-react';
 import { runProgram, type FrameView, type InputEchoView, type RunResult, type TraceStep } from '../java/trace';
 import { SAMPLES } from '../java/samples';
 import { readJson, writeJson } from '../lib/storage';
-import { getRoute } from '../lib/router';
 import { CodeView, DryRun, SPEEDS, SpeedPicker, StepControls, useFlashChanged } from './tracer-parts';
 
 // Most people only trace the samples, so the editor loads when someone chooses to edit.
@@ -16,8 +15,9 @@ const OWN_ID = 'own';
 const LINKED_ID = 'linked';
 
 function linkedProgram(): string | null {
-  const route = getRoute();
-  return route.path[0] === 'tools' && route.path[1] === 'java' ? route.query.get('code') : null;
+  // Read from the address directly: importing the router here would add to the first load's exports.
+  const [path, query = ''] = window.location.hash.replace(/^#\/?/, '').split('?');
+  return path === 'tools/java' ? new URLSearchParams(query).get('code') : null;
 }
 
 const STARTER = `class MyProgram {

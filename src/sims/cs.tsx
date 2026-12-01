@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Readouts, Toggle, ToolLayout, Equation } from './lib/ui';
+import { lazyRetry } from '../lib/retry-import';
 
 const GATES = {
   AND: { op: (a: boolean, b: boolean) => a && b, tex: 'Y=A\\cdot B' },
@@ -104,3 +105,9 @@ export function Adder() {
     </ToolLayout>
   );
 }
+
+/**
+ * The number base converter (v9.1) is a study tool with its own chunk. It is reached through this
+ * group's chunk, so the list of files it needs stays out of the first load with it.
+ */
+export const BaseConverter = lazyRetry(() => import('../tools/baseconv/BaseTool'));

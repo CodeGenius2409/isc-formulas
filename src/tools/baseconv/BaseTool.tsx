@@ -3,9 +3,9 @@
 // complements, character codes, practice, and the same conversion in Java. Everything on screen is
 // in the URL, so a link reproduces it.
 import { ArrowLeftRight } from 'lucide-react';
-import { lazy, Suspense, useId, useMemo, useState } from 'react';
+import { Suspense, useId, useMemo, useState } from 'react';
 import { Math as MathTex } from '../../components/Math';
-import { retryImport } from '../../lib/retry-import';
+import { lazyRetry } from '../../lib/retry-import';
 import { Choice, Toggle } from '../../sims/lib/ui';
 import { useToolState } from '../shared/state';
 import { BeyondSyllabus, NumberBox, TabPanel, Tabs, ToolBar } from '../shared/ui';
@@ -17,7 +17,7 @@ import { DEFAULT, readState, writeState, type State, type Tab } from './link';
 import { buildWorking, inSyllabus, methodFor } from './working';
 import './baseconv.css';
 
-const JavaPanel = lazy(() => retryImport(() => import('./JavaPanel')).then((m) => ({ default: m.JavaPanel })));
+const JavaPanel = lazyRetry(() => import('./JavaPanel'));
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'chart', label: 'Place values' },
