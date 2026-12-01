@@ -1,7 +1,7 @@
 // What every simulator shares (v10): the bar with Copy link and Reset, "Try this" set-ups, the
 // controls beside the drawing, "Show working" in ISC answer style, playback controls, and links to the
 // book's sections and to practice.
-import { BookMarked, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
+import { BookMarked, Lightbulb, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { loadPrintedUnits, getSubject } from '../../data/book';
 import type { ClassLevel, SubjectId } from '../../data/types';
@@ -43,7 +43,7 @@ export function TryThis<T extends SimState>({ presets, state, onApply }: { prese
     <div className="try-this">
       <div className="try-this-row" role="group" aria-label="Try this">
         <span className="try-this-label" aria-hidden="true">
-          <Sparkles size={15} /> Try this
+          <Lightbulb size={15} aria-hidden /> Try this
         </span>
         {presets.map((p) => (
           <button key={p.id} type="button" className="btn btn-line try-this-btn" aria-pressed={active?.id === p.id} onClick={() => onApply(p.values)}>

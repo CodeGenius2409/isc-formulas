@@ -169,7 +169,7 @@ export function Nernst() {
           <div className="circuit-figure">
             <CellFigure s={s} />
           </div>
-          <p className="mt-2 text-center num" aria-label={`Cell notation: ${notation}`}>
+          <p className="sim-notation num" aria-label={`Cell notation: ${notation}`}>
             {notation}
           </p>
           <Graph

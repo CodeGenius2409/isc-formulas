@@ -142,7 +142,7 @@ export function Molality() {
         <>
           <section className="sim-working">
             <h2 className="tool-subhead">How to make it</h2>
-            <ol className="mt-1 list-decimal pl-5">
+            <ol className="sim-steps">
               <li>Weigh {sig(s.m, 3)} g of {sol.name.split(',')[0].toLowerCase()} on a watch glass.</li>
               <li>Dissolve it in a little distilled water in a beaker.</li>
               <li>Pour it through a funnel into a {sig(s.V, 3)} mL volumetric flask, rinsing the beaker and funnel into it.</li>

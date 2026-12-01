@@ -304,3 +304,14 @@
     animation: none;
   }
 }
+
+/* A numbered list of steps (how to make a solution), and a line of notation set in the middle. */
+.sim-steps {
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.sim-notation {
+  margin-top: 0.5rem;
+  text-align: center;
+}
