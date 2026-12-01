@@ -400,6 +400,11 @@
 .tit-flame {
   transform-box: fill-box;
   transform-origin: 50% 100%;
+}
+
+/* Only while the burner is lit: a flicker left running in the hidden burner repainted the whole
+   bench every frame, which made a slow phone lag. */
+.tit-warm[data-on] .tit-flame {
   animation: tit-flicker 0.35s ease-in-out infinite alternate;
 }
 
@@ -429,6 +434,9 @@
   stroke: var(--ink-3);
   stroke-width: 1;
   stroke-linecap: round;
+}
+
+.tit-steam[data-on] path {
   animation: tit-steam 1.8s ease-out infinite;
 }
 

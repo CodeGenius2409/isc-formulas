@@ -1,6 +1,7 @@
 // Load once, go offline, reload, and confirm that everything still works.
 import { expect, test } from '@playwright/test';
 import { allFormulas, bookRoutes, openRoute, simulatorIds, waitForServiceWorker, watchProblems } from './helpers';
+import { controls, fingerprint, use } from './sweep-lib';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -86,5 +87,46 @@ test('every formula opens and typesets with no connection', async ({ page, conte
   }, formulas);
 
   expect(failures, `${failures.length} formulas failed`).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
+test('with no connection, every tool still answers its controls', async ({ page, context }) => {
+  test.setTimeout(600_000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await waitForServiceWorker(page);
+  await context.setOffline(true);
+  const problems = watchProblems(page);
+  await page.reload();
+  const dead: string[] = [];
+  for (const id of simulatorIds()) {
+    await openRoute(page, `tools/${id}`);
+    if (id === 'python') {
+      // Python itself is saved for offline use only when the student turns that on, and says so.
+      await expect(page.locator('main')).toContainText('Keep Python for offline use');
+      continue;
+    }
+    // The first three controls that can be used: at least one must change what is on the page. A
+    // calculator with only number boxes has a new number typed into its first box instead.
+    let changed = false;
+    const box = page.locator('main input.num:visible, main input[type=number]:visible').first();
+    if ((await box.count()) && (await box.isEditable())) {
+      const before = await fingerprint(page);
+      const now = Number(await box.inputValue()) || 1;
+      await box.fill(String(now + 1), { timeout: 5_000 });
+      await page.waitForTimeout(150);
+      if ((await fingerprint(page)) !== before) changed = true;
+    }
+    const list = (await controls(page)).filter((c) => !c.why).slice(0, 3);
+    for (const c of list) {
+      const before = await fingerprint(page);
+      await use(page, c.index, 'mouse');
+      await page.waitForTimeout(150);
+      if ((await fingerprint(page)) !== before) changed = true;
+      if (!(await page.evaluate((r) => location.hash.startsWith(`#/tools/${r}`), id))) await openRoute(page, `tools/${id}`);
+    }
+    if (!changed) dead.push(id);
+  }
+  expect(dead).toEqual([]);
   expect(problems).toEqual([]);
 });

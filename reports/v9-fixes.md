@@ -202,6 +202,7 @@ The notes were used as a reference only, as you asked.
 | Java and Python tracers | Play/Pause said it was pressed and also changed its name, so screen readers heard both. | It only changes its name. |
 | Phone layout | Tap targets under 44 px: the titration's reading boxes, its eye-height handle and "The question"; the salt experiment buttons; the periodic table's lanthanoid row (34 px tall, squeezed by the gap above it) and its colour menu; the 3D "Other forms". | All are 44 px on a touch screen. |
 | Design | Thick coloured side stripes on notes and boxes (titration and salt clocks, salt notes, titration notes, periodic exceptions), which DESIGN.md's quiet style rules out. | Hairline boxes, or the book's 1 px margin rule. |
+| Titration (speed) | The burner's flame flickered all the time, hidden, so the browser repainted the whole bench every frame. On a phone slowed four times, frames took 67–117 ms, enough to make the tap lag behind a finger. | The flame and steam move only while the burner is lit. Frames are back to 16.7 ms. |
 | Wording | The periodic table said "Sulfur"; the rest of the app and the ISC papers say sulphur. | "Sulphur"; search still finds "sulfur". |
 | Salt analysis | What the tool leaves out because your notes don't test it was written down but never shown. | It is listed under "Not in your notes" on the one-ion sheet. |
 | Sources | `reports/v9-sources.md` still cited textbooks for the salt analysis. | It cites your lab notes. |
@@ -209,3 +210,8 @@ The notes were used as a reference only, as you asked.
 | Salt one-ion sheet (axe) | On a phone, a long equation scrolled sideways but couldn't be reached from the keyboard. | An equation wider than its space can take focus and be scrolled with the arrow keys; others stay plain text. |
 
 **Checked and fine.** No page scrolls sideways at 360 px, in either theme. Nothing runs off a page. There are no console errors or warnings on any page. No American spellings in what the app shows: "program" is the British spelling for software.
+
+## Not fixed yet
+
+- **The older simulators don't keep their settings in the address.** Only the seven study tools have Copy link and Reset, and keep their state in the link and on the device. The 39 older simulators (projectile, circuits, the chemistry calculators and so on) keep their sliders only while the page is open. This is a missing feature rather than a fault, and adding it means changing each simulator's state, so it is left for a later version.
+  - **To see it:** open Tools → Projectile motion, move "Launch angle" to 60°, and reload. It is back at 45°, and the address has no `?angle=`.

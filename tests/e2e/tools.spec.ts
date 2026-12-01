@@ -89,8 +89,16 @@ test('reduced motion: the tools snap, with no animations running', async ({ brow
   for (const route of ['tools/boolean', 'tools/matrices?op=inv&a=1,2,3;0,1,4;5,6,0', 'tools/periodic?el=Fe', 'tools/salt-analysis?n=3']) {
     await openRoute(page, route);
     await page.waitForTimeout(120);
-    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
-    expect(running, route).toBe(0);
+    // Reduced motion takes away movement; colour changes and fades stay (DESIGN.md), such as the rail
+    // taking the open tool's subject colour. So only an animation that moves or resizes something fails.
+    const moving = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.playState === 'running')
+        .flatMap((a) => ((a.effect as KeyframeEffect | null)?.getKeyframes() ?? []).flatMap((f) => Object.keys(f)))
+        .filter((k) => /^(transform|translate|scale|rotate|top|left|right|bottom|width|height|inset|offset-?(path|distance))$/i.test(k) || k === 'd'),
+    );
+    expect(moving, route).toEqual([]);
   }
   await context.close();
 });
