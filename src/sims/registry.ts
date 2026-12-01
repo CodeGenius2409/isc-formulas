@@ -37,7 +37,7 @@ export const SIMS: SimInfo[] = [
 
   // The four major tools
   { id: 'projectile', title: 'Projectile motion', desc: '', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
-  { id: 'circuits', title: 'DC circuit builder', desc: "Build series and parallel networks with cells, and solve by Kirchhoff's laws.", subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },
+  { id: 'circuits', title: 'DC circuit builder', desc: '', subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },
   { id: 'titration', title: 'Titration curves', desc: 'pH against volume, equivalence points, and which indicator to choose.', subject: 'chemistry', load: from(() => import('./Titration'), 'Titration') },
   { id: 'plotter', title: 'Graph plotter', desc: 'Plot several functions, with tangents, areas and intersections.', subject: 'mathematics', load: from(() => import('./Plotter'), 'Plotter') },
   { id: 'java', title: 'Java program tracer', desc: 'Step through ISC-level Java, with variables, the call stack and a dry-run table.', subject: 'computerscience', load: from(() => import('./JavaTracer'), 'JavaTracer') },
@@ -50,13 +50,13 @@ export const SIMS: SimInfo[] = [
   { id: 'inclined', title: 'Inclined plane', desc: '', subject: 'physics', load: from(mech, 'Inclined') },
   { id: 'collision', title: 'Collisions', desc: '', subject: 'physics', load: from(mech, 'Collision') },
   { id: 'spring', title: 'Spring force and energy', desc: '', subject: 'physics', load: from(mech, 'Spring') },
-  { id: 'lcr', title: 'Series LCR resonance', desc: 'Impedance, resonant frequency and quality factor.', subject: 'physics', load: from(elec, 'Lcr') },
-  { id: 'capacitor', title: 'Capacitor energy', desc: 'Charge and stored energy from C and V.', subject: 'physics', load: from(elec, 'Capacitor') },
-  { id: 'snell', title: "Snell's law", desc: 'Refraction and the critical angle.', subject: 'physics', load: from(opt, 'Snell') },
-  { id: 'ydse', title: "Young's double slit", desc: 'Fringe width and the interference pattern.', subject: 'physics', load: from(opt, 'Ydse') },
-  { id: 'bohr', title: 'Bohr model', desc: 'Energy levels and orbit radii of hydrogen.', subject: 'physics', load: from(mod, 'Bohr') },
-  { id: 'photoelectric', title: 'Photoelectric effect', desc: 'Maximum kinetic energy from frequency and work function.', subject: 'physics', load: from(mod, 'Photoelectric') },
-  { id: 'radioactive', title: 'Radioactive decay', desc: 'Nuclei remaining over time, and half-life.', subject: 'physics', load: from(mod, 'Radioactive') },
+  { id: 'lcr', title: 'Series LCR circuit', desc: '', subject: 'physics', load: from(elec, 'Lcr') },
+  { id: 'capacitor', title: 'Capacitors', desc: '', subject: 'physics', load: from(elec, 'Capacitor') },
+  { id: 'snell', title: "Snell's law", desc: '', subject: 'physics', load: from(opt, 'Snell') },
+  { id: 'ydse', title: "Young's double slit", desc: '', subject: 'physics', load: from(opt, 'Ydse') },
+  { id: 'bohr', title: 'Bohr model', desc: '', subject: 'physics', load: from(mod, 'Bohr') },
+  { id: 'photoelectric', title: 'Photoelectric effect', desc: '', subject: 'physics', load: from(mod, 'Photoelectric') },
+  { id: 'radioactive', title: 'Radioactive decay', desc: '', subject: 'physics', load: from(mod, 'Radioactive') },
 
   // Chemistry
   { id: 'ph', title: 'pH and buffers', desc: 'Strong acids, and buffers by Henderson–Hasselbalch.', subject: 'chemistry', load: from(chem, 'Ph') },

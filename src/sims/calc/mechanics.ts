@@ -176,3 +176,8 @@ export function collide(m1: number, u1: number, m2: number, u2: number, e: numbe
 export function restitutionOf(kind: CollisionKind, e: number): number {
   return kind === 'elastic' ? 1 : kind === 'inelastic' ? 0 : Math.min(1, Math.max(0, e));
 }
+
+/** Two springs: in series 1/k = 1/k₁ + 1/k₂, in parallel k = k₁ + k₂; one spring is just k₁. */
+export function effectiveK(mode: string, k1: number, k2: number): number {
+  return mode === 'series' ? (k1 * k2) / (k1 + k2) : mode === 'parallel' ? k1 + k2 : k1;
+}

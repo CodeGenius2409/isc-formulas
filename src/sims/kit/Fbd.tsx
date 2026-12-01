@@ -268,3 +268,12 @@ export function wordsFor(angle: number): string {
   if (a === 180) return 'to the left';
   return `at ${a}° from the right, anticlockwise`;
 }
+
+/** A subscript inside an SVG label: V<Sub>L</Sub>. */
+export function Sub({ children }: { children: string }) {
+  return (
+    <tspan baselineShift="sub" fontSize="0.75em">
+      {children}
+    </tspan>
+  );
+}

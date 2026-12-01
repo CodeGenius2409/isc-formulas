@@ -33,7 +33,10 @@ function parts(x: number, sf: number, keepZeros: boolean): Parts {
     if (!keepZeros && s.includes('.')) s = s.replace(/\.?0+$/, '');
     return { mantissa: s, exp: 0 };
   }
-  const [m, e] = x.toExponential(Math.max(sf - 1, 0)).split('e');
+  const [raw, e] = x.toExponential(Math.max(sf - 1, 0)).split('e');
+  let m = raw;
+  // Past three figures, trailing zeros go (a given 1.000 × 10⁻⁵ reads as 1.00 × 10⁻⁵), unless asked for.
+  if (!keepZeros && sf > 3) m = m.replace(/(\.\d\d\d*?)0+$/, '$1');
   return { mantissa: m, exp: Number(e) };
 }
 

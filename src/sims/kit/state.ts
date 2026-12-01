@@ -3,69 +3,12 @@
 // visit. Inside a practice question, the question's values come first and nothing is kept.
 import { useCallback, useMemo } from 'react';
 import { getRoute } from '../../lib/router';
-import { qNum, useToolState, type Codec } from '../../tools/shared/state';
+import { useToolState, type Codec } from '../../tools/shared/state';
+import { readSim, validSim, writeSim, type SimSpec, type SimState } from './codec';
 import { useSimQuestion } from '../lib/question-mode';
 
-export type SimValue = number | string | boolean;
-export type SimState = Record<string, SimValue>;
-
-export interface SimSpec<T extends SimState> {
-  /** The values a first visit shows. Their types are the types of the state. */
-  defaults: T;
-  /** The words a string may be, such as the modes. Anything else in a link is ignored. */
-  choices?: Partial<Record<keyof T, readonly string[]>>;
-  /** Limits a number from a link must keep to; out-of-range values in a link are clamped. */
-  limits?: Partial<Record<keyof T, readonly [number, number]>>;
-}
-
-function clamp(v: number, lim?: readonly [number, number]): number {
-  return lim ? Math.min(lim[1], Math.max(lim[0], v)) : v;
-}
-
-/** Reads a set-up from an address: only the keys it names, each checked; null when it names none. */
-export function readSim<T extends SimState>(spec: SimSpec<T>, params: URLSearchParams): T | null {
-  const out: SimState = { ...spec.defaults };
-  let any = false;
-  for (const key of Object.keys(spec.defaults)) {
-    const raw = params.get(key);
-    if (raw == null) continue;
-    const def = spec.defaults[key];
-    if (typeof def === 'number') {
-      const n = qNum(params, key);
-      if (n == null) continue;
-      out[key] = clamp(n, spec.limits?.[key]);
-    } else if (typeof def === 'boolean') {
-      if (raw !== '1' && raw !== '0' && raw !== 'true' && raw !== 'false') continue;
-      out[key] = raw === '1' || raw === 'true';
-    } else {
-      const allowed = spec.choices?.[key];
-      if (allowed && !allowed.includes(raw)) continue;
-      out[key] = raw;
-    }
-    any = true;
-  }
-  return any ? (out as T) : null;
-}
-
-/** The query for a set-up: only what differs from a first visit, so a link stays short. */
-export function writeSim<T extends SimState>(spec: SimSpec<T>, state: T): Record<string, string | null> {
-  const out: Record<string, string | null> = {};
-  for (const key of Object.keys(spec.defaults)) {
-    const v = state[key];
-    const def = spec.defaults[key];
-    if (v === def || v == null) out[key] = null;
-    else if (typeof v === 'boolean') out[key] = v ? '1' : '0';
-    else if (typeof v === 'number') out[key] = String(Number(v.toPrecision(12)));
-    else out[key] = v;
-  }
-  return out;
-}
-
-function validSim<T extends SimState>(spec: SimSpec<T>, value: unknown): value is T {
-  if (!value || typeof value !== 'object') return false;
-  const v = value as SimState;
-  return Object.keys(spec.defaults).every((k) => typeof v[k] === typeof spec.defaults[k] && (typeof v[k] !== 'number' || Number.isFinite(v[k] as number)));
-}
+export type { SimSpec, SimState, SimValue } from './codec';
+export { readSim, writeSim } from './codec';
 
 export type SimSetter<T> = (patch: Partial<T> | ((s: T) => Partial<T>)) => void;
 

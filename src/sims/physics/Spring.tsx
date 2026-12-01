@@ -1,6 +1,7 @@
 // Spring force and energy (v10): a spring that stretches and squashes with x, its restoring force
 // drawn on the block, the force–extension graph with the energy stored shaded, two springs in series or
 // parallel with the effective k, and the working.
+import { effectiveK } from '../calc/mechanics';
 import { Graph } from '../kit/Graph';
 import { Arrow, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
@@ -22,9 +23,6 @@ const PRESETS: Preset<State>[] = [
   { id: 'parallel', label: 'Two in parallel', note: 'Side by side, both stretch by x and share the load: twice as stiff, 2k.', values: { mode: 'parallel', k: 100, k2: 100, x: 0.1 } },
 ];
 
-export function effectiveK(mode: string, k1: number, k2: number): number {
-  return mode === 'series' ? (k1 * k2) / (k1 + k2) : mode === 'parallel' ? k1 + k2 : k1;
-}
 
 const n = (v: number) => tex(v, 6);
 

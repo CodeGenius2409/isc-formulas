@@ -286,3 +286,21 @@
   text-align: right;
   white-space: nowrap;
 }
+
+/* Current arrows in the circuits: chevrons that move one gap along the wire, over and over. */
+.flow-dots {
+  animation: sim-flow 1s linear infinite;
+}
+@keyframes sim-flow {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+.circuit-figure[data-still] .flow-dots {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dots {
+    animation: none;
+  }
+}

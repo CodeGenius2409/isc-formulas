@@ -401,4 +401,23 @@ export const SIM_TOOLS: ToolEntry[] = [
  * Formulas that open an upgraded simulator already set up, by tool and formula id. Filled in as each
  * subject is done.
  */
-export const SIM_PREFILL: Record<string, Record<string, string>> = {};
+/**
+ * Formula pages that open a simulator set up for that formula: tool id → formula id → the query.
+ * Formulas not listed open the simulator as it was last left.
+ */
+export const SIM_PREFILL: Record<string, Record<string, string>> = {
+  atwood: { 'p-xi-3-95': 'm1=5&m2=3', 'p-xi-3-96': 'm1=5&m2=3', 'p-xi-3-99': 'mode=table&m1=4&m2=2', 'p-xi-3-100': 'mode=table&m1=4&m2=2&mu=0.2' },
+  inclined: { 'p-xi-3-8': 'deg=30&mu=0', 'p-xi-3-9': 'deg=30&mu=0.2', 'p-xi-3-10': 'deg=30&mu=0.2&motion=up&u=6', 'p-xi-3-7': 'deg=21.8&mu=0.4', 'p-xi-3-66': 'deg=21.8&mu=0.4', 'p-xi-3-67': 'deg=21.8&mu=0.4', 'p-xi-3-68': 'deg=15&mu=0.4', 'p-xi-3-75': 'deg=30&mu=0.2&F=15' },
+  collision: { 'p-xi-4-91': 'kind=elastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-4-92': 'kind=elastic&m1=2&u1=5&m2=2&u2=0', 'p-xi-4-96': 'kind=inelastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-4-97': 'kind=inelastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-3-31': 'kind=elastic&wall=1' },
+  projectile: { 'p-xi-2-8': 'speed=20&angle=45', 'p-xi-2-9': 'speed=20&angle=45', 'p-xi-2-10': 'speed=20&angle=45', 'p-xi-2-187': 'speed=20&angle=45', 'p-xi-2-188': 'speed=20&angle=30&pair=1', 'p-xi-2-200': 'speed=10&angle=0&height=20', 'p-xi-2-203': 'speed=20&angle=30&height=15', 'p-xi-2-205': 'speed=20&angle=30&height=15' },
+  spring: { 'p-xi-4-23': 'x=0.1', 'p-xi-10-70': 'mode=series', 'p-xi-10-71': 'mode=parallel' },
+  shm: { 'p-xi-10-43': 'mode=spring', 'p-xi-10-44': 'mode=spring&phase=90', 'p-xi-10-36': 'mode=spring', 'p-xi-10-63': 'mode=spring', 'p-xi-10-80': 'mode=pendulum', 'p-xi-10-86': 'mode=pendulum&L=0.993&A=0.05' },
+  wave: { 'p-xi-10-169': 'view=beats&f1=10&f2=12', 'p-xi-10-170': 'view=beats&f1=10&f2=12', 'p-xi-10-171': 'view=beats&f1=10&f2=14', 'p-xi-10-179': 'view=standing&column=string&n=2', 'p-xi-10-180': 'view=standing&column=string&n=3', 'p-xi-10-192': 'view=standing&column=open&n=1', 'p-xi-10-193': 'view=standing&column=closed&n=1', 'p-xi-10-194': 'view=standing&column=closed&n=2', 'p-xi-10-196': 'view=standing&column=open&n=2' },
+  circuits: { 'p-xii-2-7': 'mode=wheatstone', 'p-xii-2-84': 'mode=wheatstone', 'p-xii-2-8': 'mode=metre', 'p-xii-2-85': 'mode=metre', 'p-xii-2-86': 'mode=metre', 'p-xii-2-14': 'mode=pot&pTask=compare', 'p-xii-2-90': 'mode=pot', 'p-xii-2-91': 'mode=pot', 'p-xii-2-93': 'mode=pot', 'p-xii-2-95': 'mode=pot&pTask=internal', 'p-xii-2-9': 'mode=build&c=S(E9r1,R8)', 'p-xii-2-22': 'mode=build&c=S(E9r1,R8)', 'p-xii-2-12': 'mode=build&c=S(E12,R10,R20,R30)', 'p-xii-2-13': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-47': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-50': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-68': 'mode=build&c=S(E12r1,E-6r1,R4)' },
+  capacitor: { 'p-xii-1-123': 'mode=plate&x=100&t=1&d=2&K=5', 'p-xii-1-141': 'mode=combo&arr=series&n=2', 'p-xii-1-143': 'mode=combo&arr=series&n=2', 'p-xii-1-144': 'mode=combo&arr=parallel&n=2' },
+  lcr: { 'p-xii-4-88': 'f=159.15', 'p-xii-4-89': 'R=10&f=159.15', 'p-xii-4-90': 'R=10&f=159.15', 'p-xii-4-92': 'f=159.15', 'p-xii-4-84': 'f=60' },
+  snell: { 'p-xii-6-35': 'view=depth&n1=1.33&depth=20', 'p-xii-6-41': 'n1=1.5&n2=1&iDeg=41.8103148957786' },
+  ydse: { 'p-xii-6-100': 'n=2', 'p-xii-6-102': 'nm=600', 'p-xii-6-104': 'nm=600' },
+  bohr: { 'p-xii-8-3': 'n=3&nl=2', 'p-xii-8-80': 'n=3&nl=2', 'p-xii-8-81': 'n=4&nl=2', 'p-xii-8-82': 'n=2&nl=1', 'p-xii-8-78': 'n=6&nl=1' },
+  radioactive: { 'p-xii-8-4': 'N0=1000&half=10&t=10', 'p-xii-8-5': 'N0=1000&half=10&t=10', 'p-xii-8-6': 'N0=1000&half=10&t=14.4' },
+};
