@@ -4,6 +4,7 @@ import { CircleAlert, Pencil, Play } from 'lucide-react';
 import { runProgram, type FrameView, type InputEchoView, type RunResult, type TraceStep } from '../java/trace';
 import { SAMPLES } from '../java/samples';
 import { readJson, writeJson } from '../lib/storage';
+import { getRoute } from '../lib/router';
 import { CodeView, DryRun, SPEEDS, SpeedPicker, StepControls, useFlashChanged } from './tracer-parts';
 
 // Most people only trace the samples, so the editor loads when someone chooses to edit.
@@ -11,6 +12,13 @@ const CodeEditor = lazyRetry(() => import('./CodeEditor'));
 
 const OWN_KEY = 'isc-java-draft';
 const OWN_ID = 'own';
+/** A program sent by a link, such as the number base converter's "Open in Java tracer". */
+const LINKED_ID = 'linked';
+
+function linkedProgram(): string | null {
+  const route = getRoute();
+  return route.path[0] === 'tools' && route.path[1] === 'java' ? route.query.get('code') : null;
+}
 
 const STARTER = `class MyProgram {
     public static void main(String[] args) {
@@ -27,13 +35,14 @@ const TOPICS = [...new Set(SAMPLES.map((s) => s.topic))];
 
 export function JavaTracer() {
   const [own, setOwn] = useState<Draft>(() => readJson<Draft>(OWN_KEY, { code: STARTER, input: '' }));
-  const [programId, setProgramId] = useState(SAMPLES[0].id);
+  const [linked] = useState(linkedProgram);
+  const [programId, setProgramId] = useState(linked ? LINKED_ID : SAMPLES[0].id);
   const sample = SAMPLES.find((s) => s.id === programId);
-  const code = sample ? sample.code : own.code;
-  const input = sample ? (sample.input ?? '') : own.input;
+  const code = sample ? sample.code : programId === LINKED_ID && linked ? linked : own.code;
+  const input = sample ? (sample.input ?? '') : programId === LINKED_ID ? '' : own.input;
 
-  const [run, setRun] = useState<RunResult | null>(() => runProgram(SAMPLES[0].code, SAMPLES[0].input ?? ''));
-  const [ranInput, setRanInput] = useState(SAMPLES[0].input ?? '');
+  const [run, setRun] = useState<RunResult | null>(() => (linked ? runProgram(linked, '') : runProgram(SAMPLES[0].code, SAMPLES[0].input ?? '')));
+  const [ranInput, setRanInput] = useState(linked ? '' : (SAMPLES[0].input ?? ''));
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState('normal');
@@ -63,6 +72,7 @@ export function JavaTracer() {
     setProgramId(id);
     const picked = SAMPLES.find((s) => s.id === id);
     if (picked) startRun(picked.code, picked.input ?? '');
+    else if (id === LINKED_ID && linked) startRun(linked, '');
     else startRun(own.code, own.input);
   };
 
@@ -119,6 +129,7 @@ export function JavaTracer() {
           </label>
           <select id="java-program" className="field" value={programId} onChange={(e) => choose(e.target.value)}>
             <option value={OWN_ID}>My program</option>
+            {linked && <option value={LINKED_ID}>From the number base converter</option>}
             {TOPICS.map((topic) => (
               <optgroup key={topic} label={topic}>
                 {SAMPLES.filter((s) => s.topic === topic).map((s) => (

@@ -24,7 +24,7 @@ const mathsCalc = () => import('./maths-calc');
 const cs = () => import('./cs');
 
 export const SIMS: SimInfo[] = [
-  // The v9 tools, each its own chunk. Their descriptions, words and chapters are in src/tools/catalog.ts, which loads
+  // The v9 tools and v9.1's base converter, each its own chunk. Their descriptions, words and chapters are in src/tools/catalog.ts, which loads
   // later; repeating the descriptions here would put them on the first load.
   { id: 'matrices', title: 'Matrix calculator', desc: '', subject: 'mathematics', load: from(() => import('../tools/matrix/MatrixTool'), 'MatrixTool') },
   { id: 'optics', title: 'Optics bench', desc: '', subject: 'physics', load: from(() => import('../tools/optics/OpticsBench'), 'OpticsBench') },
@@ -33,6 +33,7 @@ export const SIMS: SimInfo[] = [
   { id: 'titration-lab', title: 'Titration simulator', desc: '', subject: 'chemistry', load: from(() => import('../tools/titration/TitrationLab'), 'TitrationLab') },
   { id: 'periodic', title: 'Periodic table', desc: '', subject: 'chemistry', load: from(() => import('../tools/periodic/PeriodicTool'), 'PeriodicTool') },
   { id: 'boolean', title: 'Boolean algebra toolkit', desc: '', subject: 'computerscience', load: from(() => import('../tools/boolean/BooleanTool'), 'BooleanTool') },
+  { id: 'baseconv', title: 'Number base converter', desc: '', subject: 'computerscience', load: from(() => import('../tools/baseconv/BaseTool'), 'BaseTool') },
 
   // The four major tools
   { id: 'projectile', title: 'Projectile motion', desc: 'Launch angle, speed and height, optional air drag, and side-by-side comparison.', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
@@ -81,7 +82,6 @@ export const SIMS: SimInfo[] = [
   // Computer Science
   { id: 'logic', title: 'Logic gates', desc: 'Every gate, with live inputs and its truth table.', subject: 'computerscience', load: from(cs, 'LogicGates') },
   { id: 'adder', title: 'Half and full adder', desc: 'Sum and carry from A, B and carry in.', subject: 'computerscience', load: from(cs, 'Adder') },
-  { id: 'baseconv', title: 'Number base converter', desc: 'Decimal, binary, hexadecimal and octal.', subject: 'computerscience', load: from(cs, 'BaseConverter') },
 ];
 
 /**

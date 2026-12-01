@@ -3,7 +3,7 @@
 // can name a tool without loading it. src/sims/registry.ts loads them.
 import type { ClassLevel, SubjectId } from '../data/types';
 
-export type ToolId = 'boolean' | 'matrices' | 'lines-planes' | 'optics' | 'periodic' | 'titration-lab' | 'salt-analysis';
+export type ToolId = 'boolean' | 'baseconv' | 'matrices' | 'lines-planes' | 'optics' | 'periodic' | 'titration-lab' | 'salt-analysis';
 
 export interface ToolPlace {
   subject: SubjectId;
@@ -42,6 +42,19 @@ export const TOOLS: ToolEntry[] = [
       { subject: 'computerscience', level: 'XI', unit: 3 },
     ],
     action: 'Open in the Boolean algebra toolkit',
+  },
+  {
+    id: 'baseconv',
+    title: 'Number base converter',
+    desc: 'Binary, octal, decimal and hexadecimal, with fractions, worked as an ISC answer: the division ladder, place values and groups of bits. Arithmetic, complements, character codes and practice too.',
+    subject: 'computerscience',
+    keywords: ['number system', 'base', 'binary', 'octal', 'decimal', 'hexadecimal', 'hex', 'conversion', 'convert', 'radix', 'place value', 'bit', 'binary fraction', 'binary addition', 'binary subtraction', 'binary multiplication', "1's complement", "2's complement", 'ones complement', 'twos complement', 'signed number', 'overflow', 'ASCII', 'ISCII', 'Unicode', 'BCD', 'character code', 'toBinaryString', 'parseInt'],
+    covers: 'Class XI System of Numeration and Encodings',
+    places: [
+      { subject: 'computerscience', level: 'XI', unit: 1 },
+      { subject: 'computerscience', level: 'XI', unit: 2 },
+    ],
+    action: 'Open in the Number base converter',
   },
   {
     id: 'matrices',
