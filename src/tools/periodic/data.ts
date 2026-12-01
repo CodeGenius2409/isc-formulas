@@ -584,8 +584,8 @@ export function findElements(query: string): Element[] {
   if (!q) return ELEMENTS;
   const n = Number(q);
   if (Number.isInteger(n) && n > 0) return ELEMENTS.filter((e) => e.z === n);
-  // The names students also use: sulphur in the papers, and the American spellings.
-  const alias: Record<string, string> = { sulphur: 'sulfur', aluminum: 'aluminium', cesium: 'caesium' };
+  // The American and IUPAC spellings students also type.
+  const alias: Record<string, string> = { sulfur: 'sulphur', aluminum: 'aluminium', cesium: 'caesium' };
   const name = Object.entries(alias).find(([a]) => q.length > 3 && a.startsWith(q))?.[1] ?? q;
   return ELEMENTS.filter((e) => e.symbol.toLowerCase() === q || e.name.toLowerCase().includes(name)).sort((a, b) => Number(b.symbol.toLowerCase() === q) - Number(a.symbol.toLowerCase() === q));
 }

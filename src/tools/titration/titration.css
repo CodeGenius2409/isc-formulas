@@ -19,7 +19,7 @@
 
 .tit-clock {
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid var(--margin);
+  border: 1px solid var(--rule-2);
   background: var(--paper-2);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.75rem;
@@ -36,6 +36,12 @@
   font-weight: 700;
   padding: 0.5rem 0;
   min-height: 2.25rem;
+}
+
+@media (pointer: coarse) {
+  .tit-question > summary {
+    min-height: 2.75rem;
+  }
 }
 
 .tit-question-body {
@@ -60,8 +66,26 @@
   margin-bottom: 0.5rem;
 }
 
+/* The bench is drawn like a figure in a laboratory manual: fine ink lines, glass as a faint tint with
+   white highlights, metal in --paper-3, and the liquids in their real colours (said in words too). */
+.titration-lab {
+  --tit-clear: color-mix(in srgb, var(--pencil-1) 13%, var(--paper));
+  --tit-tile: #ffffff;
+  --tit-rubber: #9b3b31;
+  --tit-red: #c0392b;
+}
+
+:root[data-theme='board'] .titration-lab {
+  --tit-clear: color-mix(in srgb, var(--pencil-1) 22%, var(--paper));
+  /* A white tile is white on any bench: a little warm, so it doesn't glare on the board. */
+  --tit-tile: #efeee6;
+  --tit-rubber: #c45a4c;
+  --tit-red: #f07a6c;
+}
+
 .tit-split {
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 1.1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 1fr);
+  align-items: start;
 }
 
 @container (max-width: 47.5em) {
@@ -70,73 +94,451 @@
   }
 }
 
+.tit-guide {
+  margin-bottom: 0.75rem;
+  max-width: var(--measure);
+}
+
 .tit-stage {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 11.5rem);
+  gap: 0.75rem 1rem;
+  align-items: start;
   min-width: 0;
 }
 
+/* On a phone the bench takes the full width, and the lens and the meniscus drawing sit side by side under it. */
+@container (max-width: 30em) {
+  .tit-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .tit-bench {
+    max-height: 72vh;
+  }
+
+  .tit-stage-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
 .tit-bench {
-  width: 9.5rem;
-  height: auto;
-  flex: none;
-}
-
-.tit-zoom-fig {
-  margin: 0;
-  max-width: 11rem;
-}
-
-.tit-zoom {
   display: block;
-  width: 11rem;
+  width: 100%;
   height: auto;
-  background: var(--paper);
-  border: 1px solid var(--rule-2);
+  max-height: min(82vh, 46rem);
+  aspect-ratio: 420 / 760;
+  justify-self: center;
+  overflow: visible;
 }
 
-.tit-zoom-fig figcaption {
+.tit-stage-side {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.tit-happened {
+  grid-column: 1 / -1;
   font-size: var(--step--1);
   color: var(--ink-2);
-  margin-top: 0.375rem;
 }
 
-@container (max-width: 30em) {
-  .tit-bench {
-    width: 7.5rem;
-  }
+/* Lines and fills */
+.tit-benchtop {
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
 
-  .tit-zoom {
-    width: 9.5rem;
-  }
+.tit-metal {
+  fill: var(--paper-3);
+  stroke: var(--ink-2);
+  stroke-width: 1.1;
+}
+
+.tit-metal-line {
+  stroke: var(--ink-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.tit-shine {
+  stroke: var(--paper);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.tit-tile {
+  fill: var(--tit-tile);
+  stroke: var(--ink-2);
+  stroke-width: 0.9;
+}
+
+.tit-jaw {
+  fill: var(--tit-rubber);
+  stroke: var(--ink-2);
+  stroke-width: 0.9;
 }
 
 .tit-glass {
   fill: none;
   stroke: var(--ink-2);
-  stroke-width: 1.5;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
 }
 
-.tit-glass-line {
-  stroke: var(--ink-2);
-  stroke-width: 1.5;
-}
-
-.tit-stand {
+.tit-glass-in {
+  fill: none;
   stroke: var(--ink-3);
-  stroke-width: 3;
+  stroke-width: 0.6;
+  opacity: 0.7;
 }
 
-.tit-stand-foot {
-  fill: var(--ink-3);
+.tit-glass-fill {
+  fill: color-mix(in srgb, var(--paper-3) 70%, transparent);
+  stroke: var(--ink-2);
+  stroke-width: 1.1;
 }
 
+.tit-highlight {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.tit-highlight-thin {
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+
+.tit-ink {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.tit-rubber {
+  fill: var(--tit-rubber);
+  stroke: var(--ink-2);
+  stroke-width: 0.9;
+}
+
+.tit-scale-minor {
+  stroke: var(--ink);
+  stroke-width: 0.3;
+  opacity: 0.85;
+}
+
+.tit-scale-half {
+  stroke: var(--ink);
+  stroke-width: 0.45;
+}
+
+.tit-scale-major {
+  stroke: var(--ink);
+  stroke-width: 0.7;
+}
+
+.tit-num {
+  font-size: 9px;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tit-label {
+  font-size: 10px;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tit-men {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.tit-men-dark {
+  fill: none;
+  stroke: #2a0838;
+  stroke-width: 1;
+}
+
+.tit-flask-liquid {
+  opacity: 0.92;
+}
+
+.tit-surface {
+  stroke: var(--ink-2);
+  stroke-width: 0.7;
+  stroke-opacity: 0.55;
+}
+
+.tit-ripple {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
+/* The tap: a key that turns, grabbed on the drawing or turned with the arrows. */
 .tit-tap {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.tit-tap[data-dragging] {
+  cursor: grabbing;
+}
+
+.tit-tap[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.tit-hit {
+  fill: transparent;
+}
+
+.tit-key > rect,
+.tit-key > circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.tit-key-line {
+  stroke: var(--ink-3);
+  stroke-width: 0.8;
+}
+
+.tit-key {
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.tit-tap[data-dragging] .tit-key {
+  transition: none;
+}
+
+.tit-tap:focus-visible .tit-key > rect,
+.tit-tap:focus-visible .tit-key > circle,
+.tit-eye-handle:focus-visible .tit-eye {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.tit-eye-handle {
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+}
+
+/* The flask carried from the side bench to the tile, and its swirl, held by the neck. */
+.tit-flask-pos {
+  transition: transform 700ms var(--ease-in-out);
+}
+
+.tit-bench[data-swirl] .tit-swirl {
+  animation: tit-swirl 1.1s var(--ease-in-out) infinite alternate;
+}
+
+.tit-bench[data-swirl] .tit-tilt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tit-tilt 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes tit-swirl {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes tit-tilt {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* Warming: the tripod and burner fade in at the side, the flame flickers, the steam rises. */
+.tit-warm,
+.tit-thermo {
+  opacity: 0;
+  transition: opacity var(--dur-standard) var(--ease-out);
+}
+
+.tit-warm[data-on],
+.tit-thermo[data-on] {
+  opacity: 1;
+}
+
+.tit-gauze {
   fill: var(--paper-3);
   stroke: var(--ink-2);
-  stroke-width: 1.25;
+  stroke-width: 0.9;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.tit-flame-out {
+  fill: #8db8f5;
+  opacity: 0.8;
+}
+
+.tit-flame-in {
+  fill: #2f62c9;
+  opacity: 0.85;
+}
+
+.tit-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Only while the burner is lit: a flicker left running in the hidden burner repainted the whole
+   bench every frame, which made a slow phone lag. */
+.tit-warm[data-on] .tit-flame {
+  animation: tit-flicker 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes tit-flicker {
+  from {
+    transform: scaleY(0.92);
+  }
+  to {
+    transform: scaleY(1.06);
+  }
+}
+
+.tit-thermo-red {
+  fill: var(--tit-red);
+}
+
+.tit-steam {
+  display: none;
+}
+
+.tit-steam[data-on] {
+  display: inline;
+}
+
+.tit-steam path {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.tit-steam[data-on] path {
+  animation: tit-steam 1.8s ease-out infinite;
+}
+
+.tit-steam path:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.tit-steam path:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes tit-steam {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+/* Off screen or in a hidden tab, nothing keeps moving. */
+.tit-bench[data-paused] * {
+  animation-play-state: paused !important;
+}
+
+/* A key moves things at once; so does reduced motion, which also stops the swirl and the flame. */
+:root[data-input='key'] .tit-flask-pos,
+:root[data-input='key'] .tit-key {
+  transition: none;
+}
+
+:root[data-motion='reduce'] .tit-flask-pos,
+:root[data-motion='reduce'] .tit-key,
+:root[data-motion='reduce'] .tit-warm,
+:root[data-motion='reduce'] .tit-thermo {
+  transition: none;
+}
+
+:root[data-motion='reduce'] .tit-bench * {
+  animation: none !important;
+}
+
+/* The reading lens */
+.tit-lens-fig,
+.tit-guide-fig {
+  margin: 0;
+  min-width: 0;
+}
+
+.tit-lens {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+}
+
+.tit-lens-glass {
+  fill: color-mix(in srgb, var(--paper-3) 55%, transparent);
+}
+
+.tit-lens-fig figcaption,
+.tit-guide-fig figcaption {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.tit-lens-read {
+  min-height: 2lh;
+}
+
+.tit-lens-buttons {
+  display: flex;
+  width: 100%;
+}
+
+.tit-lens-buttons > button {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  font-size: var(--step--1);
+}
+
+.tit-pour {
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.tit-guide-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .tit-tick {
@@ -145,18 +547,12 @@
 }
 
 .tit-tick-major {
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 
 .tit-halo {
   stroke: var(--paper);
   stroke-width: 3;
-}
-
-.tit-num {
-  font-size: 10px;
-  fill: var(--ink-2);
-  font-variant-numeric: tabular-nums;
 }
 
 .tit-znum {
@@ -166,18 +562,6 @@
   paint-order: stroke;
   stroke: var(--paper);
   stroke-width: 3px;
-}
-
-.tit-meniscus {
-  fill: none;
-  stroke: var(--ink-2);
-  stroke-width: 2;
-}
-
-.tit-meniscus-dark {
-  fill: none;
-  stroke: #2a0838;
-  stroke-width: 2;
 }
 
 .tit-eye {
@@ -190,48 +574,31 @@
   fill: var(--ink);
 }
 
-.tit-drop {
-  animation: tit-fall 0.45s linear infinite;
+.tit-eyeline {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
 }
 
-@keyframes tit-fall {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(26px);
-    opacity: 0.2;
-  }
+.tit-eyeline-ok {
+  stroke: var(--good);
+  stroke-width: 1.5;
 }
 
-.tit-flask-liquid {
-  stroke: none;
+.tit-misread {
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 
-.tit-flask {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.tit-why {
+  font-size: var(--step--1);
+  color: var(--ink-2);
 }
 
-.tit-flask.swirling {
-  animation: tit-swirl 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes tit-swirl {
-  from {
-    transform: rotate(-2deg);
-  }
-  to {
-    transform: rotate(2deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tit-drop,
-  .tit-flask.swirling {
-    animation: none;
-  }
+.titration-lab .btn[aria-disabled='true'],
+.titration-lab .seg > [aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .tit-panel {
@@ -322,6 +689,12 @@
   text-align: right;
 }
 
+@media (pointer: coarse) {
+  .tit-table input.field {
+    min-height: 2.75rem;
+  }
+}
+
 .tit-table tr[data-concordant] td {
   background: var(--paper-2);
 }
@@ -403,7 +776,7 @@
 .tit-prep-notes {
   margin-top: 1rem;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--margin);
+  border-left: 1px solid var(--margin);
   max-width: var(--measure);
 }
 

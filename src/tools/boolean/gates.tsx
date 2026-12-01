@@ -8,7 +8,8 @@ export const U = 16;
 const bubble = (x: number, y: number) => <circle cx={x + 4} cy={y} r={4} className="gate-line" />;
 
 /** The body, drawn in the gate's own box: (0, 0) top left, GATE_W × height grid units. */
-export function GateBody({ gate, value }: { gate: Gate; value?: boolean }) {
+/** A gate as drawn in the circuit. `bare` leaves out its letters and values, for an icon beside its name. */
+export function GateBody({ gate, value, bare }: { gate: Gate; value?: boolean; bare?: boolean }) {
   const h = gateH(gate) * U;
   const w = GATE_W * U;
   const mid = h / 2;
@@ -27,11 +28,15 @@ export function GateBody({ gate, value }: { gate: Gate; value?: boolean }) {
       return (
         <g>
           <rect x={0} y={4} width={2 * U - 4} height={h - 8} rx={3} className="gate-line gate-switch" data-on={value || undefined} />
-          <text x={U - 2} y={mid} dy="0.35em" textAnchor="middle" className="gate-text">
-            {label}
-          </text>
+          {!bare && (
+            <text x={U - 2} y={mid} dy="0.35em" textAnchor="middle" className="gate-text">
+              {label}
+            </text>
+          )}
           <line x1={2 * U - 4} y1={mid} x2={2 * U} y2={mid} className="gate-line" />
-          {gate.kind === 'input' && (
+          {/* A space between the letter and the value, so they read as two words. */}
+          {gate.kind === 'input' && !bare && ' '}
+          {gate.kind === 'input' && !bare && (
             <text x={U - 2} y={h + 9} textAnchor="middle" className="gate-small">
               {value ? '1' : '0'}
             </text>
@@ -44,12 +49,17 @@ export function GateBody({ gate, value }: { gate: Gate; value?: boolean }) {
         <g>
           <line x1={0} y1={mid} x2={10} y2={mid} className="gate-line" />
           <circle cx={22} cy={mid} r={11} className="gate-line gate-lamp" data-on={value || undefined} />
-          <text x={22} y={mid} dy="0.35em" textAnchor="middle" className="gate-text gate-lamp-text" data-on={value || undefined}>
-            {value ? '1' : '0'}
-          </text>
-          <text x={38} y={mid} dy="0.35em" className="gate-text">
-            {gate.name}
-          </text>
+          {!bare && (
+            <>
+              {/* The name first, then the value, as the gate's spoken name gives them. */}
+              <text x={38} y={mid} dy="0.35em" className="gate-text">
+                {gate.name}
+              </text>{' '}
+              <text x={22} y={mid} dy="0.35em" textAnchor="middle" className="gate-text gate-lamp-text" data-on={value || undefined}>
+                {value ? '1' : '0'}
+              </text>
+            </>
+          )}
         </g>
       );
     case 'not':
@@ -107,7 +117,7 @@ export function GateIcon({ kind }: { kind: Gate['kind'] }) {
   const h = gateH(g) * U;
   return (
     <svg width={GATE_W * U * 0.6} height={h * 0.6} viewBox={`-2 -2 ${GATE_W * U + 4} ${h + 14}`} aria-hidden className="gate-icon">
-      <GateBody gate={g} />
+      <GateBody gate={g} bare />
     </svg>
   );
 }

@@ -85,15 +85,18 @@ export function Projectile() {
                 <X size={15} aria-hidden /> Clear
               </button>
             )}
-            <button
-              type="button"
-              className="btn btn-quiet"
-              onClick={() => {
-                lastKey.current = '';
-              }}
-            >
-              <RotateCcw size={15} aria-hidden /> Replay
-            </button>
+            {/* With reduced motion the ball rests at its landing point, so there is nothing to replay. */}
+            {!prefersReducedMotion() && (
+              <button
+                type="button"
+                className="btn btn-quiet"
+                onClick={() => {
+                  lastKey.current = '';
+                }}
+              >
+                <RotateCcw size={15} aria-hidden /> Replay
+              </button>
+            )}
           </div>
         </>
       }

@@ -1,25 +1,51 @@
-// Every experiment of the formal procedure: what it shows for a given salt, the inferences a student
-// may write, which are right, the reagents and balanced equations ("Show chemistry"), the safety
-// note, and the rules of order the syllabus sets (Na₂CO₃ extract for wet anion tests; groups in
-// order; H₂S removed and conc. HNO₃ before Group III; NH₄Cl before NH₄OH).
-import { ANIONS, CATIONS, solutionColour, type Anion, type Cation, type Salt } from './chemistry';
+// Every experiment of the student's laboratory notes ("Scheme of systematic salt analysis"), in the
+// notes' order and under the notes' headings: what each shows for a given salt, in the notes' words
+// for the observation and the inference, the reagents and balanced equations ("Show chemistry"), a
+// safety note, and the order the notes follow (the original solution in water before the groups,
+// the groups one after another on "the above solution", each group's confirmatory tests on its
+// precipitate). Where a test is done on a salt it isn't meant for, the observation is the plain
+// chemistry of that salt, and the inference is the ion's absence.
+import { ANIONS, CATIONS, type Anion, type Cation, type Salt } from './chemistry';
 
 export interface Bench {
   /** Experiments done, in order. */
   done: string[];
-  extract: boolean;
-  os: 'water' | 'acid' | null;
+  /** The original solution has been prepared. */
+  os: boolean;
   /** The last group tested in order, or -1. */
   group: number;
-  removedH2S: boolean;
-  buffer: 'right' | 'wrong' | null;
   /** The group whose reagent precipitated the cation. */
   pptGroup: number | null;
 }
 
-export const NEW_BENCH: Bench = { done: [], extract: false, os: null, group: -1, removedH2S: false, buffer: null, pptGroup: null };
+export const NEW_BENCH: Bench = { done: [], os: false, group: -1, pptGroup: null };
 
 export type Section = 'preliminary' | 'anion' | 'cation';
+
+/** The notes' headings, in their order. */
+export type Heading = 'prelim' | 'anions' | 'anion-confirm' | 'zero' | 'os' | 'groups' | 'g1' | 'g3' | 'g4' | 'g5' | 'g6';
+
+export const HEADINGS: { id: Heading; title: string; section: Section }[] = [
+  { id: 'prelim', title: 'I. Preliminary examination', section: 'preliminary' },
+  { id: 'anions', title: 'Systematic analysis of anions', section: 'anion' },
+  { id: 'anion-confirm', title: 'Confirmatory test for anions', section: 'anion' },
+  { id: 'zero', title: 'Analysis of zero group cation', section: 'cation' },
+  { id: 'os', title: 'Preparation of the original solution', section: 'cation' },
+  { id: 'groups', title: 'General group analysis of cations', section: 'cation' },
+  { id: 'g1', title: 'Analysis of Group I cations', section: 'cation' },
+  { id: 'g3', title: 'Analysis of Group III cations', section: 'cation' },
+  { id: 'g4', title: 'Analysis of Group IV cations', section: 'cation' },
+  { id: 'g5', title: 'Analysis of Group V cations', section: 'cation' },
+  { id: 'g6', title: 'Analysis of Group VI cations', section: 'cation' },
+];
+
+/** The heading over the cation headings, as in the notes. */
+export const CATIONS_TITLE = 'Analysis of cations';
+/** The table's columns, as in the notes. */
+export const COLUMNS = ['Experiment', 'Observation', 'Inference'] as const;
+
+/** "Confirmatory test for carbonate (CO₃²⁻)", the notes' sub-heading for each anion. */
+export const confirmTitle = (a: Anion) => `Confirmatory test for ${ANIONS[a].name} (${ANIONS[a].label})`;
 
 export interface Result {
   observation: string;
@@ -33,747 +59,675 @@ export interface Result {
 export interface Experiment {
   id: string;
   section: Section;
-  /** The "Experiment" column, as a student writes it. */
+  heading: Heading;
+  /** The "Experiment" column, in the notes' words. */
   text: string;
   /** Short name for the list of experiments. */
   short: string;
-  /** The inferences offered. */
+  /** The inferences offered: the notes' own, and the ion's absence. */
   options: string[];
   run: (s: Salt, b: Bench) => Result;
   /** The right inferences for this salt (any is accepted), given what the experiment showed. */
   right: (s: Salt, b: Bench) => string[];
   chemistry?: (s: Salt, b: Bench) => string[];
   safety?: string;
-  /** Confirmatory test for this ion. */
+  /** The ion this test confirms. */
   confirms?: Anion | Cation;
 }
 
 const done = (b: Bench, id: string, patch: Partial<Bench> = {}): Bench => ({ ...b, ...patch, done: [...b.done, id] });
-const needExtract = 'Prepare the sodium carbonate extract first: the syllabus requires it for the wet tests of anions.';
-
-const DIL: Partial<Record<Anion, string>> = {
-  CO3: 'Brisk effervescence. A colourless, odourless gas that turns lime water milky.',
-  S: 'A colourless gas with a smell of rotten eggs. It turns lead acetate paper black.',
-  SO3: 'A colourless gas with a smell of burning sulphur. It turns orange acidified potassium dichromate paper green.',
-  NO2: 'Light brown fumes. They turn moist starch-iodide paper blue.',
-};
-
-const CONC: Partial<Record<Anion, string>> = {
-  Cl: 'A colourless gas with a pungent smell. It gives dense white fumes with a glass rod dipped in NH₄OH.',
-  Br: 'Reddish-brown vapours, which grow denser when a pinch of MnO₂ is added.',
-  I: 'Violet vapours. They turn moist starch paper blue.',
-  NO3: 'Light brown fumes, which grow denser when copper turnings are added.',
-  CH3COO: 'A smell of vinegar.',
-  C2O4: 'Effervescence. A colourless gas that burns with a blue flame at the mouth of the tube, and turns lime water milky.',
-};
-
-const FLAME: Partial<Record<Cation, string>> = { Ba: 'An apple-green flame.', Sr: 'A crimson-red flame.', Ca: 'A brick-red flame.', Cu: 'A green flame with a blue tinge.' };
 
 const GROUP_NAME = ['Group 0', 'Group I', 'Group II', 'Group III', 'Group IV', 'Group V', 'Group VI'];
+const GROUP_TEST: Record<number, string> = { 1: 'g1', 2: 'g2', 3: 'g3', 4: 'g4', 5: 'g5', 6: 'g6' };
 
-/** Whether the cation came down in an earlier group (so the solution no longer holds it). */
-const gone = (b: Bench, group: number) => b.pptGroup !== null && b.pptGroup < group && !(b.pptGroup === 1 && group === 2);
-
-/** A group test in order: blocked if the previous group hasn't been tested. */
+/** A group test in order, on "the above solution": blocked until the group before it is done. */
 function groupStep(group: number, b: Bench): string | null {
   if (!b.os) return 'Prepare the original solution first.';
-  if (b.group < group - 1) return `Test the groups in order: ${GROUP_NAME[group - 1]} comes first. An ion of an earlier group would also precipitate with this reagent, and be mistaken for one of ${GROUP_NAME[group]}.`;
+  if (group > 1 && !b.done.includes(GROUP_TEST[group - 1])) return `Test the groups in order: ${GROUP_NAME[group - 1]} comes first. This reagent is added to the solution left from it.`;
   return null;
 }
 
+/** A confirmatory test on a group's precipitate: blocked until that group has been tested. */
 function confirmFrom(group: number, b: Bench): string | null {
-  if (b.group < group) return `Do ${GROUP_NAME[group]} first: this test is done on its precipitate.`;
+  if (!b.done.includes(GROUP_TEST[group])) return `Do the ${GROUP_NAME[group]} test first: this test is done on its precipitate.`;
   return null;
 }
+
+const nothing = (group: number) => `${GROUP_NAME[group]} gave no precipitate, so there is nothing to test.`;
+
+/** What the flame shows, in the notes' words. */
+const FLAME: Partial<Record<Cation, string>> = { Ba: 'Pale green flame.', Sr: 'Crimson flame.', Ca: 'Brick red flame.' };
+const FLAME_INF: Partial<Record<Cation, string>> = { Ba: 'Presence of Barium', Sr: 'Presence of Strontium', Ca: 'Presence of Calcium' };
+
+const ACIDIC = '(Moist blue litmus turns red: acidic gas)';
+const WHITE_SALTS = 'May be Pb²⁺, Al³⁺, Zn²⁺, Ca²⁺, Mg²⁺ or NH₄⁺';
 
 export const EXPERIMENTS: Experiment[] = [
-  // Preliminary --------------------------------------------------------------------------------
+  // I. Preliminary examination ----------------------------------------------------------------
   {
     id: 'look',
     section: 'preliminary',
+    heading: 'prelim',
     short: 'Colour and appearance',
-    text: 'Noted the colour and appearance of the salt.',
-    options: ['Cu²⁺ may be present', 'Ni²⁺ may be present', 'Co²⁺ may be present', 'Fe³⁺ may be present', 'Mn²⁺ may be present', 'Cu²⁺, Ni²⁺, Co²⁺, Fe³⁺ and Mn²⁺ are probably absent'],
-    run: (s, b) => ({ observation: `A ${s.look}.`, bench: done(b, 'look') }),
-    right: (s) => {
-      if (s.look.startsWith('blue')) return ['Cu²⁺ may be present'];
-      if (s.look.startsWith('bluish-green') || s.look === 'green powder') return ['Cu²⁺ may be present', 'Ni²⁺ may be present'];
-      if (s.look.startsWith('green')) return ['Ni²⁺ may be present', 'Cu²⁺ may be present'];
-      if (s.look.startsWith('pink') || s.look.startsWith('red')) return ['Co²⁺ may be present'];
-      if (s.look.startsWith('light pink')) return ['Mn²⁺ may be present', 'Co²⁺ may be present'];
-      if (s.look.startsWith('yellowish-brown')) return ['Fe³⁺ may be present'];
-      return ['Cu²⁺, Ni²⁺, Co²⁺, Fe³⁺ and Mn²⁺ are probably absent'];
-    },
+    text: 'Colour and appearance of the salt.',
+    options: [WHITE_SALTS, 'No inference'],
+    run: (s, b) => ({ observation: `${s.look[0].toUpperCase()}${s.look.slice(1)}.`, bench: done(b, 'look') }),
+    right: () => [WHITE_SALTS],
   },
   {
-    id: 'smell',
+    id: 'odour-acid',
     section: 'preliminary',
-    short: 'Smell',
-    text: 'Smelt the salt, wafting the air towards the nose.',
-    options: ['NH₄⁺ may be present', 'CH₃COO⁻ may be present', 'No inference'],
-    run: (s, b) => ({ observation: s.smell ? `${s.smell[0].toUpperCase()}${s.smell.slice(1)}.` : 'No characteristic smell.', bench: done(b, 'smell') }),
-    right: (s) => (s.smell?.includes('ammonia') ? ['NH₄⁺ may be present'] : s.smell?.includes('vinegar') ? ['CH₃COO⁻ may be present'] : ['No inference']),
-    safety: 'Never smell a salt or a gas directly: waft it towards you with your hand.',
+    heading: 'prelim',
+    short: 'Odour with dil. H₂SO₄',
+    text: 'Odour: a small amount of the salt made into a paste with dil. H₂SO₄ in a watch glass.',
+    options: ['May be presence of Acetate', 'Acetate absent'],
+    run: (s, b) => ({ observation: s.anion === 'CH3COO' ? 'Smell of vinegar.' : s.anion === 'CO3' ? 'Effervescence, but no smell.' : 'No characteristic smell.', bench: done(b, 'odour-acid') }),
+    right: (s) => [s.anion === 'CH3COO' ? 'May be presence of Acetate' : 'Acetate absent'],
+    safety: 'Never smell directly: waft the air towards your nose with your hand.',
   },
   {
-    id: 'water',
+    id: 'odour-naoh',
     section: 'preliminary',
+    heading: 'prelim',
+    short: 'Odour on heating with NaOH',
+    text: 'Odour: the salt heated with NaOH.',
+    options: ['May be presence of Ammonium', 'Ammonium absent'],
+    run: (s, b) => ({ observation: s.cation === 'NH4' ? 'Smell of ammonia.' : 'No smell of ammonia.', bench: done(b, 'odour-naoh') }),
+    right: (s) => [s.cation === 'NH4' ? 'May be presence of Ammonium' : 'Ammonium absent'],
+    chemistry: (s) => (s.cation === 'NH4' ? ['\\mathrm{NH_4^+ + OH^- \\rightarrow NH_3\\uparrow + H_2O}'] : []),
+    safety: 'Point the tube away from everyone while heating, and waft, don’t sniff.',
+  },
+  {
+    id: 'sol-water',
+    section: 'preliminary',
+    heading: 'prelim',
     short: 'Solubility in water',
-    text: 'Shook a little of the salt with distilled water.',
-    options: ['Soluble in water', 'Insoluble in water'],
-    run: (s, b) => ({ observation: s.soluble ? `It dissolves, giving a ${solutionColour(s.cation)} solution.` : 'It does not dissolve.', bench: done(b, 'water') }),
-    right: (s) => [s.soluble ? 'Soluble in water' : 'Insoluble in water'],
+    text: 'Solubility: a little of the salt dissolved in water.',
+    options: ['May be presence of NH₄⁺, Cl⁻ or NO₃⁻', 'Insoluble in water'],
+    run: (_s, b) => ({ observation: 'Soluble.', bench: done(b, 'sol-water') }),
+    right: () => ['May be presence of NH₄⁺, Cl⁻ or NO₃⁻'],
+  },
+  {
+    id: 'sol-hcl',
+    section: 'preliminary',
+    heading: 'prelim',
+    short: 'Solubility in dil. HCl',
+    text: 'Solubility: a little of the salt dissolved in dil. HCl.',
+    options: ['Absence of group I cation', 'Presence of group I cation / Pb²⁺'],
+    run: (s, b) => ({ observation: s.cation === 'Pb' ? 'Insoluble.' : s.anion === 'CO3' ? 'Soluble, with effervescence.' : 'Soluble.', bench: done(b, 'sol-hcl') }),
+    right: (s) => [s.cation === 'Pb' ? 'Presence of group I cation / Pb²⁺' : 'Absence of group I cation'],
+    chemistry: (s) => (s.cation === 'Pb' ? ['\\mathrm{Pb^{2+} + 2Cl^- \\rightarrow PbCl_2\\downarrow}'] : []),
   },
   {
     id: 'flame',
     section: 'preliminary',
+    heading: 'prelim',
     short: 'Flame test',
-    text: 'Made a paste of the salt with conc. HCl and held it on a clean platinum wire in the non-luminous flame.',
-    options: ['Ba²⁺ may be present', 'Sr²⁺ may be present', 'Ca²⁺ may be present', 'Cu²⁺ may be present', 'Ba²⁺, Sr²⁺, Ca²⁺ and Cu²⁺ probably absent'],
-    run: (s, b) => ({ observation: FLAME[s.cation] ?? 'No characteristic colour.', bench: done(b, 'flame') }),
-    right: (s) => [FLAME[s.cation] ? `${CATIONS[s.cation].label} may be present` : 'Ba²⁺, Sr²⁺, Ca²⁺ and Cu²⁺ probably absent'],
-    safety: 'Conc. HCl is corrosive: use a few drops, and keep your face away from the flame.',
+    text: 'Flame test: a small amount of the salt made into a paste with conc. HCl in a watch glass, and shown to a flame on a glass rod.',
+    options: ['Presence of Barium', 'Presence of Strontium', 'Presence of Calcium', 'Absence of Ba²⁺, Sr²⁺, Ca²⁺'],
+    run: (s, b) => ({ observation: FLAME[s.cation] ?? 'No characteristic flame.', bench: done(b, 'flame') }),
+    right: (s) => [FLAME_INF[s.cation] ?? 'Absence of Ba²⁺, Sr²⁺, Ca²⁺'],
+    safety: 'Conc. HCl is corrosive: a little, and keep your face away from the flame.',
   },
 
-  // Anions -------------------------------------------------------------------------------------
+  // Systematic analysis of anions --------------------------------------------------------------
   {
     id: 'dil',
     section: 'anion',
-    short: 'Dilute H₂SO₄ test',
-    text: 'Warmed a little of the salt with dilute H₂SO₄.',
-    options: ['CO₃²⁻ may be present (CO₂)', 'S²⁻ may be present (H₂S)', 'SO₃²⁻ may be present (SO₂)', 'NO₂⁻ may be present (NO₂)', 'Dilute acid group absent'],
-    run: (s, b) => ({ observation: DIL[s.anion] ?? 'No gas is given off.', bench: done(b, 'dil') }),
-    right: (s) => [ANIONS[s.anion].group === 'dilute' ? `${ANIONS[s.anion].label} may be present (${{ CO3: 'CO₂', S: 'H₂S', SO3: 'SO₂', NO2: 'NO₂' }[s.anion as 'CO3']})` : 'Dilute acid group absent'],
+    heading: 'anions',
+    short: 'Action with dil. HCl',
+    text: 'Action with dil. HCl: to a little of the salt in a test tube added a few drops of dil. HCl. Observed in the cold, and warmed slightly.',
+    options: [`Presence of Carbonate ion ${ACIDIC}`, `Presence of Acetate ${ACIDIC}`, 'Carbonate and acetate absent'],
+    run: (s, b) => ({
+      observation:
+        s.anion === 'CO3'
+          ? 'Brisk effervescence, with the liberation of a colourless, odourless gas turning lime water milky.'
+          : s.anion === 'CH3COO'
+            ? 'On warming, a colourless gas with a smell of vinegar.'
+            : 'No effervescence, and no smell on warming.',
+      bench: done(b, 'dil'),
+    }),
+    right: (s) => [s.anion === 'CO3' ? `Presence of Carbonate ion ${ACIDIC}` : s.anion === 'CH3COO' ? `Presence of Acetate ${ACIDIC}` : 'Carbonate and acetate absent'],
     chemistry: (s) =>
-      ({
-        CO3: ['\\mathrm{CO_3^{2-} + 2H^+ \\rightarrow CO_2\\uparrow + H_2O}', '\\mathrm{CO_2 + Ca(OH)_2 \\rightarrow CaCO_3\\downarrow + H_2O}'],
-        S: ['\\mathrm{S^{2-} + 2H^+ \\rightarrow H_2S\\uparrow}', '\\mathrm{H_2S + (CH_3COO)_2Pb \\rightarrow PbS\\downarrow + 2CH_3COOH}'],
-        SO3: ['\\mathrm{SO_3^{2-} + 2H^+ \\rightarrow SO_2\\uparrow + H_2O}', '\\mathrm{K_2Cr_2O_7 + H_2SO_4 + 3SO_2 \\rightarrow K_2SO_4 + Cr_2(SO_4)_3 + H_2O}'],
-        NO2: ['\\mathrm{3NO_2^{-} + 2H^+ \\rightarrow NO_3^{-} + 2NO + H_2O}', '\\mathrm{2NO + O_2 \\rightarrow 2NO_2}'],
-      })[s.anion as 'CO3'] ?? [],
-    safety: 'H₂S and SO₂ are poisonous: use small amounts, in a fume cupboard or near an open window.',
+      s.anion === 'CO3'
+        ? ['\\mathrm{CO_3^{2-} + 2H^+ \\rightarrow CO_2\\uparrow + H_2O}', '\\mathrm{CO_2 + Ca(OH)_2 \\rightarrow CaCO_3\\downarrow + H_2O}']
+        : s.anion === 'CH3COO'
+          ? ['\\mathrm{CH_3COO^- + H^+ \\rightarrow CH_3COOH}']
+          : [],
   },
   {
     id: 'conc',
     section: 'anion',
-    short: 'Conc. H₂SO₄ test',
-    text: 'Heated a little of the salt with conc. H₂SO₄.',
-    options: [
-      'Cl⁻ may be present (HCl)',
-      'Br⁻ may be present (Br₂)',
-      'I⁻ may be present (I₂)',
-      'NO₃⁻ may be present (NO₂)',
-      'CH₃COO⁻ may be present (CH₃COOH)',
-      'C₂O₄²⁻ may be present (CO and CO₂)',
-      'Concentrated acid group absent',
-      'The same gas as with dilute acid: a dilute acid group anion',
-    ],
+    heading: 'anions',
+    short: 'Action with conc. H₂SO₄',
+    text: 'Action with conc. H₂SO₄: to a little of the salt in a dry test tube added 1 drop of conc. H₂SO₄. Observed in the cold, then heated.',
+    options: [`Presence of Chloride ${ACIDIC}`, `Presence of Nitrate ${ACIDIC}`, 'Chloride and nitrate absent'],
     run: (s, b) => {
-      const dilute = ANIONS[s.anion].group === 'dilute';
-      const observation = dilute ? (DIL[s.anion] ?? '') : (CONC[s.anion] ?? 'No characteristic gas or vapour.');
-      const warning = b.done.includes('dil') ? undefined : 'Test with dilute H₂SO₄ first. Concentrated acid also releases the dilute acid group’s gases (CO₂, SO₂, H₂S, NO₂), so testing it first can mislead.';
+      const observation = {
+        Cl: 'Colourless gas with a pungent smell; dense white fumes with a glass rod dipped in ammonia solution.',
+        NO3: 'Reddish brown fumes after heating (a paper ball is introduced).',
+        CO3: 'Brisk effervescence in the cold: a colourless, odourless gas.',
+        CH3COO: 'A smell of vinegar on heating.',
+        SO4: 'No change in the cold or on heating.',
+      }[s.anion];
+      const warning = b.done.includes('dil') ? undefined : 'Do the action with dil. HCl first, as the notes do: conc. H₂SO₄ also drives off carbon dioxide and acetic acid, which can mislead.';
       return { observation, warning, bench: done(b, 'conc') };
     },
-    right: (s) => {
-      if (ANIONS[s.anion].group === 'dilute') return ['The same gas as with dilute acid: a dilute acid group anion'];
-      const map: Partial<Record<Anion, string>> = {
-        Cl: 'Cl⁻ may be present (HCl)',
-        Br: 'Br⁻ may be present (Br₂)',
-        I: 'I⁻ may be present (I₂)',
-        NO3: 'NO₃⁻ may be present (NO₂)',
-        CH3COO: 'CH₃COO⁻ may be present (CH₃COOH)',
-        C2O4: 'C₂O₄²⁻ may be present (CO and CO₂)',
-      };
-      return [map[s.anion] ?? 'Concentrated acid group absent'];
-    },
+    right: (s) => [s.anion === 'Cl' ? `Presence of Chloride ${ACIDIC}` : s.anion === 'NO3' ? `Presence of Nitrate ${ACIDIC}` : 'Chloride and nitrate absent'],
     chemistry: (s) =>
-      ({
-        Cl: ['\\mathrm{Cl^- + H_2SO_4 \\rightarrow HCl\\uparrow + HSO_4^-}', '\\mathrm{HCl + NH_3 \\rightarrow NH_4Cl}'],
-        Br: ['\\mathrm{2Br^- + 2H_2SO_4 \\rightarrow Br_2 + SO_2 + SO_4^{2-} + 2H_2O}'],
-        I: ['\\mathrm{2I^- + 2H_2SO_4 \\rightarrow I_2 + SO_2 + SO_4^{2-} + 2H_2O}'],
-        NO3: ['\\mathrm{NO_3^- + H_2SO_4 \\rightarrow HNO_3 + HSO_4^-}', '\\mathrm{4HNO_3 \\rightarrow 4NO_2 + O_2 + 2H_2O}'],
-        CH3COO: ['\\mathrm{CH_3COO^- + H_2SO_4 \\rightarrow CH_3COOH + HSO_4^-}'],
-        C2O4: ['\\mathrm{C_2O_4^{2-} + 2H^+ \\rightarrow H_2C_2O_4}', '\\mathrm{H_2C_2O_4 \\xrightarrow{\\text{conc. } H_2SO_4} CO\\uparrow + CO_2\\uparrow + H_2O}'],
-      })[s.anion as 'Cl'] ?? [],
-    safety: 'Conc. H₂SO₄ is highly corrosive. Use a dry tube, heat gently, and point it away from everyone.',
+      s.anion === 'Cl'
+        ? ['\\mathrm{Cl^- + H_2SO_4 \\rightarrow HCl\\uparrow + HSO_4^-}', '\\mathrm{HCl + NH_3 \\rightarrow NH_4Cl}']
+        : s.anion === 'NO3'
+          ? ['\\mathrm{NO_3^- + H_2SO_4 \\rightarrow HNO_3 + HSO_4^-}', '\\mathrm{4HNO_3 \\rightarrow 4NO_2\\uparrow + O_2 + 2H_2O}']
+          : [],
+    safety: 'Conc. H₂SO₄ is highly corrosive: a dry tube, gentle heat, pointed away from everyone.',
   },
   {
-    id: 'conc-cu',
+    id: 'bacl2',
     section: 'anion',
-    short: 'Conc. H₂SO₄ and copper turnings',
-    text: 'Heated the salt with conc. H₂SO₄ and a few copper turnings.',
-    options: ['NO₃⁻ may be present', 'NO₃⁻ absent'],
-    run: (s, b) => ({ observation: s.anion === 'NO3' ? 'Dense brown fumes; the solution turns blue.' : s.anion === 'NO2' ? 'Brown fumes (from the nitrite).' : 'No brown fumes.', bench: done(b, 'conc-cu') }),
-    right: (s) => [s.anion === 'NO3' ? 'NO₃⁻ may be present' : 'NO₃⁻ absent'],
-    chemistry: (s) => (s.anion === 'NO3' ? ['\\mathrm{Cu + 4HNO_3 \\rightarrow Cu(NO_3)_2 + 2NO_2\\uparrow + 2H_2O}'] : []),
-    safety: 'NO₂ is poisonous: heat gently, in a fume cupboard.',
-  },
-  {
-    id: 'extract',
-    section: 'anion',
-    short: 'Sodium carbonate extract',
-    text: 'Boiled the salt with sodium carbonate solution (1 part salt to 3 parts Na₂CO₃) for 10 minutes and filtered: the sodium carbonate extract (S.E.).',
-    options: ['S.E. ready for the wet tests of anions'],
+    heading: 'anions',
+    short: 'Action with BaCl₂',
+    text: 'Action with BaCl₂: to a little of the salt solution in a test tube added BaCl₂.',
+    options: ['Presence of Sulphate', 'Sulphate absent'],
     run: (s, b) => ({
-      observation: s.cation === 'NH4' ? 'Ammonia is given off on boiling. A clear solution, the extract.' : 'The metal’s carbonate is left as a precipitate and filtered off. The clear filtrate is the extract.',
-      bench: done(b, 'extract', { extract: true }),
+      observation:
+        s.anion === 'SO4'
+          ? 'White precipitate, insoluble in conc. HCl.'
+          : s.anion === 'CO3'
+            ? 'White precipitate, which dissolves in conc. HCl with effervescence.'
+            : s.cation === 'Pb'
+              ? 'White precipitate (lead chloride), which dissolves in conc. HCl.'
+              : 'No precipitate.',
+      bench: done(b, 'bacl2'),
     }),
-    right: () => ['S.E. ready for the wet tests of anions'],
+    right: (s) => [s.anion === 'SO4' ? 'Presence of Sulphate' : 'Sulphate absent'],
     chemistry: (s) =>
-      s.cation === 'NH4'
-        ? ['\\mathrm{2NH_4^+ + CO_3^{2-} \\rightarrow 2NH_3\\uparrow + CO_2\\uparrow + H_2O}']
-        : [`\\mathrm{M^{n+} + CO_3^{2-} \\rightarrow \\text{metal carbonate}\\downarrow}`, `\\text{the anion stays in solution as its sodium salt}`],
+      s.anion === 'SO4' ? ['\\mathrm{Ba^{2+} + SO_4^{2-} \\rightarrow BaSO_4\\downarrow}'] : s.anion === 'CO3' ? ['\\mathrm{Ba^{2+} + CO_3^{2-} \\rightarrow BaCO_3\\downarrow}', '\\mathrm{BaCO_3 + 2HCl \\rightarrow BaCl_2 + CO_2\\uparrow + H_2O}'] : [],
+    safety: 'Barium salts are poisonous: wash your hands afterwards.',
   },
+
+  // Confirmatory test for anions ---------------------------------------------------------------
   {
     id: 'c-CO3',
     section: 'anion',
-    short: 'Lime water',
+    heading: 'anion-confirm',
     confirms: 'CO3',
-    text: 'Passed the gas from the salt and dilute H₂SO₄ through lime water.',
-    options: ['CO₃²⁻ confirmed', 'Milky, but the gas smelt of burning sulphur: SO₂ from SO₃²⁻', 'CO₃²⁻ absent'],
-    run: (s, b) => ({
-      observation: s.anion === 'CO3' || s.anion === 'SO3' ? 'The lime water turns milky.' : s.anion === 'S' || s.anion === 'NO2' ? 'A gas passes, but the lime water stays clear.' : 'No gas, and no change.',
-      bench: done(b, 'c-CO3'),
-    }),
-    right: (s) => [s.anion === 'CO3' ? 'CO₃²⁻ confirmed' : s.anion === 'SO3' ? 'Milky, but the gas smelt of burning sulphur: SO₂ from SO₃²⁻' : 'CO₃²⁻ absent'],
-    chemistry: (s) => (s.anion === 'CO3' ? ['\\mathrm{Ca(OH)_2 + CO_2 \\rightarrow CaCO_3\\downarrow + H_2O}'] : s.anion === 'SO3' ? ['\\mathrm{Ca(OH)_2 + SO_2 \\rightarrow CaSO_3\\downarrow + H_2O}'] : []),
-  },
-  {
-    id: 'c-S',
-    section: 'anion',
-    short: 'Lead acetate paper',
-    confirms: 'S',
-    text: 'Warmed the salt with dilute H₂SO₄ and held filter paper moistened with lead acetate solution at the mouth of the tube.',
-    options: ['S²⁻ confirmed', 'S²⁻ absent'],
-    run: (s, b) => ({ observation: s.anion === 'S' ? 'The paper turns black.' : 'No change.', bench: done(b, 'c-S') }),
-    right: (s) => [s.anion === 'S' ? 'S²⁻ confirmed' : 'S²⁻ absent'],
-    chemistry: (s) => (s.anion === 'S' ? ['\\mathrm{(CH_3COO)_2Pb + H_2S \\rightarrow PbS\\downarrow + 2CH_3COOH}'] : []),
-    safety: 'H₂S is poisonous: use a small amount of salt, in a fume cupboard.',
-  },
-  {
-    id: 'c-SO3',
-    section: 'anion',
-    short: 'S.E. + BaCl₂, then dilute HCl',
-    confirms: 'SO3',
-    text: 'To the S.E. added BaCl₂ solution, then dilute HCl to the precipitate.',
-    options: ['SO₃²⁻ confirmed', 'SO₄²⁻ indicated: the precipitate is insoluble in HCl', 'Neither SO₃²⁻ nor SO₄²⁻'],
-    run: (s, b) => {
-      if (!b.extract) return { observation: '', blocked: needExtract, bench: b };
-      const observation =
-        s.anion === 'SO3'
-          ? 'A white precipitate, which dissolves in dilute HCl giving a gas with a smell of burning sulphur.'
-          : s.anion === 'SO4'
-            ? 'A white precipitate, which does not dissolve in dilute HCl.'
-            : 'A white precipitate (barium carbonate, from the extract), which dissolves in dilute HCl with effervescence; the gas has no smell.';
-      return { observation, bench: done(b, 'c-SO3') };
-    },
-    right: (s) => [s.anion === 'SO3' ? 'SO₃²⁻ confirmed' : s.anion === 'SO4' ? 'SO₄²⁻ indicated: the precipitate is insoluble in HCl' : 'Neither SO₃²⁻ nor SO₄²⁻'],
-    chemistry: (s) =>
-      s.anion === 'SO3'
-        ? ['\\mathrm{Ba^{2+} + SO_3^{2-} \\rightarrow BaSO_3\\downarrow}', '\\mathrm{BaSO_3 + 2HCl \\rightarrow BaCl_2 + SO_2\\uparrow + H_2O}']
-        : s.anion === 'SO4'
-          ? ['\\mathrm{Ba^{2+} + SO_4^{2-} \\rightarrow BaSO_4\\downarrow}']
-          : [],
-  },
-  {
-    id: 'c-NO2',
-    section: 'anion',
-    short: 'S.E. + KI and starch',
-    confirms: 'NO2',
-    text: 'Acidified the S.E. with acetic acid, then added KI solution and freshly prepared starch solution.',
-    options: ['NO₂⁻ confirmed', 'NO₂⁻ absent'],
-    run: (s, b) => (b.extract ? { observation: s.anion === 'NO2' ? 'A deep blue colour.' : 'No blue colour.', bench: done(b, 'c-NO2') } : { observation: '', blocked: needExtract, bench: b }),
-    right: (s) => [s.anion === 'NO2' ? 'NO₂⁻ confirmed' : 'NO₂⁻ absent'],
-    chemistry: (s) => (s.anion === 'NO2' ? ['\\mathrm{2NO_2^- + 2I^- + 4H^+ \\rightarrow 2NO + I_2 + 2H_2O}', '\\mathrm{I_2 + starch \\rightarrow \\text{blue complex}}'] : []),
-  },
-  {
-    id: 'c-halide',
-    section: 'anion',
-    short: 'S.E. + AgNO₃, then NH₄OH',
-    confirms: 'Cl',
-    text: 'Acidified the S.E. with dilute HNO₃ and boiled off the CO₂, then added AgNO₃ solution; added NH₄OH to the precipitate.',
-    options: ['Cl⁻ confirmed', 'Br⁻ confirmed', 'I⁻ confirmed', 'Cl⁻, Br⁻ and I⁻ absent'],
-    run: (s, b) => {
-      if (!b.extract) return { observation: '', blocked: needExtract, bench: b };
-      const observation =
-        { Cl: 'A curdy white precipitate, which dissolves in NH₄OH.', Br: 'A pale yellow precipitate, which dissolves only partly in NH₄OH.', I: 'A yellow precipitate, which does not dissolve in NH₄OH.' }[s.anion as 'Cl'] ??
-        'No precipitate.';
-      return { observation, bench: done(b, 'c-halide') };
-    },
-    right: (s) => [s.anion === 'Cl' ? 'Cl⁻ confirmed' : s.anion === 'Br' ? 'Br⁻ confirmed' : s.anion === 'I' ? 'I⁻ confirmed' : 'Cl⁻, Br⁻ and I⁻ absent'],
-    chemistry: (s) =>
-      ({
-        Cl: ['\\mathrm{Ag^+ + Cl^- \\rightarrow AgCl\\downarrow}', '\\mathrm{AgCl + 2NH_3 \\rightarrow [Ag(NH_3)_2]^+ + Cl^-}'],
-        Br: ['\\mathrm{Ag^+ + Br^- \\rightarrow AgBr\\downarrow}'],
-        I: ['\\mathrm{Ag^+ + I^- \\rightarrow AgI\\downarrow}'],
-      })[s.anion as 'Cl'] ?? [],
-  },
-  {
-    id: 'c-layer',
-    section: 'anion',
-    short: 'S.E. + chlorine water and CHCl₃',
-    confirms: 'Br',
-    text: 'Acidified the S.E. with dilute HNO₃, added chloroform and chlorine water, and shook.',
-    options: ['Br⁻ confirmed', 'I⁻ confirmed', 'Neither Br⁻ nor I⁻'],
-    run: (s, b) =>
-      b.extract
-        ? { observation: s.anion === 'Br' ? 'The chloroform layer turns orange-brown.' : s.anion === 'I' ? 'The chloroform layer turns violet.' : 'The chloroform layer stays colourless.', bench: done(b, 'c-layer') }
-        : { observation: '', blocked: needExtract, bench: b },
-    right: (s) => [s.anion === 'Br' ? 'Br⁻ confirmed' : s.anion === 'I' ? 'I⁻ confirmed' : 'Neither Br⁻ nor I⁻'],
-    chemistry: (s) => (s.anion === 'Br' ? ['\\mathrm{2Br^- + Cl_2 \\rightarrow Br_2 + 2Cl^-}'] : s.anion === 'I' ? ['\\mathrm{2I^- + Cl_2 \\rightarrow I_2 + 2Cl^-}'] : []),
-    safety: 'Chlorine water and chloroform are harmful: use a few drops, in a fume cupboard.',
-  },
-  {
-    id: 'c-NO3',
-    section: 'anion',
-    short: 'Brown ring test',
-    confirms: 'NO3',
-    text: 'Acidified the S.E. with dilute H₂SO₄, added freshly prepared FeSO₄ solution, then poured conc. H₂SO₄ slowly down the side of the tube.',
-    options: ['NO₃⁻ confirmed', 'NO₃⁻ absent'],
-    run: (s, b) =>
-      b.extract
-        ? { observation: s.anion === 'NO3' ? 'A brown ring where the two liquids meet.' : s.anion === 'NO2' ? 'The solution turns brown throughout, not as a ring: nitrite interferes.' : 'No brown ring.', bench: done(b, 'c-NO3') }
-        : { observation: '', blocked: needExtract, bench: b },
-    right: (s) => [s.anion === 'NO3' ? 'NO₃⁻ confirmed' : 'NO₃⁻ absent'],
-    chemistry: (s) => (s.anion === 'NO3' ? ['\\mathrm{NO_3^- + 3Fe^{2+} + 4H^+ \\rightarrow NO + 3Fe^{3+} + 2H_2O}', '\\mathrm{[Fe(H_2O)_6]^{2+} + NO \\rightarrow [Fe(H_2O)_5(NO)]^{2+} + H_2O}'] : []),
-    safety: 'Pour conc. H₂SO₄ slowly down the side: it heats as it meets the water.',
+    short: 'Dil. HCl and lime water',
+    text: 'To a little of the substance, dil. HCl is added.',
+    options: ['Presence of Carbonate confirmed', 'Carbonate absent'],
+    run: (s, b) => ({ observation: s.anion === 'CO3' ? 'Brisk effervescence; turns lime water milky.' : 'No effervescence.', bench: done(b, 'c-CO3') }),
+    right: (s) => [s.anion === 'CO3' ? 'Presence of Carbonate confirmed' : 'Carbonate absent'],
+    chemistry: (s) => (s.anion === 'CO3' ? ['\\mathrm{CO_3^{2-} + 2H^+ \\rightarrow CO_2\\uparrow + H_2O}', '\\mathrm{CO_2 + Ca(OH)_2 \\rightarrow CaCO_3\\downarrow + H_2O}'] : []),
   },
   {
     id: 'c-CH3COO',
     section: 'anion',
-    short: 'Neutral FeCl₃',
+    heading: 'anion-confirm',
     confirms: 'CH3COO',
-    text: 'Neutralised the S.E. with dilute HNO₃, added neutral FeCl₃ solution, then boiled.',
-    options: ['CH₃COO⁻ confirmed', 'CH₃COO⁻ absent'],
-    run: (s, b) =>
-      b.extract
-        ? { observation: s.anion === 'CH3COO' ? 'A deep red colour; on boiling, a reddish-brown precipitate.' : s.anion === 'PO4' ? 'A yellowish-white precipitate, but no red colour.' : 'No red colour.', bench: done(b, 'c-CH3COO') }
-        : { observation: '', blocked: needExtract, bench: b },
-    right: (s) => [s.anion === 'CH3COO' ? 'CH₃COO⁻ confirmed' : 'CH₃COO⁻ absent'],
+    short: 'Neutral ferric chloride',
+    text: 'Warmed the salt solution and added neutral ferric chloride.',
+    options: ['Presence of Acetate confirmed', 'Acetate absent'],
+    run: (s, b) => ({
+      observation: s.anion === 'CH3COO' ? 'Deep red colouration, which changes to a reddish brown precipitate.' : s.anion === 'CO3' ? 'A reddish brown precipitate with effervescence, but no deep red colour.' : 'No deep red colouration.',
+      bench: done(b, 'c-CH3COO'),
+    }),
+    right: (s) => [s.anion === 'CH3COO' ? 'Presence of Acetate confirmed' : 'Acetate absent'],
     chemistry: (s) => (s.anion === 'CH3COO' ? ['\\mathrm{6CH_3COO^- + 3Fe^{3+} + 2H_2O \\rightarrow [Fe_3(OH)_2(CH_3COO)_6]^+ + 2H^+}'] : []),
+  },
+  {
+    id: 'c-CH3COO-ester',
+    section: 'anion',
+    heading: 'anion-confirm',
+    confirms: 'CH3COO',
+    short: 'Conc. H₂SO₄ and ethanol',
+    text: 'The salt with conc. H₂SO₄ and ethanol, warmed.',
+    options: ['Acetate is confirmed', 'Acetate absent'],
+    run: (s, b) => ({
+      observation: s.anion === 'CH3COO' ? 'Pleasant fruity smell.' : s.anion === 'Cl' ? 'A pungent gas, but no fruity smell.' : s.anion === 'NO3' ? 'Brown fumes, but no fruity smell.' : s.anion === 'CO3' ? 'Effervescence, but no fruity smell.' : 'No fruity smell.',
+      bench: done(b, 'c-CH3COO-ester'),
+    }),
+    right: (s) => [s.anion === 'CH3COO' ? 'Acetate is confirmed' : 'Acetate absent'],
+    chemistry: (s) => (s.anion === 'CH3COO' ? ['\\mathrm{CH_3COOH + C_2H_5OH \\rightarrow CH_3COOC_2H_5 + H_2O}'] : []),
+    safety: 'Ethanol catches fire: warm it in a water bath, never over a flame.',
+  },
+  {
+    id: 'c-Cl',
+    section: 'anion',
+    heading: 'anion-confirm',
+    confirms: 'Cl',
+    short: 'Conc. H₂SO₄ and MnO₂',
+    text: 'The salt is heated with conc. H₂SO₄ and MnO₂.',
+    options: ['Presence of Chloride confirmed', 'Chloride absent'],
+    run: (s, b) => ({
+      observation:
+        s.anion === 'Cl'
+          ? 'Greenish yellow gas with a pungent smell evolved.'
+          : s.anion === 'NO3'
+            ? 'Reddish brown fumes, but no greenish yellow gas.'
+            : s.anion === 'CO3'
+              ? 'Effervescence: a colourless gas, not greenish yellow.'
+              : s.anion === 'CH3COO'
+                ? 'A smell of vinegar; no greenish yellow gas.'
+                : 'No greenish yellow gas.',
+      bench: done(b, 'c-Cl'),
+    }),
+    right: (s) => [s.anion === 'Cl' ? 'Presence of Chloride confirmed' : 'Chloride absent'],
+    chemistry: (s) => (s.anion === 'Cl' ? ['\\mathrm{MnO_2 + 4HCl \\rightarrow MnCl_2 + Cl_2\\uparrow + 2H_2O}'] : []),
+    safety: 'Chlorine is poisonous: a small amount, in a fume cupboard.',
+  },
+  {
+    id: 'c-Cl-ag',
+    section: 'anion',
+    heading: 'anion-confirm',
+    confirms: 'Cl',
+    short: 'AgNO₃, then NH₄OH',
+    text: 'To the salt solution added a few drops of AgNO₃, then NH₄OH in excess.',
+    options: ['Presence of Chloride confirmed', 'Chloride absent'],
+    run: (s, b) => ({
+      observation:
+        s.anion === 'Cl'
+          ? 'White curdy precipitate, soluble in excess NH₄OH.'
+          : s.anion === 'CO3'
+            ? 'A white precipitate that turns yellowish (silver carbonate), soluble in excess NH₄OH; it dissolves in dil. HNO₃ with effervescence.'
+            : 'No precipitate.',
+      bench: done(b, 'c-Cl-ag'),
+    }),
+    right: (s) => [s.anion === 'Cl' ? 'Presence of Chloride confirmed' : 'Chloride absent'],
+    chemistry: (s) => (s.anion === 'Cl' ? ['\\mathrm{Ag^+ + Cl^- \\rightarrow AgCl\\downarrow}', '\\mathrm{AgCl + 2NH_3 \\rightarrow [Ag(NH_3)_2]^+ + Cl^-}'] : []),
+  },
+  {
+    id: 'c-NO3',
+    section: 'anion',
+    heading: 'anion-confirm',
+    confirms: 'NO3',
+    short: 'Brown ring test',
+    text: 'Brown ring test: to a little of the salt solution added freshly prepared FeSO₄ solution, then conc. H₂SO₄ along the sides of the test tube.',
+    options: ['Presence of Nitrate confirmed', 'Nitrate absent'],
+    run: (s, b) => ({ observation: s.anion === 'NO3' ? 'Brown ring is formed.' : 'No brown ring.', bench: done(b, 'c-NO3') }),
+    right: (s) => [s.anion === 'NO3' ? 'Presence of Nitrate confirmed' : 'Nitrate absent'],
+    chemistry: (s) => (s.anion === 'NO3' ? ['\\mathrm{NO_3^- + 3Fe^{2+} + 4H^+ \\rightarrow NO + 3Fe^{3+} + 2H_2O}', '\\mathrm{[Fe(H_2O)_6]^{2+} + NO \\rightarrow [Fe(H_2O)_5(NO)]^{2+} + H_2O}'] : []),
+    safety: 'Pour the conc. H₂SO₄ slowly down the side: it heats as it meets the water.',
+  },
+  {
+    id: 'c-NO3-cu',
+    section: 'anion',
+    heading: 'anion-confirm',
+    confirms: 'NO3',
+    short: 'Conc. H₂SO₄ and copper turnings',
+    text: 'The salt is heated with conc. H₂SO₄ and Cu turnings.',
+    options: ['Presence of Nitrate confirmed', 'Nitrate absent'],
+    run: (s, b) => ({
+      observation:
+        s.anion === 'NO3'
+          ? 'Reddish brown irritating gas evolved.'
+          : s.anion === 'Cl'
+            ? 'A colourless pungent gas, but no reddish brown gas.'
+            : s.anion === 'CO3'
+              ? 'Effervescence, but no reddish brown gas.'
+              : s.anion === 'CH3COO'
+                ? 'A smell of vinegar, but no reddish brown gas.'
+                : 'No reddish brown gas.',
+      bench: done(b, 'c-NO3-cu'),
+    }),
+    right: (s) => [s.anion === 'NO3' ? 'Presence of Nitrate confirmed' : 'Nitrate absent'],
+    chemistry: (s) => (s.anion === 'NO3' ? ['\\mathrm{Cu + 4HNO_3 \\rightarrow Cu(NO_3)_2 + 2NO_2\\uparrow + 2H_2O}'] : []),
+    safety: 'NO₂ is poisonous: heat gently, in a fume cupboard.',
   },
   {
     id: 'c-SO4',
     section: 'anion',
-    short: 'S.E. + dilute HCl and BaCl₂',
+    heading: 'anion-confirm',
     confirms: 'SO4',
-    text: 'Acidified the S.E. with dilute HCl, boiled off the CO₂, and added BaCl₂ solution.',
-    options: ['SO₄²⁻ confirmed', 'SO₄²⁻ absent'],
-    run: (s, b) => (b.extract ? { observation: s.anion === 'SO4' ? 'A white precipitate, insoluble in conc. HCl.' : 'No precipitate.', bench: done(b, 'c-SO4') } : { observation: '', blocked: needExtract, bench: b }),
-    right: (s) => [s.anion === 'SO4' ? 'SO₄²⁻ confirmed' : 'SO₄²⁻ absent'],
-    chemistry: (s) => (s.anion === 'SO4' ? ['\\mathrm{Ba^{2+} + SO_4^{2-} \\rightarrow BaSO_4\\downarrow}'] : []),
-  },
-  {
-    id: 'c-PO4',
-    section: 'anion',
-    short: 'Ammonium molybdate',
-    confirms: 'PO4',
-    text: 'Acidified the S.E. with conc. HNO₃, added ammonium molybdate solution, and heated.',
-    options: ['PO₄³⁻ confirmed', 'PO₄³⁻ absent'],
-    run: (s, b) => (b.extract ? { observation: s.anion === 'PO4' ? 'A canary-yellow precipitate.' : 'No yellow precipitate.', bench: done(b, 'c-PO4') } : { observation: '', blocked: needExtract, bench: b }),
-    right: (s) => [s.anion === 'PO4' ? 'PO₄³⁻ confirmed' : 'PO₄³⁻ absent'],
-    chemistry: (s) => (s.anion === 'PO4' ? ['\\mathrm{PO_4^{3-} + 3NH_4^+ + 12MoO_4^{2-} + 24H^+ \\rightarrow (NH_4)_3[P(Mo_3O_{10})_4]\\downarrow + 12H_2O}'] : []),
-    safety: 'Conc. HNO₃ is corrosive and gives off fumes: use a few drops.',
-  },
-  {
-    id: 'c-C2O4',
-    section: 'anion',
-    short: 'S.E. + CaCl₂, then KMnO₄',
-    confirms: 'C2O4',
-    text: 'Acidified the S.E. with acetic acid and added CaCl₂ solution; warmed the precipitate with dilute H₂SO₄ and added a few drops of KMnO₄.',
-    options: ['C₂O₄²⁻ confirmed', 'C₂O₄²⁻ absent'],
-    run: (s, b) => (b.extract ? { observation: s.anion === 'C2O4' ? 'A white precipitate. It decolourises the pink KMnO₄.' : 'No precipitate.', bench: done(b, 'c-C2O4') } : { observation: '', blocked: needExtract, bench: b }),
-    right: (s) => [s.anion === 'C2O4' ? 'C₂O₄²⁻ confirmed' : 'C₂O₄²⁻ absent'],
-    chemistry: (s) => (s.anion === 'C2O4' ? ['\\mathrm{Ca^{2+} + C_2O_4^{2-} \\rightarrow CaC_2O_4\\downarrow}', '\\mathrm{2MnO_4^- + 5C_2O_4^{2-} + 16H^+ \\rightarrow 2Mn^{2+} + 10CO_2 + 8H_2O}'] : []),
+    short: 'Acetic acid and lead acetate',
+    text: 'To a little of the salt solution added acetic acid and lead acetate solution, then excess ammonium acetate.',
+    options: ['Presence of Sulphate confirmed', 'Sulphate absent'],
+    run: (s, b) => ({
+      observation:
+        s.anion === 'SO4'
+          ? 'White precipitate, soluble in excess ammonium acetate.'
+          : s.anion === 'Cl'
+            ? 'A slight white precipitate (lead chloride), which dissolves on warming.'
+            : s.anion === 'CO3'
+              ? 'Effervescence with the acetic acid; no precipitate.'
+              : 'No precipitate.',
+      bench: done(b, 'c-SO4'),
+    }),
+    right: (s) => [s.anion === 'SO4' ? 'Presence of Sulphate confirmed' : 'Sulphate absent'],
+    chemistry: (s) => (s.anion === 'SO4' ? ['\\mathrm{Pb^{2+} + SO_4^{2-} \\rightarrow PbSO_4\\downarrow}', '\\mathrm{PbSO_4 + 2CH_3COO^- \\rightarrow (CH_3COO)_2Pb + SO_4^{2-}}'] : []),
+    safety: 'Lead salts are poisonous: wash your hands afterwards.',
   },
 
-  // Cations ------------------------------------------------------------------------------------
+  // Analysis of cations: zero group ------------------------------------------------------------
   {
     id: 'g0',
     section: 'cation',
-    short: 'Group 0: NaOH, warm',
-    text: 'Heated a little of the salt with NaOH solution.',
-    options: ['NH₄⁺ may be present', 'NH₄⁺ absent'],
+    heading: 'zero',
+    short: 'Action of NaOH',
+    text: 'Action of NaOH: heated a little of the salt solution with a few drops of NaOH solution in a test tube. (a) Held moist red litmus paper at the mouth; (b) brought a glass rod dipped in conc. HCl near it.',
+    options: ['Ammonium salt may be present', 'Ammonium absent'],
     run: (s, b) => ({
-      observation: s.cation === 'NH4' ? 'A colourless gas with a smell of ammonia. It turns moist red litmus blue, and gives dense white fumes with a glass rod dipped in conc. HCl.' : 'No smell of ammonia.',
-      bench: done(b, 'g0', { pptGroup: s.cation === 'NH4' ? 0 : b.pptGroup }),
+      observation:
+        s.cation === 'NH4'
+          ? 'Colourless pungent smelling gas: (a) turns moist red litmus blue; (b) dense white fumes.'
+          : `No gas: the red litmus stays red, and there are no white fumes.${['Pb', 'Al', 'Zn', 'Mg'].includes(s.cation) ? ' A white precipitate forms in the tube.' : ''}`,
+      bench: done(b, 'g0'),
     }),
-    right: (s) => [s.cation === 'NH4' ? 'NH₄⁺ may be present' : 'NH₄⁺ absent'],
+    right: (s) => [s.cation === 'NH4' ? 'Ammonium salt may be present' : 'Ammonium absent'],
     chemistry: (s) => (s.cation === 'NH4' ? ['\\mathrm{NH_4^+ + OH^- \\rightarrow NH_3\\uparrow + H_2O}', '\\mathrm{NH_3 + HCl \\rightarrow NH_4Cl}'] : []),
   },
   {
     id: 'c-NH4',
     section: 'cation',
-    short: 'Nessler’s reagent',
+    heading: 'zero',
     confirms: 'NH4',
-    text: 'To the salt solution added NaOH solution and Nessler’s reagent.',
-    options: ['NH₄⁺ confirmed', 'NH₄⁺ absent'],
+    short: 'Nessler’s reagent test',
+    text: 'Nessler’s reagent test: to a little of the salt solution added a few drops of Nessler’s reagent, then excess NaOH.',
+    options: ['Ammonium is confirmed', 'Ammonium absent'],
     run: (s, b) => ({ observation: s.cation === 'NH4' ? 'A brown precipitate.' : 'No brown precipitate.', bench: done(b, 'c-NH4') }),
-    right: (s) => [s.cation === 'NH4' ? 'NH₄⁺ confirmed' : 'NH₄⁺ absent'],
-    chemistry: (s) => (s.cation === 'NH4' ? ['\\mathrm{2K_2[HgI_4] + NH_3 + 3KOH \\rightarrow HgO{\\cdot}Hg(NH_2)I\\downarrow + 7KI + 2H_2O}'] : []),
-    safety: 'Nessler’s reagent contains mercury: a few drops only, and it goes in the waste bottle, not the sink.',
+    right: (s) => [s.cation === 'NH4' ? 'Ammonium is confirmed' : 'Ammonium absent'],
+    safety: 'Nessler’s reagent contains mercury: a few drops, and wash your hands.',
   },
+
+  // Preparation of the original solution ------------------------------------------------------
   {
-    id: 'os-water',
+    id: 'os',
     section: 'cation',
+    heading: 'os',
     short: 'Original solution in water',
-    text: 'Prepared the original solution (O.S.) by dissolving the salt in distilled water.',
-    options: ['O.S. prepared'],
-    run: (s, b) =>
-      s.soluble
-        ? { observation: `The salt dissolves: a ${solutionColour(s.cation)} solution.`, bench: done(b, 'os-water', { os: 'water' }) }
-        : { observation: 'The salt does not dissolve.', warning: 'An insoluble salt needs another solvent. Try dilute HCl.', bench: done(b, 'os-water') },
-    right: () => ['O.S. prepared'],
+    text: 'The original solution is prepared by dissolving a little of the salt in water.',
+    options: ['Original solution prepared'],
+    run: (_s, b) => ({ observation: 'A clear, colourless solution.', bench: done(b, 'os', { os: true }) }),
+    right: () => ['Original solution prepared'],
   },
-  {
-    id: 'os-acid',
-    section: 'cation',
-    short: 'Original solution in dilute HCl',
-    text: 'Prepared the original solution (O.S.) by dissolving the salt in dilute HCl.',
-    options: ['O.S. prepared'],
-    run: (s, b) => {
-      if (s.cation === 'Pb') return { observation: 'A white precipitate forms.', warning: 'A lead salt gives white PbCl₂ with HCl. The specific solvent for this salt is water.', bench: done(b, 'os-acid') };
-      if (s.soluble)
-        return {
-          observation: `The salt dissolves: a ${solutionColour(s.cation)} solution.`,
-          warning: 'The salt dissolves in water, so water is the specific solvent: the O.S. should be made in water.',
-          bench: done(b, 'os-acid', { os: 'acid' }),
-        };
-      const how = s.anion === 'S' ? 'with a smell of rotten eggs' : 'with effervescence';
-      return { observation: `The salt dissolves ${how}: a ${solutionColour(s.cation)} solution.`, bench: done(b, 'os-acid', { os: 'acid' }) };
-    },
-    right: () => ['O.S. prepared'],
-    chemistry: (s) =>
-      !s.soluble && s.anion === 'CO3'
-        ? [`\\mathrm{${CATIONS[s.cation].formula}CO_3 + 2HCl \\rightarrow ${CATIONS[s.cation].formula}Cl_2 + CO_2\\uparrow + H_2O}`]
-        : !s.soluble && s.anion === 'S'
-          ? ['\\mathrm{ZnS + 2HCl \\rightarrow ZnCl_2 + H_2S\\uparrow}']
-          : [],
-  },
+
+  // General group analysis of cations -----------------------------------------------------------
   {
     id: 'g1',
     section: 'cation',
-    short: 'Group I: dilute HCl',
-    text: 'To the O.S. added dilute HCl.',
-    options: ['Group I present: Pb²⁺', 'Group I absent'],
+    heading: 'groups',
+    short: 'Group I: dil. HCl',
+    text: 'To a little of the original solution added dil. HCl.',
+    options: ['Presence of Group I cations: lead may be present', 'Group I absent'],
     run: (s, b) => {
-      const blocked = b.os ? null : 'Prepare the original solution first.';
+      const blocked = groupStep(1, b);
       if (blocked) return { observation: '', blocked, bench: b };
       const ppt = s.cation === 'Pb';
-      return { observation: ppt ? 'A white precipitate.' : 'No precipitate.', bench: done(b, 'g1', { group: Math.max(b.group, 1), pptGroup: ppt ? 1 : b.pptGroup }) };
+      return { observation: ppt ? 'White precipitate.' : 'No precipitate.', bench: done(b, 'g1', { group: 1, pptGroup: ppt ? 1 : b.pptGroup }) };
     },
-    right: (s) => [s.cation === 'Pb' ? 'Group I present: Pb²⁺' : 'Group I absent'],
+    right: (s) => [s.cation === 'Pb' ? 'Presence of Group I cations: lead may be present' : 'Group I absent'],
     chemistry: (s) => (s.cation === 'Pb' ? ['\\mathrm{Pb^{2+} + 2Cl^- \\rightarrow PbCl_2\\downarrow}'] : []),
   },
   {
     id: 'g2',
     section: 'cation',
-    short: 'Group II: H₂S in dilute HCl',
-    text: 'Through the filtrate of Group I (still acidic with dilute HCl) passed H₂S gas.',
-    options: ['Group II present: Cu²⁺ or Pb²⁺', 'Group II absent', 'Group II absent: the milkiness is sulphur, from an oxidising ion such as Fe³⁺'],
+    heading: 'groups',
+    short: 'Group II: H₂S',
+    text: 'Passed H₂S gas through the above solution.',
+    options: ['Absence of Copper ion', 'Lead, left in solution from Group I'],
     run: (s, b) => {
       const blocked = groupStep(2, b);
       if (blocked) return { observation: '', blocked, bench: b };
-      const ppt = s.cation === 'Cu' || s.cation === 'Pb';
-      const observation = ppt ? 'A black precipitate.' : s.cation === 'Fe' ? 'No black precipitate, but the solution turns milky.' : 'No precipitate.';
-      return { observation, bench: done(b, 'g2', { group: Math.max(b.group, 2), pptGroup: ppt && b.pptGroup === null ? 2 : b.pptGroup }) };
+      return { observation: s.cation === 'Pb' ? 'A black precipitate (lead sulphide, from the lead left in solution).' : 'No residue.', bench: done(b, 'g2', { group: 2 }) };
     },
-    right: (s) => [s.cation === 'Cu' || s.cation === 'Pb' ? 'Group II present: Cu²⁺ or Pb²⁺' : s.cation === 'Fe' ? 'Group II absent: the milkiness is sulphur, from an oxidising ion such as Fe³⁺' : 'Group II absent'],
-    chemistry: (s) =>
-      s.cation === 'Cu'
-        ? ['\\mathrm{Cu^{2+} + H_2S \\rightarrow CuS\\downarrow + 2H^+}']
-        : s.cation === 'Pb'
-          ? ['\\mathrm{Pb^{2+} + H_2S \\rightarrow PbS\\downarrow + 2H^+}']
-          : s.cation === 'Fe'
-            ? ['\\mathrm{2Fe^{3+} + H_2S \\rightarrow 2Fe^{2+} + 2H^+ + S\\downarrow}']
-            : [],
-    safety: 'H₂S is poisonous and smells foul: use it only in a fume cupboard.',
-  },
-  {
-    id: 'g2-boil',
-    section: 'cation',
-    short: 'Remove H₂S, boil with conc. HNO₃',
-    text: 'Boiled the filtrate of Group II until H₂S was expelled, then boiled it with a few drops of conc. HNO₃.',
-    options: ['Ready for Group III'],
-    run: (s, b) => {
-      if (b.group < 2) return { observation: '', blocked: 'This is done to the filtrate of Group II.', bench: b };
-      return { observation: `The smell of H₂S goes, and lead acetate paper no longer blackens.${s.cation === 'Fe' ? ' The pale green solution turns yellow.' : ''}`, bench: done(b, 'g2-boil', { removedH2S: true }) };
-    },
-    right: () => ['Ready for Group III'],
-    chemistry: (s) => (s.cation === 'Fe' ? ['\\mathrm{3Fe^{2+} + NO_3^- + 4H^+ \\rightarrow 3Fe^{3+} + NO + 2H_2O}'] : []),
-    safety: 'Conc. HNO₃ is corrosive and its fumes are poisonous.',
+    right: (s) => [s.cation === 'Pb' ? 'Lead, left in solution from Group I' : 'Absence of Copper ion'],
+    chemistry: (s) => (s.cation === 'Pb' ? ['\\mathrm{Pb^{2+} + H_2S \\rightarrow PbS\\downarrow + 2H^+}'] : []),
+    safety: 'H₂S is poisonous and smells foul: only in a fume cupboard.',
   },
   {
     id: 'g3',
     section: 'cation',
+    heading: 'groups',
     short: 'Group III: NH₄Cl, then NH₄OH',
-    text: 'To the filtrate added solid NH₄Cl, then NH₄OH in excess.',
-    options: ['Group III present: Al³⁺ or Fe³⁺', 'Group III absent'],
+    text: 'Boiled off H₂S and heated. Added 1 spatula of solid NH₄Cl, dissolved it, then added excess NH₄OH (until red litmus turns blue).',
+    options: ['Presence of Group III cations: Al³⁺ may be present', 'Group III absent'],
     run: (s, b) => {
       const blocked = groupStep(3, b);
       if (blocked) return { observation: '', blocked, bench: b };
-      const next = done(b, 'g3', { group: Math.max(b.group, 3), buffer: b.buffer ?? 'right' });
-      if (gone(b, 3)) return { observation: 'No precipitate.', bench: next };
-      if (!b.removedH2S && ['Zn', 'Mn', 'Ni', 'Co'].includes(s.cation)) {
-        const colour = { Zn: 'A dirty white precipitate.', Mn: 'A buff precipitate.', Ni: 'A black precipitate.', Co: 'A black precipitate.' }[s.cation as 'Zn'];
-        return {
-          observation: colour,
-          warning: 'H₂S was not boiled off, so the ammonia turned it into sulphide ions and a Group IV sulphide came down here. It is not a Group III hydroxide. Always boil off H₂S, then boil with conc. HNO₃, before Group III.',
-          bench: { ...next, pptGroup: 3 },
-        };
-      }
-      if (s.cation === 'Fe' && !b.removedH2S)
-        return {
-          observation: 'Only a slight greenish precipitate.',
-          warning: 'H₂S reduced Fe³⁺ to Fe²⁺, and without boiling with conc. HNO₃ it stays Fe²⁺, which NH₄OH doesn’t fully precipitate when NH₄Cl is present. Iron could be missed. Boil off H₂S and boil with conc. HNO₃ first.',
-          bench: { ...next, pptGroup: 3 },
-        };
-      const obs = s.cation === 'Al' ? 'A white gelatinous precipitate.' : s.cation === 'Fe' ? 'A reddish-brown precipitate.' : 'No precipitate.';
-      const warn = b.removedH2S ? undefined : 'Before Group III, boil off H₂S and boil with conc. HNO₃: the syllabus requires it.';
-      return { observation: obs, warning: warn, bench: { ...next, pptGroup: s.cation === 'Al' || s.cation === 'Fe' ? 3 : b.pptGroup } };
+      const here = s.cation === 'Al';
+      return { observation: here ? 'Gelatinous white precipitate.' : 'No precipitate.', bench: done(b, 'g3', { group: 3, pptGroup: here ? 3 : b.pptGroup }) };
     },
-    right: (s, b) => [(s.cation === 'Al' || s.cation === 'Fe') && !gone(b, 3) ? 'Group III present: Al³⁺ or Fe³⁺' : 'Group III absent'],
-    chemistry: (s) => (s.cation === 'Al' ? ['\\mathrm{Al^{3+} + 3OH^- \\rightarrow Al(OH)_3\\downarrow}'] : s.cation === 'Fe' ? ['\\mathrm{Fe^{3+} + 3OH^- \\rightarrow Fe(OH)_3\\downarrow}'] : []),
-  },
-  {
-    id: 'g3-wrong',
-    section: 'cation',
-    short: 'Group III: NH₄OH alone',
-    text: 'To the filtrate added NH₄OH in excess (no NH₄Cl).',
-    options: ['Group III present: Al³⁺ or Fe³⁺', 'Group III absent'],
-    run: (s, b) => {
-      const blocked = groupStep(3, b);
-      if (blocked) return { observation: '', blocked, bench: b };
-      const warning =
-        'NH₄Cl must be added first, then NH₄OH. The NH₄⁺ ions hold back NH₄OH’s ionisation (the common ion effect), so the OH⁻ concentration stays just high enough for Group III hydroxides; without it, Mg(OH)₂ and Mn(OH)₂ come down here too.';
-      const next = done(b, 'g3-wrong', { group: Math.max(b.group, 3), buffer: 'wrong' });
-      if (gone(b, 3)) return { observation: 'No precipitate.', warning, bench: next };
-      const obs = { Al: 'A white gelatinous precipitate.', Fe: 'A reddish-brown precipitate.', Mg: 'A white precipitate.', Mn: 'A white precipitate, turning brown on standing.' }[s.cation as 'Al'] ?? 'No lasting precipitate.';
-      return { observation: obs, warning, bench: { ...next, pptGroup: ['Al', 'Fe', 'Mg', 'Mn'].includes(s.cation) ? 3 : b.pptGroup } };
-    },
-    right: (s) => [s.cation === 'Al' || s.cation === 'Fe' ? 'Group III present: Al³⁺ or Fe³⁺' : 'Group III absent'],
+    right: (s) => [s.cation === 'Al' ? 'Presence of Group III cations: Al³⁺ may be present' : 'Group III absent'],
+    chemistry: (s) => (s.cation === 'Al' ? ['\\mathrm{Al^{3+} + 3OH^- \\rightarrow Al(OH)_3\\downarrow}'] : []),
   },
   {
     id: 'g4',
     section: 'cation',
-    short: 'Group IV: H₂S in ammoniacal solution',
-    text: 'Through the ammoniacal filtrate of Group III passed H₂S gas.',
-    options: ['Group IV present: Zn²⁺', 'Group IV present: Mn²⁺', 'Group IV present: Ni²⁺ or Co²⁺', 'Group IV absent'],
+    heading: 'groups',
+    short: 'Group IV: H₂S',
+    text: 'Passed H₂S gas through the above solution.',
+    options: ['Presence of Group IV cations: Zn²⁺ may be present', 'Group IV absent'],
     run: (s, b) => {
       const blocked = groupStep(4, b);
       if (blocked) return { observation: '', blocked, bench: b };
-      const here = !gone(b, 4) && ['Zn', 'Mn', 'Ni', 'Co'].includes(s.cation);
-      const obs = here ? { Zn: 'A dirty white precipitate.', Mn: 'A buff (flesh-coloured) precipitate.', Ni: 'A black precipitate.', Co: 'A black precipitate.' }[s.cation as 'Zn'] : 'No precipitate.';
-      return { observation: obs, bench: done(b, 'g4', { group: Math.max(b.group, 4), pptGroup: here ? 4 : b.pptGroup }) };
+      const here = s.cation === 'Zn';
+      return { observation: here ? 'White precipitate.' : 'No precipitate.', bench: done(b, 'g4', { group: 4, pptGroup: here ? 4 : b.pptGroup }) };
     },
-    right: (s, b) => {
-      if (gone(b, 4) || !['Zn', 'Mn', 'Ni', 'Co'].includes(s.cation)) return ['Group IV absent'];
-      return [s.cation === 'Zn' ? 'Group IV present: Zn²⁺' : s.cation === 'Mn' ? 'Group IV present: Mn²⁺' : 'Group IV present: Ni²⁺ or Co²⁺'];
-    },
-    chemistry: (s) => (['Zn', 'Mn', 'Ni', 'Co'].includes(s.cation) ? [`\\mathrm{${CATIONS[s.cation].formula}^{2+} + S^{2-} \\rightarrow ${CATIONS[s.cation].formula}S\\downarrow}`] : []),
-    safety: 'H₂S is poisonous: fume cupboard only.',
+    right: (s) => [s.cation === 'Zn' ? 'Presence of Group IV cations: Zn²⁺ may be present' : 'Group IV absent'],
+    chemistry: (s) => (s.cation === 'Zn' ? ['\\mathrm{Zn^{2+} + H_2S \\rightarrow ZnS\\downarrow + 2H^+}'] : []),
+    safety: 'H₂S is poisonous: only in a fume cupboard.',
   },
   {
     id: 'g5',
     section: 'cation',
-    short: 'Group V: (NH₄)₂CO₃',
-    text: 'Boiled off H₂S from the filtrate of Group IV, then added NH₄Cl, NH₄OH and (NH₄)₂CO₃ solution.',
-    options: ['Group V present: Ba²⁺, Sr²⁺ or Ca²⁺', 'Group V absent'],
+    heading: 'groups',
+    short: 'Group V: NH₄OH and (NH₄)₂CO₃',
+    text: 'Boiled off H₂S, then added a few drops of NH₄OH and (NH₄)₂CO₃.',
+    options: ['Presence of Group V cations: Ca²⁺, Sr²⁺ or Ba²⁺ may be present', 'Group V absent'],
     run: (s, b) => {
       const blocked = groupStep(5, b);
       if (blocked) return { observation: '', blocked, bench: b };
-      const here = !gone(b, 5) && ['Ba', 'Sr', 'Ca'].includes(s.cation);
-      return { observation: here ? 'A white precipitate.' : 'No precipitate.', bench: done(b, 'g5', { group: Math.max(b.group, 5), pptGroup: here ? 5 : b.pptGroup }) };
+      const here = ['Ba', 'Sr', 'Ca'].includes(s.cation);
+      return { observation: here ? 'White precipitate.' : 'No precipitate.', bench: done(b, 'g5', { group: 5, pptGroup: here ? 5 : b.pptGroup }) };
     },
-    right: (s, b) => [!gone(b, 5) && ['Ba', 'Sr', 'Ca'].includes(s.cation) ? 'Group V present: Ba²⁺, Sr²⁺ or Ca²⁺' : 'Group V absent'],
-    chemistry: (s) => (['Ba', 'Sr', 'Ca'].includes(s.cation) ? [`\\mathrm{${CATIONS[s.cation].formula}^{2+} + CO_3^{2-} \\rightarrow ${CATIONS[s.cation].formula}CO_3\\downarrow}`] : []),
+    right: (s) => [['Ba', 'Sr', 'Ca'].includes(s.cation) ? 'Presence of Group V cations: Ca²⁺, Sr²⁺ or Ba²⁺ may be present' : 'Group V absent'],
+    chemistry: (s) => (['Ba', 'Sr', 'Ca'].includes(s.cation) ? [`\\mathrm{${s.cation}^{2+} + CO_3^{2-} \\rightarrow ${s.cation}CO_3\\downarrow}`] : []),
   },
+
+  // Analysis of Group I cations ---------------------------------------------------------------
+  {
+    id: 'c-Pb',
+    section: 'cation',
+    heading: 'g1',
+    confirms: 'Pb',
+    short: 'Potassium chromate',
+    text: 'Boiled a little of the white Group I precipitate with 2 ml of water and filtered while hot, dividing the filtrate into two parts. One part acidified with acetic acid, then potassium chromate solution added.',
+    options: ['Pb²⁺ confirmed', 'Pb²⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(1, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 1 ? 'Yellow precipitate.' : nothing(1), bench: done(b, 'c-Pb') };
+    },
+    right: (s) => [s.cation === 'Pb' ? 'Pb²⁺ confirmed' : 'Pb²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Pb' ? ['\\mathrm{Pb^{2+} + CrO_4^{2-} \\rightarrow PbCrO_4\\downarrow}'] : []),
+    safety: 'Lead and chromate salts are poisonous: wash your hands afterwards.',
+  },
+  {
+    id: 'c-Pb-ki',
+    section: 'cation',
+    heading: 'g1',
+    confirms: 'Pb',
+    short: 'Potassium iodide',
+    text: 'To the second part of the filtrate added potassium iodide solution.',
+    options: ['Pb²⁺ confirmed', 'Pb²⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(1, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 1 ? 'Yellow precipitate.' : nothing(1), bench: done(b, 'c-Pb-ki') };
+    },
+    right: (s) => [s.cation === 'Pb' ? 'Pb²⁺ confirmed' : 'Pb²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Pb' ? ['\\mathrm{Pb^{2+} + 2I^- \\rightarrow PbI_2\\downarrow}'] : []),
+  },
+
+  // Analysis of Group III cations -------------------------------------------------------------
+  {
+    id: 'c-Al',
+    section: 'cation',
+    heading: 'g3',
+    confirms: 'Al',
+    short: 'NaOH',
+    text: 'To the Group III precipitate added a few drops of dil. HCl and divided it into 2 parts. To the first part added NaOH solution.',
+    options: ['Al³⁺ confirmed', 'Al³⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(3, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 3 ? 'White precipitate, dissolved in excess of NaOH.' : nothing(3), bench: done(b, 'c-Al') };
+    },
+    right: (s) => [s.cation === 'Al' ? 'Al³⁺ confirmed' : 'Al³⁺ absent'],
+    chemistry: (s) => (s.cation === 'Al' ? ['\\mathrm{Al^{3+} + 3OH^- \\rightarrow Al(OH)_3\\downarrow}', '\\mathrm{Al(OH)_3 + OH^- \\rightarrow [Al(OH)_4]^-}'] : []),
+  },
+  {
+    id: 'c-Al-lake',
+    section: 'cation',
+    heading: 'g3',
+    confirms: 'Al',
+    short: 'Blue lake test',
+    text: 'To the second part added two drops of blue litmus solution (or red litmus), then NH₄OH solution in drops.',
+    options: ['Al³⁺ confirmed', 'Al³⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(3, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 3 ? 'Blue lake appears.' : nothing(3), bench: done(b, 'c-Al-lake') };
+    },
+    right: (s) => [s.cation === 'Al' ? 'Al³⁺ confirmed' : 'Al³⁺ absent'],
+  },
+
+  // Analysis of Group IV cations ---------------------------------------------------------------
+  {
+    id: 'c-Zn',
+    section: 'cation',
+    heading: 'g4',
+    confirms: 'Zn',
+    short: 'NaOH',
+    text: 'Filtered the dirty white Group IV precipitate and dissolved it in dilute HCl, dividing the solution into two parts. To the first part added NaOH solution drop by drop.',
+    options: ['Zn²⁺ confirmed', 'Zn²⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(4, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 4 ? 'White precipitate, dissolved in excess NaOH.' : nothing(4), bench: done(b, 'c-Zn') };
+    },
+    right: (s) => [s.cation === 'Zn' ? 'Zn²⁺ confirmed' : 'Zn²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Zn' ? ['\\mathrm{Zn^{2+} + 2OH^- \\rightarrow Zn(OH)_2\\downarrow}', '\\mathrm{Zn(OH)_2 + 2OH^- \\rightarrow [Zn(OH)_4]^{2-}}'] : []),
+  },
+  {
+    id: 'c-Zn-ferro',
+    section: 'cation',
+    heading: 'g4',
+    confirms: 'Zn',
+    short: 'Potassium ferrocyanide',
+    text: 'To the second part added potassium ferrocyanide solution.',
+    options: ['Zn²⁺ confirmed', 'Zn²⁺ absent'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(4, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup === 4 ? 'Bluish white precipitate.' : nothing(4), bench: done(b, 'c-Zn-ferro') };
+    },
+    right: (s) => [s.cation === 'Zn' ? 'Zn²⁺ confirmed' : 'Zn²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Zn' ? ['\\mathrm{3Zn^{2+} + 2K^+ + 2[Fe(CN)_6]^{4-} \\rightarrow K_2Zn_3[Fe(CN)_6]_2\\downarrow}'] : []),
+  },
+
+  // Analysis of Group V cations ----------------------------------------------------------------
+  {
+    id: 'c-Ba',
+    section: 'cation',
+    heading: 'g5',
+    confirms: 'Ba',
+    short: 'Potassium chromate',
+    text: 'Dissolved the Group V precipitate in a few drops of hot dil. acetic acid and divided the solution into three parts. To one part added a few drops of potassium chromate solution.',
+    options: ['Ba²⁺ confirmed', 'Ba²⁺ absent'],
+    run: (s, b) => {
+      const blocked = confirmFrom(5, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup !== 5 ? nothing(5) : s.cation === 'Ba' ? 'Yellow precipitate.' : 'No precipitate.', bench: done(b, 'c-Ba') };
+    },
+    right: (s) => [s.cation === 'Ba' ? 'Ba²⁺ confirmed' : 'Ba²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Ba' ? ['\\mathrm{BaCO_3 + 2CH_3COOH \\rightarrow (CH_3COO)_2Ba + CO_2\\uparrow + H_2O}', '\\mathrm{Ba^{2+} + CrO_4^{2-} \\rightarrow BaCrO_4\\downarrow}'] : []),
+  },
+  {
+    id: 'c-Sr',
+    section: 'cation',
+    heading: 'g5',
+    confirms: 'Sr',
+    short: 'Ammonium sulphate',
+    text: 'To the second part added a few drops of ammonium sulphate solution.',
+    options: ['Sr²⁺ confirmed', 'Sr²⁺ absent', 'Not Sr²⁺: barium, found with potassium chromate, also gives this precipitate'],
+    run: (s, b) => {
+      const blocked = confirmFrom(5, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup !== 5 ? nothing(5) : s.cation === 'Sr' || s.cation === 'Ba' ? 'White precipitate.' : 'No precipitate.', bench: done(b, 'c-Sr') };
+    },
+    right: (s) => [s.cation === 'Sr' ? 'Sr²⁺ confirmed' : s.cation === 'Ba' ? 'Not Sr²⁺: barium, found with potassium chromate, also gives this precipitate' : 'Sr²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Sr' ? ['\\mathrm{Sr^{2+} + SO_4^{2-} \\rightarrow SrSO_4\\downarrow}'] : []),
+  },
+  {
+    id: 'c-Ca',
+    section: 'cation',
+    heading: 'g5',
+    confirms: 'Ca',
+    short: 'NH₄OH and ammonium oxalate',
+    text: 'To the third part added a few drops of NH₄OH and ammonium oxalate solution.',
+    options: ['Ca²⁺ confirmed', 'Ca²⁺ absent', 'Not Ca²⁺: barium or strontium, found already, also gives this precipitate'],
+    run: (_s, b) => {
+      const blocked = confirmFrom(5, b);
+      if (blocked) return { observation: '', blocked, bench: b };
+      return { observation: b.pptGroup !== 5 ? nothing(5) : 'White precipitate.', bench: done(b, 'c-Ca') };
+    },
+    right: (s) => [s.cation === 'Ca' ? 'Ca²⁺ confirmed' : s.cation === 'Ba' || s.cation === 'Sr' ? 'Not Ca²⁺: barium or strontium, found already, also gives this precipitate' : 'Ca²⁺ absent'],
+    chemistry: (s) => (s.cation === 'Ca' ? ['\\mathrm{Ca^{2+} + C_2O_4^{2-} \\rightarrow CaC_2O_4\\downarrow}'] : []),
+  },
+
+  // Analysis of Group VI cations ---------------------------------------------------------------
   {
     id: 'g6',
     section: 'cation',
-    short: 'Group VI: Na₂HPO₄',
-    text: 'To the filtrate of Group V added NH₄OH and disodium hydrogen phosphate solution, and scratched the inside of the tube.',
-    options: ['Group VI present: Mg²⁺', 'Group VI absent'],
+    heading: 'g6',
+    confirms: 'Mg',
+    short: 'Ammonium hydrogen phosphate',
+    text: 'Concentrated the filtrate for Group VI to half its volume by boiling. Added a pinch of solid NH₄Cl and a few drops of NH₄OH, then excess ammonium hydrogen phosphate solution, and scratched the inside of the test tube with a glass rod.',
+    options: ['Mg²⁺ confirmed', 'Mg²⁺ absent'],
     run: (s, b) => {
       const blocked = groupStep(6, b);
       if (blocked) return { observation: '', blocked, bench: b };
-      const here = !gone(b, 6) && s.cation === 'Mg';
-      return { observation: here ? 'A white crystalline precipitate.' : 'No precipitate.', bench: done(b, 'g6', { group: 6, pptGroup: here ? 6 : b.pptGroup }) };
+      const here = s.cation === 'Mg';
+      return { observation: here ? 'White crystalline precipitate.' : 'No precipitate.', bench: done(b, 'g6', { group: 6, pptGroup: here ? 6 : b.pptGroup }) };
     },
-    right: (s, b) => [!gone(b, 6) && s.cation === 'Mg' ? 'Group VI present: Mg²⁺' : 'Group VI absent'],
+    right: (s) => [s.cation === 'Mg' ? 'Mg²⁺ confirmed' : 'Mg²⁺ absent'],
     chemistry: (s) => (s.cation === 'Mg' ? ['\\mathrm{Mg^{2+} + HPO_4^{2-} + NH_3 \\rightarrow Mg(NH_4)PO_4\\downarrow}'] : []),
   },
-  ...cationConfirms(),
 ];
-
-function cationConfirms(): Experiment[] {
-  const make = (id: Cation, group: number, short: string, text: string, positive: string, chem: string[], negative = 'No change.', also?: (s: Salt) => string | null, safety?: string): Experiment => ({
-    id: `c-${id}`,
-    section: 'cation',
-    short,
-    confirms: id,
-    text,
-    options: [`${CATIONS[id].label} confirmed`, `${CATIONS[id].label} absent`],
-    run: (s, b) => {
-      const blocked = confirmFrom(group, b);
-      if (blocked) return { observation: '', blocked, bench: b };
-      if (b.pptGroup !== group && !(group === 2 && b.pptGroup === 1 && s.cation === 'Pb')) return { observation: `${GROUP_NAME[group]} gave no precipitate, so there is nothing to test.`, bench: done(b, `c-${id}`) };
-      return { observation: s.cation === id ? positive : (also?.(s) ?? negative), bench: done(b, `c-${id}`) };
-    },
-    right: (s) => [s.cation === id ? `${CATIONS[id].label} confirmed` : `${CATIONS[id].label} absent`],
-    chemistry: (s) => (s.cation === id ? chem : []),
-    safety,
-  });
-  return [
-    make(
-      'Pb',
-      1,
-      'KI and K₂CrO₄',
-      'Dissolved the Group I precipitate in hot water; to one part added KI solution, to another K₂CrO₄ solution.',
-      'A yellow precipitate with KI; a yellow precipitate with K₂CrO₄.',
-      ['\\mathrm{PbCl_2 + 2KI \\rightarrow PbI_2\\downarrow + 2KCl}', '\\mathrm{Pb^{2+} + CrO_4^{2-} \\rightarrow PbCrO_4\\downarrow}'],
-      undefined,
-      undefined,
-      'Lead salts are poisonous: wash your hands afterwards.',
-    ),
-    make(
-      'Cu',
-      2,
-      'NH₄OH and K₄[Fe(CN)₆]',
-      'Dissolved the Group II precipitate in hot 50% HNO₃; to one part added NH₄OH in excess, to another acetic acid and K₄[Fe(CN)₆] solution.',
-      'A deep blue solution with excess NH₄OH; a chocolate-brown precipitate with K₄[Fe(CN)₆].',
-      ['\\mathrm{3CuS + 8HNO_3 \\rightarrow 3Cu(NO_3)_2 + 2NO + 3S + 4H_2O}', '\\mathrm{Cu^{2+} + 4NH_3 \\rightarrow [Cu(NH_3)_4]^{2+}}', '\\mathrm{2Cu^{2+} + [Fe(CN)_6]^{4-} \\rightarrow Cu_2[Fe(CN)_6]\\downarrow}'],
-      'No deep blue colour, and no chocolate-brown precipitate.',
-    ),
-    make(
-      'Al',
-      3,
-      'NaOH; blue lake test',
-      'Dissolved the Group III precipitate in dilute HCl; added NaOH drop by drop, then in excess. Blue lake test: to the solution added blue litmus, then NH₄OH.',
-      'A white gelatinous precipitate that dissolves in excess NaOH. Blue lake: a blue precipitate floating in a colourless solution.',
-      ['\\mathrm{Al^{3+} + 3OH^- \\rightarrow Al(OH)_3\\downarrow}', '\\mathrm{Al(OH)_3 + OH^- \\rightarrow [Al(OH)_4]^-}'],
-      'A precipitate that does not dissolve in excess NaOH; no blue lake.',
-    ),
-    make(
-      'Fe',
-      3,
-      'K₄[Fe(CN)₆] and KSCN',
-      'Dissolved the Group III precipitate in dilute HCl; to one part added K₄[Fe(CN)₆] solution, to another KSCN solution.',
-      'A Prussian blue colour with K₄[Fe(CN)₆]; a blood-red colour with KSCN.',
-      ['\\mathrm{4Fe^{3+} + 3[Fe(CN)_6]^{4-} \\rightarrow Fe_4[Fe(CN)_6]_3}', '\\mathrm{Fe^{3+} + SCN^- \\rightarrow [Fe(SCN)]^{2+}}'],
-      'No blue colour, and no red colour.',
-    ),
-    make(
-      'Zn',
-      4,
-      'NaOH and K₄[Fe(CN)₆]',
-      'Dissolved the Group IV precipitate in dilute HCl and boiled off H₂S; added NaOH drop by drop, then in excess; to another part added K₄[Fe(CN)₆] solution.',
-      'A white precipitate that dissolves in excess NaOH; a bluish-white precipitate with K₄[Fe(CN)₆].',
-      ['\\mathrm{Zn^{2+} + 2OH^- \\rightarrow Zn(OH)_2\\downarrow}', '\\mathrm{Zn(OH)_2 + 2OH^- \\rightarrow [Zn(OH)_4]^{2-}}'],
-      'No white precipitate dissolving in excess NaOH.',
-    ),
-    make(
-      'Mn',
-      4,
-      'NaOH, standing in air',
-      'Dissolved the Group IV precipitate in dilute HCl and boiled off H₂S; added NaOH solution and left it to stand.',
-      'A white precipitate that turns brown on standing in air.',
-      ['\\mathrm{Mn^{2+} + 2OH^- \\rightarrow Mn(OH)_2\\downarrow}', '\\mathrm{2Mn(OH)_2 + O_2 \\rightarrow 2MnO(OH)_2}'],
-      'No white precipitate turning brown.',
-    ),
-    make(
-      'Ni',
-      4,
-      'Dimethylglyoxime',
-      'Dissolved the Group IV black precipitate in aqua regia, made the solution alkaline with NH₄OH, and added dimethylglyoxime.',
-      'A rosy red precipitate.',
-      ['\\mathrm{Ni^{2+} + 2C_4H_8N_2O_2 \\rightarrow Ni(C_4H_7N_2O_2)_2\\downarrow + 2H^+}'],
-      'No red precipitate.',
-      undefined,
-      'Aqua regia is very corrosive: a few drops, in a fume cupboard.',
-    ),
-    make(
-      'Co',
-      4,
-      'NH₄SCN and amyl alcohol',
-      'Dissolved the Group IV black precipitate in aqua regia; added amyl alcohol and solid NH₄SCN, and shook.',
-      'The alcohol layer turns blue.',
-      ['\\mathrm{Co^{2+} + 4SCN^- \\rightarrow [Co(SCN)_4]^{2-}}'],
-      'The alcohol layer stays colourless.',
-      undefined,
-      'Aqua regia is very corrosive: a few drops, in a fume cupboard.',
-    ),
-    make(
-      'Ba',
-      5,
-      'K₂CrO₄',
-      'Dissolved the Group V precipitate in hot dilute acetic acid and added K₂CrO₄ solution.',
-      'A yellow precipitate.',
-      ['\\mathrm{BaCO_3 + 2CH_3COOH \\rightarrow (CH_3COO)_2Ba + CO_2 + H_2O}', '\\mathrm{Ba^{2+} + CrO_4^{2-} \\rightarrow BaCrO_4\\downarrow}'],
-      'No yellow precipitate.',
-    ),
-    make('Sr', 5, '(NH₄)₂SO₄', 'Dissolved the Group V precipitate in hot dilute acetic acid and added (NH₄)₂SO₄ solution.', 'A white precipitate.', ['\\mathrm{Sr^{2+} + SO_4^{2-} \\rightarrow SrSO_4\\downarrow}'], 'No precipitate.', (s) =>
-      s.cation === 'Ba' ? 'A white precipitate (barium sulphate: test for Ba²⁺ first).' : null,
-    ),
-    make(
-      'Ca',
-      5,
-      '(NH₄)₂C₂O₄',
-      'Dissolved the Group V precipitate in hot dilute acetic acid and added (NH₄)₂C₂O₄ solution.',
-      'A white precipitate.',
-      ['\\mathrm{Ca^{2+} + C_2O_4^{2-} \\rightarrow CaC_2O_4\\downarrow}'],
-      'No precipitate.',
-      (s) => (s.cation === 'Ba' || s.cation === 'Sr' ? `A white precipitate (the oxalate of ${s.cation === 'Ba' ? 'barium' : 'strontium'}: test for Ba²⁺ and Sr²⁺ first).` : null),
-    ),
-    make('Mg', 6, 'Magneson reagent', 'Dissolved the Group VI precipitate in dilute HCl; added magneson reagent and NaOH solution.', 'A blue precipitate.', [], 'No blue precipitate.'),
-  ];
-}
-
-/** The flame test on the Group V precipitate, which the syllabus accepts as confirmatory. */
-EXPERIMENTS.push({
-  id: 'c-flame5',
-  section: 'cation',
-  short: 'Flame test on the Group V precipitate',
-  text: 'Made a paste of the Group V precipitate with conc. HCl and held it in the flame.',
-  options: ['Ba²⁺ confirmed', 'Sr²⁺ confirmed', 'Ca²⁺ confirmed', 'No Group V precipitate to test'],
-  run: (s, b) => {
-    const blocked = confirmFrom(5, b);
-    if (blocked) return { observation: '', blocked, bench: b };
-    return { observation: b.pptGroup === 5 ? FLAME[s.cation]! : 'Group V gave no precipitate, so there is nothing to test.', bench: done(b, 'c-flame5') };
-  },
-  right: (s, b) => [b.pptGroup === 5 ? `${CATIONS[s.cation].label} confirmed` : 'No Group V precipitate to test'],
-  safety: 'Conc. HCl is corrosive: a few drops.',
-});
 
 export const expById = (id: string) => EXPERIMENTS.find((e) => e.id === id);
 
+/** The confirmatory tests for an ion, in the notes' order. */
+export function confirmsFor(ion: Anion | Cation): string[] {
+  return EXPERIMENTS.filter((e) => e.confirms === ion).map((e) => e.id);
+}
+
+/** The first confirmatory test for an ion. */
+export function confirmFor(ion: Anion | Cation): string {
+  return confirmsFor(ion)[0];
+}
+
 // Order of work and next steps -----------------------------------------------------------------
 
-/** The next experiment the formal procedure calls for, and why: practice mode's hint. */
-export function suggestNext(s: Salt, b: Bench, conclusion: { anion: Anion | null; cation: Cation | null } = { anion: null, cation: null }): { id: string; why: string } | null {
+/** The next experiment the notes' procedure calls for, and why: practice mode's hint. */
+export function suggestNext(s: Salt, b: Bench): { id: string; why: string } | null {
   const has = (id: string) => b.done.includes(id);
-  for (const id of ['look', 'water', 'flame']) if (!has(id)) return { id, why: 'Preliminary tests come first: they hint at what to look for.' };
-  if (!has('dil')) return { id: 'dil', why: 'Anions: the dilute acid group is tested first.' };
-  const anionGroup = ANIONS[s.anion].group;
-  const confirmId = ({ CO3: 'c-CO3', S: 'c-S', SO3: 'c-SO3', NO2: 'c-NO2', NO3: 'c-NO3', Cl: 'c-halide', Br: 'c-halide', I: 'c-halide', CH3COO: 'c-CH3COO', SO4: 'c-SO4', PO4: 'c-PO4', C2O4: 'c-C2O4' } as Record<Anion, string>)[s.anion];
-  if (anionGroup !== 'dilute' && !has('conc')) return { id: 'conc', why: 'No gas with dilute acid, so next the concentrated acid group.' };
-  const needsExtract = !['CO3', 'S'].includes(s.anion);
-  if (needsExtract && !b.extract) return { id: 'extract', why: 'The wet tests of anions are done on the sodium carbonate extract.' };
-  if (anionGroup === 'special' && !has('c-SO4') && s.anion !== 'SO4') return { id: 'c-SO4', why: 'No gas with either acid: test the special group (SO₄²⁻, PO₄³⁻, C₂O₄²⁻).' };
-  if (!has(confirmId)) return { id: confirmId, why: 'Confirm the anion.' };
-  if (!has('g0')) return { id: 'g0', why: 'Cations: Group 0 (NH₄⁺) is tested on the salt itself.' };
-  if (s.cation === 'NH4') return has('c-NH4') ? null : { id: 'c-NH4', why: 'Confirm NH₄⁺ with Nessler’s reagent.' };
-  if (!b.os) return { id: s.soluble ? 'os-water' : 'os-acid', why: s.soluble ? 'Prepare the original solution: it dissolves in water.' : 'Prepare the original solution in dilute HCl: the salt is insoluble in water.' };
+  for (const id of ['look', 'odour-acid', 'odour-naoh', 'sol-water', 'sol-hcl', 'flame']) if (!has(id)) return { id, why: 'I. Preliminary examination comes first: it hints at what to look for.' };
+  if (!has('dil')) return { id: 'dil', why: 'Anions: the action with dil. HCl comes first.' };
+  const test = ANIONS[s.anion].test;
+  if (test !== 'dil' && !has('conc')) return { id: 'conc', why: 'No gas with dil. HCl, so next the action with conc. H₂SO₄.' };
+  if (test === 'bacl2' && !has('bacl2')) return { id: 'bacl2', why: 'No gas with either acid, so next the action with BaCl₂.' };
+  for (const id of confirmsFor(s.anion)) if (!has(id)) return { id, why: `${confirmTitle(s.anion)}.` };
+  if (!has('g0')) return { id: 'g0', why: 'Cations: the zero group (ammonium) comes first, on the salt solution.' };
+  if (s.cation === 'NH4') return has('c-NH4') ? null : { id: 'c-NH4', why: 'Confirm ammonium with Nessler’s reagent.' };
+  if (!b.os) return { id: 'os', why: 'Prepare the original solution in water for the group analysis.' };
   const g = CATIONS[s.cation].group;
-  const order = ['g1', 'g2', 'g2-boil', 'g3', 'g4', 'g5', 'g6'];
-  for (const id of order) {
-    const groupNo = id === 'g2-boil' ? 2.5 : Number(id.slice(1));
-    if (groupNo > g) break;
-    if (!has(id)) return { id, why: id === 'g2-boil' ? 'Before Group III: boil off H₂S, then boil with conc. HNO₃.' : `Test ${GROUP_NAME[Math.floor(groupNo)]}, in order.` };
+  for (const [n, id] of [[1, 'g1'], [2, 'g2'], [3, 'g3'], [4, 'g4'], [5, 'g5'], [6, 'g6']] as const) {
+    if (n > g) break;
+    if (!has(id)) return { id, why: n === 6 ? 'Groups I to V gave nothing: test the filtrate for Group VI.' : `${GROUP_NAME[n]}, on ${n === 1 ? 'the original solution' : 'the solution from the group before'}.` };
+    if (n === g && n !== 6) break;
   }
-  const confirm = `c-${s.cation}`;
-  if (!has(confirm)) return { id: confirm, why: 'Confirm the cation on its group precipitate.' };
-  void conclusion;
+  for (const id of confirmsFor(s.cation)) if (!has(id)) return { id, why: `Analysis of ${GROUP_NAME[g]} cations: confirm on its precipitate.` };
   return null;
 }
 
@@ -787,9 +741,9 @@ export interface QaMarks {
 }
 
 /**
- * Out of 4, as Question 3 carries. The paper asks for how the gases were identified and the
- * confirmatory test (anion), and the preparation of the O.S., the formal group analysis with the
- * reagents and the confirmatory test (cation). The split is ours: ICSE doesn't publish one.
+ * Out of 4, as Question 3 carries: for the anion, the systematic test that found it and a
+ * confirmatory test; for the cation, the original solution, the group analysis in order, and a
+ * confirmatory test. The split is ours: ICSE doesn't publish one.
  */
 export function markAnalysis(s: Salt, b: Bench, inferences: Record<string, string>, answer: { anion: Anion | null; cation: Cation | null }, warnings: string[]): QaMarks {
   const notes: string[] = [];
@@ -798,33 +752,29 @@ export function markAnalysis(s: Salt, b: Bench, inferences: Record<string, strin
     return b.done.includes(id) && e.right(s, b).includes(inferences[id] ?? '');
   };
   let anion = 0;
-  const gasTest = ANIONS[s.anion].group === 'dilute' ? 'dil' : ANIONS[s.anion].group === 'concentrated' ? 'conc' : null;
-  if (gasTest === null ? b.done.includes('dil') && b.done.includes('conc') && ok('dil') && ok('conc') : ok(gasTest)) anion += 0.5;
-  else notes.push(gasTest ? 'Anion: the gas test (and how the gas was identified) is missing or its inference is wrong.' : 'Anion: show that neither acid gives a gas before the special group.');
-  const confirms = [confirmFor(s.anion), ...(s.anion === 'Br' || s.anion === 'I' ? ['c-layer'] : [])];
-  if (confirms.some(ok)) anion += 0.5;
+  const found = ANIONS[s.anion].test;
+  if (ok(found) && (found === 'dil' || ok('dil')) && (found !== 'bacl2' || ok('conc'))) anion += 0.5;
+  else notes.push('Anion: the systematic tests (dil. HCl, then conc. H₂SO₄, then BaCl₂, as far as needed) are missing, or an inference is wrong.');
+  if (confirmsFor(s.anion).some(ok)) anion += 0.5;
   else notes.push('Anion: the confirmatory test is missing, or its inference is wrong.');
   if (answer.anion === s.anion) anion += 1;
   else notes.push(`Anion: it was ${ANIONS[s.anion].label}.`);
 
   let cation = 0;
-  const rightSolvent = s.cation === 'NH4' ? true : s.soluble ? b.os === 'water' : b.os === 'acid';
-  if (rightSolvent && (s.cation === 'NH4' || b.os)) cation += 0.5;
-  else notes.push(`Cation: the original solution should be made in ${s.soluble ? 'water' : 'dilute HCl'}.`);
   const g = CATIONS[s.cation].group;
-  const orderOk = s.cation === 'NH4' ? ok('g0') : b.group >= g && b.buffer !== 'wrong' && (g < 3 || b.removedH2S) && !warnings.some((w) => /in order/.test(w));
+  if (s.cation === 'NH4' ? ok('g0') : b.os) cation += 0.5;
+  else notes.push(s.cation === 'NH4' ? 'Cation: the action of NaOH (zero group) is missing.' : 'Cation: the original solution must be prepared, in water, before the group analysis.');
+  const orderOk = s.cation === 'NH4' ? true : b.group >= g && !warnings.some((w) => /in order/.test(w));
   if (orderOk) cation += 0.5;
-  else notes.push('Cation: the group analysis must be formal: groups in order, H₂S removed and conc. HNO₃ before Group III, NH₄Cl before NH₄OH.');
-  const cConfirm = s.cation === 'NH4' ? 'c-NH4' : `c-${s.cation}`;
-  if (ok(cConfirm) || (['Ba', 'Sr', 'Ca'].includes(s.cation) && ok('c-flame5'))) cation += 0.5;
+  else notes.push('Cation: the group analysis must go group by group, each on the solution left by the one before.');
+  if (confirmsFor(s.cation).some(ok)) cation += 0.5;
   else notes.push('Cation: the confirmatory test is missing, or its inference is wrong.');
   if (answer.cation === s.cation) cation += 0.5;
   else notes.push(`Cation: it was ${CATIONS[s.cation].label}.`);
   return { anion, cation, total: anion + cation, notes };
 }
 
-/** Which confirmatory experiment belongs to an ion. */
-export function confirmFor(ion: Anion | Cation): string {
-  const anion: Record<Anion, string> = { CO3: 'c-CO3', S: 'c-S', SO3: 'c-SO3', NO2: 'c-NO2', NO3: 'c-NO3', Cl: 'c-halide', Br: 'c-halide', I: 'c-halide', CH3COO: 'c-CH3COO', SO4: 'c-SO4', PO4: 'c-PO4', C2O4: 'c-C2O4' };
-  return (anion as Record<string, string>)[ion] ?? `c-${ion}`;
+/** The result, in the notes' words. */
+export function resultSentence(cation: string, anion: string): string {
+  return `The given salt contains ${cation} as the cation and ${anion} as the anion.`;
 }

@@ -136,11 +136,11 @@ export const SCENARIOS: Scenario[] = [
     a: 1,
     b: 1,
     equation: 'NaOH + HCl \\rightarrow NaCl + H_2O',
-    indicator: 'methyl-orange',
+    indicator: 'phenolphthalein',
     flaskGiven: 'impure',
     parts: ['m-burette', 'm-flask', 'gpl', 'purity'],
-    addFirst: '2 drops of methyl orange',
-    endColour: 'the yellow changes to orange-red',
+    addFirst: '2 drops of phenolphthalein',
+    endColour: 'the pink colour just disappears',
   },
   {
     id: 'h2so4-koh',
@@ -151,12 +151,12 @@ export const SCENARIOS: Scenario[] = [
     a: 1,
     b: 2,
     equation: '2KOH + H_2SO_4 \\rightarrow K_2SO_4 + 2H_2O',
-    indicator: 'methyl-orange',
+    indicator: 'phenolphthalein',
     flaskGiven: 'unknown',
     parts: ['m-burette', 'm-flask', 'gpl', 'ions'],
     ion: { name: 'potassium ions', per: 1 },
-    addFirst: '2 drops of methyl orange',
-    endColour: 'the yellow changes to orange-red',
+    addFirst: '2 drops of phenolphthalein',
+    endColour: 'the pink colour just disappears',
   },
 ];
 
@@ -310,68 +310,63 @@ export function prepEffects(sc: Scenario, p: Prep): { factor: number; notes: str
 
 // The colour in the flask ---------------------------------------------------------------------
 
-export interface FlaskColour {
-  /** CSS colour of the liquid. */
-  fill: string;
-  /** What a student would say they see. */
-  words: string;
-}
-
 const mix = (a: [number, number, number], b: [number, number, number], t: number): string => {
   const c = a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t))));
   return `rgb(${c[0]} ${c[1]} ${c[2]})`;
 };
 
-const CLEAR: [number, number, number] = [232, 240, 244];
-const PALE_YELLOW: [number, number, number] = [240, 238, 206];
-const PALE_PINK: [number, number, number] = [244, 196, 222];
-const DEEP_PINK: [number, number, number] = [176, 40, 128];
-const MO_YELLOW: [number, number, number] = [246, 214, 92];
-const MO_ORANGE: [number, number, number] = [240, 132, 72];
-const MO_RED: [number, number, number] = [214, 52, 52];
-const PH_PINK: [number, number, number] = [236, 120, 186];
+const rgb = (c: [number, number, number]) => `rgb(${c[0]} ${c[1]} ${c[2]})`;
+
+// Real colours, not theme colours: a solution looks the same on any bench. Each is checked against
+// both themes' page colours in the tests, so the flask never vanishes into the page.
+const CLEAR: [number, number, number] = [226, 236, 240];
+/** A colourless solution, as `flaskBaseColour` gives it; the drawing shows it as a faint tint of the page. */
+export const CLEAR_CSS = 'rgb(226 236 240)';
+const PALE_YELLOW: [number, number, number] = [238, 236, 196];
+const PALE_PINK: [number, number, number] = [246, 190, 220];
+const DARK_PINK: [number, number, number] = [214, 84, 160];
+const DEEP_PURPLE: [number, number, number] = [140, 30, 118];
+const KMNO4_CLOUD: [number, number, number] = [196, 60, 158];
+const MO_YELLOW: [number, number, number] = [246, 210, 84];
+const MO_ORANGE: [number, number, number] = [240, 128, 70];
+const MO_RED: [number, number, number] = [212, 50, 54];
+const PH_PINK: [number, number, number] = [232, 92, 176];
+const PH_FADING: [number, number, number] = [244, 184, 216];
+
+export interface BaseColour {
+  /** CSS colour of the whole solution. */
+  fill: string;
+  /** CSS colour of the cloud where drops land, before they mix in. */
+  cloudFill: string;
+  /** The solution in words: "colourless", "pale pink", "dark pink" … */
+  words: string;
+  /** The cloud in words, as "a pink cloud". */
+  cloudWords: string;
+}
 
 /**
- * The flask's colour: `excess` ml past the end point (negative before it) and `flash`, 0 to 1, a
- * temporary colour where titrant has landed and not yet been swirled in.
+ * The solution's colour `excess` ml past this run's end point (negative before it). The end point
+ * itself spans half a drop before it to just under two drops past, as `endState` in bench.ts has it.
  */
-export function flaskColour(sc: Scenario, p: Prep, excess: number, flash: number): FlaskColour {
+export function flaskBaseColour(sc: Scenario, p: Prep, excess: number): BaseColour {
+  const atEnd = excess >= -0.025;
+  const over = excess >= 0.1;
   if (sc.indicator === 'self') {
-    const base = sc.flask === S.fas ? PALE_YELLOW : CLEAR;
-    if (excess >= 0) {
-      const t = Math.min(1, excess / 0.4);
-      return { fill: mix(PALE_PINK, DEEP_PINK, t), words: excess < 0.1 ? 'pale pink, and it stays' : excess < 0.3 ? 'pink, darker than pale' : 'deep pink: gone past the end point' };
-    }
-    return { fill: mix(base, PALE_PINK, flash), words: flash > 0.2 ? 'pink where the drops land, fading as you swirl' : sc.flask === S.fas ? 'very pale yellow' : 'colourless' };
+    const fas = sc.flask === S.fas;
+    if (!atEnd) return { fill: rgb(fas ? PALE_YELLOW : CLEAR), cloudFill: rgb(KMNO4_CLOUD), words: fas ? 'very pale yellow' : 'colourless', cloudWords: 'a pink cloud' };
+    if (!over) return { fill: rgb(PALE_PINK), cloudFill: rgb(PALE_PINK), words: 'pale pink', cloudWords: '' };
+    const t = Math.min(1, (excess - 0.1) / 0.6);
+    return { fill: mix(DARK_PINK, DEEP_PURPLE, t), cloudFill: rgb(DARK_PINK), words: t < 0.5 ? 'dark pink' : 'deep purple-pink', cloudWords: '' };
   }
   if (p.indicator === 'phenolphthalein') {
-    if (excess >= 0) return { fill: mix(CLEAR, CLEAR, 0), words: 'colourless' };
-    return { fill: mix(PH_PINK, CLEAR, flash), words: flash > 0.2 ? 'colourless where the drops land, pink again as you swirl' : 'pink' };
+    if (atEnd) return { fill: rgb(CLEAR), cloudFill: rgb(CLEAR), words: 'colourless', cloudWords: '' };
+    // The pink pales over the last half millilitre as the alkali runs out.
+    const t = Math.max(0, Math.min(1, (excess + 0.6) / 0.6));
+    return { fill: mix(PH_PINK, PH_FADING, t), cloudFill: rgb(CLEAR), words: t > 0.5 ? 'pale pink' : 'pink', cloudWords: 'a colourless patch' };
   }
-  if (excess >= 0) {
-    const t = Math.min(1, excess / 0.4);
-    return { fill: mix(MO_ORANGE, MO_RED, t), words: excess < 0.1 ? 'orange-red, and it stays' : 'red: gone past the end point' };
-  }
-  return { fill: mix(MO_YELLOW, MO_ORANGE, flash), words: flash > 0.2 ? 'orange-red where the drops land, yellow again as you swirl' : 'yellow' };
-}
-
-/**
- * How fast a temporary colour fades, per second. It lingers longer near the end point, fades fast
- * when swirled, and, in cold oxalic acid, the permanganate reacts so slowly at first that the pink
- * lingers and looks like an end point.
- */
-export function fadeRate(sc: Scenario, p: Prep, remaining: number, swirling: boolean): number {
-  const near = Math.max(0.04, Math.min(1, remaining / 3));
-  let rate = (swirling ? 2.4 : 0.35) * near;
-  if (sc.warm && !p.warmed) rate *= 0.04;
-  return rate;
-}
-
-/** The end point a student pressing "End point" now would be claiming. */
-export function judgeEndpoint(added: number, endpoint: number): 'early' | 'good' | 'over' {
-  if (added < endpoint - 0.025) return 'early';
-  if (added - endpoint >= 0.149) return 'over';
-  return 'good';
+  if (!atEnd) return { fill: rgb(MO_YELLOW), cloudFill: mix(MO_ORANGE, MO_RED, 0.3), words: 'yellow', cloudWords: 'an orange-red patch' };
+  if (!over) return { fill: rgb(MO_ORANGE), cloudFill: rgb(MO_ORANGE), words: 'orange-red', cloudWords: '' };
+  return { fill: mix(MO_ORANGE, MO_RED, Math.min(1, (excess - 0.1) / 0.3 + 0.5)), cloudFill: rgb(MO_RED), words: 'red', cloudWords: '' };
 }
 
 // Readings and the table ----------------------------------------------------------------------
@@ -541,6 +536,8 @@ export interface WorkStep {
 
 const f4 = (v: number) => v.toFixed(4);
 const fx = (v: number, dp: number) => v.toFixed(dp);
+/** A burette reading as written: to 0.1 ml, or to 0.05 when it falls between marks (18.3, 18.35). */
+export const readingText = (v: number) => v.toFixed(2).replace(/(\.\d)0$/, '$1');
 
 export function sci(v: number): { tex: string; text: string } {
   const e = Math.floor(Math.log10(Math.abs(v)));
@@ -565,8 +562,8 @@ export function working(exp: Experiment, titre: number): { part: PartResult; ste
       steps.push({ say: 'From the equation,', tex: `${sc.a}\\ \\text{mol}\\ ${B} \\equiv ${sc.b}\\ \\text{mol}\\ ${F.replace('{\\cdot}xH_2O', '')}` });
       steps.push({ tex: `\\dfrac{M_1V_1}{${sc.a}} = \\dfrac{M_2V_2}{${sc.b}}`, text: `M1V1/${sc.a} = M2V2/${sc.b}` });
       steps.push({
-        say: `M₁ = ${f4(mb)} M, V₁ = ${fx(titre, 1)} ml (titre), V₂ = ${exp.pipette} ml (pipette):`,
-        tex: `M_2 = \\dfrac{${sc.b} \\times ${f4(mb)} \\times ${fx(titre, 1)}}{${sc.a} \\times ${exp.pipette}} = ${f4(part.value)}\\ \\text{M}`,
+        say: `M₁ = ${f4(mb)} M, V₁ = ${readingText(titre)} ml (titre), V₂ = ${exp.pipette} ml (pipette):`,
+        tex: `M_2 = \\dfrac{${sc.b} \\times ${f4(mb)} \\times ${readingText(titre)}}{${sc.a} \\times ${exp.pipette}} = ${f4(part.value)}\\ \\text{M}`,
         result: true,
       });
     }
@@ -630,7 +627,7 @@ export function mark(exp: Experiment, rows: Row[], titreTyped: string, answers: 
   else if (!conc) notes.push('No two consecutive titres are exactly the same, so there is no concordant value.');
   else if (titre !== null) {
     const avg = averageOf(rows);
-    notes.push(avg !== null && Math.abs(titre - avg) < 0.006 ? 'The titre stated is an average; only the concordant value is accepted.' : `The titre stated isn’t the concordant value (${conc.value.toFixed(1)} ml).`);
+    notes.push(avg !== null && Math.abs(titre - avg) < 0.006 ? 'The titre stated is an average; only the concordant value is accepted.' : `The titre stated isn’t the concordant value (${readingText(conc.value)} ml).`);
   }
   const used = titre ?? conc?.value ?? null;
   let accuracy = 0;

@@ -8,7 +8,7 @@ import { turns } from './lib/motion';
 import { closeWork, useRoute, workState, type Route } from './lib/router';
 import { useStore } from './lib/store';
 import { lastReadStore, rememberPlace } from './state/library';
-import { contentsSheetStore, closeContentsSheet, openPalette, paletteStore } from './state/ui';
+import { contentsSheetStore, closeContentsSheet, openPalette, openToolStore, paletteStore } from './state/ui';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Sheet } from './components/Sheet';
 import { BookSheet } from './components/shell/BookSheet';
@@ -98,7 +98,7 @@ function View({ route, place, scrollRef }: { route: Route; place: BookPlace; scr
       if (a === 'edit' && route.path[2]) return <FormulaEditor key={route.path[2]} editId={route.path[2]} />;
       return <MyFormulas scrollRef={scrollRef} />;
     case 'tools':
-      return <ToolsView toolId={a ?? null} />;
+      return <ToolsView toolId={a ?? null} visit={route.navigation} />;
     case 'find':
       return <SearchView scrollRef={scrollRef} />;
     default:
@@ -161,7 +161,10 @@ export function App() {
   // Kept once opened, so it can slide away rather than vanish.
   const contentsUsed = useRef(false);
   contentsUsed.current ||= contentsOpen;
-  const fallback = { subject: last?.subject ?? ('physics' as SubjectId), level: last?.classLevel ?? ('XI' as ClassLevel) };
+  // On a tool's page, the contents are that tool's subject, with the tool marked in its Tools group.
+  const openTool = useStore(openToolStore);
+  const toolHere = route.path[0] === 'tools' && route.path[1] && openTool?.path === route.path[1] ? openTool : null;
+  const fallback = { subject: toolHere?.subject ?? last?.subject ?? ('physics' as SubjectId), level: last?.classLevel ?? ('XI' as ClassLevel) };
   const place = bookPlace(route, fallback);
   const mainRef = useRef<HTMLElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -223,7 +226,7 @@ export function App() {
       <Rail route={route} activeSubject={place.inBook ? place.subject : null} />
       {contentsBeside && (
         <aside className="toc-col" aria-label="Book contents">
-          <Contents subject={place.subject} level={place.level} unitIndex={place.unitIndex} subtopicIndex={place.subtopicIndex} />
+          <Contents subject={place.subject} level={place.level} unitIndex={place.unitIndex} subtopicIndex={place.subtopicIndex} currentTool={toolHere?.id ?? null} />
         </aside>
       )}
       <main id="main" ref={mainRef} tabIndex={-1}>
@@ -250,7 +253,7 @@ export function App() {
           </ErrorBoundary>
         </Sheet>
       )}
-      {!contentsBeside && contentsUsed.current && <BookSheet subject={place.subject} level={place.level} unitIndex={place.unitIndex} subtopicIndex={place.subtopicIndex} />}
+      {!contentsBeside && contentsUsed.current && <BookSheet subject={place.subject} level={place.level} unitIndex={place.unitIndex} subtopicIndex={place.subtopicIndex} currentTool={toolHere?.id ?? null} />}
       <Dock route={route} />
       {(paletteUsed.current || paletteReady) && (
         <ErrorBoundary label="Find">

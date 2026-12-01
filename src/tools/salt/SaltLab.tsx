@@ -1,15 +1,16 @@
-// Salt analysis: the student chooses each experiment, the bench says only what is seen, and the
-// student writes the inference, in the ISC table of Experiment, Observation and Inference. Practice
-// mode checks each inference, explains, and suggests what comes next; exam mode is silent, timed
-// and marked out of 4; "One ion" prints a revision sheet of every test for one ion.
+// Salt analysis, as the student's laboratory notes set it out: the student chooses each experiment,
+// the bench says only what is seen, and the student writes the inference, in the notes' table of
+// Experiment, Observation and Inference under the notes' headings, ending with the notes' result.
+// Practice mode checks each inference, explains, and suggests what comes next; exam mode is silent,
+// timed and marked out of 4; "One ion" prints a revision sheet of every test for one ion.
 import { Check, FlaskConical, Printer, RefreshCw, RotateCcw, TriangleAlert, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Math as MathTex } from '../../components/Math';
 import { Choice } from '../../sims/lib/ui';
 import { qNum, useToolState } from '../shared/state';
 import { ToolBar } from '../shared/ui';
-import { ANIONS, CATIONS, formulaOf, nameOf, SALTS, type Anion, type Cation, type Salt } from './chemistry';
-import { confirmFor, EXPERIMENTS, expById, markAnalysis, NEW_BENCH, suggestNext, type Bench, type Section } from './tests';
+import { ANIONS, CATIONS, formulaOf, LEFT_OUT, nameOf, SALTS, type Anion, type Cation, type Salt } from './chemistry';
+import { CATIONS_TITLE, COLUMNS, confirmFor, confirmTitle, EXPERIMENTS, expById, HEADINGS, markAnalysis, NEW_BENCH, resultSentence, suggestNext, type Bench, type Experiment, type Heading } from './tests';
 import './salt.css';
 
 type Mode = 'guided' | 'exam' | 'ion';
@@ -57,11 +58,67 @@ const fresh = (mode: Mode = 'guided', n = Math.floor(Math.random() * 1e6) + 1, i
   ion,
 });
 
-const SECTIONS: { id: Section; title: string }[] = [
-  { id: 'preliminary', title: 'Preliminary tests' },
-  { id: 'anion', title: 'Anion' },
-  { id: 'cation', title: 'Cation' },
-];
+const HEADING_ORDER = HEADINGS.map((h) => h.id);
+const titleOf = (h: Heading) => HEADINGS.find((x) => x.id === h)!.title;
+
+/** Rows in the notes' order: by heading, then by anion for the confirmatory tests, then as done. */
+function grouped<T>(items: T[], exp: (t: T) => Experiment): { heading: Heading; sub?: string; items: T[] }[] {
+  const out: { heading: Heading; sub?: string; items: T[] }[] = [];
+  const sorted = [...items].sort((a, b) => HEADING_ORDER.indexOf(exp(a).heading) - HEADING_ORDER.indexOf(exp(b).heading));
+  for (const it of sorted) {
+    const e = exp(it);
+    const sub = e.heading === 'anion-confirm' && e.confirms ? confirmTitle(e.confirms as Anion) : undefined;
+    const last = out[out.length - 1];
+    if (last && last.heading === e.heading && last.sub === sub) last.items.push(it);
+    else out.push({ heading: e.heading, sub, items: [it] });
+  }
+  if (out.some((g) => g.heading === 'anion-confirm')) {
+    const order = ['CO3', 'CH3COO', 'Cl', 'NO3', 'SO4'].map((a) => confirmTitle(a as Anion));
+    out.sort((a, b) => HEADING_ORDER.indexOf(a.heading) - HEADING_ORDER.indexOf(b.heading) || order.indexOf(a.sub ?? '') - order.indexOf(b.sub ?? ''));
+  }
+  return out;
+}
+
+/** The heading rows of the notes' table, then its rows. */
+function TableBody<T>({ items, exp, render }: { items: T[]; exp: (t: T) => Experiment; render: (t: T) => React.ReactNode }) {
+  const groups = grouped(items, exp);
+  let cationsShown = false;
+  return (
+    <>
+      {groups.map((g, i) => {
+        const showCations = !cationsShown && HEADINGS.find((h) => h.id === g.heading)!.section === 'cation';
+        if (showCations) cationsShown = true;
+        const showHeading = i === 0 || groups[i - 1].heading !== g.heading;
+        return (
+          <tbody key={`${g.heading}-${g.sub ?? ''}`}>
+            {showCations && (
+              <tr className="salt-head salt-head-top">
+                <th scope="colgroup" colSpan={3}>
+                  {CATIONS_TITLE}
+                </th>
+              </tr>
+            )}
+            {showHeading && (
+              <tr className="salt-head">
+                <th scope="colgroup" colSpan={3}>
+                  {titleOf(g.heading)}
+                </th>
+              </tr>
+            )}
+            {g.sub && (
+              <tr className="salt-head salt-head-sub">
+                <th scope="colgroup" colSpan={3}>
+                  {g.sub}
+                </th>
+              </tr>
+            )}
+            {g.items.map(render)}
+          </tbody>
+        );
+      })}
+    </>
+  );
+}
 
 export function SaltLab() {
   const [s, setS, reset] = useToolState<State>('salt-analysis', () => fresh(), {
@@ -182,22 +239,16 @@ export function SaltLab() {
                   <span className="tool-note">{suggestion.why}</span>
                 </p>
               )}
-              {SECTIONS.map((sec) => (
-                <fieldset key={sec.id} className="salt-group">
-                  <legend>{sec.title}</legend>
+              {HEADINGS.map((h) => (
+                <fieldset key={h.id} className="salt-group">
+                  <legend>{h.id === 'zero' ? `${CATIONS_TITLE}: ${h.title.toLowerCase()}` : h.title}</legend>
                   <div className="salt-buttons">
-                    {EXPERIMENTS.filter((e) => e.section === sec.id).map((e) => {
+                    {EXPERIMENTS.filter((e) => e.heading === h.id).map((e) => {
                       const did = s.bench.done.includes(e.id);
                       return (
                         <button key={e.id} type="button" className="btn btn-line salt-exp" aria-pressed={did} disabled={did || s.handedIn} onClick={() => run(e.id)}>
                           {did && <Check size={14} aria-hidden />}
-                          {e.confirms && e.id !== 'c-halide' && e.id !== 'c-layer'
-                            ? `${(ANIONS as Record<string, { label: string }>)[e.confirms]?.label ?? CATIONS[e.confirms as Cation].label}: `
-                            : e.id === 'c-halide'
-                              ? 'Cl⁻, Br⁻, I⁻: '
-                              : e.id === 'c-layer'
-                                ? 'Br⁻, I⁻: '
-                                : ''}
+                          {e.heading === 'anion-confirm' && e.confirms ? `${ANIONS[e.confirms as Anion].label}: ` : ''}
                           {e.short}
                         </button>
                       );
@@ -221,16 +272,14 @@ function RecordTable({ s, salt, exam, onInfer }: { s: State; salt: Salt; exam: b
       <table className="isc-table salt-table">
         <thead>
           <tr>
-            <th scope="col">Experiment</th>
-            <th scope="col">Observation</th>
-            <th scope="col">Inference</th>
+            {COLUMNS.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
           </tr>
         </thead>
-        <tbody>
-          {s.rows.map((r) => (
-            <Row key={r.id} r={r} s={s} salt={salt} exam={exam} onInfer={onInfer} />
-          ))}
-        </tbody>
+        <TableBody items={s.rows} exp={(r) => expById(r.id)!} render={(r) => <Row key={r.id} r={r} s={s} salt={salt} exam={exam} onInfer={onInfer} />} />
       </table>
     </div>
   );
@@ -287,7 +336,7 @@ function Row({ r, s, salt, exam, onInfer }: { r: RowRec; s: State; salt: Salt; e
             Show chemistry
           </button>
         )}
-        {reveal && chem && <div className="salt-chem">{equations.length ? equations.map((q) => <MathTex key={q} latex={q} />) : <p className="tool-note">No reaction to write: nothing happened with this salt.</p>}</div>}
+        {reveal && chem && <Chem>{equations.length ? equations.map((q) => <MathTex key={q} latex={q} />) : <p className="tool-note">No reaction to write: nothing happened with this salt.</p>}</Chem>}
       </td>
     </tr>
   );
@@ -302,7 +351,7 @@ function Conclusion({ s, salt, exam, marks, onAnswer, onConclude }: { s: State; 
   const right = a.anion === salt.anion && a.cation === salt.cation;
   return (
     <section className="tool-section salt-conclusion" aria-labelledby="salt-conc-h">
-      <h2 id="salt-conc-h">Conclusion</h2>
+      <h2 id="salt-conc-h">Result</h2>
       <div className="salt-conc-row">
         <label>
           <span className="lbl">The anion is</span>
@@ -327,11 +376,15 @@ function Conclusion({ s, salt, exam, marks, onAnswer, onConclude }: { s: State; 
           </select>
         </label>
       </div>
-      {both && (
-        <p className="salt-formula">
-          The salt is {lc(nameOf(a.cation!, a.anion!))}, <strong>{formulaOf(a.cation!, a.anion!)}</strong>.
-        </p>
-      )}
+      <p className="salt-formula">
+        {resultSentence(a.cation ? CATIONS[a.cation].label : '……', a.anion ? ANIONS[a.anion].label : '……')}
+        {both && (
+          <>
+            {' '}
+            The salt is {lc(nameOf(a.cation!, a.anion!))}, <strong>{formulaOf(a.cation!, a.anion!)}</strong>.
+          </>
+        )}
+      </p>
       <button type="button" className="btn btn-solid" disabled={!both || s.handedIn} onClick={onConclude}>
         {exam ? 'Hand in' : 'Check my conclusion'}
       </button>
@@ -381,7 +434,7 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
     const relevant = ids.filter((id) => {
       const e = expById(id)!;
       if (isAnion) return e.section === 'anion';
-      return e.section === 'cation';
+      return e.section === 'cation' && e.id !== 'os';
     });
     let bench = NEW_BENCH;
     const out: { e: ReturnType<typeof expById>; obs: string; inference: string; eqs: string[] }[] = [];
@@ -425,21 +478,25 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
         </h2>
         <p className="tool-note">
           {isAnion
-            ? `${ANIONS[ion as Anion].group === 'dilute' ? 'Dilute acid group' : ANIONS[ion as Anion].group === 'concentrated' ? 'Concentrated acid group' : 'Special group'}.`
-            : `Group ${['0', 'I', 'II', 'III', 'IV', 'V', 'VI'][CATIONS[ion as Cation].group]}${ion === 'Pb' ? ' (and partly Group II)' : ''}.`}{' '}
-          Set out as in the answer, with {lc(nameOf(example.cation, example.anion))} ({formulaOf(example.cation, example.anion)}) as the example salt.
+            ? `Found by the action with ${{ dil: 'dil. HCl', conc: 'conc. H₂SO₄', bacl2: 'BaCl₂' }[ANIONS[ion as Anion].test]}.`
+            : `${CATIONS[ion as Cation].group === 0 ? 'Zero group' : `Group ${['0', 'I', 'II', 'III', 'IV', 'V', 'VI'][CATIONS[ion as Cation].group]}`}.`}{' '}
+          Set out as in the laboratory notes, with {lc(nameOf(example.cation, example.anion))} ({formulaOf(example.cation, example.anion)}) as the example salt.
         </p>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Experiment, observation and inference">
           <table className="isc-table salt-table">
             <thead>
               <tr>
-                <th scope="col">Experiment</th>
-                <th scope="col">Observation</th>
-                <th scope="col">Inference</th>
+                {COLUMNS.map((c) => (
+                  <th key={c} scope="col">
+                    {c}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody>
-              {rows.map(({ e, obs, inference, eqs }) => (
+            <TableBody
+              items={rows}
+              exp={(r) => r.e!}
+              render={({ e, obs, inference, eqs }) => (
                 <tr key={e!.id}>
                   <td>
                     {e!.text}
@@ -449,17 +506,51 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
                   <td>
                     {inference}
                     {eqs.map((q) => (
-                      <div key={q} className="salt-chem">
+                      <Chem key={q}>
                         <MathTex latex={q} />
-                      </div>
+                      </Chem>
                     ))}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            />
           </table>
         </div>
       </article>
+      <details className="salt-left-out">
+        <summary>Not in your notes</summary>
+        <p className="tool-note">These are left out, because your laboratory notes don’t test them.</p>
+        <ul>
+          {LEFT_OUT.map((l) => (
+            <li key={l.id}>
+              <strong>{l.id}.</strong> {l.why}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  );
+}
+
+/**
+ * Equations, which scroll sideways when they are wider than a phone. Only then can they take focus, so
+ * the keyboard can scroll them too; otherwise they are plain text.
+ */
+function Chem({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const el = ref.current!;
+    const check = () => setWide(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    return () => ro.disconnect();
+  });
+  return (
+    <div ref={ref} className="salt-chem" tabIndex={wide ? 0 : undefined} role={wide ? 'group' : undefined} aria-label={wide ? 'Equation, wider than the screen: scroll sideways to read it' : undefined}>
+      {children}
     </div>
   );
 }

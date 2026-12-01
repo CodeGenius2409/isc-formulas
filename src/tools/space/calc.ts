@@ -4,8 +4,10 @@ import type { Step } from '../shared/Working';
 import { add, cartesianLineTex, cross, dec, dot, isZ, isZero, norm2, num, nv, over, parallel, planeTex, planeText, pointOnLine, ptTex, ptText, q, qTex, qText, scale, sqrtQ, sub, surdTex, surdText, surdValue, vecTex, vecText, Z, type Line, type Plane, type Q, type V } from './geom';
 
 export interface Mark {
-  kind: 'point' | 'segment' | 'arrow' | 'arc';
+  /** A line is `at` + λ`to`; a plane has normal `at` and constant `value`. */
+  kind: 'point' | 'segment' | 'arrow' | 'arc' | 'line' | 'plane';
   at: [number, number, number];
+  value?: number;
   to?: [number, number, number];
   /** For an arc: the second direction. */
   to2?: [number, number, number];

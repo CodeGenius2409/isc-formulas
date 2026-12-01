@@ -7,10 +7,8 @@ import {
   concordant,
   diagnose,
   differenceOk,
-  fadeRate,
-  flaskColour,
+  flaskBaseColour,
   GOOD_PREP,
-  judgeEndpoint,
   makeExperiment,
   mark,
   parseAnswer,
@@ -151,26 +149,16 @@ describe('every experiment', () => {
 
 describe('the bench', () => {
   const sc = scenarioById('kmno4-oxalic')!;
-  it('judges the end point: early, right, or past it', () => {
-    expect(judgeEndpoint(19.9, 20)).toBe('early');
-    expect(judgeEndpoint(20, 20)).toBe('good');
-    expect(judgeEndpoint(20.05, 20)).toBe('good');
-    expect(judgeEndpoint(20.2, 20)).toBe('over');
-  });
-
-  it('shows a permanent pale pink at the end point and a deep one past it', () => {
-    expect(flaskColour(sc, GOOD_PREP(sc), 0.01, 0).words).toMatch(/pale pink/);
-    expect(flaskColour(sc, GOOD_PREP(sc), 0.6, 0).words).toMatch(/past the end point/);
-    expect(flaskColour(sc, GOOD_PREP(sc), -2, 0).words).toBe('colourless');
+  it('shows a permanent pale pink at the end point and a dark one past it', () => {
+    expect(flaskBaseColour(sc, GOOD_PREP(sc), 0.01).words).toBe('pale pink');
+    expect(flaskBaseColour(sc, GOOD_PREP(sc), 0.15).words).toBe('dark pink');
+    expect(flaskBaseColour(sc, GOOD_PREP(sc), -2).words).toBe('colourless');
     const mo = scenarioById('hcl-na2co3')!;
-    expect(flaskColour(mo, GOOD_PREP(mo), -2, 0).words).toBe('yellow');
-    expect(flaskColour(mo, GOOD_PREP(mo), 0.02, 0).words).toMatch(/orange-red/);
-  });
-
-  it('lets a temporary colour linger near the end point, and much longer in cold oxalic acid', () => {
-    const warm = GOOD_PREP(sc);
-    expect(fadeRate(sc, warm, 0.1, true)).toBeLessThan(fadeRate(sc, warm, 5, true));
-    expect(fadeRate(sc, { ...warm, warmed: false }, 5, true)).toBeLessThan(fadeRate(sc, warm, 5, true) / 10);
+    expect(flaskBaseColour(mo, GOOD_PREP(mo), -2).words).toBe('yellow');
+    expect(flaskBaseColour(mo, GOOD_PREP(mo), 0.02).words).toBe('orange-red');
+    const ph = scenarioById('hcl-naoh')!;
+    expect(flaskBaseColour(ph, GOOD_PREP(ph), -2).words).toBe('pink');
+    expect(flaskBaseColour(ph, GOOD_PREP(ph), 0).words).toBe('colourless');
   });
 
   it('explains what each set-up mistake does to the titre', () => {

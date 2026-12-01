@@ -1,14 +1,13 @@
 // The Boolean algebra toolkit: Expression, Truth table, K-map and Circuit, all one function. Editing
 // any of them rewrites the input, and the rest follow, so the function is the same wherever it is
 // changed. The input is in the URL, so a link reproduces the exact question.
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Math as MathTex } from '../../components/Math';
-import { Choice } from '../../sims/lib/ui';
 import { useToolState } from '../shared/state';
 import { BeyondSyllabus, TabPanel, Tabs, ToolBar } from '../shared/ui';
 import { circuitOf, circuitOfTree, gnodeOf, gText, nodeOf, READY_MADE, treesOf, universal, type Circuit, type GateKind, type GNode } from './circuit';
 import { CircuitTab } from './CircuitTab';
-import { cardinalText, fnOfTree, LETTER_SETS, MAX_VARS, parseExpression, parseInput, ParseError, toTex, toText, valueAt, type BoolFn, type Node, type Parsed } from './expr';
+import { cardinalText, fnOfTree, LETTER_SETS, MAX_VARS, maxtermTex, mintermTex, parseExpression, parseInput, ParseError, toTex, toText, valueAt, zerosOf, type BoolFn, type Node, type Parsed } from './expr';
 import { KmapTab } from './KmapTab';
 import { answerTex, answerText, answerTree, minimise, type Form } from './minimise';
 import { TruthTab } from './TruthTab';
@@ -208,6 +207,41 @@ export function BooleanTool() {
     }
   };
 
+  // The letters and the count apply to a list. A bare list takes them as they are; a list that names
+  // its variables is rewritten with the new letters or the new number of them; an expression names
+  // its own, so both say so instead of doing nothing.
+  const [listWarn, setListWarn] = useState<string | null>(null);
+  const lhs = /^\s*([A-Za-z])\s*\(([^)]*)\)\s*=\s*/.exec(state.input);
+  const isList = current.kind !== 'expression';
+  const named = isList && Boolean(lhs);
+  const varsNow = fn.vars;
+  const rewriteVars = (vars: string[]) => setState((s) => ({ ...s, input: s.input.replace(/^\s*([A-Za-z])\s*\(([^)]*)\)/, (_m, n: string) => `${n}(${vars.join(',')})`), circuit: null, readyMade: null, universal: null, answer: 0 }));
+  const chooseLetters = (v: Letters) => {
+    setListWarn(null);
+    if (named) rewriteVars(LETTER_SETS[v].slice(0, varsNow.length));
+    setState((s) => ({ ...s, letters: v }));
+  };
+  const chooseCount = (n: number) => {
+    setListWarn(null);
+    const rows = [...(current.kind === 'maxterms' ? zerosOf(fn) : fn.ones), ...fn.dcs];
+    if (n && rows.some((r) => r >= 2 ** n)) {
+      const big = Math.max(...rows);
+      setListWarn(`Row ${big} is too big for ${n} variables, which have rows 0 to ${2 ** n - 1}. Remove it from the list first, or choose more variables.`);
+      return;
+    }
+    if (named) {
+      const base = Object.values(LETTER_SETS).find((set) => varsNow.every((v, i) => set[i] === v)) ?? letters;
+      const target = n || Math.max(2, Math.ceil(Math.log2(Math.max(1, ...rows) + 1)));
+      rewriteVars(base.slice(0, target));
+      setState((s) => ({ ...s, count: 0 }));
+      return;
+    }
+    setState((s) => ({ ...s, count: n }));
+  };
+  const lettersWhy = !isList ? `An expression uses its own letters (${varsNow.join(', ')}); these apply to a list such as Σ(0, 2, 5).` : null;
+  const countWhy = !isList ? `An expression has as many variables as it uses (${varsNow.length}: ${varsNow.join(', ')}); this applies to a list.` : null;
+  const countValue = named ? String(varsNow.length) : String(state.count);
+
   const error = 'error' in parsed ? parsed.error : null;
   const errorAt = error instanceof ParseError ? error.at : -1;
   const sop = fn.vars.length >= 2 && fn.vars.length <= 4 ? minimise(fn, 'sop') : null;
@@ -258,16 +292,19 @@ export function BooleanTool() {
               </div>
             )}
             <div className="bool-options">
-              <Choice
-                label="Letters for a bare list"
-                value={state.letters}
-                onChange={(v) => setState((s) => ({ ...s, letters: v }))}
+              <OptionGroup
+                label="Letters for a list"
+                hint={named ? `Renames the list’s variables (${varsNow.join(', ')}).` : 'Names the variables of a bare list such as Σ(0, 2, 5).'}
+                why={lettersWhy}
+                value={named ? (Object.keys(LETTER_SETS) as Letters[]).find((k) => varsNow.every((v, i) => LETTER_SETS[k][i] === v)) ?? '' : state.letters}
                 options={(Object.keys(LETTER_SETS) as Letters[]).map((k) => ({ id: k, label: k }))}
+                onChange={(v) => chooseLetters(v as Letters)}
               />
-              <Choice
+              <OptionGroup
                 label="Variables in a list"
-                value={String(state.count) as '0' | '2' | '3' | '4' | '5'}
-                onChange={(v) => setState((s) => ({ ...s, count: Number(v) }))}
+                hint={named ? `The list names ${varsNow.length}; choosing another number rewrites it.` : 'How many variables a bare list has; From the list takes the fewest its rows need.'}
+                why={countWhy}
+                value={countValue}
                 options={[
                   { id: '0', label: 'From the list' },
                   { id: '2', label: '2' },
@@ -275,8 +312,14 @@ export function BooleanTool() {
                   { id: '4', label: '4' },
                   { id: '5', label: '5' },
                 ]}
+                onChange={(v) => chooseCount(Number(v))}
               />
             </div>
+            {listWarn && (
+              <p className="tool-error" role="alert">
+                {listWarn}
+              </p>
+            )}
             <div className="bool-rendered">
               <p className="lbl">As printed</p>
               <p className="math-host bool-big">
@@ -298,7 +341,17 @@ export function BooleanTool() {
                   {pos.solutions.length > 1 && <small> (one of {pos.solutions.length})</small>}
                 </dd>
                 <dt>Cardinal form</dt>
-                <dd>{cardinalText(fn, name)}</dd>
+                <dd className="math-host bool-scroll">
+                  <MathTex latex={`${name}(${fn.vars.join(',')})=\\Sigma(${fn.ones.join(',')})${fn.dcs.length ? `+d(${fn.dcs.join(',')})` : ''}=\\pi(${zerosOf(fn).join(',')})`} />
+                </dd>
+                <dt>Canonical SOP</dt>
+                <dd className="math-host bool-scroll">
+                  <MathTex latex={fn.ones.length ? `${name}=${fn.ones.map((r) => mintermTex(r, fn.vars)).join('+')}` : `${name}=0`} />
+                </dd>
+                <dt>Canonical POS</dt>
+                <dd className="math-host bool-scroll">
+                  <MathTex latex={zerosOf(fn).length ? `${name}=${zerosOf(fn).map((r) => maxtermTex(r, fn.vars)).join('\\cdot')}` : `${name}=1`} />
+                </dd>
               </dl>
             )}
             <div className="mt-3">
@@ -375,3 +428,25 @@ function answerTreeOf(fn: BoolFn): Node {
 }
 
 export default BooleanTool;
+
+/** A row of choices that says what it affects, or, when it doesn't apply, is disabled with the reason. */
+function OptionGroup({ label, hint, why, value, options, onChange }: { label: string; hint: string; why: string | null; value: string; options: { id: string; label: string }[]; onChange: (id: string) => void }) {
+  const id = label.replace(/\W+/g, '-').toLowerCase();
+  return (
+    <div className="bool-option">
+      <span className="lbl" id={`${id}-l`}>
+        {label}
+      </span>
+      <div className="seg flex-wrap" role="group" aria-labelledby={`${id}-l`} aria-describedby={`${id}-h`}>
+        {options.map((o) => (
+          <button key={o.id} type="button" aria-pressed={value === o.id} disabled={Boolean(why)} onClick={() => onChange(o.id)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <p className="tool-note bool-option-hint" id={`${id}-h`}>
+        {why ?? hint}
+      </p>
+    </div>
+  );
+}

@@ -272,71 +272,6 @@ input[type='range'] {
   }
 }
 
-/* The editor is drawn to match .code-pane, so moving between editing and tracing doesn't jump.
-   The third class outranks CodeMirror's own stylesheet, which loads after this one. */
-.code-editor .cm-editor {
-  max-height: 32rem;
-  font-size: var(--step--1);
-  line-height: 1.55;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--rule-2);
-  border-radius: 3px;
-}
-
-.code-editor .cm-editor.cm-focused {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-}
-
-.code-editor .cm-editor .cm-scroller {
-  min-height: 16rem;
-  font-family: var(--font-mono);
-  line-height: inherit;
-  overflow: auto;
-}
-
-.code-editor .cm-editor .cm-content {
-  caret-color: var(--ink);
-}
-
-.code-editor .cm-editor .cm-cursor {
-  border-left-color: var(--ink);
-}
-
-.code-editor .cm-editor .cm-gutters {
-  background: var(--paper);
-  color: var(--ink-3);
-  border-right: 1px solid var(--margin);
-}
-
-.code-editor .cm-editor .cm-activeLine {
-  background: var(--paper-2);
-}
-
-.code-editor .cm-editor .cm-activeLineGutter {
-  background: var(--paper-2);
-  color: var(--ink);
-}
-
-.code-editor .cm-editor .cm-line ::selection,
-.code-editor .cm-editor .cm-line::selection {
-  background: var(--mark);
-}
-
-.code-editor .cm-editor .cm-matchingBracket {
-  background: var(--paper-3);
-  color: var(--ink);
-  font-weight: 700;
-  outline: 1px solid var(--rule-2);
-}
-
-.code-editor .cm-editor .cm-nonmatchingBracket {
-  background: transparent;
-  color: var(--bad);
-  text-decoration: underline wavy var(--bad);
-}
-
 /* A phone keyboard has no Tab, and hides the brackets a level down. */
 .code-keys {
   display: none;
@@ -352,10 +287,6 @@ input[type='range'] {
 }
 
 @media (pointer: coarse) {
-  .code-editor .cm-editor {
-    font-size: 1rem;
-  }
-
   .code-keys {
     display: flex;
   }
@@ -422,18 +353,6 @@ input[type='range'] {
 .console-in {
   color: var(--ink-2);
   font-style: italic;
-}
-
-.grid-input {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.grid-input input {
-  min-width: 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  padding: 0 0.25rem;
 }
 
 .truth {

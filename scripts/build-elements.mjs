@@ -84,8 +84,9 @@ function place(z) {
   return { period, group: g, row: period, col: g, block: g <= 12 ? 'd' : 'p' };
 }
 
-// PubChem writes American names; the syllabus and IUPAC write these.
-const NAMES = { Aluminum: 'Aluminium', Cesium: 'Caesium' };
+// PubChem writes American names. These are the British ones, which the ISC syllabus and papers write
+// (sulphur, as in sulphate and sulphuric acid everywhere else in the app).
+const NAMES = { Aluminum: 'Aluminium', Cesium: 'Caesium', Sulfur: 'Sulphur' };
 
 const CORE = { He: 2, Ne: 10, Ar: 18, Kr: 36, Xe: 54, Rn: 86 };
 

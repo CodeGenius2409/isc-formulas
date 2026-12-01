@@ -19,7 +19,7 @@ const TOOLS: { route: string; what: string }[] = [
   { route: 'tools/periodic?t=quiz', what: 'periodic quiz' },
   { route: 'tools/titration-lab?s=kmno4-oxalic&seed=42', what: 'titration' },
   { route: 'tools/salt-analysis?n=12', what: 'salt analysis' },
-  { route: 'tools/salt-analysis?mode=ion&ion=Fe', what: 'one-ion sheet' },
+  { route: 'tools/salt-analysis?mode=ion&ion=Zn', what: 'one-ion sheet' },
 ];
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -89,8 +89,16 @@ test('reduced motion: the tools snap, with no animations running', async ({ brow
   for (const route of ['tools/boolean', 'tools/matrices?op=inv&a=1,2,3;0,1,4;5,6,0', 'tools/periodic?el=Fe', 'tools/salt-analysis?n=3']) {
     await openRoute(page, route);
     await page.waitForTimeout(120);
-    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
-    expect(running, route).toBe(0);
+    // Reduced motion takes away movement; colour changes and fades stay (DESIGN.md), such as the rail
+    // taking the open tool's subject colour. So only an animation that moves or resizes something fails.
+    const moving = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.playState === 'running')
+        .flatMap((a) => ((a.effect as KeyframeEffect | null)?.getKeyframes() ?? []).flatMap((f) => Object.keys(f)))
+        .filter((k) => /^(transform|translate|scale|rotate|top|left|right|bottom|width|height|inset|offset-?(path|distance))$/i.test(k) || k === 'd'),
+    );
+    expect(moving, route).toEqual([]);
   }
   await context.close();
 });
@@ -110,7 +118,7 @@ test('keyboard actions in the tools never animate', async ({ browser }) => {
   await context.close();
 });
 
-test('dragging on the bench and turning the 3D view stay smooth with the CPU slowed four times', async ({ page }) => {
+test('dragging on the bench, turning the 3D view and the titration tap stay smooth with the CPU slowed four times', async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
@@ -158,7 +166,19 @@ test('dragging on the bench and turning the 3D view stay smooth with the CPU slo
     for (let i = 0; i < 40; i++) await page.mouse.move(c.x + c.width / 2 + i * 5, c.y + c.height / 2 + i);
     await page.mouse.up();
   });
+  // The titration bench's tap, turned by dragging, redraws the whole apparatus.
+  await openRoute(page, 'tools/titration-lab?s=kmno4-oxalic&seed=42');
+  const tap = (await page.getByRole('slider', { name: /Burette tap/ }).boundingBox())!;
+  const titration = await measure(async () => {
+    await page.mouse.move(tap.x + tap.width / 2, tap.y + tap.height / 2);
+    await page.mouse.down();
+    for (let i = 0; i < 40; i++) await page.mouse.move(tap.x + tap.width / 2 + (i % 20) * 3, tap.y + tap.height / 2 - (i % 20) * 2);
+    await page.mouse.up();
+  });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  console.log(`titration tap: median ${titration.median.toFixed(1)} ms, p90 ${titration.p90.toFixed(1)} ms`);
+  expect(titration.median).toBeLessThan(50);
+  expect(titration.p90).toBeLessThan(100);
   console.log(`bench frames: median ${bench.median.toFixed(1)} ms, p90 ${bench.p90.toFixed(1)} ms; 3D: median ${view.median.toFixed(1)} ms, p90 ${view.p90.toFixed(1)} ms`);
   // Smooth enough to feel attached to the pointer: most frames well under a tenth of a second.
   expect(bench.median).toBeLessThan(50);

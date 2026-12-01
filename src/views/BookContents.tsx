@@ -2,7 +2,8 @@ import { getClass, getSubject, splitUnitName, unitTitle } from '../data/book';
 import type { ClassLevel, SubjectId } from '../data/types';
 import { href } from '../lib/router';
 import { STATUS_LABEL } from '../components/shell/Contents';
-import { toolsForSubject } from '../tools/catalog';
+import { simsForSubject } from '../sims/registry';
+import { toolById } from '../tools/catalog';
 
 export default function BookContents({ subject, level }: { subject: SubjectId; level: ClassLevel }) {
   const info = getSubject(subject);
@@ -37,18 +38,16 @@ export default function BookContents({ subject, level }: { subject: SubjectId; l
             </a>
           ))}
         </nav>
-        {toolsForSubject(subject).some((t) => t.subject === subject) && (
+        {simsForSubject(subject).length > 0 && (
           <section className="mt-6" aria-labelledby="subject-tools">
             <h2 id="subject-tools" className="text-step-1 font-display font-bold">
               Tools
             </h2>
             <div className="tool-index mt-1">
-              {toolsForSubject(subject)
-                .filter((t) => t.subject === subject)
-                .map((t) => (
+              {simsForSubject(subject).map((t) => (
                   <a key={t.id} className="tool-link" data-morph-scope href={href(`tools/${t.id}`)}>
                     <b data-morph={`tool:${t.id}`}>{t.title}</b>
-                    <span>{t.desc}</span>
+                    <span>{toolById(t.id)?.desc ?? t.desc}</span>
                   </a>
                 ))}
             </div>

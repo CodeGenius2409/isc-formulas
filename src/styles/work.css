@@ -1,9 +1,5 @@
 /* The work page: solver, unit checker and practice. */
 
-.work-section + .work-section {
-  margin-top: 1.25rem;
-}
-
 .work-title {
   font-family: var(--font-display);
   font-size: var(--step-1);
@@ -169,11 +165,6 @@
   font-size: var(--step--1);
   color: var(--ink-3);
   margin-top: 0.15rem;
-}
-
-.result-line {
-  font-size: 1.1rem;
-  padding: 0.25rem 0;
 }
 
 .notice {

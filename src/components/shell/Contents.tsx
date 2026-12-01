@@ -15,7 +15,7 @@ export const STATUS_LABEL: Partial<Record<UnitStatus, string>> = {
 };
 
 // The subject's tools, at the foot of its contents, loaded after the contents themselves.
-const ContentsTools = lazyRetry<{ subject: SubjectId; onNavigate?: () => void }>(() => import('./ContentsTools'));
+const ContentsTools = lazyRetry<{ subject: SubjectId; onNavigate?: () => void; current?: string | null }>(() => import('./ContentsTools'));
 
 /** Room left around the current item, so its neighbours show too. */
 const TOC_MARGIN = 48;
@@ -26,10 +26,12 @@ interface Props {
   unitIndex: number | null;
   subtopicIndex: number | null;
   onNavigate?: () => void;
+  /** The tool whose page is open, marked in the Tools group. */
+  currentTool?: string | null;
 }
 
 /** The syllabus tree: units with counts, and the open unit's sub-topics. */
-export function Contents({ subject, level, unitIndex, subtopicIndex, onNavigate }: Props) {
+export function Contents({ subject, level, unitIndex, subtopicIndex, onNavigate, currentTool }: Props) {
   const info = getSubject(subject);
   const cls = getClass(subject, level);
   const toc = useRef<HTMLElement>(null);
@@ -124,7 +126,7 @@ export function Contents({ subject, level, unitIndex, subtopicIndex, onNavigate 
           );
         })}
         <Suspense fallback={null}>
-          <ContentsTools subject={subject} onNavigate={onNavigate} />
+          <ContentsTools subject={subject} onNavigate={onNavigate} current={currentTool} />
         </Suspense>
       </nav>
     </>

@@ -12,7 +12,7 @@
 .salt-clock {
   margin-top: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid var(--margin);
+  border: 1px solid var(--rule-2);
   background: var(--paper-2);
   font-variant-numeric: tabular-nums;
 }
@@ -61,7 +61,7 @@
   margin-bottom: 0.75rem;
   padding: 0.5rem 0.75rem;
   background: var(--paper-2);
-  border-left: 3px solid var(--rule-2);
+  border: 1px solid var(--rule);
 }
 
 .salt-suggest {
@@ -70,8 +70,8 @@
   align-items: center;
   gap: 0.375rem 0.5rem;
   margin-bottom: 0.75rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--accent);
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
 }
 
 .salt-group {
@@ -96,6 +96,19 @@
 .salt-exp {
   min-height: 2.5rem;
   font-size: var(--step--1);
+}
+
+@media (pointer: coarse) {
+  .salt-exp {
+    min-height: 2.75rem;
+  }
+}
+
+/* Done already: greyed, with its tick, not filled like a chosen option. */
+.salt-exp[aria-pressed='true'] {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
 }
 
 .salt-exp svg,
@@ -263,5 +276,55 @@
     position: absolute;
     inset: 0 auto auto 0;
     width: 100%;
+  }
+}
+
+/* The notes' headings, as rows of the table: a heading over each part, and the cations' own heading. */
+.salt-table .salt-head th {
+  text-align: left;
+  font-weight: 700;
+  font-size: var(--step-0);
+  padding-top: 0.75rem;
+  background: var(--paper-2);
+}
+
+.salt-table .salt-head-top th {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  background: transparent;
+  border-bottom: 2px solid var(--ink);
+}
+
+.salt-table .salt-head-sub th {
+  font-weight: 600;
+  font-style: italic;
+  background: transparent;
+  padding-top: 0.5rem;
+}
+
+/* What the notes leave out, under the sheet; not printed. */
+.salt-left-out {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+  max-width: var(--measure);
+}
+
+.salt-left-out summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.salt-left-out ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+@media print {
+  .salt-left-out {
+    display: none;
   }
 }

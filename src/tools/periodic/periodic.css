@@ -60,6 +60,12 @@
   min-height: 2.25rem;
 }
 
+@media (pointer: coarse) {
+  .pt-colour .field {
+    min-height: 2.75rem;
+  }
+}
+
 .pt-layout-bar {
   display: flex;
   flex-wrap: wrap;
@@ -158,9 +164,11 @@
   padding-top: 0;
 }
 
-/* A thin gap between the main table and the f-block rows. */
+/* A thin gap between the main table and the f-block rows, added to the row's height, so the
+   lanthanoid cells keep their full size (44 px on a phone). */
 .pt-table tbody tr:nth-child(8) > * {
   padding-top: 0.75rem;
+  height: calc(var(--pt-cell) + 0.75rem);
 }
 
 .pt-frow {
@@ -461,7 +469,8 @@
 
 .pt-list-row[aria-pressed='true'] {
   background: var(--paper-2);
-  box-shadow: inset 3px 0 0 var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
 }
 
 .pt-list-z {
@@ -642,7 +651,7 @@
 .pt-exception {
   margin-top: 0.75rem;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--margin);
+  border-left: 1px solid var(--margin);
 }
 
 .pt-exception p {

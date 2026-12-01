@@ -7,6 +7,7 @@ import { defaultKeymap, history, historyKeymap, indentLess, indentMore, simplify
 import { bracketMatching, indentOnInput, indentUnit } from '@codemirror/language';
 import { EditorState, type Extension } from '@codemirror/state';
 import { EditorView, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers, type Command } from '@codemirror/view';
+import './code-editor.css';
 
 const INDENT = '    ';
 

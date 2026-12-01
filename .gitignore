@@ -11,3 +11,5 @@ test-screens/
 papers/
 data-private/
 .claude/skills/
+# Claude Code prompts (private)
+claude-code-prompt*.md

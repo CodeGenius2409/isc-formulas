@@ -84,6 +84,15 @@ export const SIMS: SimInfo[] = [
   { id: 'baseconv', title: 'Number base converter', desc: 'Decimal, binary, hexadecimal and octal.', subject: 'computerscience', load: from(cs, 'BaseConverter') },
 ];
 
+/**
+ * A subject's tools, in the order the Tools page lists them: the seven study tools first, then the
+ * simulators. The Tools page, the subject's page and the contents sidebar all read this one list, so
+ * they can never disagree. Tools belong to a subject, not a class: Class XI and Class XII show the same list.
+ */
+export function simsForSubject(subject: SubjectId): SimInfo[] {
+  return SIMS.filter((s) => s.subject === subject);
+}
+
 /** Old links and bookmarks keep working after simulators were merged. */
 export const SIM_ALIASES: Record<string, string> = {
   projectile2: 'projectile',

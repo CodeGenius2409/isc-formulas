@@ -49,6 +49,51 @@
   font-weight: 700;
 }
 
+.toc-tools-head .toc-count {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* Folds the group to its first few, so a long list doesn't bury the chapters above it. */
+.toc-tools-more {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  text-align: left;
+  color: var(--subject);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.toc-tools-more svg {
+  transition: transform var(--dur-quick) var(--ease-out, ease);
+}
+
+.toc-tools-more svg[data-open] {
+  transform: rotate(180deg);
+}
+
+:root[data-input='key'] .toc-tools-more svg {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-tools-more svg {
+    transition: none;
+  }
+}
+
+@media (hover: hover) {
+  .toc-tools-more:hover {
+    background: var(--paper-2);
+  }
+}
+
 .unit-tools {
   display: flex;
   flex-wrap: wrap;
