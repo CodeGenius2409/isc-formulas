@@ -68,16 +68,16 @@ export const SIMS: SimInfo[] = [
   { id: 'molality', title: 'Solution concentrations', desc: '', subject: 'chemistry', load: from(chem, 'Molality') },
 
   // Mathematics
-  { id: 'quadratic', title: 'Quadratic solver', desc: 'Roots and discriminant, with the parabola.', subject: 'mathematics', load: from(maths, 'Quadratic') },
-  { id: 'binomial', title: 'Binomial expansion', desc: 'Expand (a + b)ⁿ term by term.', subject: 'mathematics', load: from(maths, 'Binomial') },
-  { id: 'trig', title: 'Trigonometric ratios', desc: 'sin, cos and tan of any angle, on the unit circle.', subject: 'mathematics', load: from(maths, 'Trig') },
-  { id: 'complex', title: 'Complex numbers', desc: 'Modulus, argument and polar form.', subject: 'mathematics', load: from(maths, 'ComplexLab') },
-  { id: 'vectors', title: 'Vectors in 2-D', desc: 'Resultant, dot product and the angle between.', subject: 'mathematics', load: from(maths, 'Vectors') },
-  { id: 'derivative', title: 'Derivative at a point', desc: 'The slope of x², sin x and eˣ, with the tangent.', subject: 'mathematics', load: from(mathsCalc, 'DerivativeTool') },
-  { id: 'integral', title: 'Area under a curve', desc: 'Definite integrals of x², sin x and eˣ.', subject: 'mathematics', load: from(mathsCalc, 'IntegralTool') },
-  { id: 'limits', title: 'Limit explorer', desc: 'Approach x → a from both sides.', subject: 'mathematics', load: from(mathsCalc, 'Limits') },
-  { id: 'binomialprob', title: 'Binomial probability', desc: 'P(X = r) for n trials.', subject: 'mathematics', load: from(mathsCalc, 'BinomialProb') },
-  { id: 'combinatorics', title: 'Permutations and combinations', desc: 'ⁿPᵣ and ⁿCᵣ, exactly.', subject: 'mathematics', load: from(mathsCalc, 'Combinatorics') },
+  { id: 'quadratic', title: 'Quadratic equations', desc: '', subject: 'mathematics', load: from(maths, 'Quadratic') },
+  { id: 'binomial', title: 'Binomial expansion', desc: '', subject: 'mathematics', load: from(maths, 'Binomial') },
+  { id: 'trig', title: 'Trigonometric ratios', desc: '', subject: 'mathematics', load: from(maths, 'Trig') },
+  { id: 'complex', title: 'Complex numbers', desc: '', subject: 'mathematics', load: from(maths, 'ComplexLab') },
+  { id: 'vectors', title: 'Vectors in a plane', desc: '', subject: 'mathematics', load: from(maths, 'Vectors') },
+  { id: 'derivative', title: 'Derivatives', desc: '', subject: 'mathematics', load: from(mathsCalc, 'DerivativeTool') },
+  { id: 'integral', title: 'Definite integrals and area', desc: '', subject: 'mathematics', load: from(mathsCalc, 'IntegralTool') },
+  { id: 'limits', title: 'Limits', desc: '', subject: 'mathematics', load: from(mathsCalc, 'Limits') },
+  { id: 'binomialprob', title: 'Binomial distribution', desc: '', subject: 'mathematics', load: from(mathsCalc, 'BinomialProb') },
+  { id: 'combinatorics', title: 'Permutations and combinations', desc: '', subject: 'mathematics', load: from(mathsCalc, 'Combinatorics') },
 
   // Computer Science
   { id: 'logic', title: 'Logic gates', desc: 'Every gate, with live inputs and its truth table.', subject: 'computerscience', load: from(cs, 'LogicGates') },

@@ -315,3 +315,67 @@
   margin-top: 0.5rem;
   text-align: center;
 }
+
+/* Pascal's triangle: row n is the one in use, and a coefficient lights with its term. */
+.pascal {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  overflow-x: auto;
+  padding-block: 0.25rem;
+}
+.pascal-row {
+  display: flex;
+  gap: 0.15rem;
+}
+.pascal-row[data-on] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pascal-cell {
+  min-width: 2.4em;
+  padding: 0.1rem 0.2rem;
+  text-align: center;
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+button.pascal-cell {
+  border-color: var(--rule-2);
+  cursor: pointer;
+}
+.pascal-cell[data-hot],
+.binomial-term[data-hot] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.binomial-terms {
+  font-family: var(--font-mono);
+  line-height: 2;
+}
+.binomial-term {
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0 0.15rem;
+  cursor: pointer;
+}
+
+/* Every arrangement or selection, when there are few enough to list. */
+.count-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.count-list li {
+  border: 1px solid var(--rule-2);
+  padding: 0.05rem 0.35rem;
+}

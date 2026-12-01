@@ -18,6 +18,8 @@ export interface GraphProps {
   probe?: (x: number) => string | null;
   /** Snaps the probe, such as to whole numbers for a bar chart. */
   snap?: (x: number) => number;
+  /** Pressing or dragging on the graph (or the arrow keys) also moves this: a tangent's point, a limit's x. */
+  onPick?: (x: number) => void;
 }
 
 /** A series' value at x: its function, or between its points. */
@@ -39,7 +41,7 @@ export function seriesAt(s: Series, x: number): number | null {
   return null;
 }
 
-export function Graph({ model, height = 240, label, xName, xUnit = '', draw, probe, snap }: GraphProps) {
+export function Graph({ model, height = 240, label, xName, xUnit = '', draw, probe, snap, onPick }: GraphProps) {
   const [at, setAt] = useState<number | null>(null);
   const view = useRef<Viewport | null>(null);
   const [x0, x1] = model.x;
@@ -52,7 +54,9 @@ export function Graph({ model, height = 240, label, xName, xUnit = '', draw, pro
     const px = e.clientX - rect.left;
     if (px < v.left || px > v.right) return;
     const x = v.fromPx(px);
-    setAt(snap ? snap(x) : x);
+    const at = snap ? snap(x) : x;
+    setAt(at);
+    if (onPick && (e.type === 'pointerdown' || e.buttons & 1)) onPick(at);
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -67,6 +71,7 @@ export function Graph({ model, height = 240, label, xName, xUnit = '', draw, pro
     const start = inRange ?? (x0 + x1) / 2;
     const next = Math.min(x1, Math.max(x0, start + (e.key === 'ArrowRight' ? 1 : -1) * stepSize * (e.shiftKey ? 5 : 1)));
     setAt(snap ? snap(next) : next);
+    onPick?.(snap ? snap(next) : next);
   };
 
   const named = (model.series ?? []).filter((s) => s.label);
@@ -88,7 +93,7 @@ export function Graph({ model, height = 240, label, xName, xUnit = '', draw, pro
         focusable
         onKeyDown={onKey}
         onPointerMove={(e) => {
-          if (e.pointerType === 'mouse') fromPointer(e);
+          if (e.pointerType === 'mouse' || (onPick && e.buttons & 1)) fromPointer(e);
         }}
         onPointerDown={fromPointer}
         onPointerLeave={(e) => {

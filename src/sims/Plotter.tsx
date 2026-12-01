@@ -1,5 +1,5 @@
 import { Tip } from '../tour/Tip';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Maximize, Minus, Plus, Trash2 } from 'lucide-react';
 import { Math as MathTex } from '../components/Math';
 import { GraphCursor, type GraphCursorHandle } from './GraphCursor';
@@ -9,6 +9,8 @@ import { CARET, SymbolKeypad } from './SymbolKeypad';
 import { formatPoint, intersectionPoints, placeLabels, type Curve, type GraphPoint } from './lib/graph-analysis';
 import { Canvas, drawPlot, makeViewport, token, type Marker, type PlotModel, type Series, type Viewport } from './lib/plot';
 import { fmt, Legend, Slider, Toggle, ToolLayout } from './lib/ui';
+import { useSimState } from './kit/state';
+import { ToolBar } from '../tools/shared/ui';
 
 const COLOURS = ['physics', 'accent', 'chemistry', 'mathematics', 'computerscience'];
 
@@ -131,19 +133,43 @@ function drawPointLabels(ctx: CanvasRenderingContext2D, v: Viewport, points: { x
   ctx.restore();
 }
 
+/** v10: the functions and settings live in the address, so a link (or a reload) brings the same graph back. */
+const PLOT_SPEC = {
+  defaults: { f1: 'sin(x)', f2: 'x^2/4 - 1', f3: '', f4: '', f5: '', deriv: false, tangent: true, x0: 1, area: false, a: 0, b: 3 },
+  limits: { x0: [-1e6, 1e6] as const, a: [-1e6, 1e6] as const, b: [-1e6, 1e6] as const },
+};
+type PlotState = typeof PLOT_SPEC.defaults;
+const FN_KEYS = ['f1', 'f2', 'f3', 'f4', 'f5'] as const;
+const sourcesOf = (s: PlotState) => FN_KEYS.map((k) => s[k]).filter((src, i) => i === 0 || src !== '');
+
 export function Plotter() {
-  const [rows, setRows] = useState<FnRow[]>([
-    { id: 1, source: 'sin(x)' },
-    { id: 2, source: 'x^2/4 - 1' },
-  ]);
-  const nextId = useRef(3);
+  const [s, set, reset] = useSimState('plotter', PLOT_SPEC);
+  const [rows, setRows] = useState<FnRow[]>(() => sourcesOf(s).map((source, i) => ({ id: i + 1, source })));
+  const nextId = useRef(rows.length + 1);
+  // Typing writes the address; a link, Reset or another tab changing it rewrites the rows.
+  useEffect(() => {
+    const next: Partial<PlotState> = {};
+    FN_KEYS.forEach((k, i) => (next[k] = rows[i]?.source ?? ''));
+    if (FN_KEYS.some((k) => next[k] !== s[k])) set(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows]);
+  useEffect(() => {
+    const want = sourcesOf(s);
+    setRows((cur) => (cur.map((r) => r.source).join('\n') === want.join('\n') ? cur : want.map((source) => ({ id: nextId.current++, source }))));
+  }, [s]);
   const [view, setView] = useState(DEFAULT_VIEW);
-  const [showDerivative, setShowDerivative] = useState(false);
-  const [showTangent, setShowTangent] = useState(true);
-  const [x0, setX0] = useState(1);
-  const [showArea, setShowArea] = useState(false);
-  const [areaA, setAreaA] = useState(0);
-  const [areaB, setAreaB] = useState(3);
+  const showDerivative = s.deriv;
+  const setShowDerivative = (deriv: boolean) => set({ deriv });
+  const showTangent = s.tangent;
+  const setShowTangent = (tangent: boolean) => set({ tangent });
+  const x0 = s.x0;
+  const setX0 = (v: number) => set({ x0: v });
+  const showArea = s.area;
+  const setShowArea = (area: boolean) => set({ area });
+  const areaA = s.a;
+  const setAreaA = (a: number) => set({ a });
+  const areaB = s.b;
+  const setAreaB = (b: number) => set({ b });
   const [showCrossings, setShowCrossings] = useState(readCrossings);
   const size = useRef({ w: 800, h: 400 });
   const drag = useRef<{ pointer: number; x: number; y: number; view: typeof view } | null>(null);
@@ -352,6 +378,8 @@ export function Plotter() {
   const spanX = view.x[1] - view.x[0];
 
   return (
+    <div className="sim" data-sim="plotter">
+      <ToolBar onReset={() => { reset(); setView(DEFAULT_VIEW); }} />
     <ToolLayout
       controls={
         <>
@@ -492,5 +520,6 @@ export function Plotter() {
         Write functions as <code>sin x</code>, <code>2x^2 + 3x</code>, <code>exp(-x)</code>, <code>|x|</code>, or <code>log(x)</code> and <code>ln(x)</code>, which are both natural logs here (use <code>log10(x)</code> for base 10). For calculus, write <code>d/dx(x^3 sin(x))</code>, <code>∫ from 0 to π of sin(x)</code>, or <code>∫ x^2</code>. Earlier lines can be used as <code>f1</code>, as in <code>derivative of f1</code>.
       </p>
     </ToolLayout>
+    </div>
   );
 }
