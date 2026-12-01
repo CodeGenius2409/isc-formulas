@@ -433,5 +433,7 @@ export const SIM_PREFILL: Record<string, Record<string, string>> = {
   trig: { 'm-xi-1-192': 'deg=30', 'm-xi-1-235': 'deg=150' },
   combinatorics: { 'm-xi-2-306': 'mode=perm&n=5&r=3', 'm-xi-2-332': 'mode=comb&n=5&r=3', 'm-xi-2-333': 'mode=comb&n=5&r=2', 'm-xi-2-311': 'mode=word&word=BANANA', 'm-xi-2-312': 'mode=word&word=BANANA', 'm-xi-2-325': 'mode=circular&n=6', 'm-xi-2-326': 'mode=circular&n=6&flip=1' },
   derivative: { 'm-xi-4-99': 'fn=x2', 'm-xi-4-100': 'fn=x2', 'm-xi-4-103': 'fn=sin', 'm-xi-4-104': 'fn=cos', 'm-xi-4-106': 'fn=exp', 'm-xi-4-107': 'fn=ln&x=1', 'm-xi-4-113': 'fn=quot', 'm-xi-4-166': 'fn=cubic&x=0', 'm-xii-3-145': 'fn=cubic&x=1.5', 'm-xii-3-147': 'fn=cubic&x=0', 'm-xii-3-165': 'fn=cubic&x=1' },
+  logic: { 'cs-xii-1-1': 'gate=AND', 'cs-xii-1-2': 'gate=OR', 'cs-xii-1-3': 'gate=NOT', 'cs-xii-1-4': 'gate=NAND', 'cs-xii-1-5': 'gate=NOR', 'cs-xii-1-78': 'gate=XOR', 'cs-xii-1-79': 'gate=XOR', 'cs-xii-1-80': 'gate=XNOR', 'cs-xi-1-83': 'gate=AND', 'cs-xi-1-84': 'gate=OR', 'cs-xi-1-82': 'gate=NOT', 'cs-xi-1-106': 'gate=NAND' },
+  adder: { 'cs-xii-1-8': 'mode=half&a=1&b=1', 'cs-xii-1-9': 'mode=full&a=1&b=1&cin=1', 'cs-xii-1-83': 'mode=full&a=1&b=1&cin=0', 'cs-xii-1-84': 'mode=full&a=1&b=0&cin=1' },
   radioactive: { 'p-xii-8-4': 'N0=1000&half=10&t=10', 'p-xii-8-5': 'N0=1000&half=10&t=10', 'p-xii-8-6': 'N0=1000&half=10&t=14.4' },
 };

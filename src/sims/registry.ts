@@ -80,8 +80,8 @@ export const SIMS: SimInfo[] = [
   { id: 'combinatorics', title: 'Permutations and combinations', desc: '', subject: 'mathematics', load: from(mathsCalc, 'Combinatorics') },
 
   // Computer Science
-  { id: 'logic', title: 'Logic gates', desc: 'Every gate, with live inputs and its truth table.', subject: 'computerscience', load: from(cs, 'LogicGates') },
-  { id: 'adder', title: 'Half and full adder', desc: 'Sum and carry from A, B and carry in.', subject: 'computerscience', load: from(cs, 'Adder') },
+  { id: 'logic', title: 'Logic gates', desc: '', subject: 'computerscience', load: from(cs, 'LogicGates') },
+  { id: 'adder', title: 'Half and full adder', desc: '', subject: 'computerscience', load: from(cs, 'Adder') },
 ];
 
 /**
