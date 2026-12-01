@@ -203,6 +203,7 @@ The notes were used as a reference only, as you asked.
 | Phone layout | Tap targets under 44 px: the titration's reading boxes, its eye-height handle and "The question"; the salt experiment buttons; the periodic table's lanthanoid row (34 px tall, squeezed by the gap above it) and its colour menu; the 3D "Other forms". | All are 44 px on a touch screen. |
 | Design | Thick coloured side stripes on notes and boxes (titration and salt clocks, salt notes, titration notes, periodic exceptions), which DESIGN.md's quiet style rules out. | Hairline boxes, or the book's 1 px margin rule. |
 | Titration (speed) | The burner's flame flickered all the time, hidden, so the browser repainted the whole bench every frame. On a phone slowed four times, frames took 67–117 ms, enough to make the tap lag behind a finger. | The flame and steam move only while the burner is lit. Frames are back to 16.7 ms. |
+| 3D lines and planes | Once the Examples menu showed the example on screen, its "Examples" heading could be chosen and did nothing. | The heading is a label that can't be chosen. |
 | Wording | The periodic table said "Sulfur"; the rest of the app and the ISC papers say sulphur. | "Sulphur"; search still finds "sulfur". |
 | Salt analysis | What the tool leaves out because your notes don't test it was written down but never shown. | It is listed under "Not in your notes" on the one-ion sheet. |
 | Sources | `reports/v9-sources.md` still cited textbooks for the salt analysis. | It cites your lab notes. |
@@ -210,6 +211,22 @@ The notes were used as a reference only, as you asked.
 | Salt one-ion sheet (axe) | On a phone, a long equation scrolled sideways but couldn't be reached from the keyboard. | An equation wider than its space can take focus and be scrolled with the arrow keys; others stay plain text. |
 
 **Checked and fine.** No page scrolls sideways at 360 px, in either theme. Nothing runs off a page. There are no console errors or warnings on any page. No American spellings in what the app shows: "program" is the British spelling for software.
+
+## 8. Final checks
+
+- **Tests.**
+  - Vitest: 8,479 tests pass (11 skipped, as before).
+  - Playwright, with axe: all 444 tests pass.
+  - The first full run failed two tests, and both were fixed properly:
+    - **"Reduced motion: the tools snap"** was flaky. It counted every running animation, including the rail's colour change when a tool's subject colour arrives, which DESIGN.md keeps under reduced motion. It now fails only on an animation that moves or resizes something.
+    - **"The titration tap stays smooth on a slowed CPU"** found a real fault: the hidden flame (part 7, "Titration (speed)").
+  - The second full run passed 441 and failed 3, all from one fault caused by a part 7 change. Once the 3D Examples menu showed the example on screen, choosing its "Examples" heading did nothing. The heading is now a label that can't be chosen, and those 3 tests and every other 3D test pass.
+- **Privacy.** `check-private` passes: no run of 15 words from 118 private texts is in the 682 shipped files. `papers/` and `data-private/` are not tracked.
+- **Bundle sizes** (`reports/bundle-sizes.md`). The first load is smaller than v9's: 293,322 bytes gzipped against 293,425 (raw 1,036,335 against 1,037,376). The v9 fixes added about 150 bytes, for the sidebar's tool list and the router; moving the code editor's styles out of the first load, and removing three unused rules, took off more than that.
+- **Offline.** Built, served, and taken offline with nothing opened first. Every page, unit and formula opens, and every tool answers its controls (`tests/e2e/offline.spec.ts`). The one exception is the Python tracer: it says it needs Python saved for offline use first, which is the designed behaviour, and one tap in Settings does it.
+- **Audit and screenshots.**
+  - The impeccable audit was re-run (`reports/impeccable-audit.md`, "v9 fixes"), scoring 18/20.
+  - Every tool was screenshotted in both themes at 390 and 1280 px, and the titration bench part-way through a titration, and all were looked at. Nothing was out of line with `DESIGN.md`.
 
 ## Not fixed yet
 

@@ -510,7 +510,9 @@ export function SpaceTool() {
               setState((s) => ({ ...s, objs: ex.objs, calc: ex.calc, ...pick, move: '', t: 0 }));
             }}
           >
-            <option value="">Examples</option>
+            <option value="" disabled>
+              Examples
+            </option>
             {EXAMPLES.map((x) => (
               <option key={x.title} value={x.title}>
                 {x.title}

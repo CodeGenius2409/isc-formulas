@@ -200,3 +200,27 @@ labels and the awkward "Start practising" link, all of which automated checks ha
 ### By eye, against `DESIGN.md`
 
 The tools keep the book's language: ruled tables for every ISC answer format (truth tables, the observation tables, Experiment–Observation–Inference), hairlines instead of cards, the red pen (yellow chalk on the board) only for what must be noticed (groups being explained, anomalies, the end point, warnings), Besley for the big symbols and Atkinson for the rest. Fixed by eye: the burette showed liquid before it was filled.
+
+## v9 fixes: the audit again
+
+**How this was done.** The detector ran on the tools' source and styles (59 files) and on each study tool rendered from the production build. axe ran on twelve tool states in both themes at 375 and 1280 px. Every tool was screenshotted in Paper and Blackboard at 390 and 1280 px, and the titration bench part-way through a titration in both themes at both widths, and all of them were read against `DESIGN.md`. A scan at 360, 768 and 1280 px, in both themes and with reduced motion on and off, checked sideways scrolling, clipping, tap targets and console errors (see `reports/v9-fixes.md`, part 7).
+
+### Health score
+
+| # | Dimension | Score | Key finding |
+|---|-----------|------:|-------------|
+| 1 | Accessibility | 3 | axe passes everywhere. Fixed: the Boolean circuit's spoken names didn't contain the letters drawn on its gates (label in name); a long salt equation scrolled but couldn't take focus; tap targets under 44 px in four tools; Play/Pause signalled its state twice. |
+| 2 | Performance | 4 | A hidden flame animation repainted the titration bench every frame (67–117 ms frames at 4× slowdown); now 16.7 ms. The first load is 103 bytes (gzipped) smaller than v9's, after the code editor's styles moved to the editor and three unused rules went. |
+| 3 | Theming | 3 | Tokens throughout. A chosen line button now looks chosen in both themes, as a segmented control does. |
+| 4 | Responsive design | 4 | No sideways scrolling or clipping on any page at 360 px, in either theme. |
+| 5 | Implementation integrity | 4 | No thick side stripes left (six were replaced by hairlines or the book's 1 px margin rule). The remaining detector findings are the two false positives checked in v9. |
+| | **Total** | **18/20, Excellent** | |
+
+### Detector findings, checked
+
+- **"Side tab" on the truth table's output column** (source): the textbook column divider, as in v9.
+- **"Purple/violet text on a heading"** (rendered, Matrix and 3D): the Mathematics subject colour in Blackboard, as in v9.
+
+### By eye
+
+The titration bench reads as a laboratory drawing in both themes: a clamp with lined jaws on a retort stand, the burette graduated every 0.1 ml with its numbers to the right, a red (Paper) or yellow (Blackboard) stopcock key, the conical flask on a white tile, and the reading lens at eye level with the upper meniscus for KMnO₄. Permanganate is a deep purple that stays distinct from the Blackboard ground. Across the other 45 tools, headings, rules, segmented controls and readouts are the same everywhere; nothing uses a card, a shadow at rest or a gradient.
