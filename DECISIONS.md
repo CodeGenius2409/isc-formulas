@@ -692,7 +692,7 @@ Work is on a `rebuild` branch. `master` still holds your original files.
 
 ## v9.1 base converter
 
-**Progress.** Working on `v91-base-converter`. Done: parts 0 (syllabus and papers) and 1–4 (the tool, its working, its features, its blueprints and layout). Next: part 5 (tests) and 6 (finish).
+**Progress.** Working on `v91-base-converter`. Done: parts 0–6. Merged into `master` locally; nothing pushed.
 
 ### Part 0: what ISC asks
 
