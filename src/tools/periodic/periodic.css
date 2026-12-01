@@ -60,6 +60,12 @@
   min-height: 2.25rem;
 }
 
+@media (pointer: coarse) {
+  .pt-colour .field {
+    min-height: 2.75rem;
+  }
+}
+
 .pt-layout-bar {
   display: flex;
   flex-wrap: wrap;
@@ -158,9 +164,11 @@
   padding-top: 0;
 }
 
-/* A thin gap between the main table and the f-block rows. */
+/* A thin gap between the main table and the f-block rows, added to the row's height, so the
+   lanthanoid cells keep their full size (44 px on a phone). */
 .pt-table tbody tr:nth-child(8) > * {
   padding-top: 0.75rem;
+  height: calc(var(--pt-cell) + 0.75rem);
 }
 
 .pt-frow {

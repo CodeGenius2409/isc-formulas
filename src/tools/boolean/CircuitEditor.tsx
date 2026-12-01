@@ -233,7 +233,8 @@ export function CircuitEditor({ circuit, onChange, switches, onSwitches }: Props
     <div className="circuit" onKeyDown={onRootKey}>
       <div className="circuit-palette" role="toolbar" aria-label="Add a gate">
         {PALETTE.map((k) => (
-          <button key={k} type="button" className="palette-gate" onClick={() => add(k)} aria-label={`Add ${GATE_NAMES[k]}`}>
+          // The name holds the word on the button, so speech control finds it by what it shows.
+          <button key={k} type="button" className="palette-gate" onClick={() => add(k)} aria-label={k === 'input' ? 'Add switch (an input)' : k === 'output' ? 'Add lamp (the output)' : `Add ${GATE_NAMES[k]}`}>
             <GateIcon kind={k} />
             <span>{k === 'input' ? 'Switch' : k === 'output' ? 'Lamp' : GATE_NAMES[k]}</span>
           </button>
@@ -315,6 +316,10 @@ export function CircuitEditor({ circuit, onChange, switches, onSwitches }: Props
             const value = sim.value.get(g.id);
             const label = labels ? exprs.get(g.id) : undefined;
             const out = pinAt(g, 'out');
+            // What the drawing shows beside the gate, its number and the expression on its output, starts
+            // its spoken name, so a reader and a speech-control user meet the same words.
+            const shown = label && label.length <= 16 && g.kind !== 'input' ? label : '';
+            const head = numbers.has(g.id) ? `Gate ${numbers.get(g.id)}${shown ? ` ${shown}` : ''}: ` : '';
             return (
               <g
                 key={g.id}
@@ -328,7 +333,7 @@ export function CircuitEditor({ circuit, onChange, switches, onSwitches }: Props
                 data-open={sim.open.has(g.id) || undefined}
                 tabIndex={0}
                 role="button"
-                aria-label={`${describeGate(g)}${g.kind === 'input' ? `, now ${value ? 1 : 0}. Enter switches it` : g.kind === 'output' ? `, shows ${value ? 1 : 0}` : `, output ${value ? 1 : 0}`}${exprs.get(g.id) ? `, gives ${exprs.get(g.id)}` : ''}. Arrow keys move it, Shift with an arrow moves further, Delete removes it${hasOut(g) ? ', C starts a wire from it' : ''}.`}
+                aria-label={`${head}${g.kind === 'input' ? `Switch ${g.name} ${value ? 1 : 0} (${g.name} is ${value ? 1 : 0}). Enter switches it` : g.kind === 'output' ? `Lamp ${g.name} ${value ? 1 : 0} (it shows ${value ? 1 : 0})` : `${describeGate(g)}, output ${value ? 1 : 0}`}${exprs.get(g.id) ? `, gives ${exprs.get(g.id)}` : ''}. Arrow keys move it, Shift with an arrow moves further, Delete removes it${hasOut(g) ? ', C starts a wire from it' : ''}.`}
                 onPointerDown={(e) => onGateDown(e, g)}
                 onPointerMove={onGateMove}
                 onPointerUp={() => onGateUp(g)}
@@ -375,9 +380,10 @@ export function CircuitEditor({ circuit, onChange, switches, onSwitches }: Props
                     {numbers.get(g.id)}
                   </text>
                 )}
-                {label && label.length <= 16 && g.kind !== 'input' && (
+                {shown && ' '}
+                {shown && (
                   <text x={GATE_W * U + 3} y={(out.y - g.y) * U - 5} className="wire-label">
-                    {label}
+                    {shown}
                   </text>
                 )}
               </g>

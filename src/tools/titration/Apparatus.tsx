@@ -682,7 +682,8 @@ export function ReadingLens({ store, liquid }: { store: LiveStore; liquid: Liqui
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
         >
-          <rect x={W - 46} y={C + eye - 24} width={46} height={48} className="tit-hit" />
+          {/* Large enough to take a finger: 44 px or more where the lens is drawn smallest, on a phone. */}
+          <rect x={W - 60} y={C + eye - 30} width={60} height={60} className="tit-hit" />
           <path d={`M${W - 20} ${C + eye - 8} Q${W - 4} ${C + eye} ${W - 20} ${C + eye + 8} Q${W - 36} ${C + eye} ${W - 20} ${C + eye - 8} Z`} className="tit-eye" />
           <circle cx={W - 22} cy={C + eye} r={3} className="tit-eye-pupil" />
         </g>

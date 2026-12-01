@@ -177,3 +177,35 @@ The notes were used as a reference only, as you asked.
 - **"Cardinal form":** this was ISC's correct name for the Σ list. It is now typeset with KaTeX in both Σ and π, with two new rows: "Canonical SOP" and "Canonical POS", the full minterm and maxterm forms, also typeset.
 
 **Tests.** `tests/e2e/boolean-options.spec.ts`: 3, 4 and 5 rewrite a named list, and the truth table follows (32 rows for 5 variables); the too-big warning; the letter sets; the disabled state for an expression; the typeset forms. Every button on every tab is also covered by mouse, touch and keyboard in the control sweep (part 7).
+
+## 7. The whole app, tested
+
+**How it was tested.**
+- **A "click every control" sweep** (`tests/e2e/sweep.spec.ts`). It opens every tool, all 46, and uses every button, tab, switch, slider, drop-down and disclosure in turn, as new ones appear. Each must change something (text, a value, a drawing, the address) or be disabled. It runs with a mouse for every tool, and by touch on a phone and from the keyboard for the seven study tools. No console errors or failed requests are allowed.
+- **State tests** (`tests/e2e/tool-state.spec.ts`). For each study tool: change a few things, then check that a reload, Copy link opened on a fresh device, and Reset each bring back exactly what they should.
+- **A scan of every page and tool**: at 360, 768 and 1280 px, in both themes, with reduced motion on and off. It looked for sideways scrolling, things running off the page, clipped text, tap targets under 44 px on a phone, console errors and warnings, and American spellings.
+- **Maths spot checks** by hand: the older simulators' formulas (Bohr radii and energies, Atwood, Young's slits, series LCR, the Nernst equation at 0.0591, the equilibrium shift, the gas law, Arrhenius, molality). All were right. The seven study tools have their own hand-worked unit tests.
+- **The 4× slowed CPU test** now covers turning the titration tap by dragging, as well as the optics bench and the 3D view.
+
+**Found and fixed.**
+
+| Where | What was wrong | Fix |
+| --- | --- | --- |
+| 3D lines and planes | "Isometric" did nothing visible when the view was already isometric, and no button showed which view was current. | The preset view buttons show the current view as chosen. |
+| 3D lines and planes | The Examples menu went back to "Examples" after a reload or a link, though the example was still on screen. | The menu reads the example from the objects on screen. |
+| All tools | A line button that is a choice (NAND/NOR, the optics practical's lens, the 3D views) looked the same chosen or not. | Chosen line buttons look chosen, as segmented controls do. Done salt experiments are greyed instead. |
+| Titration | Pressing a blocked button could show nothing new, when another button had just given the same reason. | The reply names the button: "“End point reached”: Fill the burette first." |
+| Titration | The 25 ml pipette wasn't kept in the link, so Copy link gave 20 ml. | It is kept. |
+| All study tools | A reload in the middle of a titration (or any tool opened from a link) lost the work in progress, such as the runs recorded. | When the saved work is for the same set-up as the link, it is kept. |
+| Matrix calculator | "Nice inverse" wasn't kept in the link, and Reset didn't reset it. | It is part of the tool's state. |
+| Projectile motion | With reduced motion, Replay did nothing (the ball rests at its landing point). | Replay isn't shown with reduced motion. |
+| Java and Python tracers | Play/Pause said it was pressed and also changed its name, so screen readers heard both. | It only changes its name. |
+| Phone layout | Tap targets under 44 px: the titration's reading boxes, its eye-height handle and "The question"; the salt experiment buttons; the periodic table's lanthanoid row (34 px tall, squeezed by the gap above it) and its colour menu; the 3D "Other forms". | All are 44 px on a touch screen. |
+| Design | Thick coloured side stripes on notes and boxes (titration and salt clocks, salt notes, titration notes, periodic exceptions), which DESIGN.md's quiet style rules out. | Hairline boxes, or the book's 1 px margin rule. |
+| Wording | The periodic table said "Sulfur"; the rest of the app and the ISC papers say sulphur. | "Sulphur"; search still finds "sulfur". |
+| Salt analysis | What the tool leaves out because your notes don't test it was written down but never shown. | It is listed under "Not in your notes" on the one-ion sheet. |
+| Sources | `reports/v9-sources.md` still cited textbooks for the salt analysis. | It cites your lab notes. |
+| Boolean circuit (axe) | The palette's Switch and Lamp buttons, and the gates placed on the circuit, had spoken names that didn't contain the letters and numbers drawn on them (a switch shows "A 0", a gate its number and expression), so speech control couldn't find them by what they show. | The names now start with what is drawn: "Add switch (an input)", "Switch A 0 (A is 0)", "Gate 1 AB: AND gate with 2 inputs…", "Lamp F 1". The palette icons no longer draw sample letters. |
+| Salt one-ion sheet (axe) | On a phone, a long equation scrolled sideways but couldn't be reached from the keyboard. | An equation wider than its space can take focus and be scrolled with the arrow keys; others stay plain text. |
+
+**Checked and fine.** No page scrolls sideways at 360 px, in either theme. Nothing runs off a page. There are no console errors or warnings on any page. No American spellings in what the app shows: "program" is the British spelling for software.

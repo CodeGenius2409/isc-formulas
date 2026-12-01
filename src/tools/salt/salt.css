@@ -98,6 +98,12 @@
   font-size: var(--step--1);
 }
 
+@media (pointer: coarse) {
+  .salt-exp {
+    min-height: 2.75rem;
+  }
+}
+
 /* Done already: greyed, with its tick, not filled like a chosen option. */
 .salt-exp[aria-pressed='true'] {
   border-color: var(--rule);

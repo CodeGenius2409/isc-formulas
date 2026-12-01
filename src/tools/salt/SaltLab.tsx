@@ -4,7 +4,7 @@
 // Practice mode checks each inference, explains, and suggests what comes next; exam mode is silent,
 // timed and marked out of 4; "One ion" prints a revision sheet of every test for one ion.
 import { Check, FlaskConical, Printer, RefreshCw, RotateCcw, TriangleAlert, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Math as MathTex } from '../../components/Math';
 import { Choice } from '../../sims/lib/ui';
 import { qNum, useToolState } from '../shared/state';
@@ -336,7 +336,7 @@ function Row({ r, s, salt, exam, onInfer }: { r: RowRec; s: State; salt: Salt; e
             Show chemistry
           </button>
         )}
-        {reveal && chem && <div className="salt-chem">{equations.length ? equations.map((q) => <MathTex key={q} latex={q} />) : <p className="tool-note">No reaction to write: nothing happened with this salt.</p>}</div>}
+        {reveal && chem && <Chem>{equations.length ? equations.map((q) => <MathTex key={q} latex={q} />) : <p className="tool-note">No reaction to write: nothing happened with this salt.</p>}</Chem>}
       </td>
     </tr>
   );
@@ -506,9 +506,9 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
                   <td>
                     {inference}
                     {eqs.map((q) => (
-                      <div key={q} className="salt-chem">
+                      <Chem key={q}>
                         <MathTex latex={q} />
-                      </div>
+                      </Chem>
                     ))}
                   </td>
                 </tr>
@@ -528,6 +528,29 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
           ))}
         </ul>
       </details>
+    </div>
+  );
+}
+
+/**
+ * Equations, which scroll sideways when they are wider than a phone. Only then can they take focus, so
+ * the keyboard can scroll them too; otherwise they are plain text.
+ */
+function Chem({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const el = ref.current!;
+    const check = () => setWide(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    return () => ro.disconnect();
+  });
+  return (
+    <div ref={ref} className="salt-chem" tabIndex={wide ? 0 : undefined} role={wide ? 'group' : undefined} aria-label={wide ? 'Equation, wider than the screen: scroll sideways to read it' : undefined}>
+      {children}
     </div>
   );
 }

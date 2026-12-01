@@ -38,6 +38,12 @@
   min-height: 2.25rem;
 }
 
+@media (pointer: coarse) {
+  .tit-question > summary {
+    min-height: 2.75rem;
+  }
+}
+
 .tit-question-body {
   display: grid;
   gap: 0.5rem;
@@ -673,6 +679,12 @@
   width: 6.5rem;
   min-height: 2.25rem;
   text-align: right;
+}
+
+@media (pointer: coarse) {
+  .tit-table input.field {
+    min-height: 2.75rem;
+  }
 }
 
 .tit-table tr[data-concordant] td {
