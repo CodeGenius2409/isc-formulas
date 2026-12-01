@@ -36,7 +36,7 @@ export const SIMS: SimInfo[] = [
   { id: 'baseconv', title: 'Number base converter', desc: '', subject: 'computerscience', load: from(cs, 'BaseConverter') },
 
   // The four major tools
-  { id: 'projectile', title: 'Projectile motion', desc: 'Launch angle, speed and height, optional air drag, and side-by-side comparison.', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
+  { id: 'projectile', title: 'Projectile motion', desc: '', subject: 'physics', load: from(() => import('./Projectile'), 'Projectile') },
   { id: 'circuits', title: 'DC circuit builder', desc: "Build series and parallel networks with cells, and solve by Kirchhoff's laws.", subject: 'physics', load: from(() => import('./Circuits'), 'Circuits') },
   { id: 'titration', title: 'Titration curves', desc: 'pH against volume, equivalence points, and which indicator to choose.', subject: 'chemistry', load: from(() => import('./Titration'), 'Titration') },
   { id: 'plotter', title: 'Graph plotter', desc: 'Plot several functions, with tangents, areas and intersections.', subject: 'mathematics', load: from(() => import('./Plotter'), 'Plotter') },
@@ -44,12 +44,12 @@ export const SIMS: SimInfo[] = [
   { id: 'python', title: 'Python program tracer', desc: 'Step through real Python, with variables, which names share a list, the call stack and a dry-run table.', subject: 'computerscience', load: from(() => import('./PythonEntry'), 'PythonEntry') },
 
   // Physics
-  { id: 'shm', title: 'Simple harmonic motion', desc: 'A moving mass on a spring, with its displacement and velocity.', subject: 'physics', load: from(mech, 'Shm') },
-  { id: 'wave', title: 'Wave superposition', desc: 'Two waves adding, and the beats they make.', subject: 'physics', load: from(mech, 'Wave') },
-  { id: 'atwood', title: 'Atwood machine', desc: 'Acceleration and tension for two hanging masses.', subject: 'physics', load: from(mech, 'Atwood') },
-  { id: 'inclined', title: 'Inclined plane', desc: 'Acceleration with and without friction.', subject: 'physics', load: from(mech, 'Inclined') },
-  { id: 'collision', title: 'Elastic collision', desc: 'Final velocities in one dimension.', subject: 'physics', load: from(mech, 'Collision') },
-  { id: 'spring', title: 'Spring force and energy', desc: "Hooke's law and stored energy.", subject: 'physics', load: from(mech, 'Spring') },
+  { id: 'shm', title: 'Simple harmonic motion', desc: '', subject: 'physics', load: from(mech, 'Shm') },
+  { id: 'wave', title: 'Superposition, beats and standing waves', desc: '', subject: 'physics', load: from(mech, 'Wave') },
+  { id: 'atwood', title: 'Atwood machine', desc: '', subject: 'physics', load: from(mech, 'Atwood') },
+  { id: 'inclined', title: 'Inclined plane', desc: '', subject: 'physics', load: from(mech, 'Inclined') },
+  { id: 'collision', title: 'Collisions', desc: '', subject: 'physics', load: from(mech, 'Collision') },
+  { id: 'spring', title: 'Spring force and energy', desc: '', subject: 'physics', load: from(mech, 'Spring') },
   { id: 'lcr', title: 'Series LCR resonance', desc: 'Impedance, resonant frequency and quality factor.', subject: 'physics', load: from(elec, 'Lcr') },
   { id: 'capacitor', title: 'Capacitor energy', desc: 'Charge and stored energy from C and V.', subject: 'physics', load: from(elec, 'Capacitor') },
   { id: 'snell', title: "Snell's law", desc: 'Refraction and the critical angle.', subject: 'physics', load: from(opt, 'Snell') },

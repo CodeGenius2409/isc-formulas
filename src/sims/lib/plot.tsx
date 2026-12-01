@@ -47,6 +47,8 @@ interface CanvasProps {
   onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
   /** Interactive plots take focus and capture drags. Others let the page scroll. */
   interactive?: boolean;
+  /** Takes focus (for the arrow keys) but still lets the page scroll under a finger. */
+  focusable?: boolean;
   children?: ReactNode;
 }
 
@@ -66,7 +68,7 @@ function dissolveFrom(canvas: HTMLCanvasElement, wrap: HTMLElement): void {
 }
 
 /** A canvas that redraws on resize and theme change, sharp on high-density screens. */
-export function Canvas({ draw, height = 280, label, className = '', style, interactive, onWheel, onKeyDown, onBlur, children, ...pointer }: CanvasProps) {
+export function Canvas({ draw, height = 280, label, className = '', style, interactive, focusable, onWheel, onKeyDown, onBlur, children, ...pointer }: CanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
@@ -118,7 +120,7 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   }, [onWheel]);
 
   return (
-    <div ref={wrapRef} className={`plot ${interactive ? '' : 'scrollable'} ${className}`} style={{ height, ...style }} tabIndex={interactive ? 0 : undefined} onKeyDown={onKeyDown} onBlur={onBlur}>
+    <div ref={wrapRef} className={`plot ${interactive ? '' : 'scrollable'} ${className}`} style={{ height, ...style }} tabIndex={interactive || focusable ? 0 : undefined} onKeyDown={onKeyDown} onBlur={onBlur}>
       <canvas ref={canvasRef} role="img" aria-label={label} {...pointer} />
       {children}
     </div>
@@ -133,6 +135,8 @@ export interface Series {
   dash?: boolean;
   width?: number;
   label?: string;
+  /** The unit of its values, for the graph's probe. */
+  unit?: string;
 }
 
 export interface Marker {
@@ -168,7 +172,7 @@ export function niceStep(span: number, targetTicks: number): number {
 }
 
 export function formatTick(v: number, step: number): string {
-  if (v === 0) return '0';
+  if (v === 0 || Math.abs(v) < step * 1e-6) return '0';
   const abs = Math.abs(v);
   if (abs >= 1e5 || abs < 1e-3) return v.toExponential(1).replace('e+', 'e');
   const decimals = Math.max(0, Math.min(6, -Math.floor(Math.log10(step) + 1e-9)));
@@ -345,6 +349,13 @@ export function drawPlot(ctx: CanvasRenderingContext2D, width: number, height: n
     ctx.lineTo(v.toPx(line.x), v.bottom);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (line.label) {
+      ctx.font = MONO;
+      ctx.fillStyle = token(line.color ?? 'ink-3');
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(line.label, v.toPx(line.x) + 3, v.top + 2);
+    }
   }
 
   for (const s of model.series ?? []) {

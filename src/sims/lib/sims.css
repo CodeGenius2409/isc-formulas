@@ -1,0 +1,84 @@
+/* The simulators' slider with its number box (v10). Loaded with the simulators, never on the first screen. */
+
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.1rem;
+}
+
+.slider-head > label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.exact-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.exact-box-field {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.exact-box-field .field {
+  width: 6.25rem;
+  padding-block: 0.15rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.exact-box-unit {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+.exact-box-problem {
+  color: var(--bad);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-align: right;
+  max-width: 16rem;
+}
+
+.slider-track {
+  position: relative;
+}
+
+.slider-marks {
+  position: relative;
+  display: block;
+  height: 1.1rem;
+  font-size: var(--step--1);
+  color: var(--accent);
+}
+
+.slider-mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.slider-mark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.4rem;
+  height: 0.4rem;
+  border-left: 2px solid var(--accent);
+}
+
+.slider-note {
+  margin-top: 0.15rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}

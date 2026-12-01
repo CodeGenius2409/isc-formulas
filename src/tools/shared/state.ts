@@ -72,7 +72,9 @@ export interface Codec<T> {
  * State for a tool: from the link if it has one, else from this device's last visit, else the
  * default. Changes go to the URL and to storage a moment after they stop, never on every move.
  */
-export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>): [T, (next: T | ((s: T) => T)) => void, () => void] {
+export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>, options: { remember?: boolean } = {}): [T, (next: T | ((s: T) => T)) => void, () => void] {
+  // A simulator inside a practice question starts from the question and keeps nothing.
+  const remember = options.remember ?? true;
   const fromLink = useRef<T | null>(null);
   const [state, setState] = useState<T>(() => {
     try {
@@ -91,6 +93,7 @@ export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>)
   // then the work in progress, which a link doesn't carry, is kept. A link to anything else wins.
   useEffect(() => {
     let live = true;
+    if (!remember) return undefined;
     void loadSaved<T>(tool).then((saved) => {
       if (!live || touched.current || saved == null) return;
       if (codec.valid && !codec.valid(saved)) return;
@@ -119,7 +122,7 @@ export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>)
       } catch {
         // A state that can't be written to a link still works on screen.
       }
-      void saveState(tool, latest.current);
+      if (remember) void saveState(tool, latest.current);
     }, 280);
     return () => window.clearTimeout(timer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps

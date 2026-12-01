@@ -51,9 +51,9 @@ export function PrismPanel() {
         )}
       </div>
       <div className="optics-panel">
-        <Slider label="Angle of the prism, A" value={s.A} min={30} max={75} unit="°" onChange={(A) => setS((x) => ({ ...x, A }))} />
-        <Slider label="Refractive index, n" value={s.n} min={1.3} max={1.8} step={0.01} onChange={(n) => setS((x) => ({ ...x, n }))} />
-        <Slider label="Angle of incidence, i" value={s.i} min={0} max={89} step={0.5} unit="°" onChange={(i) => setS((x) => ({ ...x, i }))} />
+        <Slider box={false} label="Angle of the prism, A" value={s.A} min={30} max={75} unit="°" onChange={(A) => setS((x) => ({ ...x, A }))} />
+        <Slider box={false} label="Refractive index, n" value={s.n} min={1.3} max={1.8} step={0.01} onChange={(n) => setS((x) => ({ ...x, n }))} />
+        <Slider box={false} label="Angle of incidence, i" value={s.i} min={0} max={89} step={0.5} unit="°" onChange={(i) => setS((x) => ({ ...x, i }))} />
         <button type="button" className="btn btn-line mt-1" onClick={() => setS((x) => ({ ...x, i: Math.round(prism(x.A, x.n, 0).iMin * 10) / 10 }))}>
           Go to minimum deviation
         </button>
