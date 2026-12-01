@@ -19,7 +19,7 @@
 
 .tit-clock {
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid var(--margin);
+  border: 1px solid var(--rule-2);
   background: var(--paper-2);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.75rem;
@@ -756,7 +756,7 @@
 .tit-prep-notes {
   margin-top: 1rem;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--margin);
+  border-left: 1px solid var(--margin);
   max-width: var(--measure);
 }
 

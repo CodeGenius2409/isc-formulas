@@ -185,6 +185,8 @@ export const EXAMPLES: Example[] = [
 /** λ as printed, with a true minus sign. */
 const lam = (t: number) => t.toFixed(2).replace('-', '−');
 
+/** Whether two azimuths, in degrees, are the same direction to within half a degree. */
+const angleNear = (a: number, b: number) => Math.abs((((a - b) % 360) + 540) % 360 - 180) < 0.5;
 const DEFAULT_CAM: Camera = { az: VIEWS.iso.az, el: VIEWS.iso.el, zoom: 1, panX: 0, panY: 0 };
 const DEFAULT: State = { objs: EXAMPLES[0].objs, calc: 'sd', a: 'L₁', b: 'L₂', c: '', cam: DEFAULT_CAM, labels: true, grid: true, move: '', t: 0 };
 
@@ -353,7 +355,9 @@ export function SpaceTool() {
   });
   const st: State = { ...DEFAULT, ...state };
   const view = useRef<ViewportHandle>(null);
-  const [example, setExample] = useState('');
+  // The example on show, if the objects and the calculation are still one of them: read from the
+  // state, so a reload or a link shows it too, and an edit lets it go.
+  const example = EXAMPLES.find((x) => x.calc === st.calc && x.objs.length === st.objs.length && x.objs.every((o, i) => o.kind === st.objs[i].kind && o.name === st.objs[i].name && o.src === st.objs[i].src))?.title ?? '';
   const [measuring, setMeasuring] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const parsed = useMemo(() => st.objs.map(parseObj), [st.objs]);
@@ -487,7 +491,6 @@ export function SpaceTool() {
       <ToolBar
         onReset={() => {
           reset();
-          setExample('');
           setPicked([]);
           setMeasuring(false);
           view.current?.go('iso');
@@ -500,7 +503,6 @@ export function SpaceTool() {
             value={example}
             onChange={(e) => {
               const ex = EXAMPLES.find((x) => x.title === e.target.value);
-              setExample(e.target.value);
               if (!ex) return;
               const def = CALCS.find((c) => c.id === ex.calc)!;
               const pick = defaultsFor(def, ex.objs.map(parseObj));
@@ -523,7 +525,7 @@ export function SpaceTool() {
           <Viewport ref={view} scene={scene} label={`3D view. ${description}`} initial={st.cam} onSettle={onSettle} onTap={onTap} />
           <div className="space-views" role="group" aria-label="View">
             {(Object.keys(VIEWS) as (keyof typeof VIEWS)[]).map((k) => (
-              <button key={k} type="button" className="btn btn-line" onClick={() => view.current?.go(k)}>
+              <button key={k} type="button" className="btn btn-line" aria-pressed={angleNear(st.cam.az, VIEWS[k].az) && Math.abs(st.cam.el - VIEWS[k].el) < 0.5} onClick={() => view.current?.go(k)}>
                 {VIEWS[k].label}
               </button>
             ))}

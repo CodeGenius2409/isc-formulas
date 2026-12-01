@@ -174,9 +174,9 @@ test.describe('the bench never ignores a press', () => {
     // aria-disabled, so Playwright won't press it unforced; a person can, and is told why.
     await expect(page.getByRole('button', { name: 'One drop' })).toHaveAttribute('aria-disabled', 'true');
     await page.getByRole('button', { name: 'One drop' }).click({ force: true });
-    await expect(page.locator('.tit-messages')).toHaveText('Fill the burette first.');
+    await expect(page.locator('.tit-messages')).toHaveText('“One drop”: Fill the burette first.');
     await page.getByRole('button', { name: 'Record this run and refill' }).click({ force: true });
-    await expect(page.locator('.tit-messages')).toHaveText('Reach the end point first.');
+    await expect(page.locator('.tit-messages')).toHaveText('“Record this run and refill”: Reach the end point first.');
     await page.getByRole('button', { name: 'Fill the burette with C-10' }).click();
     await page.getByRole('button', { name: 'Drop by drop' }).click({ force: true });
     await expect(page.locator('.tit-messages')).toHaveText('Remove the funnel first.');

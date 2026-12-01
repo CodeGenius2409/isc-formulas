@@ -110,7 +110,7 @@ test('keyboard actions in the tools never animate', async ({ browser }) => {
   await context.close();
 });
 
-test('dragging on the bench and turning the 3D view stay smooth with the CPU slowed four times', async ({ page }) => {
+test('dragging on the bench, turning the 3D view and the titration tap stay smooth with the CPU slowed four times', async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
@@ -158,7 +158,19 @@ test('dragging on the bench and turning the 3D view stay smooth with the CPU slo
     for (let i = 0; i < 40; i++) await page.mouse.move(c.x + c.width / 2 + i * 5, c.y + c.height / 2 + i);
     await page.mouse.up();
   });
+  // The titration bench's tap, turned by dragging, redraws the whole apparatus.
+  await openRoute(page, 'tools/titration-lab?s=kmno4-oxalic&seed=42');
+  const tap = (await page.getByRole('slider', { name: /Burette tap/ }).boundingBox())!;
+  const titration = await measure(async () => {
+    await page.mouse.move(tap.x + tap.width / 2, tap.y + tap.height / 2);
+    await page.mouse.down();
+    for (let i = 0; i < 40; i++) await page.mouse.move(tap.x + tap.width / 2 + (i % 20) * 3, tap.y + tap.height / 2 - (i % 20) * 2);
+    await page.mouse.up();
+  });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  console.log(`titration tap: median ${titration.median.toFixed(1)} ms, p90 ${titration.p90.toFixed(1)} ms`);
+  expect(titration.median).toBeLessThan(50);
+  expect(titration.p90).toBeLessThan(100);
   console.log(`bench frames: median ${bench.median.toFixed(1)} ms, p90 ${bench.p90.toFixed(1)} ms; 3D: median ${view.median.toFixed(1)} ms, p90 ${view.p90.toFixed(1)} ms`);
   // Smooth enough to feel attached to the pointer: most frames well under a tenth of a second.
   expect(bench.median).toBeLessThan(50);

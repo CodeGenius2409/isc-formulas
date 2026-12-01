@@ -183,6 +183,13 @@
   border: 1px solid var(--rule-2);
 }
 
+/* A line button that is a choice shows the chosen one as a seg does. */
+.btn-line[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .btn-quiet {
   color: var(--ink-2);
   font-weight: 500;

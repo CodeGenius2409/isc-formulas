@@ -9,7 +9,7 @@ import { Math as MathTex } from '../../components/Math';
 import { Choice } from '../../sims/lib/ui';
 import { qNum, useToolState } from '../shared/state';
 import { ToolBar } from '../shared/ui';
-import { ANIONS, CATIONS, formulaOf, nameOf, SALTS, type Anion, type Cation, type Salt } from './chemistry';
+import { ANIONS, CATIONS, formulaOf, LEFT_OUT, nameOf, SALTS, type Anion, type Cation, type Salt } from './chemistry';
 import { CATIONS_TITLE, COLUMNS, confirmFor, confirmTitle, EXPERIMENTS, expById, HEADINGS, markAnalysis, NEW_BENCH, resultSentence, suggestNext, type Bench, type Experiment, type Heading } from './tests';
 import './salt.css';
 
@@ -517,6 +517,17 @@ function IonSheet({ ion, onIon }: { ion: string; onIon: (ion: string) => void })
           </table>
         </div>
       </article>
+      <details className="salt-left-out">
+        <summary>Not in your notes</summary>
+        <p className="tool-note">These are left out, because your laboratory notes don’t test them.</p>
+        <ul>
+          {LEFT_OUT.map((l) => (
+            <li key={l.id}>
+              <strong>{l.id}.</strong> {l.why}
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

@@ -87,9 +87,9 @@ export function TitrationLab() {
       const v = qNum(p, 'v');
       const pip = qNum(p, 'pip') === 25 ? 25 : 20;
       if (b !== null && v !== null && b > 0 && v > 1 && v < 49) return { ...base, pipette: pip, fixed: { b, f: qNum(p, 'f'), v } };
-      return base;
+      return { ...base, pipette: pip };
     },
-    write: (x) => ({ s: x.sc, seed: String(x.seed), mode: x.mode === 'exam' ? 'exam' : null, b: x.fixed ? String(x.fixed.b) : null, f: x.fixed?.f != null ? String(x.fixed.f) : null, v: x.fixed ? String(x.fixed.v) : null, pip: x.fixed ? String(x.pipette) : null }),
+    write: (x) => ({ s: x.sc, seed: String(x.seed), mode: x.mode === 'exam' ? 'exam' : null, b: x.fixed ? String(x.fixed.b) : null, f: x.fixed?.f != null ? String(x.fixed.f) : null, v: x.fixed ? String(x.fixed.v) : null, pip: x.pipette === 25 ? '25' : null }),
     valid: (v): v is State => typeof v === 'object' && v !== null && 'cur' in v && 'rows' in v && Boolean(scenarioById((v as State).sc)),
   });
   const set = useCallback((patch: Partial<State> | ((x: State) => Partial<State>)) => setS((x) => ({ ...x, ...(typeof patch === 'function' ? patch(x) : patch) })), [setS]);
@@ -749,8 +749,11 @@ function Act({ why, done, onWhy, onClick, children, icon, solid, quiet }: { why:
       aria-disabled={blocked || done ? true : undefined}
       title={blocked ? (why ?? undefined) : undefined}
       onClick={() => {
-        if (done) return onWhy({ tone: 'note', text: why ?? 'Done.' });
-        if (why) return onWhy({ tone: 'note', text: why });
+        // The answer names the button, so a press always shows its own reply, even when another
+        // button gave the same reason a moment ago.
+        const said = (text: string) => onWhy({ tone: 'note', text: typeof children === 'string' ? `“${children}”: ${text}` : text });
+        if (done) return said(why ?? 'Done.');
+        if (why) return said(why);
         onClick();
       }}
     >

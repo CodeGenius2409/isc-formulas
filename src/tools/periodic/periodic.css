@@ -461,7 +461,8 @@
 
 .pt-list-row[aria-pressed='true'] {
   background: var(--paper-2);
-  box-shadow: inset 3px 0 0 var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
 }
 
 .pt-list-z {
@@ -642,7 +643,7 @@
 .pt-exception {
   margin-top: 0.75rem;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--margin);
+  border-left: 1px solid var(--margin);
 }
 
 .pt-exception p {

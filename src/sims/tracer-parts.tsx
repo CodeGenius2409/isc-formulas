@@ -96,7 +96,7 @@ export function StepControls({ at, last, playing, goTo, setPlaying }: { at: numb
         <StepForward size={16} aria-hidden="true" />
         Step
       </button>
-      <button type="button" className="btn btn-line" disabled={at >= last && !playing} onClick={() => setPlaying((p) => !p)} aria-pressed={playing} aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'}>
+      <button type="button" className="btn btn-line" disabled={at >= last && !playing} onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'}>
         {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
       </button>
       <button

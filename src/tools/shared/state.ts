@@ -86,13 +86,21 @@ export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>)
   const latest = useRef(state);
   latest.current = state;
 
-  // No link: come back to where this device left off, unless the student has already started.
+  // Come back to where this device left off, unless the student has already started. With a link,
+  // only when the link is for the same set-up as the saved work (a reload, or the student's own link):
+  // then the work in progress, which a link doesn't carry, is kept. A link to anything else wins.
   useEffect(() => {
-    if (fromLink.current) return;
     let live = true;
     void loadSaved<T>(tool).then((saved) => {
       if (!live || touched.current || saved == null) return;
       if (codec.valid && !codec.valid(saved)) return;
+      if (fromLink.current) {
+        try {
+          if (queryText(codec.write(saved)) !== queryText(codec.write(fromLink.current))) return;
+        } catch {
+          return;
+        }
+      }
       setState(saved);
     });
     return () => {
@@ -129,6 +137,15 @@ export function useToolState<T>(tool: string, initial: () => T, codec: Codec<T>)
   }, []);
 
   return [state, update, reset];
+}
+
+/** A query as text, with empty keys left out and the keys in order, to compare two set-ups. */
+function queryText(q: Record<string, string | null>): string {
+  return Object.keys(q)
+    .filter((k) => q[k] != null && q[k] !== '')
+    .sort()
+    .map((k) => `${k}=${q[k]}`)
+    .join('&');
 }
 
 /** Reads a number from the query, or null. */

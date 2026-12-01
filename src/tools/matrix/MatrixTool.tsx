@@ -33,6 +33,8 @@ const OPS: { id: Op; label: string; needs: ('A' | 'B')[] }[] = [
 ];
 
 interface State {
+  /** The random button makes matrices whose inverse has small whole-number entries. */
+  nice?: boolean;
   A: Grid;
   B: Grid;
   C: Grid;
@@ -123,6 +125,7 @@ export function MatrixTool() {
         power: Number(p.get('n')) || 2,
         identity: p.get('id') ?? DEFAULT.identity,
         expr: p.get('x') ?? DEFAULT.expr,
+        nice: p.get('nice') !== '0',
         big: p.get('big') === '1' || [A, paramToGrid(p.get('b'))].some((m) => m && (m.r > 3 || m.c > 3)),
       };
     },
@@ -145,12 +148,13 @@ export function MatrixTool() {
         id: s.op === 'power' ? s.identity : null,
         x: s.op === 'expr' ? s.expr : null,
         big: s.big ? '1' : null,
+        nice: s.nice === false ? '0' : null,
       };
     },
     valid: (v): v is State => typeof v === 'object' && v !== null && 'A' in v && 'op' in v,
   });
   const [mark, setMark] = useState<{ i: number; j: number } | null>(null);
-  const [nice, setNice] = useState(true);
+  const nice = state.nice !== false;
   const set = <K extends keyof State>(key: K, value: State[K]) => setState((s) => ({ ...s, [key]: value }));
   const max = state.big ? 4 : 3;
   const op = OPS.find((o) => o.id === state.op)!;
@@ -229,7 +233,7 @@ export function MatrixTool() {
         <button type="button" className="btn btn-line" onClick={randomise}>
           <Dices size={16} aria-hidden /> Random matrix
         </button>
-        <Toggle label="Nice inverse" checked={nice} onChange={setNice} />
+        <Toggle label="Nice inverse" checked={nice} onChange={(v) => setState((s) => ({ ...s, nice: v }))} />
         <Toggle
           label={
             <>
