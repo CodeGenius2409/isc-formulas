@@ -68,6 +68,15 @@ export function texSub(x: number, sf = 4): string {
   return x < 0 ? `(${t})` : t;
 }
 
+/**
+ * A value about to be raised to a power: in brackets when negative or in standard form, since
+ * 1.5\times10^{13}^2 is not LaTeX (and would mean the wrong thing if it were): (1.5\times10^{13})^2.
+ */
+export function texBase(x: number, sf = 4): string {
+  const t = tex(x, sf);
+  return x < 0 || t.includes('\\times') ? `(${t})` : t;
+}
+
 /** Plain text with a unit: "4.9 m/s²" style is the caller's; this only joins with a space. */
 export function sigQ(x: number, unit: string, sf = 3): string {
   return unit ? `${sig(x, sf)} ${unit}` : sig(x, sf);

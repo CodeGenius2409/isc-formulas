@@ -7,7 +7,7 @@ import { useClock, useSimClock, type SimClock } from '../kit/clock';
 import { AngleArc, Arrow, Label, pen } from '../kit/Fbd';
 import { AnimControls, ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
 import { Graph } from '../kit/Graph';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 
@@ -52,7 +52,7 @@ function working(s: State, w: number, T: number): WorkingBlock[] {
     steps: [
       { say: 'The speed is greatest passing through the centre, x = 0; the acceleration at the ends, x = ±A.' },
       { tex: `v_{\\max}=A\\omega=${tex(s.A, 4)}\\times${tex(w, 4)}=${tex(s.A * w, 3)}\\ \\text{m s}^{-1}`, result: true },
-      { tex: `a_{\\max}=\\omega^2A=${tex(w, 4)}^2\\times${tex(s.A, 4)}=${tex(w * w * s.A, 3)}\\ \\text{m s}^{-2}`, result: true },
+      { tex: `a_{\\max}=\\omega^2A=${texBase(w, 4)}^2\\times${tex(s.A, 4)}=${tex(w * w * s.A, 3)}\\ \\text{m s}^{-2}`, result: true },
       { tex: `v=\\omega\\sqrt{A^2-x^2}\\quad\\text{at displacement }x` },
     ],
   });
@@ -61,7 +61,7 @@ function working(s: State, w: number, T: number): WorkingBlock[] {
     heading: 'Energy',
     steps: [
       { say: 'The total stays the same; it passes between kinetic and potential twice each cycle.' },
-      { tex: `E=\\tfrac12m\\omega^2A^2=\\tfrac12\\times${tex(s.m, 4)}\\times${tex(w, 4)}^2\\times${tex(s.A, 4)}^2=${tex(E, 3)}\\ \\text{J}`, result: true },
+      { tex: `E=\\tfrac12m\\omega^2A^2=\\tfrac12\\times${tex(s.m, 4)}\\times${texBase(w, 4)}^2\\times${texBase(s.A, 4)}^2=${tex(E, 3)}\\ \\text{J}`, result: true },
       { tex: `K=\\tfrac12m\\omega^2(A^2-x^2),\\qquad U=\\tfrac12m\\omega^2x^2` },
     ],
   });

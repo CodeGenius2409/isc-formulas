@@ -4,7 +4,7 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { AngleArc, Arrow, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
-import { sig, tex, texSub } from '../kit/num';
+import { sig, tex, texSub, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 import { href } from '../../lib/router';
@@ -33,10 +33,10 @@ function working(s: State): WorkingBlock[] {
   const cross = s.ax * s.by - s.ay * s.bx;
   const cos = dot / (ma * mb);
   const blocks: WorkingBlock[] = [
-    { heading: 'Magnitudes and unit vectors', steps: [{ tex: `|\\vec a|=\\sqrt{${texSub(s.ax, 4)}^2+${texSub(s.ay, 4)}^2}=${tex(ma, 4)},\\quad |\\vec b|=${tex(mb, 4)}` }, { tex: `\\hat a=\\frac{\\vec a}{|\\vec a|}=${vtex(s.ax / ma, s.ay / ma)},\\quad \\hat b=${vtex(s.bx / mb, s.by / mb)}` }] },
+    { heading: 'Magnitudes and unit vectors', steps: [{ tex: `|\\vec a|=\\sqrt{${texBase(s.ax, 4)}^2+${texBase(s.ay, 4)}^2}=${tex(ma, 4)},\\quad |\\vec b|=${tex(mb, 4)}` }, { tex: `\\hat a=\\frac{\\vec a}{|\\vec a|}=${vtex(s.ax / ma, s.ay / ma)},\\quad \\hat b=${vtex(s.bx / mb, s.by / mb)}` }] },
   ];
   if (s.show === 'add') blocks.push({ heading: 'Resultant', steps: [{ say: 'Add the components:' }, { tex: `\\vec a+\\vec b=(${tex(s.ax, 4)}+${texSub(s.bx, 4)})\\hat i+(${tex(s.ay, 4)}+${texSub(s.by, 4)})\\hat j=${vtex(s.ax + s.bx, s.ay + s.by)}`, result: true }, { tex: `|\\vec a+\\vec b|=${tex(Math.hypot(s.ax + s.bx, s.ay + s.by), 4)}` }] });
-  if (s.show === 'dot') blocks.push({ heading: 'Dot product and the angle', steps: [{ tex: `\\vec a\\cdot\\vec b=${tex(s.ax, 4)}\\times${texSub(s.bx, 4)}+${tex(s.ay, 4)}\\times${texSub(s.by, 4)}=${tex(dot, 4)}`, result: true }, { tex: `\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}=\\frac{${tex(dot, 4)}}{${tex(ma, 4)}\\times${tex(mb, 4)}}=${tex(cos, 4)}\\ \\Rightarrow\\ \\theta=${tex(Math.acos(Math.max(-1, Math.min(1, cos))) * DEG, 4)}^\\circ` }, { say: Math.abs(dot) < 1e-9 ? 'a·b = 0: the vectors are perpendicular.' : dot > 0 ? 'a·b > 0: the angle is acute.' : 'a·b < 0: the angle is obtuse.' }] });
+  if (s.show === 'dot') blocks.push({ heading: 'Dot product and the angle', steps: [{ tex: `\\vec a\\cdot\\vec b=${tex(s.ax, 4)}\\times${texSub(s.bx, 4)}+${tex(s.ay, 4)}\\times${texSub(s.by, 4)}=${tex(dot, 4)}`, result: true }, { tex: `\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}=\\frac{${tex(dot, 4)}}{${tex(ma, 4)}\\times${tex(mb, 4)}}=${tex(cos, 4)}\\ \\Rightarrow\\ \\theta=${texBase(Math.acos(Math.max(-1, Math.min(1, cos))) * DEG, 4)}^\\circ` }, { say: Math.abs(dot) < 1e-9 ? 'a·b = 0: the vectors are perpendicular.' : dot > 0 ? 'a·b > 0: the angle is acute.' : 'a·b < 0: the angle is obtuse.' }] });
   if (s.show === 'cross') blocks.push({ heading: 'Cross product', steps: [{ tex: `\\vec a\\times\\vec b=\\begin{vmatrix}\\hat i&\\hat j&\\hat k\\\\${tex(s.ax, 4)}&${tex(s.ay, 4)}&0\\\\${tex(s.bx, 4)}&${tex(s.by, 4)}&0\\end{vmatrix}=(${tex(s.ax, 4)}\\times${texSub(s.by, 4)}-${texSub(s.ay, 4)}\\times${texSub(s.bx, 4)})\\hat k=${tex(cross, 4)}\\hat k` }, { tex: `|\\vec a\\times\\vec b|=${tex(Math.abs(cross), 4)}=\\text{area of the parallelogram}`, result: true }, { tex: `\\text{area of the triangle}=\\tfrac12|\\vec a\\times\\vec b|=${tex(Math.abs(cross) / 2, 4)}` }] });
   if (s.show === 'proj') blocks.push({ heading: 'Projection of a on b', steps: [{ tex: `\\text{scalar projection}=\\frac{\\vec a\\cdot\\vec b}{|\\vec b|}=\\frac{${tex(dot, 4)}}{${tex(mb, 4)}}=${tex(dot / mb, 4)}`, result: true }, { tex: `\\text{vector projection}=\\left(\\frac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\right)\\vec b=${vtex((dot / (mb * mb)) * s.bx, (dot / (mb * mb)) * s.by)}` }] });
   return blocks;
@@ -49,14 +49,23 @@ function Plane({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
   const cx = 180;
   const cy = 180;
   const P = (x: number, y: number): [number, number] => [cx + x * k, cy - y * k];
+  // Held while dragging, since the plane fits itself to the vectors (see the complex numbers tool).
+  const held = useRef<number | null>(null);
   const drag = (which: 'a' | 'b') => (e: ReactPointerEvent<SVGCircleElement>) => {
-    if (e.type === 'pointerdown') e.currentTarget.setPointerCapture(e.pointerId);
-    else if (!(e.buttons & 1)) return;
+    if (e.type === 'pointerdown') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      held.current = k;
+    } else if (!(e.buttons & 1)) {
+      held.current = null;
+      return;
+    }
     const ctm = svg.current?.getScreenCTM();
     if (!ctm) return;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-    const x = Math.round(((pt.x - cx) / k) * 2) / 2;
-    const y = Math.round(((cy - pt.y) / k) * 2) / 2;
+    const scale = held.current ?? k;
+    const fit = (v: number) => Math.max(-6, Math.min(6, Math.round(v * 2) / 2));
+    const x = fit((pt.x - cx) / scale);
+    const y = fit((cy - pt.y) / scale);
     set(which === 'a' ? { ax: x, ay: y } : { bx: x, by: y });
   };
   const [axp, ayp] = P(s.ax, s.ay);

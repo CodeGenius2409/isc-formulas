@@ -62,9 +62,29 @@ export function writeSim<T extends SimState>(spec: SimSpec<T>, state: T): Record
   return out;
 }
 
+/** Keeps every number within its limits, however it was entered: a box typed into, a link, a saved visit. */
+export function clampSim<T extends SimState>(spec: SimSpec<T>, state: T): T {
+  if (!spec.limits) return state;
+  let out: SimState | null = null;
+  for (const [key, lim] of Object.entries(spec.limits) as [string, readonly [number, number] | undefined][]) {
+    const v = state[key];
+    if (!lim || typeof v !== 'number' || !Number.isFinite(v)) continue;
+    const c = clamp(v, lim);
+    if (c !== v) (out ??= { ...state })[key] = c;
+  }
+  return (out as T | null) ?? state;
+}
+
 export function validSim<T extends SimState>(spec: SimSpec<T>, value: unknown): value is T {
   if (!value || typeof value !== 'object') return false;
   const v = value as SimState;
-  return Object.keys(spec.defaults).every((k) => typeof v[k] === typeof spec.defaults[k] && (typeof v[k] !== 'number' || Number.isFinite(v[k] as number)));
+  return Object.keys(spec.defaults).every((k) => {
+    if (typeof v[k] !== typeof spec.defaults[k]) return false;
+    if (typeof v[k] !== 'number') return true;
+    const n = v[k] as number;
+    const lim = spec.limits?.[k];
+    // A saved visit from outside the limits (from before they were kept) starts afresh.
+    return Number.isFinite(n) && (!lim || (n >= lim[0] && n <= lim[1]));
+  });
 }
 

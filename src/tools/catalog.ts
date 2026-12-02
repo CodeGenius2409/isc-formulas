@@ -26,6 +26,8 @@ export interface ToolEntry {
   id: ToolId | SimToolId;
   title: string;
   desc: string;
+  /** A fuller description for the top of the tool's own page; lists use the one-line desc. */
+  about?: string;
   subject: SubjectId;
   /** What a search should find it by, beyond its title. */
   keywords: string[];

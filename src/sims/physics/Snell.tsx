@@ -4,7 +4,7 @@
 import { apparentDepth, C_LIGHT, refract } from '../calc/optics';
 import { AngleArc, Arrow, dir, Label, pen, Sub } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from '../kit/Frame';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 
@@ -51,17 +51,17 @@ function rayWorking(s: State): WorkingBlock[] {
   const sinR = (s.n1 * Math.sin((s.iDeg * Math.PI) / 180)) / s.n2;
   const steps: Step[] = [
     { say: "Snell's law at the surface:" },
-    { tex: `n_1\\sin i=n_2\\sin r\\ \\Rightarrow\\ \\sin r=\\frac{n_1\\sin i}{n_2}=\\frac{${tex(s.n1, 3)}\\times\\sin ${tex(s.iDeg, 3)}^\\circ}{${tex(s.n2, 3)}}=${tex(sinR, 4)}` },
+    { tex: `n_1\\sin i=n_2\\sin r\\ \\Rightarrow\\ \\sin r=\\frac{n_1\\sin i}{n_2}=\\frac{${tex(s.n1, 3)}\\times\\sin ${texBase(s.iDeg, 3)}^\\circ}{${tex(s.n2, 3)}}=${tex(sinR, 4)}` },
   ];
   if (res.tir) steps.push({ say: 'sin r would be more than 1, which is impossible: there is no refracted ray. This is total internal reflection.' });
-  else steps.push({ tex: `r=${tex(res.r!, 3)}^\\circ`, result: true }, { say: s.n2 > s.n1 ? 'Into a denser medium: the ray bends towards the normal.' : s.n2 < s.n1 ? 'Into a rarer medium: the ray bends away from the normal.' : 'The same index on both sides: the ray goes straight on.' });
+  else steps.push({ tex: `r=${texBase(res.r!, 3)}^\\circ`, result: true }, { say: s.n2 > s.n1 ? 'Into a denser medium: the ray bends towards the normal.' : s.n2 < s.n1 ? 'Into a rarer medium: the ray bends away from the normal.' : 'The same index on both sides: the ray goes straight on.' });
   const blocks: WorkingBlock[] = [{ heading: 'Angle of refraction', steps }];
   if (res.critical != null) {
     blocks.push({
       heading: 'Critical angle',
       steps: [
         { say: 'Going from the denser to the rarer medium, r reaches 90° when i is the critical angle:' },
-        { tex: `\\sin i_c=\\frac{n_2}{n_1}=\\frac{${tex(s.n2, 3)}}{${tex(s.n1, 3)}}\\ \\Rightarrow\\ i_c=${tex(res.critical, 3)}^\\circ`, result: true },
+        { tex: `\\sin i_c=\\frac{n_2}{n_1}=\\frac{${tex(s.n2, 3)}}{${tex(s.n1, 3)}}\\ \\Rightarrow\\ i_c=${texBase(res.critical, 3)}^\\circ`, result: true },
         { say: res.tir ? `Here i = ${sig(s.iDeg, 3)}° is more than the critical angle, so the light is totally internally reflected.` : res.grazing ? 'Here i is the critical angle: the refracted ray grazes along the surface.' : `Here i = ${sig(s.iDeg, 3)}° is less than the critical angle, so some light gets out.` },
       ],
     });

@@ -5,7 +5,7 @@ import { quadratic } from '../calc/maths';
 import { Arrow, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from '../kit/Frame';
 import { Graph } from '../kit/Graph';
-import { sig, tex, texSub } from '../kit/num';
+import { sig, tex, texSub, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Equation, Readouts, Slider } from '../lib/ui';
 
@@ -35,7 +35,7 @@ function working(s: State): WorkingBlock[] {
   blocks.push({
     heading: 'Discriminant',
     steps: [
-      { tex: `D=b^2-4ac=${texSub(s.b, 4)}^2-4\\times${texSub(s.a, 4)}\\times${texSub(s.c, 4)}=${tex(q.D, 4)}` },
+      { tex: `D=b^2-4ac=${texBase(s.b, 4)}^2-4\\times${texSub(s.a, 4)}\\times${texSub(s.c, 4)}=${tex(q.D, 4)}` },
       { say: q.D > 0 ? 'D > 0: two real, distinct roots.' : q.D === 0 ? 'D = 0: two equal real roots.' : 'D < 0: no real roots; two complex conjugate roots.' },
     ],
   });

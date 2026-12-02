@@ -92,7 +92,7 @@ export function toolSearchDoc(t: ToolEntry): SearchDoc {
     topic: t.covers,
     symbols: '',
     latexText: '',
-    note: t.desc,
+    note: t.about ? `${t.desc} ${t.about}` : t.desc,
     subject: t.subject,
     classLevel: t.places[0]?.level ?? 'XII',
     alsoSubjects: [...new Set(t.places.map((p) => p.subject))],

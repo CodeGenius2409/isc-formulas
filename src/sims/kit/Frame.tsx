@@ -2,7 +2,7 @@
 // controls beside the drawing, "Show working" in ISC answer style, playback controls, and links to the
 // book's sections and to practice.
 import { BookMarked, Lightbulb, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
-import { useDeferredValue, useMemo, type ReactNode } from 'react';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { loadPrintedUnits, getSubject } from '../../data/book';
 import type { ClassLevel, SubjectId } from '../../data/types';
 import { useAsync } from '../../lib/hooks';
@@ -67,6 +67,17 @@ export interface WorkingBlock {
   steps: Step[];
 }
 
+/** The Settings choice for the simulators' working: "open" shows it from the start; otherwise it starts closed. */
+export const WORKING_PREF_KEY = 'isc-sim-working';
+
+function workingShownByDefault(): boolean {
+  try {
+    return localStorage.getItem(WORKING_PREF_KEY) === 'open';
+  } catch {
+    return false;
+  }
+}
+
 /** "Show working": each result as an ISC answer sets it out, with one Copy working for all of it. */
 export function ShowWorking({ title, blocks, note }: { title: string; blocks: WorkingBlock[]; note?: ReactNode }) {
   const { hide } = useSimQuestion();
@@ -97,9 +108,12 @@ export function ShowWorking({ title, blocks, note }: { title: string; blocks: Wo
       </div>
     );
   }, [view]);
+  // Closed until opened, unless Settings says to show it from the start. Read once, so opening or closing
+  // it on a tool is never undone by a redraw.
+  const [startOpen] = useState(workingShownByDefault);
   if (hide) return null;
   return (
-    <details className="working sim-working" open>
+    <details className="working sim-working" open={startOpen}>
       <summary>
         <h2 className="sim-working-summary">Show working</h2>
       </summary>

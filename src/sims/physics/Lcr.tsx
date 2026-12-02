@@ -5,7 +5,7 @@ import { lcr, type LcrResult } from '../calc/electric';
 import { AngleArc, Arrow, Label, pen, Sub } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
 import { Graph } from '../kit/Graph';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Readouts, Slider } from '../lib/ui';
 
@@ -38,14 +38,14 @@ function working(s: State, r: LcrResult): WorkingBlock[] {
       steps: [
         { tex: `X_L=2\\pi fL=2\\pi\\times${tex(s.f, 4)}\\times${tex(L, 4)}=${tex(r.XL, 4)}\\ \\Omega` },
         { tex: `X_C=\\frac{1}{2\\pi fC}=\\frac{1}{2\\pi\\times${tex(s.f, 4)}\\times${tex(C, 4)}}=${tex(r.XC, 4)}\\ \\Omega` },
-        { tex: `Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{${tex(s.R, 4)}^2+(${tex(r.XL - r.XC, 4)})^2}=${tex(r.Z, 4)}\\ \\Omega`, result: true },
+        { tex: `Z=\\sqrt{R^2+(X_L-X_C)^2}=\\sqrt{${texBase(s.R, 4)}^2+(${tex(r.XL - r.XC, 4)})^2}=${tex(r.Z, 4)}\\ \\Omega`, result: true },
       ],
     },
     {
       heading: 'Current and phase',
       steps: [
         { tex: `I=\\frac{V}{Z}=\\frac{${tex(s.V, 4)}}{${tex(r.Z, 4)}}=${tex(r.I, 3)}\\ \\text{A}`, result: true },
-        { tex: `\\tan\\phi=\\frac{X_L-X_C}{R}=\\frac{${tex(r.XL - r.XC, 4)}}{${tex(s.R, 4)}}\\ \\Rightarrow\\ \\phi=${tex(r.phi * DEG, 3)}^\\circ`, result: true },
+        { tex: `\\tan\\phi=\\frac{X_L-X_C}{R}=\\frac{${tex(r.XL - r.XC, 4)}}{${tex(s.R, 4)}}\\ \\Rightarrow\\ \\phi=${texBase(r.phi * DEG, 3)}^\\circ`, result: true },
         { say: r.nature === 'resistive' ? 'φ = 0: the circuit behaves as a pure resistance.' : r.nature === 'inductive' ? 'φ > 0: the voltage leads the current.' : 'φ < 0: the current leads the voltage.' },
         { tex: `\\cos\\phi=\\frac{R}{Z}=${tex(r.powerFactor, 3)},\\qquad P=VI\\cos\\phi=${tex(r.power, 3)}\\ \\text{W}` },
       ],

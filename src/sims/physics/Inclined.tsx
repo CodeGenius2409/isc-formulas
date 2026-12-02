@@ -6,7 +6,7 @@ import { slope, slidesFromRest, type SlopeMotion, type SlopeResult } from '../ca
 import { useClock, useSimClock, type SimClock } from '../kit/clock';
 import { AngleArc, Arrow, dir, ForceArrows, Label, type Force } from '../kit/Fbd';
 import { AnimControls, ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from '../kit/Frame';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider, Toggle } from '../lib/ui';
 
@@ -78,10 +78,10 @@ function working(s: State, mo: Motion): WorkingBlock[] {
   const hasF = F > 0;
   const resolve: Step[] = [
     { say: 'Resolve the weight along and across the slope:' },
-    { tex: `mg\\sin\\theta=${n(m)}\\times${n(g)}\\times\\sin${n(deg)}^\\circ=${N3(r.along)}\\ \\text{N}` },
-    { tex: `mg\\cos\\theta=${n(m)}\\times${n(g)}\\times\\cos${n(deg)}^\\circ=${N3(r.across)}\\ \\text{N}` },
+    { tex: `mg\\sin\\theta=${n(m)}\\times${n(g)}\\times\\sin${texBase(deg, 6)}^\\circ=${N3(r.along)}\\ \\text{N}` },
+    { tex: `mg\\cos\\theta=${n(m)}\\times${n(g)}\\times\\cos${texBase(deg, 6)}^\\circ=${N3(r.across)}\\ \\text{N}` },
     hasF
-      ? { say: 'Nothing moves across the slope, so N balances mg cos θ less the part of F that lifts the block:', tex: `N=mg\\cos\\theta-F\\sin\\phi=${N3(r.across)}-${n(F)}\\sin${n(phi)}^\\circ=${N3(r.N)}\\ \\text{N}` }
+      ? { say: 'Nothing moves across the slope, so N balances mg cos θ less the part of F that lifts the block:', tex: `N=mg\\cos\\theta-F\\sin\\phi=${N3(r.across)}-${n(F)}\\sin${texBase(phi, 6)}^\\circ=${N3(r.N)}\\ \\text{N}` }
       : { say: 'Nothing moves across the slope, so', tex: `N=mg\\cos\\theta=${N3(r.N)}\\ \\text{N}` },
     { say: 'The most friction can be:', tex: `\\mu N=${n(mu)}\\times${N3(r.N)}=${N3(r.limit)}\\ \\text{N}` },
   ];
@@ -93,7 +93,7 @@ function working(s: State, mo: Motion): WorkingBlock[] {
     // From rest: does friction hold it?
     const need = r.needed;
     const steps: Step[] = [
-      hasF ? { say: 'Without friction, the force along the slope (up the slope positive) would be', tex: `F\\cos\\phi-mg\\sin\\theta=${n(F)}\\cos${n(phi)}^\\circ-${N3(r.along)}=${N3(-need)}\\ \\text{N}` } : { say: 'Without friction, mg sin θ would pull it down the slope.' },
+      hasF ? { say: 'Without friction, the force along the slope (up the slope positive) would be', tex: `F\\cos\\phi-mg\\sin\\theta=${n(F)}\\cos${texBase(phi, 6)}^\\circ-${N3(r.along)}=${N3(-need)}\\ \\text{N}` } : { say: 'Without friction, mg sin θ would pull it down the slope.' },
       { say: 'To stay at rest, friction would have to be', tex: `f=${N3(Math.abs(need))}\\ \\text{N}\\ ${Math.abs(need) < 1e-9 ? '' : need > 0 ? '\\text{up the slope}' : '\\text{down the slope}'}` },
     ];
     if (!hasF && s.F === 0) steps.push({ say: `Equivalently, compare tan θ with μ: tan ${sig(deg, 3)}° = ${sig(Math.tan((deg * Math.PI) / 180), 3)} ${slidesFromRest(deg, mu) ? '>' : '≤'} μ = ${sig(mu, 3)}.` });
@@ -111,7 +111,7 @@ function working(s: State, mo: Motion): WorkingBlock[] {
         down
           ? { tex: hasF ? `ma=mg\\sin\\theta-F\\cos\\phi-\\mu N` : `ma=mg\\sin\\theta-\\mu mg\\cos\\theta\\ \\Rightarrow\\ a=g(\\sin\\theta-\\mu\\cos\\theta)` }
           : { tex: `ma=F\\cos\\phi-mg\\sin\\theta-\\mu N` },
-        hasF ? { tex: `a=\\frac{${down ? `${N3(r.along)}-${n(F)}\\cos${n(phi)}^\\circ-${N3(r.limit)}` : `${n(F)}\\cos${n(phi)}^\\circ-${N3(r.along)}-${N3(r.limit)}`}}{${n(m)}}` } : { tex: `a=${n(g)}(\\sin${n(deg)}^\\circ-${n(mu)}\\cos${n(deg)}^\\circ)` },
+        hasF ? { tex: `a=\\frac{${down ? `${N3(r.along)}-${n(F)}\\cos${texBase(phi, 6)}^\\circ-${N3(r.limit)}` : `${n(F)}\\cos${texBase(phi, 6)}^\\circ-${N3(r.along)}-${N3(r.limit)}`}}{${n(m)}}` } : { tex: `a=${n(g)}(\\sin${texBase(deg, 6)}^\\circ-${n(mu)}\\cos${texBase(deg, 6)}^\\circ)` },
         { tex: `a=${N3(Math.abs(r.a))}${AU}\\ \\text{${down ? 'down' : 'up'} the slope}`, result: true },
       ],
     });
@@ -123,9 +123,9 @@ function working(s: State, mo: Motion): WorkingBlock[] {
     { say: `The block is moving ${up ? 'up' : 'down'} the slope at ${sig(s.u, 3)} m/s, so kinetic friction μN acts ${up ? 'down' : 'up'} the slope, against the motion.` },
     { say: `Newton's second law along the slope, taking up the slope as positive:` },
     { tex: `ma=${along}${up ? '-' : '+'}\\mu N` },
-    { tex: `a=\\frac{${hasF ? `${n(F)}\\cos${n(phi)}^\\circ` : ''}-${N3(r.along)}${up ? '-' : '+'}${N3(r.limit)}}{${n(m)}}=${N3(r.a)}${AU}` },
+    { tex: `a=\\frac{${hasF ? `${n(F)}\\cos${texBase(phi, 6)}^\\circ` : ''}-${N3(r.along)}${up ? '-' : '+'}${N3(r.limit)}}{${n(m)}}=${N3(r.a)}${AU}` },
   ];
-  if (!hasF && up) steps.splice(3, 0, { say: 'With no push, this is a deceleration of g(sin θ + μ cos θ):', tex: `a=-${n(g)}(\\sin${n(deg)}^\\circ+${n(mu)}\\cos${n(deg)}^\\circ)` });
+  if (!hasF && up) steps.splice(3, 0, { say: 'With no push, this is a deceleration of g(sin θ + μ cos θ):', tex: `a=-${n(g)}(\\sin${texBase(deg, 6)}^\\circ+${n(mu)}\\cos${texBase(deg, 6)}^\\circ)` });
   const signWord = r.a > 0 ? 'up' : 'down';
   steps.push({ tex: `|a|=${N3(Math.abs(r.a))}${AU}\\ \\text{${signWord} the slope}`, result: true });
   blocks.push({ heading: 'Acceleration', steps });
@@ -135,7 +135,7 @@ function working(s: State, mo: Motion): WorkingBlock[] {
       heading: 'Until it stops',
       steps: [
         { say: 'It slows to rest. From v² = u² − 2as with v = 0:' },
-        { tex: `s=\\frac{u^2}{2a}=\\frac{${n(s.u)}^2}{2\\times${N3(dec)}}=${N3((s.u * s.u) / (2 * dec))}\\ \\text{m}`, result: true },
+        { tex: `s=\\frac{u^2}{2a}=\\frac{${texBase(s.u, 6)}^2}{2\\times${N3(dec)}}=${N3((s.u * s.u) / (2 * dec))}\\ \\text{m}`, result: true },
         { tex: `t=\\frac{u}{a}=\\frac{${n(s.u)}}{${N3(dec)}}=${N3(s.u / dec)}\\ \\text{s}`, result: true },
         { say: afterStop(s) },
       ],
