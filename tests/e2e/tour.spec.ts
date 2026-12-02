@@ -139,6 +139,15 @@ test('the tour passes axe, in both themes', async ({ browser }) => {
     const page = await context.newPage();
     await page.goto('/');
     await tour(page).getByRole('button', { name: 'I’m a student' }).click({ timeout: 15_000 });
+    // The next step fades in: contrast is measured once it has (mid-fade, its colours are a blend).
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity) && (a.effect as KeyframeEffect | null)?.target?.closest?.('.tour'))
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
+    );
     const { violations } = await new AxeBuilder({ page }).include('.tour').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.map((v) => `${theme} ${v.id}`)).toEqual([]);
     await context.close();
