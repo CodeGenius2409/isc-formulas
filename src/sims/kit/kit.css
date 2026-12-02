@@ -1,0 +1,420 @@
+/* The simulators' shared parts (v10): set-ups, playback, working, figures and graphs. Tokens only,
+   hairlines and space for structure, no cards and no shadows. Loaded with the simulators. */
+
+.sim {
+  container-type: inline-size;
+}
+
+/* "Try this": a row of set-ups, and a line on what to notice in the one chosen. */
+.try-this {
+  margin-bottom: 1rem;
+}
+
+.try-this-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.try-this-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.25rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.try-this-btn {
+  font-size: var(--step--1);
+  min-height: 2rem;
+  padding-inline: 0.6rem;
+}
+
+@media (pointer: coarse) {
+  .try-this-btn {
+    min-height: 2.75rem;
+  }
+}
+
+.try-this-note {
+  min-height: 1.5em;
+  margin-top: 0.375rem;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.try-this-note b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Playback */
+.anim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.anim-speed > button {
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.anim-time {
+  flex: 1 1 8rem;
+  min-width: 8rem;
+}
+
+.anim-readout {
+  min-width: 6.5rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under both columns */
+.sim-below {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.sim-working .working-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sim-working-block .working-title {
+  color: var(--ink);
+}
+
+/* Figures */
+.sim-figure {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.sim-figure-wide {
+  max-width: none;
+}
+
+.sim-figure-plain {
+  border: 0;
+}
+
+.svg-label {
+  font-family: var(--font-body);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.svg-mono {
+  font-family: var(--font-mono);
+}
+
+.fbd {
+  margin: 0;
+  min-width: 0;
+}
+
+.fbd-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fbd-caption {
+  margin-top: 0.25rem;
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+/* Several free-body diagrams side by side, wrapping on a phone. */
+.fbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 1rem 1.5rem;
+  padding: 0.75rem 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.fbd-row-title {
+  width: 100%;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.graph-probe {
+  min-height: 1.5em;
+  margin-top: 0.25rem;
+  font-size: var(--step--1);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.graph-probe-hint {
+  font-family: var(--font-body);
+  color: var(--ink-3);
+}
+
+/* A row of results that matter, set larger than the readouts. */
+.sim-verdict {
+  margin-top: 0.5rem;
+  padding: 0.375rem 0 0.375rem 0.75rem;
+  border-left: 1px solid var(--margin);
+  max-width: var(--measure);
+}
+
+.sim-verdict b {
+  color: var(--accent);
+}
+
+/* Links to the book */
+.sim-links {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-2);
+}
+
+.sim-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sim-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+/* Inline, so a long chapter name wraps as a line of text does rather than into a column of its own. */
+.sim-links-unit {
+  font-weight: 600;
+}
+
+.sim-links-unit svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 0.3rem;
+  color: var(--ink-3);
+}
+
+/* On a touch screen each link is 44 px tall to the finger without spreading the lines apart. */
+@media (pointer: coarse) {
+  .sim-links a,
+  .sim-link-out a {
+    position: relative;
+  }
+  .sim-links a::after,
+  .sim-link-out a::after {
+    content: '';
+    position: absolute;
+    inset: -0.875rem 0;
+  }
+  .sim-links ul {
+    gap: 0.75rem;
+  }
+}
+
+.sim-links-sections {
+  color: var(--ink-2);
+}
+
+.sim-links-practise {
+  font-weight: 600;
+}
+
+/* Bars: momentum, energy. Width is set by transform, so a change never re-lays out the page. */
+.bars {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--step--1);
+}
+
+.bars-head {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.bar-track {
+  position: relative;
+  height: 0.85rem;
+  border-left: 1px solid var(--rule-2);
+}
+
+.bar-track[data-signed] {
+  border-left: 0;
+}
+
+.bar-track[data-signed]::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  border-left: 1px solid var(--rule-2);
+}
+
+.bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: left center;
+  background: var(--c, var(--ink));
+}
+
+.bar-fill[data-hatch] {
+  background: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 6px);
+  border: 1px solid var(--c);
+}
+
+.bar-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Current arrows in the circuits: chevrons that move one gap along the wire, over and over. */
+.flow-dots {
+  animation: sim-flow 1s linear infinite;
+}
+@keyframes sim-flow {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+.circuit-figure[data-still] .flow-dots {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dots {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .flow-dots {
+  animation: none;
+}
+
+/* Reduced motion snaps in the tools: the working, open from the start, is simply there. */
+:root[data-motion='reduce'] .sim-working[open] > :not(summary) {
+  animation: none;
+}
+
+/* A choice that a slider or a key flips (a preset that now matches, a mode) changes colour at once:
+   keyboard changes never animate, and nothing here moves but transform and opacity. */
+.sim .seg button,
+.sim .try-this-btn {
+  transition: none;
+}
+
+/* A numbered list of steps (how to make a solution), and a line of notation set in the middle. */
+.sim-steps {
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.sim-notation {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Pascal's triangle: row n is the one in use, and a coefficient lights with its term. */
+.pascal {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  overflow-x: auto;
+  padding-block: 0.25rem;
+}
+.pascal-row {
+  display: flex;
+  gap: 0.15rem;
+}
+.pascal-row[data-on] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pascal-cell {
+  min-width: 2.4em;
+  padding: 0.1rem 0.2rem;
+  text-align: center;
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+button.pascal-cell {
+  border-color: var(--rule-2);
+  cursor: pointer;
+}
+.pascal-cell[data-hot],
+.binomial-term[data-hot] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.binomial-terms {
+  font-family: var(--font-mono);
+  line-height: 2;
+}
+.binomial-term {
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0 0.15rem;
+  cursor: pointer;
+}
+
+/* Every arrangement or selection, when there are few enough to list. */
+.count-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.count-list li {
+  border: 1px solid var(--rule-2);
+  padding: 0.05rem 0.35rem;
+}
+
+/* "Show working" is the section's heading (h2, so the outline runs h1, h2, h3), set as the summary text. */
+.sim-working-summary {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}

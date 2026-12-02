@@ -18,7 +18,7 @@ import { useSolvableIds } from '../solver/index-lite';
 import { startPracticeOn } from '../practice/session-link';
 import { Math } from '../components/Math';
 import { EntryStructures } from '../components/Structures';
-import { toolForFormula } from '../tools/catalog';
+import { toolsForFormula } from '../tools/catalog';
 import { Wrench } from 'lucide-react';
 
 export default function FormulaView({ id }: { id: string }) {
@@ -61,7 +61,7 @@ export default function FormulaView({ id }: { id: string }) {
   }
   const saved = favourites.includes(f.id);
   const canSolve = solvable.has(f.id);
-  const tool = toolForFormula({ id: f.id, subject: f.subject, classLevel: f.classLevel, unitNumber: Number(splitUnitName(f.unit).number), subtopic: f.subtopic });
+  const tools = toolsForFormula({ id: f.id, subject: f.subject, classLevel: f.classLevel, unitNumber: Number(splitUnitName(f.unit).number), subtopic: f.subtopic });
   return (
     <div className="page" data-subject={f.subject} data-formula={f.id}>
       <div className="page-pad">
@@ -150,11 +150,11 @@ export default function FormulaView({ id }: { id: string }) {
           >
             {copied ? <Check size={16} aria-hidden className="copy-done" /> : <Copy size={16} aria-hidden />} {copied ? 'Copied' : isBodyExpr(f.latex) ? 'Copy' : 'Copy LaTeX'}
           </button>
-          {tool && (
-            <a className="btn btn-line" href={`#/tools/${tool.tool.id}${tool.query ? `?${tool.query}` : ''}`}>
+          {tools.map((tool) => (
+            <a key={tool.tool.id} className="btn btn-line" href={`#/tools/${tool.tool.id}${tool.query ? `?${tool.query}` : ''}`}>
               <Wrench size={16} aria-hidden /> {tool.tool.action}
             </a>
-          )}
+          ))}
         </div>
       </div>
     </div>

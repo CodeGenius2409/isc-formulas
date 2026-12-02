@@ -4,6 +4,14 @@ import type { Page } from '@playwright/test';
 
 export const STUDY = ['boolean', 'baseconv', 'matrices', 'lines-planes', 'optics', 'periodic', 'titration-lab', 'salt-analysis'];
 
+/** The v10 simulators: upgraded to keep their set-up in the address, with Copy link and Reset. */
+export const UPGRADED = [
+  'atwood', 'inclined', 'collision', 'projectile', 'spring', 'shm', 'wave', 'circuits', 'capacitor', 'lcr', 'snell', 'ydse', 'bohr', 'photoelectric', 'radioactive',
+  'ph', 'molality', 'titration', 'gaslaw', 'equilibrium', 'kinetics', 'arrhenius', 'nernst',
+  'binomial', 'binomialprob', 'quadratic', 'complex', 'trig', 'combinatorics', 'derivative', 'integral', 'limits', 'vectors', 'plotter',
+  'logic', 'adder',
+];
+
 /** Controls that act outside the page, or are checked by their own tests (Reset, in the state tests). */
 export const SKIP = /download|print|word|export|reset|start again|new salt|copy link|share|save picture|install/i;
 
@@ -47,6 +55,9 @@ export function controls(page: Page): Promise<{ key: string; index: number; why:
       const hiddenInput = el.tagName === 'INPUT' && (el.classList.contains('sr-only') || style.opacity === '0');
       if ((!box.width || !box.height || style.visibility === 'hidden') && !hiddenInput) return;
       if (el.closest('[hidden], [inert]')) return;
+      // Inside a closed <details> (not its summary): Chromium still gives it a box, but it isn't shown.
+      const fold = el.closest('details');
+      if (fold && !fold.open && !el.closest('summary')) return;
       const name = (el.getAttribute('aria-label') ?? el.textContent ?? (el as HTMLInputElement).name ?? '').replace(/\s+/g, ' ').trim().slice(0, 50);
       const label = el.id ? document.querySelector(`label[for="${el.id}"]`)?.textContent?.trim() ?? '' : el.closest('label')?.textContent?.trim().slice(0, 50) ?? '';
       // A slider's or a readout's label shows its value, which changes as it is used: leave numbers out.
@@ -110,8 +121,8 @@ export function stateOf(page: Page): Promise<string> {
     for (const el of main.querySelectorAll<HTMLInputElement>('input, select, textarea')) parts.push(`${(el.id && !/^[_:«]r/.test(el.id) ? el.id : '') || el.name || el.getAttribute('aria-label') || (el.labels?.[0]?.textContent ?? '').replace(/[\d.]+/g, '').trim() || el.type}=${el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value}`);
     for (const el of main.querySelectorAll('[aria-pressed=true], [aria-selected=true]')) parts.push(`on:${(el.textContent ?? '').trim().slice(0, 40)}`);
     const copy = main.cloneNode(true) as HTMLElement;
-    // Announcements and the Copy link tick come and go; they aren't state.
-    copy.querySelectorAll('[aria-live], [role=status], [role=alert], .toast, .sr-only').forEach((n) => n.remove());
+    // Announcements, the Copy link tick and one-time tips come and go; they aren't state.
+    copy.querySelectorAll('[aria-live], [role=status], [role=alert], .toast, .sr-only, .tip').forEach((n) => n.remove());
     parts.push(copy.textContent!.replace(/\s+/g, ' '));
     return parts.join('\n');
   });

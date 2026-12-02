@@ -13,6 +13,7 @@ import { STATUS_LABEL } from '../components/shell/Contents';
 import { SyllabusNote } from '../components/SyllabusNote';
 import { toolsForUnit } from '../tools/catalog';
 import '../tools/links.css';
+import './unit-tools-touch.css';
 import { Wrench } from 'lucide-react';
 
 interface Props {

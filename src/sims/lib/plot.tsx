@@ -47,6 +47,8 @@ interface CanvasProps {
   onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
   /** Interactive plots take focus and capture drags. Others let the page scroll. */
   interactive?: boolean;
+  /** Takes focus (for the arrow keys) but still lets the page scroll under a finger. */
+  focusable?: boolean;
   children?: ReactNode;
 }
 
@@ -66,7 +68,7 @@ function dissolveFrom(canvas: HTMLCanvasElement, wrap: HTMLElement): void {
 }
 
 /** A canvas that redraws on resize and theme change, sharp on high-density screens. */
-export function Canvas({ draw, height = 280, label, className = '', style, interactive, onWheel, onKeyDown, onBlur, children, ...pointer }: CanvasProps) {
+export function Canvas({ draw, height = 280, label, className = '', style, interactive, focusable, onWheel, onKeyDown, onBlur, children, ...pointer }: CanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
@@ -74,12 +76,15 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   const theme = useThemeVersion();
 
   const lastPaint = useRef(0);
+  // The size as the resize observer last saw it: reading it from the page on every redraw would make the
+  // browser lay the whole page out again mid-drag.
+  const size = useRef<{ w: number; h: number } | null>(null);
   const paint = useCallback((dissolve?: unknown) => {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
-    const width = wrap.clientWidth;
-    const h = wrap.clientHeight;
+    const width = size.current?.w ?? wrap.clientWidth;
+    const h = size.current?.h ?? wrap.clientHeight;
     if (!width || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const now = performance.now();
@@ -104,7 +109,10 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(() => paint());
+    const observer = new ResizeObserver(() => {
+      size.current = { w: wrap.clientWidth, h: wrap.clientHeight };
+      paint();
+    });
     observer.observe(wrap);
     return () => observer.disconnect();
   }, [paint]);
@@ -118,7 +126,7 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   }, [onWheel]);
 
   return (
-    <div ref={wrapRef} className={`plot ${interactive ? '' : 'scrollable'} ${className}`} style={{ height, ...style }} tabIndex={interactive ? 0 : undefined} onKeyDown={onKeyDown} onBlur={onBlur}>
+    <div ref={wrapRef} className={`plot ${interactive ? '' : 'scrollable'} ${className}`} style={{ height, ...style }} tabIndex={interactive || focusable ? 0 : undefined} onKeyDown={onKeyDown} onBlur={onBlur}>
       <canvas ref={canvasRef} role="img" aria-label={label} {...pointer} />
       {children}
     </div>
@@ -133,6 +141,8 @@ export interface Series {
   dash?: boolean;
   width?: number;
   label?: string;
+  /** The unit of its values, for the graph's probe. */
+  unit?: string;
 }
 
 export interface Marker {
@@ -140,6 +150,10 @@ export interface Marker {
   y: number;
   color?: string;
   label?: string;
+  /** The side of the point the label should take when there's room, such as for "from the left". */
+  side?: 'left' | 'right';
+  /** Left out when there's nowhere clear for it, rather than drawn over another label (said elsewhere). */
+  optional?: boolean;
 }
 
 export interface PlotModel {
@@ -168,7 +182,7 @@ export function niceStep(span: number, targetTicks: number): number {
 }
 
 export function formatTick(v: number, step: number): string {
-  if (v === 0) return '0';
+  if (v === 0 || Math.abs(v) < step * 1e-6) return '0';
   const abs = Math.abs(v);
   if (abs >= 1e5 || abs < 1e-3) return v.toExponential(1).replace('e+', 'e');
   const decimals = Math.max(0, Math.min(6, -Math.floor(Math.log10(step) + 1e-9)));
@@ -337,6 +351,12 @@ export function drawPlot(ctx: CanvasRenderingContext2D, width: number, height: n
 
   for (const shade of model.signedAreas ?? []) drawSignedArea(ctx, v, shade);
 
+  // Labels already drawn (and the marker dots), so the next one can go where it overlaps none of them.
+  // The first place tried is always where a label went before, so a graph with room is unchanged.
+  const placed: { x: number; y: number; w: number; h: number }[] = (model.markers ?? []).map((m) => ({ x: v.toPx(m.x) - 6, y: v.toPy(m.y) - 6, w: 12, h: 12 }));
+  const clear = (r: { x: number; y: number; w: number; h: number }) => !placed.some((p) => r.x < p.x + p.w + 6 && p.x < r.x + r.w + 6 && r.y < p.y + p.h && p.y < r.y + r.h);
+  const LABEL_H = 13;
+
   for (const line of model.vlines ?? []) {
     ctx.strokeStyle = token(line.color ?? 'ink-3');
     ctx.setLineDash([4, 4]);
@@ -345,6 +365,24 @@ export function drawPlot(ctx: CanvasRenderingContext2D, width: number, height: n
     ctx.lineTo(v.toPx(line.x), v.bottom);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (line.label) {
+      ctx.font = MONO;
+      ctx.fillStyle = token(line.color ?? 'ink-3');
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      // Beside its line at the top; when another label is there, a row lower, or on the line's other side.
+      const w = ctx.measureText(line.label).width;
+      const px = v.toPx(line.x);
+      const spots: { x: number; y: number; w: number; h: number }[] = [];
+      for (let row = 0; row < 4; row++) {
+        const y = v.top + 2 + row * LABEL_H;
+        spots.push({ x: px + 3, y, w, h: LABEL_H });
+        if (px - 3 - w >= v.left) spots.push({ x: px - 3 - w, y, w, h: LABEL_H });
+      }
+      const spot = spots.find((r) => r.x + r.w <= v.right + 1 && clear(r)) ?? spots[0];
+      placed.push(spot);
+      ctx.fillText(line.label, spot.x, spot.y);
+    }
   }
 
   for (const s of model.series ?? []) {
@@ -407,7 +445,8 @@ export function drawPlot(ctx: CanvasRenderingContext2D, width: number, height: n
       let labelX: number;
       let labelY = py - 6;
       if (fitsRight || fitsLeft) {
-        ctx.textAlign = fitsRight && (!fitsLeft || px <= (v.left + v.right) / 2) ? 'left' : 'right';
+        const preferRight = m.side ? m.side === 'right' : px <= (v.left + v.right) / 2;
+        ctx.textAlign = fitsRight && (!fitsLeft || preferRight) ? 'left' : 'right';
         labelX = px + (ctx.textAlign === 'right' ? -8 : 8);
       } else {
         // Too long for either side on a narrow plot, so it sits centred above the point.
@@ -415,6 +454,26 @@ export function drawPlot(ctx: CanvasRenderingContext2D, width: number, height: n
         labelX = Math.max(v.left + 2, Math.min(px - width / 2, v.right - width - 2));
         labelY = py - 8;
       }
+      // Where that would cover another label or a dot: the other side, below, or centred, whichever is clear.
+      if (ctx.textAlign === 'right') labelX -= width;
+      ctx.textAlign = 'left';
+      const centred = Math.max(v.left + 2, Math.min(px - width / 2, v.right - width - 2));
+      const spots = [
+        { x: labelX, y: labelY - LABEL_H, w: width, h: LABEL_H },
+        { x: px + 8, y: py - 6 - LABEL_H, w: width, h: LABEL_H },
+        { x: px - 8 - width, y: py - 6 - LABEL_H, w: width, h: LABEL_H },
+        { x: px + 8, y: py + 6, w: width, h: LABEL_H },
+        { x: px - 8 - width, y: py + 6, w: width, h: LABEL_H },
+        { x: centred, y: py - 8 - LABEL_H, w: width, h: LABEL_H },
+        { x: centred, y: py + 8, w: width, h: LABEL_H },
+      ];
+      const inside = (r: (typeof spots)[number]) => r.x >= v.left + 2 && r.x + r.w <= v.right - 2 && r.y >= v.top && r.y + r.h <= v.bottom;
+      const found = spots.find((r) => inside(r) && clear(r));
+      if (!found && m.optional) continue;
+      const spot = found ?? spots[0];
+      placed.push(spot);
+      labelX = spot.x;
+      labelY = spot.y + LABEL_H;
       // A halo keeps the label readable where a curve runs behind it.
       ctx.strokeStyle = token('paper');
       ctx.lineWidth = 3;

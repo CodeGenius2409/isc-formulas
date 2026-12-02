@@ -1,0 +1,12 @@
+/* v10: the chapter's tool links, on a touch screen, get a hit area 44 px tall without moving the line.
+   Here rather than in links.css, which the first screen loads. */
+@media (pointer: coarse) {
+  .unit-tools a {
+    position: relative;
+  }
+  .unit-tools a::after {
+    content: '';
+    position: absolute;
+    inset: -0.875rem 0;
+  }
+}

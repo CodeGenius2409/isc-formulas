@@ -2,6 +2,7 @@
 // chapter or formula opens them. No tool code lives here, so the contents, search and formula pages
 // can name a tool without loading it. src/sims/registry.ts loads them.
 import type { ClassLevel, SubjectId } from '../data/types';
+import { SIM_PREFILL, SIM_TOOLS } from './catalog-sims';
 
 export type ToolId = 'boolean' | 'baseconv' | 'matrices' | 'lines-planes' | 'optics' | 'periodic' | 'titration-lab' | 'salt-analysis';
 
@@ -14,8 +15,15 @@ export interface ToolPlace {
   sections?: string[];
 }
 
+/** The older simulators, upgraded in v10: they have chapters, search words and a syllabus line too. */
+export type SimToolId =
+  | 'atwood' | 'inclined' | 'collision' | 'projectile' | 'spring' | 'shm' | 'wave' | 'circuits' | 'capacitor' | 'lcr' | 'snell' | 'ydse' | 'bohr' | 'photoelectric' | 'radioactive'
+  | 'ph' | 'molality' | 'titration' | 'gaslaw' | 'equilibrium' | 'kinetics' | 'arrhenius' | 'nernst'
+  | 'binomial' | 'binomialprob' | 'quadratic' | 'complex' | 'trig' | 'combinatorics' | 'derivative' | 'integral' | 'limits' | 'vectors' | 'plotter'
+  | 'logic' | 'adder';
+
 export interface ToolEntry {
-  id: ToolId;
+  id: ToolId | SimToolId;
   title: string;
   desc: string;
   subject: SubjectId;
@@ -131,6 +139,8 @@ export const TOOLS: ToolEntry[] = [
   },
 ];
 
+TOOLS.push(...SIM_TOOLS);
+
 export const toolById = (id: string): ToolEntry | undefined => TOOLS.find((t) => t.id === id);
 
 /** The tools for one unit of the book, for its page and its contents. */
@@ -178,9 +188,15 @@ const PREFILL: Record<string, string> = {
 
 /** The tool a formula opens, if any, and the query it opens with. */
 export function toolForFormula(f: FormulaPlace): { tool: ToolEntry; query: string } | null {
+  return toolsForFormula(f)[0] ?? null;
+}
+
+/** Every tool a formula opens, the study tools first, each with the query it opens with. */
+export function toolsForFormula(f: FormulaPlace): { tool: ToolEntry; query: string }[] {
+  const out: { tool: ToolEntry; query: string }[] = [];
   for (const tool of TOOLS) {
     const place = tool.places.find((p) => p.subject === f.subject && p.level === f.classLevel && p.unit === f.unitNumber && (!p.sections || p.sections.includes(f.subtopic)));
-    if (place) return { tool, query: PREFILL[f.id] ?? '' };
+    if (place) out.push({ tool, query: (tool.id === 'optics' ? PREFILL[f.id] : SIM_PREFILL[tool.id]?.[f.id]) ?? '' });
   }
-  return null;
+  return out;
 }
