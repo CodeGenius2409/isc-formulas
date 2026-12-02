@@ -234,7 +234,7 @@ The titration bench reads as a laboratory drawing in both themes: a clamp with l
 | # | Dimension | Score | Key finding |
 |---|-----------|------:|-------------|
 | 1 | Accessibility | 3 | Every diagram has a text description and every slider a labelled number box; the working's headings skipped from h1 to h3 (fixed) |
-| 2 | Performance | 4 | Each tool its own 2 to 13 KB gzipped chunk; first load 59 bytes smaller than master; motion on its own clock, paused off screen; current arrows move by `transform` only |
+| 2 | Performance | 4 | Each tool its own 2 to 13 KB gzipped chunk; first load 29 bytes smaller than master; motion on its own clock, paused off screen; current arrows move by `transform` only |
 | 3 | Theming | 4 | Tokens throughout; the literal colours are content: indicator colours, light's colour by wavelength, the dark screen behind YDSE fringes |
 | 4 | Responsive design | 3 | Diagrams drawn to a 340–380 unit width so labels stay readable on a phone; draggable shapes set `touch-action: none`; a graph is moved by tap on a phone (dragging there scrolls the page, on purpose) |
 | 5 | Implementation integrity | 4 | One kit for state, working, diagrams, clock and graphs; the flags left are checked false positives |

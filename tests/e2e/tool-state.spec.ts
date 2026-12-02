@@ -18,13 +18,17 @@ async function fresh(browser: Browser) {
  * Uses the first few controls that aren't tabs, so the set-up is not the default one. The "Try this"
  * presets are left out: each sets a whole set-up, and a run of them can end on the first-visit one.
  */
-async function change(page: Page, n: number) {
+async function change(page: Page, n: number, upgraded: boolean) {
   let used = 0;
   const done = new Set<string>();
   const ALL = 'main button, main [role=tab], main [role=switch], main [role=slider], main input[type=range], main input[type=checkbox], main input[type=radio], main select, main summary';
+  // In the simulators, the choices made at the start are never pressed again (going back to one would
+  // undo the change), nor is the playback (Step, Play, the time), which is not part of a set-up.
+  const startChoices = new Set(upgraded ? (await controls(page)).filter((c) => c.why === 'chosen').map((c) => c.key) : []);
+  const skip = upgraded ? /\[tab\]|summary|copy|step|play|pause|restart|time/i : /\[tab\]|summary|copy/i;
   for (let step = 0; step < 40 && used < n; step++) {
     const presets = await page.locator(ALL).evaluateAll((els) => els.map((e, i) => (e.closest('.try-this') ? i : -1)).filter((i) => i >= 0));
-    const next = (await controls(page)).find((c) => !done.has(c.key) && !c.why && !/\[tab\]|summary|copy/i.test(c.key) && !presets.includes(c.index));
+    const next = (await controls(page)).find((c) => !done.has(c.key) && !c.why && !startChoices.has(c.key) && !skip.test(c.key) && !presets.includes(c.index));
     if (!next) break;
     done.add(next.key);
     await use(page, next.index, 'mouse');
@@ -46,7 +50,7 @@ for (const id of [...STUDY, ...UPGRADED]) {
     const problems = watchProblems(page);
     await openRoute(page, `tools/${id}`);
     const first = await settled(page);
-    await change(page, 5);
+    await change(page, 5, UPGRADED.includes(id));
     const changed = await settled(page);
     expect(changed, 'the controls changed something').not.toBe(first);
 

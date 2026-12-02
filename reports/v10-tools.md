@@ -88,6 +88,7 @@ Every upgraded tool was screenshotted in both themes at phone (375 px) and deskt
 - A second pass over all 144 screenshots found labels still meeting on a phone: the YDSE graph's "2nd dark", "centre" and "2nd bright", the limit tool's "from the left" and "from the right", and the quadratic's vertex and roots. The simulators' shared graph drawing now keeps labels clear of each other and of the dots (a row lower, or the other side, or left out where the readout says it already); where there is room it draws exactly as before. The trigonometry tool's P(cos θ, sin θ) label stays inside its drawing and the sin label moved inside the triangle, clear of tan; the capacitor's "d = 2 mm" no longer runs off a phone screen.
 - Motion: the segmented choices and Try this buttons had the site's 160 ms colour fade, which ran when a slider or key made a preset match; inside the tools they now change at once. With reduced motion the working (open from the start) no longer fades in.
 - The graph plotter's link lost a removed second line (an empty value drops out of the address); it is now written f2=-.
+- From the full browser run: typing fast in the graph plotter could set its rows and its state chasing each other (fixed: the rows pass over the echoes of their own writes); the new "In the book" links and the chapter page's tool links were under 44 px tall on a phone (fixed with a taller invisible hit area on touch screens, and the "In the book" lines now wrap as text).
 - First load: three Tailwind utilities used only by new tool code were going into the first-load stylesheet, a lucide icon shared with the practice pane was adding a chunk name to the first-load script, and an icon from the first screen was being exported to the tools; all three changed (see Part D).
 
 ## Part D: tests and checks
@@ -98,7 +99,7 @@ Every upgraded tool was screenshotted in both themes at phone (375 px) and deskt
 - **Browser tests:** `tests/e2e/v10-tools.spec.ts` checks every upgraded tool (and fourteen more set-ups) with axe in both themes at 375 and 1280 px, that nothing moves under reduced motion until stepped, that keyboard changes never animate, and that dragging stays smooth at 4× CPU slowdown. `tool-state.spec.ts` now runs reload, Copy link and Reset on all 36 upgraded tools as well as the study tools. The control sweep and the offline test already cover every simulator. RESULTS_PLACEHOLDER
 - **`scripts/check-private.mjs`**: passed (no run of 15 words from 118 private texts in the 736 shipped files). `papers/` and `data-private/` are untracked and not in the build.
 - **`npm run build`** and **`npm run sizes`**: pass.
-- **First load:** index.html and every file it loads come to 1,036,276 bytes raw, 59 bytes fewer than master's 1,036,335: the JavaScript is the same code byte for byte (hashes aside), and the stylesheet lost three utility classes the old simulators used. Method in `reports/bundle-sizes.md`.
+- **First load:** index.html and every file it loads come to 1,036,306 bytes raw, 29 bytes fewer than master's 1,036,335: the stylesheet lost three utility classes the old simulators used (59 bytes), and the script's list of lazy files has one more entry (30 bytes), the chapter page's touch-target stylesheet. Method in `reports/bundle-sizes.md`.
 
 ### Chunk sizes
 

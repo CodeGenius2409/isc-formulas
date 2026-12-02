@@ -157,13 +157,25 @@ export function Plotter() {
   const [s, set, reset] = useSimState('plotter', PLOT_SPEC);
   const [rows, setRows] = useState<FnRow[]>(() => sourcesOf(s).map((source, i) => ({ id: i + 1, source })));
   const nextId = useRef(rows.length + 1);
-  // Typing writes the address; a link, Reset or another tab changing it rewrites the rows.
+  // Typing writes the state; Reset or the last visit coming back rewrites the rows. What the rows wrote
+  // comes back a render later, by which time more may have been typed, so those echoes are passed over:
+  // rewriting the rows from one would undo the typing (and the two would chase each other).
+  const echoes = useRef<string[]>([]);
+  const keyOf = (o: Pick<PlotState, (typeof FN_KEYS)[number]>) => FN_KEYS.map((k) => o[k]).join('\n');
   useEffect(() => {
     const next = encodeRows(rows);
-    if (FN_KEYS.some((k) => next[k] !== s[k])) set(next);
+    if (FN_KEYS.some((k) => next[k] !== s[k])) {
+      echoes.current.push(keyOf(next));
+      set(next);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows]);
   useEffect(() => {
+    const seen = echoes.current.indexOf(keyOf(s));
+    if (seen >= 0) {
+      echoes.current.splice(0, seen + 1);
+      return;
+    }
     const want = sourcesOf(s);
     setRows((cur) => {
       // Rows that already say what the address says stay, even an emptied line still being typed in.

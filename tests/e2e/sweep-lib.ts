@@ -55,6 +55,9 @@ export function controls(page: Page): Promise<{ key: string; index: number; why:
       const hiddenInput = el.tagName === 'INPUT' && (el.classList.contains('sr-only') || style.opacity === '0');
       if ((!box.width || !box.height || style.visibility === 'hidden') && !hiddenInput) return;
       if (el.closest('[hidden], [inert]')) return;
+      // Inside a closed <details> (not its summary): Chromium still gives it a box, but it isn't shown.
+      const fold = el.closest('details');
+      if (fold && !fold.open && !el.closest('summary')) return;
       const name = (el.getAttribute('aria-label') ?? el.textContent ?? (el as HTMLInputElement).name ?? '').replace(/\s+/g, ' ').trim().slice(0, 50);
       const label = el.id ? document.querySelector(`label[for="${el.id}"]`)?.textContent?.trim() ?? '' : el.closest('label')?.textContent?.trim().slice(0, 50) ?? '';
       // A slider's or a readout's label shows its value, which changes as it is used: leave numbers out.

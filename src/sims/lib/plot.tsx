@@ -76,12 +76,15 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   const theme = useThemeVersion();
 
   const lastPaint = useRef(0);
+  // The size as the resize observer last saw it: reading it from the page on every redraw would make the
+  // browser lay the whole page out again mid-drag.
+  const size = useRef<{ w: number; h: number } | null>(null);
   const paint = useCallback((dissolve?: unknown) => {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
-    const width = wrap.clientWidth;
-    const h = wrap.clientHeight;
+    const width = size.current?.w ?? wrap.clientWidth;
+    const h = size.current?.h ?? wrap.clientHeight;
     if (!width || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const now = performance.now();
@@ -106,7 +109,10 @@ export function Canvas({ draw, height = 280, label, className = '', style, inter
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(() => paint());
+    const observer = new ResizeObserver(() => {
+      size.current = { w: wrap.clientWidth, h: wrap.clientHeight };
+      paint();
+    });
     observer.observe(wrap);
     return () => observer.disconnect();
   }, [paint]);

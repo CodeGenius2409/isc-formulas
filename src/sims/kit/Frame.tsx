@@ -2,7 +2,7 @@
 // controls beside the drawing, "Show working" in ISC answer style, playback controls, and links to the
 // book's sections and to practice.
 import { BookMarked, Lightbulb, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { useDeferredValue, useMemo, type ReactNode } from 'react';
 import { loadPrintedUnits, getSubject } from '../../data/book';
 import type { ClassLevel, SubjectId } from '../../data/types';
 import { useAsync } from '../../lib/hooks';
@@ -10,7 +10,7 @@ import { prefersReducedMotion } from '../../lib/motion';
 import { href } from '../../lib/router';
 import { toolById } from '../../tools/catalog';
 import { ToolBar } from '../../tools/shared/ui';
-import { CopyWorking, WorkingLines, workingText, type Step } from '../../tools/shared/Working';
+import { CopyWorking, WorkingLines, type Step } from '../../tools/shared/Working';
 import { useSimQuestion } from '../lib/question-mode';
 import { ToolLayout } from '../lib/ui';
 import { useClock, type SimClock } from './clock';
@@ -70,25 +70,40 @@ export interface WorkingBlock {
 /** "Show working": each result as an ISC answer sets it out, with one Copy working for all of it. */
 export function ShowWorking({ title, blocks, note }: { title: string; blocks: WorkingBlock[]; note?: ReactNode }) {
   const { hide } = useSimQuestion();
+  // The working is typeset afresh for each new value, which is slow next to the drawing. It is brought
+  // up to date when there is time, so a slider dragged across its range keeps up with the finger; the
+  // moment the drag stops, the working shows the values on screen.
+  // Keyed by what it says, so a frame of the motion that leaves the working as it was costs nothing.
+  // (A note written as JSX is fixed text in every simulator.)
+  const said = [title, typeof note === 'string' ? note : '', ...blocks.flatMap((b) => [b.heading, ...b.steps.map((st) => `${st.say ?? ''}|${st.tex ?? ''}|${st.text ?? ''}|${st.result ? 1 : 0}`)])].join('\n');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const latest = useMemo(() => ({ title, blocks, note }), [said]);
+  const view = useDeferredValue(latest);
+  const body = useMemo(() => {
+    const all = view.blocks.flatMap((b) => [{ say: `${b.heading}:` } as Step, ...b.steps]);
+    return (
+      <div className="working-body">
+        {view.note && <p className="tool-note mb-2">{view.note}</p>}
+        {view.blocks.map((b) => (
+          <section key={b.heading} className="sim-working-block" aria-label={b.heading}>
+            <h3 className="working-title">{b.heading}</h3>
+            {/* Written out once, when the block appears: as a slider moves, the numbers just change (a drag never waits on the pen). */}
+            <WorkingLines steps={b.steps} revealKey={b.heading} />
+          </section>
+        ))}
+        <div className="mt-2">
+          <CopyWorking title={view.title} steps={all} />
+        </div>
+      </div>
+    );
+  }, [view]);
   if (hide) return null;
-  const all = blocks.flatMap((b) => [{ say: `${b.heading}:` } as Step, ...b.steps]);
   return (
     <details className="working sim-working" open>
       <summary>
         <h2 className="sim-working-summary">Show working</h2>
       </summary>
-      <div className="working-body">
-        {note && <p className="tool-note mb-2">{note}</p>}
-        {blocks.map((b) => (
-          <section key={b.heading} className="sim-working-block" aria-label={b.heading}>
-            <h3 className="working-title">{b.heading}</h3>
-            <WorkingLines steps={b.steps} revealKey={workingText(b.heading, b.steps)} />
-          </section>
-        ))}
-        <div className="mt-2">
-          <CopyWorking title={title} steps={all} />
-        </div>
-      </div>
+      {body}
     </details>
   );
 }

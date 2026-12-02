@@ -211,16 +211,33 @@
   gap: 0.25rem 0.75rem;
 }
 
+/* Inline, so a long chapter name wraps as a line of text does rather than into a column of its own. */
 .sim-links-unit {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
   font-weight: 600;
 }
 
 .sim-links-unit svg {
-  align-self: center;
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 0.3rem;
   color: var(--ink-3);
+}
+
+/* On a touch screen each link is 44 px tall to the finger without spreading the lines apart. */
+@media (pointer: coarse) {
+  .sim-links a,
+  .sim-link-out a {
+    position: relative;
+  }
+  .sim-links a::after,
+  .sim-link-out a::after {
+    content: '';
+    position: absolute;
+    inset: -0.875rem 0;
+  }
+  .sim-links ul {
+    gap: 0.75rem;
+  }
 }
 
 .sim-links-sections {

@@ -144,7 +144,7 @@ export function LogicGates() {
           </div>
           <Equation latex={TEX[kind]} />
           <p className="sim-verdict">{WORDS[kind]}</p>
-          <p>
+          <p className="sim-link-out">
             <a href={href('tools/boolean', { e: TOOLKIT[kind], t: 'circuit' })}>Build this in the Boolean algebra toolkit</a>
           </p>
         </>

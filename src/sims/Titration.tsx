@@ -148,7 +148,7 @@ export function Titration() {
               ['pH jump (one drop either side)', `${sig(jump.low, 3)} to ${sig(jump.high, 3)}`],
             ]}
           />
-          <p>
+          <p className="sim-link-out">
             <a href={href('tools/titration-lab')}>Do it at the bench in the titration simulator</a>
           </p>
         </>
