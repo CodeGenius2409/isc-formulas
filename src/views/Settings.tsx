@@ -25,12 +25,38 @@ const MOTIONS: { id: MotionChoice; label: string }[] = [
   { id: 'full', label: 'Full' },
 ];
 
+/** The same key the simulators read (WORKING_PREF_KEY in src/sims/kit/Frame.tsx), kept apart so this page doesn't load them. */
+const WORKING_KEY = 'isc-sim-working';
+type WorkingChoice = 'hidden' | 'open';
+const WORKING_CHOICES: { id: WorkingChoice; label: string }[] = [
+  { id: 'hidden', label: 'Hidden until opened' },
+  { id: 'open', label: 'Shown' },
+];
+
+function readWorking(): WorkingChoice {
+  try {
+    return localStorage.getItem(WORKING_KEY) === 'open' ? 'open' : 'hidden';
+  } catch {
+    return 'hidden';
+  }
+}
+
 export default function Settings() {
   const theme = useStore(themeStore);
   const contrast = useStore(contrastStore);
   const motion = useStore(motionStore);
   const gap = useStore(factGapStore);
   const seen = useStore(seenFactsStore);
+  const [working, setWorkingState] = useState<WorkingChoice>(readWorking);
+  const setWorking = (choice: WorkingChoice) => {
+    setWorkingState(choice);
+    try {
+      if (choice === 'open') localStorage.setItem(WORKING_KEY, 'open');
+      else localStorage.removeItem(WORKING_KEY);
+    } catch {
+      // Storage may be blocked: the choice holds for this visit.
+    }
+  };
   const [asking, setAsking] = useState(false);
   const [cleared, setCleared] = useState(false);
   const remembered = Object.keys(seen).length;
@@ -74,6 +100,21 @@ export default function Settings() {
             ))}
           </div>
           <p className="mt-1 text-step--1 text-ink-2">Reduced keeps fades and drops all movement. Match device follows your device's own setting.</p>
+        </section>
+
+        <section className="today-section" aria-labelledby="tools-h">
+          <h2 id="tools-h">Tools</h2>
+          <p className="lbl mt-3" id="working-label">
+            Show working in the simulators
+          </p>
+          <div className="seg" role="group" aria-labelledby="working-label">
+            {WORKING_CHOICES.map((w) => (
+              <button key={w.id} type="button" aria-pressed={working === w.id} onClick={() => setWorking(w.id)}>
+                {w.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-step--1 text-ink-2">Hidden until opened keeps the working closed so you can try the question first; open it on any tool with Show working.</p>
         </section>
 
         <section className="today-section" aria-labelledby="repeats-h">

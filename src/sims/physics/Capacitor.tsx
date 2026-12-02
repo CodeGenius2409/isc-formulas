@@ -5,7 +5,7 @@ import { combine, EPS0, plateCapacitance } from '../calc/electric';
 import { Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from '../kit/Frame';
 import { Graph } from '../kit/Graph';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 
@@ -58,7 +58,7 @@ function plateWorking(s: State, C: number): WorkingBlock[] {
       heading: 'Charge and energy',
       steps: [
         { tex: `Q=CV=${tex(C, 4)}\\times${tex(s.V, 4)}=${tex(C * s.V, 3)}\\ \\text{C}`, result: true },
-        { tex: `U=\\tfrac12CV^2=\\tfrac12\\times${tex(C, 4)}\\times${tex(s.V, 4)}^2=${tex(0.5 * C * s.V * s.V, 3)}\\ \\text{J}`, result: true },
+        { tex: `U=\\tfrac12CV^2=\\tfrac12\\times${tex(C, 4)}\\times${texBase(s.V, 4)}^2=${tex(0.5 * C * s.V * s.V, 3)}\\ \\text{J}`, result: true },
         { say: 'This is the area of the triangle under the Q–V graph, ½QV.' },
       ],
     },
@@ -85,7 +85,7 @@ function comboWorking(s: State, caps: number[]): WorkingBlock[] {
         ];
   return [
     { heading: s.arr === 'series' ? 'Capacitors in series' : 'Capacitors in parallel', steps },
-    { heading: 'Energy stored', steps: [{ tex: `U=\\tfrac12CV^2=\\tfrac12\\times${tex(res.C, 4)}\\times${tex(s.V, 4)}^2=${tex(res.U, 3)}\\ \\text{J}`, result: true }] },
+    { heading: 'Energy stored', steps: [{ tex: `U=\\tfrac12CV^2=\\tfrac12\\times${tex(res.C, 4)}\\times${texBase(s.V, 4)}^2=${tex(res.U, 3)}\\ \\text{J}`, result: true }] },
   ];
 }
 

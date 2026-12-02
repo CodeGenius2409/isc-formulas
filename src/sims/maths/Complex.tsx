@@ -5,7 +5,7 @@ import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { cAbs, cAdd, cArg, cDiv, cMul, cSqrt, cSub, type Complex } from '../calc/maths';
 import { AngleArc, Arrow, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type Step, type WorkingBlock } from '../kit/Frame';
-import { sig, tex, texSub } from '../kit/num';
+import { sig, tex, texSub, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 
@@ -32,10 +32,10 @@ function argSteps(z: Complex): Step[] {
   const q = z.re >= 0 ? (z.im >= 0 ? 1 : 4) : z.im >= 0 ? 2 : 3;
   const arg = cArg(z) * DEG;
   return [
-    { tex: `|z|=\\sqrt{${texSub(z.re, 4)}^2+${texSub(z.im, 4)}^2}=${tex(cAbs(z), 4)}` },
-    { tex: `\\tan^{-1}\\left|\\frac{${tex(z.im, 4)}}{${tex(z.re, 4)}}\\right|=${tex(base, 4)}^\\circ` },
+    { tex: `|z|=\\sqrt{${texBase(z.re, 4)}^2+${texBase(z.im, 4)}^2}=${tex(cAbs(z), 4)}` },
+    { tex: `\\tan^{-1}\\left|\\frac{${tex(z.im, 4)}}{${tex(z.re, 4)}}\\right|=${texBase(base, 4)}^\\circ` },
     { say: q === 1 ? 'First quadrant: arg z is that angle.' : q === 2 ? 'Second quadrant: arg z = 180° − that angle.' : q === 3 ? 'Third quadrant: arg z = −(180° − that angle).' : 'Fourth quadrant: arg z = −that angle.' },
-    { tex: `\\arg z=${tex(arg, 4)}^\\circ=${tex(cArg(z), 4)}\\ \\text{rad}`, result: true },
+    { tex: `\\arg z=${texBase(arg, 4)}^\\circ=${tex(cArg(z), 4)}\\ \\text{rad}`, result: true },
   ];
 }
 
@@ -46,7 +46,7 @@ function working(s: State): WorkingBlock[] {
   const th = cArg(z);
   const blocks: WorkingBlock[] = [
     { heading: 'Modulus and argument of z', steps: argSteps(z) },
-    { heading: 'Polar and Euler form', steps: [{ tex: `z=${tex(r, 4)}\\left(\\cos ${tex(th * DEG, 4)}^\\circ+i\\sin ${tex(th * DEG, 4)}^\\circ\\right)=${tex(r, 4)}\\,e^{${tex(th, 4)}i}` }, { tex: `\\bar z=${ctex({ re: z.re, im: -z.im })}` }] },
+    { heading: 'Polar and Euler form', steps: [{ tex: `z=${tex(r, 4)}\\left(\\cos ${texBase(th * DEG, 4)}^\\circ+i\\sin ${texBase(th * DEG, 4)}^\\circ\\right)=${tex(r, 4)}\\,e^{${tex(th, 4)}i}` }, { tex: `\\bar z=${ctex({ re: z.re, im: -z.im })}` }] },
   ];
   if (s.op === 'sqrt') {
     const [r1] = cSqrt(z);
@@ -93,14 +93,24 @@ function Argand({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
   const cy = 180;
   const P = (c: Complex): [number, number] => [cx + c.re * k, cy - c.im * k];
   const svg = useRef<SVGSVGElement>(null);
+  // The scale is held while dragging: the diagram fits itself to z, and a scale that grew with each move
+  // would carry z off to enormous values. A dragged z stays within the sliders' range.
+  const held = useRef<number | null>(null);
   const drag = (e: ReactPointerEvent<SVGCircleElement>) => {
-    if (e.type === 'pointerdown') e.currentTarget.setPointerCapture(e.pointerId);
-    else if (!(e.buttons & 1)) return;
+    if (e.type === 'pointerdown') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      held.current = k;
+    } else if (!(e.buttons & 1)) {
+      held.current = null;
+      return;
+    }
     const el = svg.current;
     const ctm = el?.getScreenCTM();
     if (!el || !ctm) return;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-    set({ zr: Math.round(((pt.x - cx) / k) * 10) / 10, zi: Math.round(((cy - pt.y) / k) * 10) / 10 });
+    const scale = held.current ?? k;
+    const fit = (v: number) => Math.max(-10, Math.min(10, Math.round(v * 10) / 10));
+    set({ zr: fit((pt.x - cx) / scale), zi: fit((cy - pt.y) / scale) });
   };
   const [zx, zy] = P(z);
   const deg = cArg(z) * DEG;

@@ -6,7 +6,7 @@ import { quadrant } from '../calc/maths';
 import { AngleArc, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
 import { Graph } from '../kit/Graph';
-import { sig, tex } from '../kit/num';
+import { sig, tex, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Legend, Readouts, Slider } from '../lib/ui';
 
@@ -55,7 +55,7 @@ function working(s: State): WorkingBlock[] {
   const al = ALLIED.find((a) => a.id === s.allied) ?? ALLIED[0];
   const c = Math.cos(t);
   const blocks: WorkingBlock[] = [
-    { heading: 'Degrees and radians', steps: [{ tex: `\\theta=${tex(s.deg, 4)}^\\circ=${tex(s.deg, 4)}\\times\\frac{\\pi}{180}=${fracPi(s.deg)}\\ \\text{rad}${fracPi(s.deg).includes('\\pi') ? `=${tex(t, 4)}\\ \\text{rad}` : ''}` }] },
+    { heading: 'Degrees and radians', steps: [{ tex: `\\theta=${texBase(s.deg, 4)}^\\circ=${tex(s.deg, 4)}\\times\\frac{\\pi}{180}=${fracPi(s.deg)}\\ \\text{rad}${fracPi(s.deg).includes('\\pi') ? `=${tex(t, 4)}\\ \\text{rad}` : ''}` }] },
     {
       heading: 'On the unit circle',
       steps: [
@@ -69,7 +69,7 @@ function working(s: State): WorkingBlock[] {
   ];
   if (al.id !== 'none') {
     const a = al.of(s.deg);
-    blocks.push({ heading: `The allied angle ${al.label}`, steps: [{ say: al.rel.replace(/θ/g, 'θ') }, { tex: `\\sin ${tex(a, 4)}^\\circ=${tex(Math.sin(a * RAD), 4)},\\qquad \\cos ${tex(a, 4)}^\\circ=${tex(Math.cos(a * RAD), 4)}` }] });
+    blocks.push({ heading: `The allied angle ${al.label}`, steps: [{ say: al.rel.replace(/θ/g, 'θ') }, { tex: `\\sin ${texBase(a, 4)}^\\circ=${tex(Math.sin(a * RAD), 4)},\\qquad \\cos ${texBase(a, 4)}^\\circ=${tex(Math.cos(a * RAD), 4)}` }] });
   }
   return blocks;
 }

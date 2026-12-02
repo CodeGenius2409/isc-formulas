@@ -5,7 +5,7 @@ import { effectiveK } from '../calc/mechanics';
 import { Graph } from '../kit/Graph';
 import { Arrow, Label, pen } from '../kit/Fbd';
 import { ShowWorking, SimFrame, type Preset, type WorkingBlock } from '../kit/Frame';
-import { sig, tex, texSub } from '../kit/num';
+import { sig, tex, texSub, texBase } from '../kit/num';
 import { useSimState } from '../kit/state';
 import { Choice, Readouts, Slider } from '../lib/ui';
 
@@ -36,7 +36,7 @@ function working(s: State, K: number): WorkingBlock[] {
   }
   const kk = s.mode === 'single' ? n(s.k) : tex(K, 4);
   blocks.push({ heading: 'Restoring force', steps: [{ say: "Hooke's law: the spring pulls back against the extension." }, { tex: `F=-kx=-${kk}\\times${texSub(s.x, 6)}` }, { tex: `F=${tex(-K * s.x, 3)}\\ \\text{N}`, result: true }, { say: s.x === 0 ? 'At its natural length the spring exerts no force.' : `The minus sign: the force points ${s.x > 0 ? 'back towards the wall' : 'outwards, away from the wall'}, against the ${s.x > 0 ? 'stretch' : 'squash'}.` }] });
-  blocks.push({ heading: 'Energy stored', steps: [{ say: 'The work done stretching it, the area under the force–extension graph:' }, { tex: `U=\\int_0^x kx\\,dx=\\tfrac12kx^2=\\tfrac12\\times${kk}\\times${texSub(s.x, 6)}^2` }, { tex: `U=${tex(0.5 * K * s.x * s.x, 3)}\\ \\text{J}`, result: true }] });
+  blocks.push({ heading: 'Energy stored', steps: [{ say: 'The work done stretching it, the area under the force–extension graph:' }, { tex: `U=\\int_0^x kx\\,dx=\\tfrac12kx^2=\\tfrac12\\times${kk}\\times${texBase(s.x, 6)}^2` }, { tex: `U=${tex(0.5 * K * s.x * s.x, 3)}\\ \\text{J}`, result: true }] });
   return blocks;
 }
 

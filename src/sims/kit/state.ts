@@ -4,7 +4,7 @@
 import { useCallback, useMemo } from 'react';
 import { getRoute } from '../../lib/router';
 import { useToolState, type Codec } from '../../tools/shared/state';
-import { readSim, validSim, writeSim, type SimSpec, type SimState } from './codec';
+import { clampSim, readSim, validSim, writeSim, type SimSpec, type SimState } from './codec';
 import { useSimQuestion } from '../lib/question-mode';
 
 export type { SimSpec, SimState, SimValue } from './codec';
@@ -38,6 +38,7 @@ export function useSimState<T extends SimState>(id: string, spec: SimSpec<T>): [
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preset]);
   const [state, setState, reset] = useToolState<T>(id, initial, codec, { remember: !embedded });
-  const set: SimSetter<T> = useCallback((patch) => setState((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), [setState]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const set: SimSetter<T> = useCallback((patch) => setState((s) => clampSim(spec, { ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), [setState]);
   return [state, set, reset];
 }

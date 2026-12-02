@@ -5,7 +5,7 @@ import { memo, useMemo, useState } from 'react';
 import { Pin, X } from 'lucide-react';
 import { useClock, useSimClock, type SimClock } from './kit/clock';
 import { AnimControls, ShowWorking, SimFrame, type Preset, type WorkingBlock } from './kit/Frame';
-import { sig, tex } from './kit/num';
+import { sig, tex, texBase } from './kit/num';
 import { useSimState } from './kit/state';
 import { Canvas, drawPlot, token, type Series, type Viewport } from './lib/plot';
 import { idealTrajectory, positionAt, simulate, type Trajectory } from './lib/projectile';
@@ -43,17 +43,17 @@ function working(s: State): WorkingBlock[] {
   const comps = {
     heading: 'Components of the velocity',
     steps: [
-      { tex: `u_x=u\\cos\\theta=${n(u)}\\cos${n(th)}^\\circ=${tex(ux, 4)}\\ \\text{m s}^{-1}` },
-      { tex: `u_y=u\\sin\\theta=${n(u)}\\sin${n(th)}^\\circ=${tex(uy, 4)}\\ \\text{m s}^{-1}` },
+      { tex: `u_x=u\\cos\\theta=${n(u)}\\cos${texBase(th, 6)}^\\circ=${tex(ux, 4)}\\ \\text{m s}^{-1}` },
+      { tex: `u_y=u\\sin\\theta=${n(u)}\\sin${texBase(th, 6)}^\\circ=${tex(uy, 4)}\\ \\text{m s}^{-1}` },
       { say: 'uₓ stays the same all the way: nothing acts horizontally. u_y falls by g every second.' },
     ],
   };
   if (h === 0) {
     return [
       comps,
-      { heading: 'Time of flight', steps: [{ say: 'It lands when y = 0 again: 0 = u sin θ · T − ½gT², so' }, { tex: `T=\\frac{2u\\sin\\theta}{g}=\\frac{2\\times${n(u)}\\times\\sin${n(th)}^\\circ}{${n(g)}}` }, { tex: `T=${tex(r.flightTime, 3)}\\ \\text{s}`, result: true }] },
-      { heading: 'Greatest height', steps: [{ say: 'At the top the vertical velocity is zero: 0 = u²sin²θ − 2gH, so' }, { tex: `H=\\frac{u^2\\sin^2\\theta}{2g}=\\frac{${n(u)}^2\\times\\sin^2${n(th)}^\\circ}{2\\times${n(g)}}` }, { tex: `H=${tex(r.maxHeight, 3)}\\ \\text{m}`, result: true }] },
-      { heading: 'Horizontal range', steps: [{ say: 'Range = horizontal speed × time of flight:' }, { tex: `R=u\\cos\\theta\\cdot T=\\frac{u^2\\sin2\\theta}{g}=\\frac{${n(u)}^2\\times\\sin${n(2 * th)}^\\circ}{${n(g)}}` }, { tex: `R=${tex(r.range, 3)}\\ \\text{m}`, result: true }] },
+      { heading: 'Time of flight', steps: [{ say: 'It lands when y = 0 again: 0 = u sin θ · T − ½gT², so' }, { tex: `T=\\frac{2u\\sin\\theta}{g}=\\frac{2\\times${n(u)}\\times\\sin${texBase(th, 6)}^\\circ}{${n(g)}}` }, { tex: `T=${tex(r.flightTime, 3)}\\ \\text{s}`, result: true }] },
+      { heading: 'Greatest height', steps: [{ say: 'At the top the vertical velocity is zero: 0 = u²sin²θ − 2gH, so' }, { tex: `H=\\frac{u^2\\sin^2\\theta}{2g}=\\frac{${texBase(u, 6)}^2\\times\\sin^2${texBase(th, 6)}^\\circ}{2\\times${n(g)}}` }, { tex: `H=${tex(r.maxHeight, 3)}\\ \\text{m}`, result: true }] },
+      { heading: 'Horizontal range', steps: [{ say: 'Range = horizontal speed × time of flight:' }, { tex: `R=u\\cos\\theta\\cdot T=\\frac{u^2\\sin2\\theta}{g}=\\frac{${texBase(u, 6)}^2\\times\\sin${texBase(2 * th, 6)}^\\circ}{${n(g)}}` }, { tex: `R=${tex(r.range, 3)}\\ \\text{m}`, result: true }] },
     ];
   }
   return [
@@ -64,11 +64,11 @@ function working(s: State): WorkingBlock[] {
         { say: `It starts ${sig(h, 3)} m up and lands at y = −h. Taking upwards as positive:` },
         { tex: '-h=u\\sin\\theta\\,T-\\tfrac12gT^2' },
         { say: 'Solving this quadratic for the positive root:' },
-        { tex: `T=\\frac{u\\sin\\theta+\\sqrt{u^2\\sin^2\\theta+2gh}}{g}=\\frac{${tex(uy, 4)}+\\sqrt{${tex(uy, 4)}^2+2\\times${n(g)}\\times${n(h)}}}{${n(g)}}` },
+        { tex: `T=\\frac{u\\sin\\theta+\\sqrt{u^2\\sin^2\\theta+2gh}}{g}=\\frac{${tex(uy, 4)}+\\sqrt{${texBase(uy, 4)}^2+2\\times${n(g)}\\times${n(h)}}}{${n(g)}}` },
         { tex: `T=${tex(r.flightTime, 3)}\\ \\text{s}`, result: true },
       ],
     },
-    { heading: 'Greatest height', steps: [{ tex: `H=h+\\frac{u^2\\sin^2\\theta}{2g}=${n(h)}+\\frac{${tex(uy, 4)}^2}{2\\times${n(g)}}` }, { tex: `H=${tex(r.maxHeight, 3)}\\ \\text{m above the ground}`, result: true }] },
+    { heading: 'Greatest height', steps: [{ tex: `H=h+\\frac{u^2\\sin^2\\theta}{2g}=${n(h)}+\\frac{${texBase(uy, 4)}^2}{2\\times${n(g)}}` }, { tex: `H=${tex(r.maxHeight, 3)}\\ \\text{m above the ground}`, result: true }] },
     { heading: 'Horizontal range', steps: [{ tex: `R=u\\cos\\theta\\cdot T=${tex(ux, 4)}\\times${tex(r.flightTime, 4)}` }, { tex: `R=${tex(r.range, 3)}\\ \\text{m}`, result: true }] },
   ];
 }
