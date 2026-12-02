@@ -14,12 +14,17 @@ async function fresh(browser: Browser) {
   return { context, page };
 }
 
-/** Uses the first few controls that aren't tabs, so the set-up is not the default one. */
+/**
+ * Uses the first few controls that aren't tabs, so the set-up is not the default one. The "Try this"
+ * presets are left out: each sets a whole set-up, and a run of them can end on the first-visit one.
+ */
 async function change(page: Page, n: number) {
   let used = 0;
   const done = new Set<string>();
+  const ALL = 'main button, main [role=tab], main [role=switch], main [role=slider], main input[type=range], main input[type=checkbox], main input[type=radio], main select, main summary';
   for (let step = 0; step < 40 && used < n; step++) {
-    const next = (await controls(page)).find((c) => !done.has(c.key) && !c.why && !/\[tab\]|summary/.test(c.key));
+    const presets = await page.locator(ALL).evaluateAll((els) => els.map((e, i) => (e.closest('.try-this') ? i : -1)).filter((i) => i >= 0));
+    const next = (await controls(page)).find((c) => !done.has(c.key) && !c.why && !/\[tab\]|summary|copy/i.test(c.key) && !presets.includes(c.index));
     if (!next) break;
     done.add(next.key);
     await use(page, next.index, 'mouse');

@@ -118,8 +118,8 @@ export function stateOf(page: Page): Promise<string> {
     for (const el of main.querySelectorAll<HTMLInputElement>('input, select, textarea')) parts.push(`${(el.id && !/^[_:«]r/.test(el.id) ? el.id : '') || el.name || el.getAttribute('aria-label') || (el.labels?.[0]?.textContent ?? '').replace(/[\d.]+/g, '').trim() || el.type}=${el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value}`);
     for (const el of main.querySelectorAll('[aria-pressed=true], [aria-selected=true]')) parts.push(`on:${(el.textContent ?? '').trim().slice(0, 40)}`);
     const copy = main.cloneNode(true) as HTMLElement;
-    // Announcements and the Copy link tick come and go; they aren't state.
-    copy.querySelectorAll('[aria-live], [role=status], [role=alert], .toast, .sr-only').forEach((n) => n.remove());
+    // Announcements, the Copy link tick and one-time tips come and go; they aren't state.
+    copy.querySelectorAll('[aria-live], [role=status], [role=alert], .toast, .sr-only, .tip').forEach((n) => n.remove());
     parts.push(copy.textContent!.replace(/\s+/g, ' '));
     return parts.join('\n');
   });

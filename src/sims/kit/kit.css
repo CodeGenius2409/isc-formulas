@@ -304,6 +304,21 @@
     animation: none;
   }
 }
+:root[data-motion='reduce'] .flow-dots {
+  animation: none;
+}
+
+/* Reduced motion snaps in the tools: the working, open from the start, is simply there. */
+:root[data-motion='reduce'] .sim-working[open] > :not(summary) {
+  animation: none;
+}
+
+/* A choice that a slider or a key flips (a preset that now matches, a mode) changes colour at once:
+   keyboard changes never animate, and nothing here moves but transform and opacity. */
+.sim .seg button,
+.sim .try-this-btn {
+  transition: none;
+}
 
 /* A numbered list of steps (how to make a solution), and a line of notation set in the middle. */
 .sim-steps {

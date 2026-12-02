@@ -140,7 +140,18 @@ const PLOT_SPEC = {
 };
 type PlotState = typeof PLOT_SPEC.defaults;
 const FN_KEYS = ['f1', 'f2', 'f3', 'f4', 'f5'] as const;
-const sourcesOf = (s: PlotState) => FN_KEYS.map((k) => s[k]).filter((src, i) => i === 0 || src !== '');
+/** A line taken away where a first visit has one is written "-", since an empty value drops out of the address. */
+const GONE = '-';
+const sourcesOf = (s: PlotState) =>
+  FN_KEYS.map((k) => (s[k] === GONE ? '' : s[k])).filter((src, i) => i === 0 || src !== '');
+function encodeRows(rows: { source: string }[]): Pick<PlotState, (typeof FN_KEYS)[number]> {
+  const out = {} as Pick<PlotState, (typeof FN_KEYS)[number]>;
+  FN_KEYS.forEach((k, i) => {
+    const src = rows[i]?.source ?? '';
+    out[k] = src === '' && PLOT_SPEC.defaults[k] !== '' ? GONE : src;
+  });
+  return out;
+}
 
 export function Plotter() {
   const [s, set, reset] = useSimState('plotter', PLOT_SPEC);
@@ -148,14 +159,17 @@ export function Plotter() {
   const nextId = useRef(rows.length + 1);
   // Typing writes the address; a link, Reset or another tab changing it rewrites the rows.
   useEffect(() => {
-    const next: Partial<PlotState> = {};
-    FN_KEYS.forEach((k, i) => (next[k] = rows[i]?.source ?? ''));
+    const next = encodeRows(rows);
     if (FN_KEYS.some((k) => next[k] !== s[k])) set(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows]);
   useEffect(() => {
     const want = sourcesOf(s);
-    setRows((cur) => (cur.map((r) => r.source).join('\n') === want.join('\n') ? cur : want.map((source) => ({ id: nextId.current++, source }))));
+    setRows((cur) => {
+      // Rows that already say what the address says stay, even an emptied line still being typed in.
+      const now = encodeRows(cur);
+      return FN_KEYS.every((k) => now[k] === s[k]) ? cur : want.map((source) => ({ id: nextId.current++, source }));
+    });
   }, [s]);
   const [view, setView] = useState(DEFAULT_VIEW);
   const showDerivative = s.deriv;

@@ -55,7 +55,7 @@ test('reduced motion: the v10 simulators stay still until stepped', async ({ bro
     await page.locator('.sim').first().waitFor();
     await page.waitForTimeout(300);
     const shot = async () => page.evaluate(() => [document.querySelector('.anim-readout')?.textContent ?? '', ...[...document.querySelectorAll('main svg')].map((s) => s.outerHTML.length + ':' + s.outerHTML.slice(0, 4000))].join('|'));
-    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && !((a.effect as KeyframeEffect | null)?.target as Element | null)?.closest('.toast')).length);
     const a = await shot();
     await page.waitForTimeout(1200);
     const b = await shot();
@@ -81,11 +81,20 @@ test('keyboard changes in the v10 simulators never animate', async ({ browser })
   const found: string[] = [];
   for (const route of ['inclined', 'spring', 'capacitor', 'lcr', 'snell', 'ydse', 'ph', 'quadratic', 'trig', 'vectors']) {
     await openRoute(page, `tools/${route}`);
+    // The page's own arrival (the working unrolling once) is over before the key.
+    await page.waitForTimeout(1200);
     const slider = page.locator('main input[type=range]').first();
     await slider.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    const n = await page.evaluate(() => document.getAnimations().filter((a) => !(a as CSSAnimation).animationName?.startsWith('sim-flow') && a.playState === 'running').length);
+    // The app's own notices (such as "ready to work offline") come in on their own time, not the key's.
+    const n = await page.evaluate(
+      () =>
+        document.getAnimations().filter((a) => {
+          const target = (a.effect as KeyframeEffect | null)?.target as Element | null;
+          return !(a as CSSAnimation).animationName?.startsWith('sim-flow') && !target?.closest('.toast') && a.playState === 'running';
+        }).length,
+    );
     if (n) found.push(`${route}: ${n} animations after a key`);
   }
   expect(found).toEqual([]);
