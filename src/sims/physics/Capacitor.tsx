@@ -92,7 +92,7 @@ function comboWorking(s: State, caps: number[]): WorkingBlock[] {
 function PlateFigure({ s, C }: { s: State; C: number }) {
   const W = 360;
   const left = 60;
-  const plate = 240;
+  const plate = 220;
   const gap = Math.min(150, 26 + s.d * 14);
   const top = 50;
   const bottom = top + gap;

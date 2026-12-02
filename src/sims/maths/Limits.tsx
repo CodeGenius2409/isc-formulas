@@ -98,8 +98,8 @@ export function Limits() {
           series: [{ fn: (x) => (Math.abs(x - c.a) < 1e-9 ? NaN : c.f(x)), color: 'mathematics', label: 'f' }],
           vlines: [{ x: c.a, label: `x = ${c.a}`, color: 'ink-3' }],
           markers: [
-            { x: c.a - s.h, y: c.f(c.a - s.h), color: 'pencil-1', label: 'from the left' },
-            { x: c.a + s.h, y: c.f(c.a + s.h), color: 'pencil-3', label: 'from the right' },
+            { x: c.a - s.h, y: c.f(c.a - s.h), color: 'pencil-1', label: 'from the left', side: 'left' as const },
+            { x: c.a + s.h, y: c.f(c.a + s.h), color: 'pencil-3', label: 'from the right', side: 'right' as const },
           ].filter((m) => Number.isFinite(m.y) && m.y > lo - pad && m.y < hi + pad),
           xLabel: 'x',
           yLabel: 'f(x)',

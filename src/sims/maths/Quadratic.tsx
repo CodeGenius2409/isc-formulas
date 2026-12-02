@@ -139,8 +139,9 @@ export function Quadratic() {
           series: [{ fn: f, color: 'mathematics', label: 'y' }],
           vlines: [{ x: h, label: `x = ${sig(h, 3)}`, color: 'ink-3' }],
           markers: [
-            ...realXs.filter((x, i) => i === 0 || Math.abs(x - realXs[0]) > 1e-9).map((x) => ({ x, y: 0, label: `root ${sig(x, 3)}`, color: 'accent' })),
+            // The vertex's label first; a root's gives way where they crowd (the roots are in the readout).
             { x: h, y: k, label: `vertex (${sig(h, 3)}, ${sig(k, 3)})`, color: 'ink' },
+            ...realXs.filter((x, i) => i === 0 || Math.abs(x - realXs[0]) > 1e-9).map((x) => ({ x, y: 0, label: `root ${sig(x, 3)}`, color: 'accent', optional: true })),
             { x: 0, y: s.c, color: 'pencil-3' },
           ].filter((m) => m.x >= x0 && m.x <= x1),
           xLabel: 'x',

@@ -124,12 +124,21 @@ function Circle({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
       )}
       <line x1={px} y1={cy} x2={px} y2={py} stroke={pen(1)} strokeWidth={3} />
       <line x1={cx} y1={cy} x2={px} y2={cy} stroke={pen(3)} strokeWidth={3} />
-      <Label x={px + (Math.cos(t) >= 0 ? 8 : -8)} y={(cy + py) / 2} anchor={Math.cos(t) >= 0 ? 'start' : 'end'} size={12} color={pen(1)} weight={700}>sin</Label>
+      {/* Inside the triangle when it is wide enough, so it stays clear of the tan label on the right. */}
+      <Label x={px + (Math.cos(t) >= 0 === Math.abs(Math.cos(t)) < 0.5 ? 8 : -8)} y={(cy + py) / 2} anchor={Math.cos(t) >= 0 === Math.abs(Math.cos(t)) < 0.5 ? 'start' : 'end'} size={12} color={pen(1)} weight={700}>sin</Label>
       <Label x={(cx + px) / 2} y={cy + (Math.sin(t) >= 0 ? 14 : -10)} size={12} color={pen(3)} weight={700}>cos</Label>
       <line x1={cx} y1={cy} x2={px} y2={py} stroke="var(--ink)" strokeWidth={1.5} />
       <AngleArc cx={cx} cy={cy} r={24} from={0} to={((s.deg % 360) + 360) % 360} label="θ" color="var(--ink-2)" labelR={36} />
       <circle cx={px} cy={py} r={9} fill="var(--paper)" stroke="var(--ink)" strokeWidth={2} onPointerDown={drag} onPointerMove={drag} style={{ cursor: 'grab' }} />
-      <Label x={px + (Math.cos(t) >= 0 ? 14 : -14)} y={py - 12} anchor={Math.cos(t) >= 0 ? 'start' : 'end'} size={12} weight={700}>{`P(${sig(Math.cos(t), 3)}, ${sig(Math.sin(t), 3)})`}</Label>
+      {(() => {
+        // Kept inside the drawing: about 7 units a character at this size.
+        const text = `P(${sig(Math.cos(t), 3)}, ${sig(Math.sin(t), 3)})`;
+        const w = text.length * 7;
+        const right = Math.cos(t) >= 0;
+        const x = right ? Math.min(px + 14, 356 - w) : Math.max(px - 14, 4 + w);
+        const y = py + (Math.sin(t) >= 0 ? -16 : 22);
+        return <Label x={x} y={y} anchor={right ? 'start' : 'end'} size={12} weight={700}>{text}</Label>;
+      })()}
     </svg>
   );
 }
