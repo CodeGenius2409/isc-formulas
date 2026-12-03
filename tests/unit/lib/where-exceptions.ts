@@ -34,5 +34,9 @@ export const DIMS_EXCEPTIONS: Record<string, string> = {
   'c-xii-3-57': 'The 0.0591 is in volts (2.303RT/F at 298 K), written as a bare number.',
   'c-xii-3-64': 'The 0.0591 is in volts (2.303RT/F at 298 K), written as a bare number.',
   'c-xii-3-14': 'The 96 500 is the Faraday constant in C mol⁻¹, written as a bare number.',
+  'c-xii-11-17': 'The 158 is the molar mass of KMnO₄ in g mol⁻¹, written as a bare number.',
+  'c-xii-11-18': 'The 126 is the molar mass of oxalic acid dihydrate in g mol⁻¹, written as a bare number.',
+  'c-xii-11-19': 'The 392 is the molar mass of Mohr’s salt in g mol⁻¹, written as a bare number.',
+  'c-xii-11-30': 'The 0.0591 is in volts (2.303RT/F at 298 K), written as a bare number.',
   'p-xi-1-173': 'AB, BC and CA name the distances between the spherometer’s leg tips, not products of A, B and C.',
 };

@@ -922,3 +922,8 @@ C₆H₅SO₂Cl | benzenesulfonyl chloride (Hinsberg's reagent)
 KX | potassium halide
 KI | potassium iodide
 CuCN | copper(I) cyanide
+MgSO₄ | magnesium sulfate
+S₂O₈²⁻ | peroxodisulfate ion
+Cd²⁺ | cadmium ion
+Pb(NO₃)₂ | lead(II) nitrate
+PbO | lead(II) oxide

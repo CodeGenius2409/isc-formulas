@@ -1,0 +1,458 @@
+# Chemistry XII, 11. Practical Chemistry
+@ \Delta | heat | -
+@ x | number of water molecules per formula unit | no unit
+
+## Volumetric Analysis (Titrations)
+c-xii-11-1
+= Titration of one solution against another; molarity worked to at least 4 decimal places
+@ M_{1} | molarity of the solution in the burette | mol L⁻¹
+@ V_{1} | volume from the burette (titre) | mL
+@ n_{1} | coefficient of the burette solution's substance in the balanced equation | no unit
+@ M_{2} | molarity of the solution in the pipette | mol L⁻¹
+@ V_{2} | volume pipetted | mL
+@ n_{2} | coefficient of the pipette solution's substance in the balanced equation | no unit
+
+c-xii-11-2
+= Concentration in g L⁻¹ from the molarity found by titration
+
+c-xii-11-7
+= 2 mol NaOH react with 1 mol H₂SO₄
+
+c-xii-11-9
+= Sodium carbonate hydrate: 106 is the relative molecular mass of Na₂CO₃ and 18 that of water
+@ M_{\text{hydrate}} | relative molecular mass of the hydrated salt, from the titration | no unit
+
+c-xii-11-10
+= Crystalline oxalic acid: 90 is the relative molecular mass of (COOH)₂; x = 2
+@ M | relative molecular mass of the hydrated acid, from the titration | no unit
+
+c-xii-11-11
+= Mohr's salt: 284 is the relative molecular mass of the anhydrous salt; x = 6
+@ \text{FeSO}_{4}(\text{NH}_{4})_{2}\text{SO}_{4} | Mohr's salt, ammonium iron(II) sulfate | -
+@ M | relative molecular mass of the hydrated salt, from the titration | no unit
+
+c-xii-11-13
+= Acidified KMnO₄ against oxalic acid: 2 mol MnO₄⁻ react with 5 mol oxalic acid
+@ M_{\text{KMnO}_{4}} | molarity of the KMnO₄ solution | mol L⁻¹
+@ V_{\text{KMnO}_{4}} | volume of KMnO₄ solution | mL
+@ M_{\text{ox}} | molarity of the oxalic acid solution | mol L⁻¹
+@ V_{\text{ox}} | volume of oxalic acid solution | mL
+
+c-xii-11-14
+= Acidified KMnO₄ against Mohr's salt: 1 mol MnO₄⁻ reacts with 5 mol Fe²⁺
+@ M_{\text{KMnO}_{4}} | molarity of the KMnO₄ solution | mol L⁻¹
+@ V_{\text{KMnO}_{4}} | volume of KMnO₄ solution | mL
+@ M_{\text{Fe}^{2+}} | molarity of the Fe²⁺ (Mohr's salt) solution | mol L⁻¹
+@ V_{\text{Fe}^{2+}} | volume of Fe²⁺ solution | mL
+
+c-xii-11-16 !beyond
+= Normality (the syllabus works in molarity)
+@ N_{1} | normality of the first solution | eq L⁻¹
+@ V_{1} | volume of the first solution | mL
+@ N_{2} | normality of the second solution | eq L⁻¹
+@ V_{2} | volume of the second solution | mL
+@ N | normality | eq L⁻¹
+@ E | equivalent mass of the solute | g eq⁻¹
+@ V | volume of the solution | mL
+
+c-xii-11-17
+= KMnO₄ (M = 158 g mol⁻¹) dissolved to make V litres
+@ M | molarity | mol L⁻¹
+@ w | mass of KMnO₄ dissolved | g
+@ V | volume of the solution | L
+
+c-xii-11-18
+= Oxalic acid dihydrate (M = 126 g mol⁻¹) dissolved to make V litres
+@ M | molarity | mol L⁻¹
+@ w | mass of oxalic acid dihydrate dissolved | g
+@ V | volume of the solution | L
+
+c-xii-11-19
+= Mohr's salt (M = 392 g mol⁻¹) dissolved to make V litres
+@ M | molarity | mol L⁻¹
+@ w | mass of Mohr's salt dissolved | g
+@ V | volume of the solution | L
+
+c-xii-11-20
+= Mass to weigh out for a standard solution
+@ w | mass of solute | g
+@ M | molarity wanted | mol L⁻¹
+@ V | volume of the flask | L
+
+c-xii-11-21
+= The titre is a concordant reading: two consecutive equal values, never an average
+@ V_{\text{titre}} | titre value | mL
+@ V_{\text{final}} | final burette reading | mL
+@ V_{\text{initial}} | initial burette reading | mL
+
+## Preparation of Inorganic Compounds (Related)
+c-xii-11-169
+= Potash alum, a double salt: KAl(SO₄)₂·12H₂O
+
+## Rate of Reaction Practical
+c-xii-11-22
+= Sulfur makes the solution cloudy until a mark below the flask disappears
+
+c-xii-11-23
+= The same amount of sulfur forms each time, so the rate is taken as 1/t
+@ t | time for the mark to disappear | s
+
+c-xii-11-24
+= From two runs with different concentrations: the slope of log(1/t) against log c
+@ t_{1} | time in the first run | s
+@ t_{2} | time in the second run | s
+@ c_{1} | concentration in the first run | mol L⁻¹
+@ c_{2} | concentration in the second run | mol L⁻¹
+
+c-xii-11-25
+= Volume of hydrogen collected against time
+
+c-xii-11-26
+= Volume of hydrogen collected against time
+
+c-xii-11-27
+= Slope of the volume–time graph
+@ \Delta V | volume of hydrogen collected in the interval | mL
+@ \Delta t | time interval | s
+
+c-xii-11-28 !beyond
+= Iodine clock: starch turns blue when the iodine appears
+
+## Electrochemistry Practical
+c-xii-11-29
+= Zn/Zn²⁺ ∥ Cu²⁺/Cu with a salt bridge
+@ E_{\text{cell}} | cell potential | V
+@ E_{\text{Cu}^{2+}/\text{Cu}} | electrode potential of the copper half-cell | V
+@ E_{\text{Zn}^{2+}/\text{Zn}} | electrode potential of the zinc half-cell | V
+
+c-xii-11-30
+= Nernst equation at 298 K: E rises as [Cu²⁺] rises or [Zn²⁺] falls
+@ E_{\text{cell}} | cell potential | V
+@ E^{\circ} | standard cell potential (1.10 V) | V
+
+c-xii-11-31
+= Why the two half-cells are joined by a salt bridge
+
+## pH Practical
+c-xii-11-33
+= Fully ionised acid or base at 298 K
+@ \text{pH} | pH | no unit
+@ \text{pOH} | pOH | no unit
+@ c_{\text{acid}} | concentration of the strong acid | mol L⁻¹
+@ c_{\text{base}} | concentration of the strong base | mol L⁻¹
+
+c-xii-11-34
+= Weak acid with small ionisation
+@ \text{pH} | pH | no unit
+@ K_{a} | acid dissociation constant | mol L⁻¹
+@ c | concentration of the acid | mol L⁻¹
+
+c-xii-11-35
+= Same concentration: the strong acid gives more H⁺
+@ c | concentration of each acid | mol L⁻¹
+
+## Organic Functional Group Tests
+c-xii-11-142
+= Glycerol with acetic acid and concentrated H₂SO₄: fruity smell of the ester
+@ \text{CH}_{2}\text{OH-CHOH-CH}_{2}\text{OH} | glycerol | -
+
+c-xii-11-143
+= Sodium on glycerol gives hydrogen
+@ \text{C}_{3}\text{H}_{5}(\text{ONa})_{3} | sodium glyceroxide | -
+
+c-xii-11-144
+= Ceric ammonium nitrate turns red with an alcohol
+@ (\text{NH}_{4})_{2}[\text{Ce(NO}_{3})_{6}] | ceric ammonium nitrate | -
+
+c-xii-11-145
+= Tollens' test: silver mirror
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+@ \text{HCOO}^{-} | formate ion | -
+
+c-xii-11-146
+= Fehling's test: red precipitate
+@ \text{HCOO}^{-} | formate ion | -
+
+c-xii-11-147
+= Schiff's test: pink colour
+
+c-xii-11-148
+= 2,4-DNP: a yellow-orange precipitate shows a carbonyl group
+@ 2,4\text{-DNP} | 2,4-dinitrophenylhydrazine | -
+
+c-xii-11-149
+= Sodium nitroprusside with NaOH: red colour
+
+c-xii-11-150
+= Iodoform test: yellow precipitate
+
+c-xii-11-151
+= Ketones do not reduce mild oxidising agents
+
+c-xii-11-152
+= Effervescence of CO₂
+
+c-xii-11-153
+= Neutral FeCl₃: buff precipitate
+@ \text{C}_{6}\text{H}_{5}\text{COO}^{-} | benzoate ion | -
+@ \text{Fe(C}_{6}\text{H}_{5}\text{COO)}_{3} | iron(III) benzoate | -
+
+c-xii-11-154
+= Esterification: the ester has a pleasant smell
+@ \text{C}_{6}\text{H}_{5}\text{COOCH}_{3} | methyl benzoate | -
+
+c-xii-11-155
+= Benzoic acid is acidic
+
+c-xii-11-157
+= Bleaching powder solution gives a purple colour with aniline
+
+c-xii-11-158
+= Bromine water: white precipitate
+@ 2,4,6\text{-Br}_{3}\text{C}_{6}\text{H}_{2}\text{NH}_{2} | 2,4,6-tribromoaniline | -
+
+c-xii-11-159
+= Aniline is a weak base
+
+c-xii-11-160
+= Molisch's test: violet ring at the junction
+@ \alpha | α-naphthol (naphthalen-1-ol) | -
+
+c-xii-11-161
+= Reducing sugars give a red precipitate on heating
+
+c-xii-11-162
+= Glucose reduces Tollens' reagent on warming
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+
+c-xii-11-163
+= Biuret test: violet colour shows peptide bonds
+
+c-xii-11-164
+= Xanthoproteic test: yellow, turning orange with alkali
+
+c-xii-11-165
+= More tests for proteins
+
+c-xii-11-166
+= Nitrogen in a protein is given off as ammonia
+
+c-xii-11-167
+= Identify the class (carbohydrate or protein), not the substance
+
+## Qualitative Analysis: Anions
+c-xii-11-37
+= Carbonate: brisk effervescence with dilute acid
+
+c-xii-11-39
+= Too much CO₂ makes the milky lime water clear again
+
+c-xii-11-40
+= Nitrite with dilute acid: brown fumes
+
+c-xii-11-42
+= Nitrite sets iodine free, which turns starch blue
+
+c-xii-11-44
+= Nitrite reacts with dilute acetic acid; nitrate does not
+
+c-xii-11-45
+= Sulfide: rotten-egg smell
+
+c-xii-11-48
+= Sulfide gives a yellow precipitate with cadmium ions
+@ \text{CdS} | cadmium sulfide (yellow) | -
+
+c-xii-11-49
+= Sulfite: smell of burning sulfur
+
+c-xii-11-52
+= Sulfite: white precipitate that dissolves in dilute HCl (sulfate does not)
+@ \text{BaSO}_{3} | barium sulfite | -
+
+c-xii-11-54
+= Sulfate: white precipitate soluble in ammonium acetate
+
+c-xii-11-57
+= Chloride: curdy white precipitate, soluble in ammonia
+
+c-xii-11-59
+= Chloride heated with MnO₂ and concentrated H₂SO₄: greenish-yellow chlorine
+
+c-xii-11-60
+= Chloride: white precipitate soluble in hot water
+
+c-xii-11-64
+= Iodide with concentrated H₂SO₄: violet iodine vapour
+
+c-xii-11-69
+= Concentrated H₂SO₄ sets nitric acid free from a nitrate
+
+c-xii-11-71
+= Lead nitrate on heating: brown NO₂
+
+c-xii-11-74
+= Boiling neutral iron(III) acetate gives a brown precipitate
+@ \text{Fe(OH)}_{2}\text{CH}_{3}\text{COO} | basic iron(III) acetate | -
+
+c-xii-11-75
+= Acetate warmed with ethanol and concentrated H₂SO₄: fruity smell of ethyl acetate
+
+c-xii-11-78
+= Oxalate with warm concentrated H₂SO₄: CO burns with a blue flame; CO₂ turns lime water milky
+
+c-xii-11-79
+= Oxalate: white precipitate of silver oxalate
+@ \text{Ag}_{2}\text{C}_{2}\text{O}_{4} | silver oxalate | -
+
+c-xii-11-80
+= Ammonium molybdate in nitric acid: yellow precipitate on warming
+@ \text{MoO}_{4}^{2-} | molybdate ion | -
+@ (\text{NH}_{4})_{3}[\text{P(Mo}_{3}\text{O}_{10})_{4}] | ammonium phosphomolybdate (yellow) | -
+
+c-xii-11-82
+= Magnesia mixture: white crystalline precipitate
+@ \text{Mg(NH}_{4})\text{PO}_{4} | magnesium ammonium phosphate | -
+
+c-xii-11-83
+= Barium phosphate precipitate
+@ \text{Ba}_{3}(\text{PO}_{4})_{2} | barium phosphate | -
+
+## Qualitative Analysis: Cations
+c-xii-11-85
+= Ammonium salt warmed with NaOH: ammonia
+
+c-xii-11-87
+= Ammonia with HCl: dense white fumes
+
+c-xii-11-88
+= Ammonium chloride heated with NaOH
+
+c-xii-11-92
+= Lead ions with dilute H₂SO₄: white precipitate
+
+c-xii-11-95
+= Copper(II) sulfide dissolves in hot dilute nitric acid
+@ \text{CuS} | copper(II) sulfide | -
+
+c-xii-11-96
+= Excess ammonia: deep blue solution
+
+c-xii-11-97
+= A little NH₄OH: bluish precipitate that dissolves in excess
+
+c-xii-11-99
+= Copper(II) ions oxidise iodide: white precipitate in brown solution
+@ \text{Cu}_{2}\text{I}_{2} | copper(I) iodide | -
+
+c-xii-11-100
+= NaOH: blue precipitate, black on boiling
+
+c-xii-11-101
+= Concentrated HNO₃ oxidises Fe²⁺ to Fe³⁺ before group III
+
+c-xii-11-102
+= Group III reagent: NH₄Cl with NH₄OH
+
+c-xii-11-103
+= White gelatinous precipitate
+
+c-xii-11-104
+= Aluminium hydroxide is amphoteric: it dissolves in excess NaOH
+@ \text{Na[Al(OH)}_{4}] | sodium tetrahydroxidoaluminate | -
+
+c-xii-11-105
+= Blue lake: aluminium hydroxide takes up the dye
+
+c-xii-11-106
+= Charcoal cavity test: Thenard's blue
+@ \text{Co(AlO}_{2})_{2} | cobalt aluminate (Thenard's blue) | -
+
+c-xii-11-109
+= Reddish-brown precipitate
+
+c-xii-11-110
+= H₂S in ammoniacal solution: white ZnS
+
+c-xii-11-111
+= White precipitate that dissolves in excess NaOH
+
+c-xii-11-113
+= Charcoal cavity test: Rinmann's green
+@ \text{CoZnO}_{2} | cobalt zincate (Rinmann's green) | -
+
+c-xii-11-114
+= H₂S in ammoniacal solution: buff precipitate
+@ \text{MnS} | manganese(II) sulfide | -
+
+c-xii-11-115
+= White precipitate that turns brown in air
+@ \text{Mn(OH)}_{2} | manganese(II) hydroxide | -
+@ \text{MnO(OH)}_{2} | hydrated manganese(IV) oxide | -
+
+c-xii-11-116
+= Hydrogen peroxide gives a brown-black precipitate
+
+c-xii-11-118
+= Borax bead: violet in the oxidising flame
+
+c-xii-11-119
+= H₂S in ammoniacal solution: black precipitate
+@ \text{NiS} | nickel(II) sulfide | -
+
+c-xii-11-120
+= Dimethylglyoxime in ammoniacal solution: rose-red precipitate
+
+c-xii-11-122
+= Excess ammonia: blue solution
+
+c-xii-11-123
+= H₂S in ammoniacal solution: black precipitate
+@ \text{CoS} | cobalt(II) sulfide | -
+
+c-xii-11-124
+= Blue precipitate that turns pink
+@ \text{Co(OH)}_{2} | cobalt(II) hydroxide | -
+
+c-xii-11-126
+= Borax bead: blue in both flames
+
+c-xii-11-127
+= Group V reagent: ammonium carbonate (with NH₄Cl and NH₄OH)
+@ (\text{NH}_{4})_{2}\text{CO}_{3} | ammonium carbonate | -
+@ \text{BaCO}_{3} | barium carbonate | -
+
+c-xii-11-132
+= The group V carbonates dissolve in hot acetic acid
+@ \text{MCO}_{3} | a group V carbonate (Ba, Sr or Ca) | -
+@ \text{M(CH}_{3}\text{COO)}_{2} | the metal acetate | -
+
+c-xii-11-133
+= Flame test
+
+c-xii-11-134
+= Flame test
+
+c-xii-11-135
+= Disodium hydrogenphosphate with NH₄OH: white crystalline precipitate
+@ \text{Mg(NH}_{4})\text{PO}_{4} | magnesium ammonium phosphate | -
+
+c-xii-11-137
+= Magneson in alkali: blue precipitate
+
+c-xii-11-138
+= NH₄Cl keeps [OH⁻] low, so Mg²⁺ stays in solution
+
+c-xii-11-139
+= Common ion effect: NH₄Cl lowers [OH⁻], so only hydroxides with very small K_sp precipitate
+@ [\text{OH}^{-}] | molar concentration of hydroxide ions | mol L⁻¹
+@ K_{sp} | solubility product | -
+@ (\text{M(OH)}_{n}) | a metal hydroxide | -
+
+c-xii-11-140
+= Dilute HCl lowers [S²⁻], so only sulfides with very small K_sp (group II) precipitate
+@ K_{sp} | solubility product | -
+
+c-xii-11-141
+= Ammonia raises [S²⁻], so the group IV sulfides precipitate
+@ [\text{S}^{2-}] | molar concentration of sulfide ions | mol L⁻¹
