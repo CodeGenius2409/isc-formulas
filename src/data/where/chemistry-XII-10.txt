@@ -1,0 +1,355 @@
+# Chemistry XII, 10. Biomolecules
+@ \Delta | heat | -
+@ h | Planck constant (with ν, light) | J s | k:h
+@ \nu | frequency of the light | Hz
+
+## Carbohydrates
+c-xii-9-101
+= Most carbohydrates fit, but not all (deoxyribose is C₅H₁₀O₄); they are polyhydroxy aldehydes or ketones
+@ \text{C}_{x}(\text{H}_{2}\text{O})_{y} | general formula of a carbohydrate | -
+
+c-xii-9-102
+= Glucose is an aldohexose and fructose a ketohexose: isomers with the same formula
+
+c-xii-9-103
+= Open-chain glucose: one –CHO group and five –OH groups on a straight chain of six carbons
+@ \text{HOCH}_{2}\text{-(CHOH)}_{4}\text{-CHO} | glucose (open chain) | -
+
+c-xii-9-104
+= Open-chain fructose: a ketone group at C-2
+@ \text{HOCH}_{2}\text{-(CHOH)}_{3}\text{-CO-CH}_{2}\text{OH} | fructose (open chain) | -
+
+c-xii-9-105
+= Long heating with HI gives n-hexane: the six carbons are in a straight chain
+@ \text{C}_{6}\text{H}_{14} | n-hexane | -
+
+c-xii-9-106
+= An oxime forms, so glucose has a carbonyl group
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{-CHO} | glucose | -
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{-CH=NOH} | glucose oxime | -
+
+c-xii-9-107 !beyond
+= HCN adds to the carbonyl group, giving the cyanohydrin
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{-CHO} | glucose | -
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{-CH(OH)CN} | glucose cyanohydrin | -
+
+c-xii-9-108
+= Bromine water oxidises the –CHO to –COOH: gluconic acid, so the carbonyl group is an aldehyde; fructose does not react
+@ \text{CH}_{2}\text{OH(CHOH)}_{4}\text{CHO} | glucose | -
+@ \text{CH}_{2}\text{OH(CHOH)}_{4}\text{COOH} | gluconic acid | -
+
+c-xii-9-109
+= Nitric acid oxidises both ends: saccharic (glucaric) acid, so one end is a primary alcohol
+@ \text{CH}_{2}\text{OH(CHOH)}_{4}\text{CHO} | glucose | -
+@ \text{HOOC(CHOH)}_{4}\text{COOH} | saccharic acid (glucaric acid) | -
+
+c-xii-9-110
+= A pentaacetate forms, so glucose has five –OH groups
+@ \text{C}_{6}\text{H}_{7}\text{O}(\text{OCOCH}_{3})_{5} | glucose pentaacetate | -
+
+c-xii-9-111
+= Three moles of phenylhydrazine per glucose: the osazone (fructose gives the same osazone)
+@ \text{C}_{6}\text{H}_{5}\text{NHNH}_{2} | phenylhydrazine | -
+
+c-xii-9-112
+= Glucose is a reducing sugar: it gives a silver mirror
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{CHO} | glucose | -
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{COO}^{-} | gluconate ion | -
+
+c-xii-9-113
+= Glucose reduces Fehling's solution: red precipitate of Cu₂O
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{CHO} | glucose | -
+@ \text{C}_{5}\text{H}_{11}\text{O}_{5}\text{COO}^{-} | gluconate ion | -
+
+c-xii-9-114 !beyond
+= Sodium borohydride reduces glucose to sorbitol
+
+c-xii-9-115
+= Mutarotation: in water each anomer changes slowly into an equilibrium mixture
+@ \alpha | the α anomer: –OH on C-1 below the ring | -
+@ \beta | the β anomer: –OH on C-1 above the ring | -
+
+c-xii-9-116
+= Specific rotation, measured with sodium light; the equilibrium mixture reaches +52.5°
+@ \alpha | specific rotation [α]_D; also the α anomer | -
+@ D | measured with the sodium D line | -
+@ \beta | the β anomer | -
+
+c-xii-9-117
+= Fructose forms a five-membered (furanose) ring
+@ \alpha | the α anomer | -
+@ \beta | the β anomer | -
+
+c-xii-9-118
+= Anomers differ only at the carbon that was the carbonyl carbon
+@ \alpha | the α anomer | -
+@ \beta | the β anomer | -
+
+c-xii-9-119
+= D or L depends on the –OH at the lowest chiral carbon, compared with glyceraldehyde
+
+c-xii-9-120
+= n chiral carbons give up to 2ⁿ stereoisomers
+
+c-xii-9-121
+= Inversion of sucrose: dilute acid or invertase
+
+c-xii-9-122
+= Sucrose is dextrorotatory but the mixture is laevorotatory: hence "invert sugar"
+
+c-xii-9-123
+= Glycosidic link between C-1 of glucose and C-2 of fructose; both reducing groups are used, so sucrose is non-reducing
+@ \alpha | the α anomer | -
+@ \beta | the β anomer | -
+@ \text{-O-} | the glycosidic oxygen | -
+
+c-xii-9-124
+= Maltose: two α-D-glucose units joined C-1 to C-4; a reducing sugar
+
+c-xii-9-125
+= Lactose (milk sugar): β-D-galactose C-1 to glucose C-4; a reducing sugar
+
+c-xii-9-126
+= Starch: amylose (about 15–20%) and amylopectin (about 80–85%), both α-D-glucose
+@ n | number of glucose units | no unit
+
+c-xii-9-127
+= Cellulose: β-D-glucose units joined C-1 to C-4; humans cannot digest it
+@ (\text{C}_{6}\text{H}_{10}\text{O}_{5})_{n} | cellulose | -
+@ n | number of glucose units | no unit
+
+c-xii-9-128
+= Amylose is unbranched; amylopectin is branched
+@ \alpha | α-glycosidic linkage | -
+
+c-xii-9-129
+= Glycogen is the storage form of glucose in animals
+@ \alpha | α-glycosidic linkage | -
+
+c-xii-9-130
+= Iodine test for starch; the blue colour goes on heating and returns on cooling
+
+c-xii-9-131
+= Reducing sugars reduce Tollens' and Fehling's reagents: they have a free aldehyde or ketone group
+
+c-xii-9-132
+= Classified by how many monosaccharide units hydrolysis gives
+
+c-xii-9-133 !beyond
+= Molisch's test: a general test for carbohydrates
+@ \alpha | α-naphthol (naphthalen-1-ol) | -
+
+c-xii-9-134 !beyond
+= Benedict's test for reducing sugars
+
+c-xii-9-135 !beyond
+= Seliwanoff's test: ketoses give a red colour quickly
+
+c-xii-9-136
+= In green plants, using sunlight and chlorophyll
+
+c-xii-9-137
+= Respiration releases the energy stored in glucose
+
+## Amino Acids & Proteins
+c-xii-9-138
+= α-Amino acids: the –NH₂ is on the carbon next to –COOH
+@ \text{H}_{2}\text{N-CHR-COOH} | an α-amino acid | -
+
+c-xii-9-139
+= In water and in the solid an amino acid is a dipolar ion, H₃N⁺–CHR–COO⁻
+@ \text{H}_{2}\text{N-CHR-COOH} | an α-amino acid | -
+- \text{H}_{3} | part of the zwitterion H₃N⁺–CHR–COO⁻
+- \text{N} | part of the zwitterion H₃N⁺–CHR–COO⁻
+- \text{-CHR-COO}^{-} | part of the zwitterion H₃N⁺–CHR–COO⁻
+
+c-xii-9-140
+= In acid the zwitterion takes a proton, giving the cation H₃N⁺–CHR–COOH
+- \text{H}_{3} | part of the ion
+- \text{N} | part of the ion
+- \text{-CHR-COO}^{-} | part of the zwitterion H₃N⁺–CHR–COO⁻
+- \text{-CHR-COOH} | part of the cation H₃N⁺–CHR–COOH
+
+c-xii-9-141
+= In alkali the zwitterion loses a proton, giving the anion H₂N–CHR–COO⁻
+- \text{H}_{3} | part of the zwitterion
+- \text{N} | part of the zwitterion
+- \text{-CHR-COO}^{-} | part of the zwitterion H₃N⁺–CHR–COO⁻
+@ \text{H}_{2}\text{N-CHR-COO}^{-} | the anion of the amino acid | -
+
+c-xii-9-142
+= Neutral amino acid: at the pI the net charge is zero and the solubility is least
+@ K_{a1} | acid dissociation constant of the –COOH group | -
+@ K_{a2} | acid dissociation constant of the –NH₃⁺ group | -
+
+c-xii-9-143 !beyond
+= Amino acids with an acidic or basic side chain use the two nearest pK values
+@ K_{a1} | acid dissociation constant of the –COOH group | -
+@ K_{a2} | acid dissociation constant of the –NH₃⁺ group | -
+@ K_{aR} | acid dissociation constant of the side-chain group | -
+
+c-xii-9-144
+= Glycine has no chiral carbon, so it is optically inactive
+@ \text{NH}_{2}\text{CH}_{2}\text{COOH} | glycine | -
+@ \text{R} | the side chain | -
+@ \text{H} | hydrogen atom | -
+
+c-xii-9-145
+= Alanine: the side chain is a methyl group
+@ \text{CH}_{3}\text{CH(NH}_{2})\text{COOH} | alanine | -
+@ \text{R} | the side chain | -
+@ \text{CH}_{3} | methyl group | -
+
+c-xii-9-146
+= Essential amino acids must come from food
+
+c-xii-9-147
+= Non-essential amino acids are made in the body
+- \text{Pro} | proline, abbreviated
+- \text{Asn} | asparagine, abbreviated
+
+c-xii-9-148
+= Classified by the number of –COOH and –NH₂ groups
+
+c-xii-9-149
+= The –COOH of one amino acid and the –NH₂ of the next lose water: a peptide bond –CO–NH–
+@ \text{H}_{2}\text{N-CHR-COOH} | an α-amino acid | -
+@ \text{H}_{2}\text{N-CHR'-COOH} | a second α-amino acid | -
+@ \text{H}_{2}\text{N-CHR-CO-NH-CHR'-COOH} | a dipeptide | -
+
+c-xii-9-150
+= Glycine's –COOH joins alanine's –NH₂
+@ \text{NH}_{2}\text{CH}_{2}\text{COOH} | glycine | -
+@ \text{NH}_{2}\text{CH(CH}_{3})\text{COOH} | alanine | -
+@ \text{NH}_{2}\text{CH}_{2}\text{CO-NHCH(CH}_{3})\text{COOH} | glycylalanine (Gly-Ala) | -
+
+c-xii-9-151
+= A straight chain of n amino acids
+@ n | number of amino acid units | no unit
+
+c-xii-9-152 !beyond
+= Ninhydrin test for α-amino acids
+
+c-xii-9-153 !beyond
+= Biuret test for the peptide bond
+
+c-xii-9-154 !beyond
+= Xanthoproteic test: aromatic rings are nitrated
+
+c-xii-9-155 !beyond
+= Millon's test for tyrosine (a phenolic group)
+
+c-xii-9-156
+= Hydrogen bonds hold the secondary structure
+@ \alpha | α-helix | -
+@ \beta | β-pleated sheet | -
+
+c-xii-9-157
+= Fibrous proteins are long chains, insoluble; globular proteins are folded, soluble
+
+c-xii-9-158
+= Heat, pH change or heavy metals destroy the 3-D shape; the sequence (primary structure) stays
+
+c-xii-9-159
+= Hydrolysis gives α-amino acids
+@ \alpha | α-amino acids | -
+
+c-xii-9-160
+= Enzyme and substrate form a complex, which gives the product and frees the enzyme
+@ \text{E} | enzyme | -
+@ \text{S} | substrate | -
+@ \text{ES} | enzyme–substrate complex | -
+@ \text{P} | product | -
+
+c-xii-9-161
+= Each enzyme acts on one substrate (specific)
+
+c-xii-9-162
+= Urease hydrolyses urea
+@ \text{NH}_{2}\text{CONH}_{2} | urea | -
+
+c-xii-9-163
+= Hormones are chemical messengers made by the endocrine glands
+
+## Vitamins
+c-xii-9-164
+= Fat-soluble vitamins are stored in the liver and fat tissue
+@ \text{D} | vitamin D | -
+@ \text{E} | vitamin E | -
+
+c-xii-9-165
+= Water-soluble vitamins are not stored and must be taken regularly
+
+c-xii-9-166
+= Deficiency disease of vitamin A
+
+c-xii-9-167
+= Deficiency disease of vitamin B₁
+@ \text{B}_{1} | vitamin B₁ (thiamine) | -
+
+c-xii-9-168
+= Deficiency disease of vitamin B₂
+@ \text{B}_{2} | vitamin B₂ (riboflavin) | -
+
+c-xii-9-169
+= Deficiency disease of vitamin B₆
+@ \text{B}_{6} | vitamin B₆ (pyridoxine) | -
+
+c-xii-9-170
+= Deficiency disease of vitamin B₁₂
+@ \text{B}_{12} | vitamin B₁₂ (cobalamin) | -
+
+c-xii-9-171
+= Deficiency disease of vitamin C
+
+c-xii-9-172
+= Deficiency disease of vitamin D
+
+c-xii-9-173
+= Deficiency disease of vitamin E
+
+c-xii-9-174
+= Deficiency disease of vitamin K
+
+## Nucleic Acids
+c-xii-9-175
+= The repeating unit of a nucleic acid
+
+c-xii-9-176
+= A nucleoside has no phosphate
+
+c-xii-9-177
+= Thymine is found only in DNA and uracil only in RNA
+@ \text{DNA} | deoxyribonucleic acid | -
+@ \text{RNA} | ribonucleic acid | -
+
+c-xii-9-178
+= DNA's sugar has one oxygen fewer, at C-2
+@ \text{C}_{5}\text{H}_{10}\text{O}_{4} | 2-deoxyribose | -
+@ \text{C}_{5}\text{H}_{10}\text{O}_{5} | ribose | -
+
+c-xii-9-179
+= Base pairs in the DNA double helix
+@ \text{A} | adenine | -
+@ \text{T} | thymine | -
+@ \text{G}\equiv\text{C} | guanine paired with cytosine by three hydrogen bonds | -
+
+c-xii-9-180
+= Watson–Crick model
+
+c-xii-9-181
+= Differences in the sugar, the bases and the number of strands
+- \text{AGCT} | the four bases of DNA
+- \text{AGCU} | the four bases of RNA
+
+c-xii-9-182
+= Messenger, ribosomal and transfer RNA all take part in making proteins
+
+c-xii-9-183
+= DNA carries the code; RNA carries it out of the nucleus to make protein
+@ \text{DNA} | deoxyribonucleic acid | -
+@ \text{RNA} | ribonucleic acid | -
+
+c-xii-9-184
+= The phosphate joins C-3′ of one sugar to C-5′ of the next
