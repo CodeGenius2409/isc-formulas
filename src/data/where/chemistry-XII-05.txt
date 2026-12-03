@@ -1,0 +1,368 @@
+# Chemistry XII, 5. Coordination Compounds
+@ \text{CFSE} | crystal field stabilisation energy | kJ mol⁻¹
+@ \Delta_{o} | crystal field splitting energy in an octahedral field | kJ mol⁻¹
+@ \Delta_{t} | crystal field splitting energy in a tetrahedral field | kJ mol⁻¹
+@ P | pairing energy: the energy needed to pair two electrons in one orbital | kJ mol⁻¹
+@ t_{2g} | the lower set of three d orbitals in an octahedral field (d_xy, d_yz, d_zx) | -
+@ e_{g} | the upper set of two d orbitals in an octahedral field (d_x²−y², d_z²) | -
+@ \mu | spin-only magnetic moment, √(n(n+2)) BM for n unpaired electrons | BM
+@ \text{M} | the central metal atom or ion | -
+@ \text{L} | a ligand | -
+
+## Coordination Compounds
+c-xii-6-1
+= Werner's theory: primary valence is ionisable, secondary valence is not
+
+c-xii-6-2
+= Octahedral complex, pairing energy left out; each t₂g electron lowers the energy by 0.4Δₒ
+@ x | number of electrons in the t₂g orbitals | no unit
+@ y | number of electrons in the e_g orbitals | no unit
+
+c-xii-6-81
+= The coordination entity goes in square brackets; counter ions are written outside
+@ x | number of ligands | no unit
+@ n | charge on the coordination entity | no unit
+
+c-xii-6-82
+= Charge of the whole complex ion minus the sum of the ligand charges
+@ \text{O.N.} | oxidation number | no unit
+
+c-xii-6-83
+= Count the donor atoms bonded to the metal: 1 per monodentate, 2 per bidentate ligand
+@ \text{C.N.} | coordination number | no unit
+
+c-xii-6-88
+= Werner's experiment: only the chloride ions outside the coordination sphere precipitate with AgNO₃
+
+c-xii-6-89
+= Cobalt has primary valence 3 and secondary valence (coordination number) 6
+
+c-xii-6-90
+= A double salt gives all its ions in water; a complex keeps its coordination entity
+
+c-xii-6-91
+= Denticity: the number of donor atoms in one ligand
+
+c-xii-6-92
+= Ambidentate: the ligand can bind through either of two different atoms
+
+c-xii-6-93
+= Bidentate ligands; each forms a five-membered chelate ring with the metal
+@ \text{H}_{2}\text{N-CH}_{2}\text{-CH}_{2}\text{-NH}_{2} | ethane-1,2-diamine (en) | -
+
+c-xii-6-94
+= Hexadentate: two nitrogen and four oxygen donor atoms
+@ \text{OOCCH}_{2} | carboxymethyl arm, −OOC–CH₂– | -
+@ \text{N-CH}_{2}\text{-CH}_{2}\text{-N}(\text{CH}_{2}\text{COO}^{-})_{2} | rest of the EDTA⁴⁻ ion | -
+
+c-xii-6-95
+= IUPAC 2005 names: anionic ligands end in -ido, -ato or -ito
+
+c-xii-6-96
+= Neutral ligands keep their names, except aqua, ammine, carbonyl and nitrosyl
+
+c-xii-6-97
+= The bonding atom is named after the ligand
+
+c-xii-6-98
+= Cation named before anion; ligands in alphabetical order, then the metal and its oxidation state
+
+c-xii-6-99
+= bis-, tris-, tetrakis- before ligands whose names already contain a number
+
+c-xii-6-100
+= In an anionic complex the metal ends in -ate, using the Latin stem for Fe, Cu, Ag, Au
+
+## Naming Examples
+== IUPAC 2005 name; the metal's oxidation state is in Roman numerals
+c-xii-6-101
+
+c-xii-6-102
+
+c-xii-6-103
+
+c-xii-6-104
+
+c-xii-6-105
+
+c-xii-6-106
+= IUPAC 2005 name; the cis isomer is cisplatin
+
+c-xii-6-107
+
+c-xii-6-108
+
+c-xii-6-109
+
+c-xii-6-110
+
+c-xii-6-111
+
+c-xii-6-112
+
+c-xii-6-113
+
+c-xii-6-114
+
+c-xii-6-115
+
+c-xii-6-116
+
+c-xii-6-117
+= Red precipitate in ammoniacal solution: the test for Ni²⁺
+
+c-xii-6-118
+
+c-xii-6-119
+
+c-xii-6-120
+
+c-xii-6-121
+= Fe³⁺ added to hexacyanidoferrate(II) gives a deep blue precipitate
+
+## Isomerism in Coordination Compounds
+c-xii-6-122
+= Ionisation isomers give different ions in solution
+
+c-xii-6-123
+= Hydrate isomers: water inside or outside the coordination sphere
+
+c-xii-6-124
+= Linkage isomers: an ambidentate ligand bonds through different atoms
+
+c-xii-6-125
+= Coordination isomers: ligands swap between the complex cation and anion
+
+c-xii-6-126
+= Square planar MA₂B₂ shows cis and trans; tetrahedral complexes show no geometrical isomers
+
+c-xii-6-127
+= Octahedral MA₄B₂: cis and trans
+
+c-xii-6-128
+= Octahedral MA₃B₃: facial and meridional
+
+c-xii-6-129
+= Optical isomers are mirror images that cannot be superimposed; trans-[CoCl₂(en)₂]⁺ is inactive
+@ d | dextrorotatory form | -
+@ l | laevorotatory form | -
+@ \text{CoCl}_{2} | part of the complex cis-[CoCl₂(en)₂]⁺ | -
+
+c-xii-6-130
+= M is the metal; A and B are monodentate ligands, AB a symmetrical bidentate one
+@ \text{MA}_{4}\text{B}_{2} | octahedral complex with four ligands A and two ligands B | -
+@ \text{MA}_{3}\text{B}_{3} | octahedral complex with three ligands A and three ligands B | -
+@ \text{MA}_{2}\text{B}_{2} | square planar complex with two ligands A and two ligands B | -
+@ \text{M(AB)}_{2} | square planar complex with two unsymmetrical bidentate ligands AB | -
+
+c-xii-6-131
+= Octahedral, AA a symmetrical bidentate ligand: the cis form has a d and an l isomer
+
+## Valence Bond Theory
+c-xii-6-132
+= Strong-field ligands pair the electrons and the inner (n−1)d orbitals are used
+@ n | principal quantum number of the outer shell | no unit
+
+c-xii-6-133
+= Weak-field ligands leave the electrons unpaired and the outer nd orbitals are used
+@ n | principal quantum number of the outer shell | no unit
+
+c-xii-6-134
+= Coordination number 4 with sp³: tetrahedral
+@ \text{NiCl}_{4} | part of the tetrachloridonickelate(II) ion, [NiCl₄]²⁻ | -
+
+c-xii-6-135
+= Coordination number 4 with dsp²: square planar
+@ \text{Ni(CN)}_{4} | part of the tetracyanidonickelate(II) ion, [Ni(CN)₄]²⁻ | -
+
+c-xii-6-136
+= CN⁻ is a strong-field ligand: all six d electrons pair
+
+c-xii-6-137
+= H₂O and F⁻ are weak-field ligands: the d electrons stay unpaired
+
+c-xii-6-138
+= NH₃ pairs the six d electrons of Co³⁺
+
+c-xii-6-139
+= Ni²⁺ (d⁸) has only one empty inner d orbital, so the outer 4d orbitals are used
+
+c-xii-6-140
+= d³: two inner d orbitals are free without pairing
+
+c-xii-6-141
+= CN⁻ pairs the four d electrons into three orbitals
+
+c-xii-6-142
+= F⁻ is a weak-field ligand
+
+c-xii-6-143
+= One electron is unpaired whatever the hybridisation
+
+c-xii-6-144
+= d¹⁰ ions: no inner d orbital is free
+
+c-xii-6-145
+= Coordination number 2: linear
+
+c-xii-6-146
+= Why crystal field theory is used
+
+## Crystal Field Theory
+c-xii-6-147
+= Octahedral field: the energy is shared so the average (barycentre) is unchanged
+@ d_{xy} | d orbital lying between the x and y axes | -
+@ d_{yz} | d orbital lying between the y and z axes | -
+@ d_{zx} | d orbital lying between the z and x axes | -
+@ d_{x^{2}-y^{2}} | d orbital along the x and y axes | -
+@ d_{z^{2}} | d orbital along the z axis | -
+
+c-xii-6-148
+= Tetrahedral field: the order is the reverse of the octahedral
+@ e | the lower set of two d orbitals in a tetrahedral field | -
+@ t_{2} | the upper set of three d orbitals in a tetrahedral field | -
+@ d_{xy} | d orbital lying between the x and y axes | -
+@ d_{yz} | d orbital lying between the y and z axes | -
+@ d_{zx} | d orbital lying between the z and x axes | -
+@ d_{x^{2}-y^{2}} | d orbital along the x and y axes | -
+@ d_{z^{2}} | d orbital along the z axis | -
+
+c-xii-6-149
+= Same metal, ligands and metal–ligand distance
+
+c-xii-6-150
+= Octahedral complex; add P for each electron pair formed beyond those in the free ion
+@ n(t_{2g}) | number of electrons in the t₂g orbitals | no unit
+@ n(e_{g}) | number of electrons in the e_g orbitals | no unit
+@ m | number of extra electron pairs formed | no unit
+
+c-xii-6-151
+= Tetrahedral complex, pairing energy left out
+@ n(e) | number of electrons in the e orbitals | no unit
+@ n(t_{2}) | number of electrons in the t₂ orbitals | no unit
+
+c-xii-6-152
+= Weak-field ligand: the fourth electron goes into e_g, giving high spin
+
+c-xii-6-153
+= Strong-field ligand: low spin; only d⁴ to d⁷ have the choice
+
+c-xii-6-154
+= d¹ to d³: the electrons go into t₂g whatever the ligand
+
+c-xii-6-155
+= d⁴ octahedral: CFSE in units of Δₒ, P for each extra pair
+
+c-xii-6-156
+= d⁵ octahedral: CFSE in units of Δₒ, P for each extra pair
+
+c-xii-6-157
+= d⁶ octahedral: CFSE in units of Δₒ, P for each extra pair
+
+c-xii-6-158
+= d⁷ octahedral: CFSE in units of Δₒ, P for each extra pair
+
+c-xii-6-159
+= d⁸ to d¹⁰: the same arrangement for weak and strong fields
+
+c-xii-6-160
+= Ligands in order of increasing field strength (increasing Δₒ)
+
+c-xii-6-161
+= The colour seen is the complement of the colour absorbed
+@ \Delta_{o} | crystal field splitting energy, for one ion | J
+@ \nu | frequency of the light absorbed | Hz
+@ \lambda | wavelength of the light absorbed | m
+
+c-xii-6-162
+= d¹ ion: one d–d transition, so one absorption band
+
+c-xii-6-163
+= Changing the ligand changes Δₒ and so the colour
+
+c-xii-6-164
+= Tetrahedral splitting is smaller than the pairing energy
+
+c-xii-6-165
+= A larger splitting means light of higher energy (shorter wavelength) is absorbed
+@ \Delta | crystal field splitting energy | kJ mol⁻¹
+@ \lambda | wavelength of the light absorbed | m
+
+## Stability & Importance of Coordination Compounds
+c-xii-6-167
+= Equilibrium in solution; a larger K means a more stable complex
+@ K_{1} | first stepwise stability constant | -
+@ \text{ML} | complex with one ligand | -
+@ [\text{ML}] | molar concentration of the complex ML | mol L⁻¹
+@ [\text{M}] | molar concentration of the free metal ion | mol L⁻¹
+@ [\text{L}] | molar concentration of the free ligand | mol L⁻¹
+
+c-xii-6-168
+= Each step adds one ligand
+@ K_{n} | nth stepwise stability constant | -
+@ \text{ML}_{n} | complex with n ligands | -
+@ \text{ML}_{n-1} | complex with n − 1 ligands | -
+@ [\text{ML}_{n}] | molar concentration of MLₙ | mol L⁻¹
+@ [\text{ML}_{n-1}] | molar concentration of MLₙ₋₁ | mol L⁻¹
+@ [\text{L}] | molar concentration of the free ligand | mol L⁻¹
+
+c-xii-6-169
+= The overall constant is the product of the stepwise constants
+@ \beta_{n} | overall stability constant | -
+@ K_{1} | first stepwise stability constant | -
+@ K_{2} | second stepwise stability constant | -
+@ K_{n} | nth stepwise stability constant | -
+@ [\text{ML}_{n}] | molar concentration of MLₙ | mol L⁻¹
+@ [\text{M}] | molar concentration of the free metal ion | mol L⁻¹
+@ [\text{L}] | molar concentration of the free ligand | mol L⁻¹
+@ n | number of ligands | no unit
+
+c-xii-6-170
+= Dissociation of the complex: a smaller K_inst means a more stable complex
+@ K_{\text{inst}} | instability (dissociation) constant | -
+@ \beta_{n} | overall stability constant | -
+
+c-xii-6-171
+= Concentrations at equilibrium, in mol L⁻¹
+@ \beta_{4} | overall stability constant of [Cu(NH₃)₄]²⁺ | -
+
+c-xii-6-172
+= Chelate effect: one en replaces two NH₃ and the entropy rises
+
+c-xii-6-173
+= Higher charge and smaller size of the metal ion, more basic ligands and chelation all add stability
+
+c-xii-6-174
+= Mond process: the complex forms at 330–350 K and decomposes at 450–470 K, giving pure nickel
+
+c-xii-6-175
+= Cyanide process: the ore is leached with NaCN solution in air
+
+c-xii-6-176
+= Zinc displaces silver from the complex
+
+c-xii-6-177
+= Cyanide leaching of gold in air
+
+c-xii-6-178
+= Qualitative test for Ni²⁺ in ammoniacal solution
+@ \text{DMG} | dimethylglyoxime | -
+
+c-xii-6-180
+= cis isomer only; the trans isomer is not active
+- c | part of the prefix cis
+- i | part of the prefix cis
+- s | part of the prefix cis
+
+c-xii-6-181
+= Metal ions at the centre of biological complexes
+@ \text{B}_{12} | vitamin B₁₂ (cyanocobalamin) | -
+
+c-xii-6-183
+= Fe²⁺ with ferricyanide: deep blue precipitate (Turnbull's blue, the same compound as Prussian blue)
+
+c-xii-6-184
+= Blood-red colour: the test for Fe³⁺
+
+c-xii-6-185
+= Excess ammonia: deep blue solution

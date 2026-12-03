@@ -736,6 +736,13 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           i++;
           continue;
         }
+        // dsp^{2}: a hybridisation is a label.
+        if (c.opts.chemistry && ch === 'd' && !isLetter(c.toks[i - 1]) && c.toks[i + 1]?.t === 'ch' && (c.toks[i + 1] as { v: string }).v === 's' && c.toks[i + 2]?.t === 'ch' && (c.toks[i + 2] as { v: string }).v === 'p' && !isLetter(c.toks[i + 3])) {
+          let j = i + 3;
+          if (c.toks[j]?.t === 'sup') j = argument(c, j + 1).next;
+          i = j;
+          continue;
+        }
         // sp, sp^{2}, sp^{3}d^{2}: a hybridisation is a label.
         if (c.opts.chemistry && ch === 's' && c.toks[i + 1]?.t === 'ch' && (c.toks[i + 1] as { v: string }).v === 'p' && !isLetter(c.toks[i - 1]) && !isLetter(c.toks[i + 2])) {
           let j = i + 2;
@@ -890,6 +897,8 @@ function concentration(c: Ctx, i: number, end: number): number | null {
   // Expect the closing bracket right after the species.
   if (hit.key.endsWith(']')) {
     const inner = hit.key.slice(1, -1);
+    // [Ni(CO)₄], [Pt(NH₃)₂Cl₂] outside a fraction (a reaction or a list): a neutral complex, not a concentration.
+    if (/^[A-Z][a-z]?(?:[A-Z][a-z]?[0-9₀-₉]*)*\(/.test(inner) && !/frac/.test(c.src)) return next;
     const after = concSuffix(c, next, hit.tex, (hit as { at?: [number, number] }).at);
     c.out[save] = { key: `[${inner}]${after.tail}`, tex: after.tex, kind: 'conc', ...(after.at ? { at: after.at } : {}) } as SymbolHit;
     return after.next;

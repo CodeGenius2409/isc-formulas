@@ -723,3 +723,42 @@ Cu+Zn+Ni | copper, zinc and nickel (German silver)
 Ni+Cr+Fe | nickel, chromium and iron (nichrome)
 Ni(+C) | nickel (with carbon)
 [O₃Cr-O-CrO₃]²⁻ | dichromate ion: two CrO₃ units bridged by an oxygen
+
+# Coordination compounds
+CoCl₃ | cobalt(III) chloride
+[Co(NH₃)₆]Cl₃ | hexaamminecobalt(III) chloride
+[Co(NH₃)₅Cl]Cl₂ | pentaamminechloridocobalt(III) chloride
+[Co(NH₃)₄Cl₂]Cl | tetraamminedichloridocobalt(III) chloride
+[Co(NH₃)₃Cl₃] | triamminetrichloridocobalt(III)
+EDTA⁴⁻ | ethylenediaminetetraacetate ion
+ONO⁻ | nitrite ion bonded through oxygen (nitrito-O)
+NCS⁻ | thiocyanate ion bonded through nitrogen (isothiocyanato)
+NC⁻ | cyanide ion bonded through nitrogen (isocyanido)
+[Co(NH₃)₅SO₄]Br | pentaamminesulfatocobalt(III) bromide
+[Co(NH₃)₅Br]SO₄ | pentaamminebromidocobalt(III) sulfate
+[Cr(H₂O)₆]Cl₃ | hexaaquachromium(III) chloride
+[CrCl(H₂O)₅]Cl₂ | pentaaquachloridochromium(III) chloride
+[Co(NH₃)₅NO₂]Cl₂ | pentaamminenitrito-N-cobalt(III) chloride
+[Co(NH₃)₅ONO]Cl₂ | pentaamminenitrito-O-cobalt(III) chloride
+[Co(NH₃)₆] | hexaamminecobalt(III), the complex cation
+[Cr(CN)₆] | hexacyanidochromate(III), the complex anion
+[Cr(NH₃)₆] | hexaamminechromium(III), the complex cation
+[Co(CN)₆] | hexacyanidocobaltate(III), the complex anion
+[Pt(NH₃)₂Cl₂] | diamminedichloridoplatinum(II)
+[Co(NH₃)₄Cl₂]⁺ | tetraamminedichloridocobalt(III) ion
+[Co(NH₃)₃(NO₂)₃] | triamminetrinitrito-N-cobalt(III)
+[Ni(CO)₄] | tetracarbonylnickel(0)
+[ZnCl₄]²⁻ | tetrachloridozincate(II) ion
+Co³⁺ | cobalt(III) ion
+Mn³⁺ | manganese(III) ion
+[Cu(H₂O)₄]²⁺ | tetraaquacopper(II) ion
+[CuCl₄]²⁻ | tetrachloridocuprate(II) ion
+[Ni(NH₃)₆]²⁺ | hexaamminenickel(II) ion
+Na[Ag(CN)₂] | sodium dicyanidoargentate(I)
+[Ag(CN)₂]⁻ | dicyanidoargentate(I) ion
+[Zn(CN)₄]²⁻ | tetracyanidozincate(II) ion
+[Au(CN)₂]⁻ | dicyanidoaurate(I) ion
+[Ni(DMG)₂] | bis(dimethylglyoximato)nickel(II), red
+[Fe(CN)₆]³⁻ | hexacyanidoferrate(III) ion
+Fe₃[Fe(CN)₆]₂ | Turnbull's blue, iron(II) hexacyanidoferrate(III)
+Cu(NH₃)₄²⁺ | tetraamminecopper(II) ion
