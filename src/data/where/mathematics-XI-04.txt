@@ -1,0 +1,391 @@
+# Mathematics XI, 4. Calculus
+# Maths symbols carry no units; the unit column is left empty (-).
+# Angles inside trigonometric functions are in radians throughout calculus.
+
+## Limits & Derivatives
+@ x | the independent variable | -
+@ f | a function of x | -
+@ f' | the derivative of f | -
+@ u | a differentiable function of x | -
+@ v | a differentiable function of x | -
+@ u' | du/dx | -
+@ v' | dv/dx | -
+@ y | a function of u (and so of x) | -
+@ a | the base, a positive number other than 1 | -
+@ e | Euler's number, about 2.718 | -
+m-xi-4-1
+= x in radians
+m-xi-4-2
+= Standard limit
+m-xi-4-3
+= The limit must exist (and be finite)
+m-xi-4-5
+= u and v differentiable at x
+m-xii-3-80
+= u and v differentiable, v ≠ 0
+m-xi-4-7
+= y = f(u) and u = g(x), both differentiable
+@ u | the inner function u = g(x) | -
+m-xi-4-8
+= x in radians
+m-xi-4-9
+= x in radians
+m-xi-4-10
+= x in radians, cos x ≠ 0
+m-xi-4-11
+= Every real x
+m-xii-3-64
+= x > 0 (or ln|x| for any x ≠ 0)
+m-xi-4-13
+= The limit that defines e
+m-xii-3-45
+= a > 0
+@ a | a positive number | -
+m-xi-4-15
+= cos x ≠ 0
+m-xi-4-16
+= sin x ≠ 0
+m-xi-4-17
+= sin x ≠ 0
+m-xi-4-18
+= x > 0; a > 0, a ≠ 1
+
+## Limits: Rules & Existence
+@ a | the point x approaches | -
+@ c | a constant | -
+@ f | a function | -
+@ g | a function | -
+@ h | a function (or a small positive number) | -
+@ n | a positive integer | -
+@ p | a polynomial | -
+@ q | a polynomial | -
+@ L | the common limit | -
+@ x | the variable | -
+== The limits on the right exist (and are finite)
+m-xi-4-19
+= Any constant c
+m-xi-4-20
+m-xi-4-21
+m-xi-4-22
+m-xi-4-23
+= lim g(x) ≠ 0
+m-xi-4-24
+m-xi-4-25
+= p a polynomial: substitute directly
+m-xi-4-26
+= q(a) ≠ 0; if q(a) = 0, simplify first
+m-xi-4-27
+= h tends to 0 through positive values
+m-xi-4-28
+= h tends to 0 through positive values
+m-xi-4-29
+= Both one-sided limits finite and equal
+m-xi-4-30
+m-xi-4-31
+= g(x) ≤ f(x) ≤ h(x) near a (except possibly at a)
+m-xi-4-32
+= These forms need simplifying before the limit can be found
+m-xi-4-33
+m-xi-4-34
+= n an integer
+@ n | an integer | -
+m-xi-4-35
+= x ≠ 0
+
+## Standard Limits
+@ a | a constant | -
+@ b | a non-zero constant | -
+@ m | an exponent | -
+@ n | an exponent (a rational number) | -
+@ k | a constant | -
+@ e | Euler's number | -
+@ x^{\circ} | x measured in degrees | -
+== x in radians inside trigonometric functions
+m-xi-4-36
+= Any real a
+m-xi-4-37
+= n rational, a > 0 (any real a for a positive integer n)
+m-xi-4-38
+= a > 0, n ≠ 0
+m-xi-4-39
+= a > 0, n a positive integer
+m-xi-4-40
+= n rational
+m-xi-4-41
+= a > 0
+m-xi-4-42
+= a > 0
+m-xi-4-43
+m-xi-4-44
+m-xi-4-45
+m-xi-4-46
+m-xi-4-47
+m-xi-4-48
+m-xi-4-49
+m-xi-4-50
+m-xi-4-51
+m-xi-4-52
+m-xi-4-53
+m-xii-3-43
+m-xi-4-55
+m-xi-4-56
+m-xi-4-57 !beyond
+= Needs series or L'Hôpital's rule, which are not in the syllabus
+m-xi-4-58 !beyond
+= Needs series or L'Hôpital's rule, which are not in the syllabus
+m-xi-4-59
+m-xi-4-60
+= x in degrees: the π/180 factor converts to radians
+m-xi-4-61
+= Sandwich theorem, since |sin(1/x)| ≤ 1
+m-xi-4-62
+= sin(1/x) keeps swinging between −1 and 1
+m-xi-4-63
+m-xi-4-64
+m-xi-4-65
+= a, b > 0
+m-xi-4-66
+m-xi-4-67
+= a > 0
+m-xi-4-68
+m-xi-4-69
+m-xi-4-70
+= a > 0, a ≠ 1
+m-xi-4-71
+m-xi-4-72
+m-xi-4-73
+m-xi-4-74
+m-xi-4-75
+m-xi-4-76
+= The definition of e
+m-xi-4-77
+m-xi-4-78
+
+## Limits at Infinity
+@ n | a positive number (the degree) | -
+@ a | a constant | -
+@ a_{n} | leading coefficient of the numerator | -
+@ b_{n} | leading coefficient of the denominator | -
+@ p | the numerator, a polynomial | -
+@ q | the denominator, a polynomial | -
+@ f | a non-negative expression | -
+@ g | a non-negative expression | -
+@ x | the variable | -
+m-xi-4-79
+= n > 0
+m-xi-4-80
+= 1/x grows without bound near 0
+m-xi-4-81
+= Numerator and denominator of the same degree n, b_n ≠ 0
+m-xi-4-82
+= Polynomials p and q
+m-xi-4-83
+= Polynomials p and q; the sign follows the leading coefficients
+m-xi-4-84
+= Rationalise first
+m-xi-4-85
+= Sandwich theorem: |sin x| ≤ 1
+m-xi-4-86
+= Put x = 1/t
+m-xi-4-87
+= a > 0, a ≠ 1
+m-xi-4-88
+= Natural logarithm, x > 0
+m-xi-4-89
+= Use Σn and Σn²
+m-xi-4-90
+= f, g ≥ 0 and not both zero
+m-xi-4-91
+= x ≠ a; then let x → a
+
+## Derivative from First Principles
+@ f | the function | -
+@ f' | the derivative of f | -
+@ a | the point | -
+@ x | the variable | -
+@ y | y = f(x) | -
+@ h | a small change in x | -
+@ c | a constant | -
+@ n | an exponent | -
+@ \Delta x | a small change in x | -
+@ \Delta y | the matching change in y | -
+== f defined near the point; the limit must exist
+m-xi-4-92
+m-xi-4-93
+m-xi-4-94
+m-xi-4-95
+= Both one-sided derivatives exist and are equal
+m-xi-4-96
+= The converse is false: |x| is continuous at 0 but not differentiable there
+m-xi-4-97
+m-xi-4-98
+= Any constant c
+m-xi-4-99
+m-xi-4-100
+= n a positive integer (true for every rational n with x > 0)
+m-xi-4-101
+= x ≠ 0
+m-xi-4-102
+= x > 0
+m-xi-4-103
+= Then let h → 0, using sin θ/θ → 1
+m-xi-4-104
+= Then let h → 0, using sin θ/θ → 1
+m-xi-4-105
+= cos x ≠ 0; then let h → 0
+m-xi-4-106
+= Then let h → 0
+m-xi-4-107
+= x > 0; then let h → 0
+m-xi-4-108
+= The left and right derivatives at 0 differ
+
+## Differentiation Rules
+@ x | the variable | -
+@ c | a constant | -
+@ f | a differentiable function | -
+@ g | a differentiable function | -
+@ h | a differentiable function | -
+@ f' | the derivative of f | -
+@ g' | the derivative of g | -
+@ h' | the derivative of h | -
+@ u | a differentiable function of x | -
+@ v | a differentiable function of x | -
+@ w | a differentiable function of x | -
+@ u' | du/dx | -
+@ v' | dv/dx | -
+@ w' | dw/dx | -
+@ y | a function of x | -
+@ n | an exponent | -
+@ a | a constant | -
+@ b | a constant | -
+@ a_{n} | coefficient of xⁿ | -
+@ a_{1} | coefficient of x | -
+@ a_{0} | constant term | -
+== The functions are differentiable at x
+m-xi-4-109
+m-xi-4-110
+m-xi-4-111
+m-xi-4-112
+= v ≠ 0
+m-xi-4-113
+= v ≠ 0
+m-xi-4-114
+m-xi-4-115
+m-xi-4-116
+= dx/dy ≠ 0
+m-xi-4-117
+= f(x) ≠ 0
+m-xi-4-118
+= f(x) > 0
+m-xi-4-119
+= x ≠ 0
+m-xi-4-120
+m-xi-4-121
+= n a positive integer
+@ n | the degree | -
+m-xi-4-122
+
+## Standard Derivatives
+@ x | the variable | -
+@ c | a constant | -
+@ n | an exponent | -
+@ a | a constant | -
+@ b | a constant | -
+@ f | a differentiable function | -
+@ f' | the derivative of f | -
+== x in radians inside trigonometric functions; each function defined at x
+m-xi-4-123
+m-xi-4-124
+m-xi-4-125
+= x ≠ 0
+m-xi-4-126
+= x ≠ 0
+m-xii-3-66
+= x > 0 for √x; x ≠ 0 for 1/x
+m-xi-4-128
+= x > 0, n a positive integer
+m-xi-4-129
+m-xi-4-130
+m-xi-4-131
+m-xi-4-132
+m-xi-4-133
+m-xi-4-134
+m-xi-4-135
+m-xi-4-136
+m-xi-4-137
+m-xi-4-138
+m-xi-4-139
+m-xi-4-140
+m-xi-4-141
+m-xi-4-142
+m-xi-4-143
+m-xi-4-144
+m-xi-4-145
+= a > 0
+m-xi-4-146
+= f(x) > 0
+m-xi-4-147
+= x ≠ 0
+m-xi-4-148
+= f(x) > 0; a > 0, a ≠ 1
+m-xi-4-149
+m-xi-4-150
+= x > 0
+m-xi-4-151
+m-xi-4-152
+= x ≠ 0
+m-xi-4-153
+= cos x ≠ 0
+m-xi-4-154
+= cos x ≠ 0
+
+## Meaning of the Derivative
+@ m | slope of the tangent | -
+@ x | x-coordinate | -
+@ y | y-coordinate, y = f(x) | -
+@ x_{1} | x-coordinate of the point of contact | -
+@ y_{1} | y-coordinate of the point of contact | -
+@ x_{2} | x-coordinate of the second point | -
+@ \theta | inclination of the tangent to the positive x-axis | -
+@ \psi | angle the tangent makes with the positive x-axis | -
+@ f | the function | -
+@ f' | its derivative | -
+@ h | a small change in x | -
+@ m_{\text{secant}} | slope of the secant (chord) | -
+@ \Delta x | the change in x | -
+@ \Delta y | the matching change in y | -
+@ v | velocity | -
+@ s | displacement | -
+@ t | time | -
+@ a | acceleration | -
+@ A | the area | -
+@ V | the volume | -
+@ r | the radius | -
+m-xii-3-150
+= The curve is differentiable at (x₁, y₁)
+m-xi-4-156
+= f differentiable at x₁
+m-xi-4-157
+= f′(x₁) ≠ 0 (if it is 0, the normal is x = x₁)
+m-xi-4-158
+= As h → 0 the secant turns into the tangent
+m-xi-4-159
+= x₁ ≠ x₂
+m-xii-3-125
+= Motion along a straight line
+m-xi-4-161
+= Circle of radius r
+m-xi-4-162
+= Sphere of radius r
+m-xi-4-163
+= Square of side x
+@ x | the side | -
+m-xi-4-164
+= Both quantities change with time
+m-xi-4-165
+= f differentiable at x₁
+m-xi-4-166
+= On an interval where the sign of f′ does not change
+m-xi-4-167
+= f differentiable at x₁
