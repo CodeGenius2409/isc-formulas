@@ -222,3 +222,51 @@ O₂²⁻ | peroxide ion
 N₂⁺ | N₂⁺ ion (nitrogen molecule less one electron)
 N₂⁻ | N₂⁻ ion (nitrogen molecule with an extra electron)
 N₂²⁻ | N₂²⁻ ion (nitrogen molecule with two extra electrons)
+OH⁻ | hydroxide ion
+
+# Equilibrium: general acids, bases and salts
+HA | a weak acid
+A⁻ | the acid's conjugate base (anion)
+H₂A | a diprotic acid
+HA⁻ | the hydrogen anion of the diprotic acid
+A²⁻ | the anion of the diprotic acid
+BOH | a weak base
+B⁺ | the base's cation
+HIn | the indicator in its acid form
+In⁻ | the indicator in its base form
+M²⁺ | a metal ion of charge +2
+F₃B | boron trifluoride, accepting the lone pair
+CaCO₃ | calcium carbonate
+I₂ | iodine
+N₂O₄ | dinitrogen tetroxide
+V₂O₅ | vanadium(V) oxide
+CH₃COOC₂H₅ | ethyl acetate (ethyl ethanoate)
+CH₃COOH | acetic acid (ethanoic acid)
+CH₃COO⁻ | acetate ion
+CH₃COONa | sodium acetate
+C₂H₅OH | ethanol
+HCO₃⁻ | hydrogen carbonate ion
+HSO₄⁻ | hydrogen sulfate ion
+HS⁻ | hydrogen sulfide ion
+H₂PO₄⁻ | dihydrogen phosphate ion
+HPO₄²⁻ | hydrogen phosphate ion
+PO₄³⁻ | phosphate ion
+NH₄OH | ammonium hydroxide
+NH₄Cl | ammonium chloride
+Ba(OH)₂ | barium hydroxide
+KNO₃ | potassium nitrate
+Fe(OH)₃ | iron(III) hydroxide
+Al(OH)₃ | aluminium hydroxide
+Cu(OH)₂ | copper(II) hydroxide
+CuS | copper(II) sulfide
+PbS | lead(II) sulfide
+ZnS | zinc sulfide
+MnS | manganese(II) sulfide
+NiS | nickel(II) sulfide
+CoS | cobalt(II) sulfide
+MCO₃ | the metal carbonate
+Ag⁺ | silver ion
+CrO₄²⁻ | chromate ion
+Ag₂CrO₄ | silver chromate
+CaF₂ | calcium fluoride
+BaSO₄ | barium sulfate

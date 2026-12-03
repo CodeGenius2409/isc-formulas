@@ -193,6 +193,8 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
   const dims = new Map<string, Dim>();
   for (let item of where) {
     let dim: Dim;
+    // No unit given (a label, or K_c whose unit depends on the reaction): unknown, so its statements aren't checkable.
+    if (!item.u) continue;
     // "same unit as a": the dimensions of a, when a's are known; otherwise left unknown (its statements aren't checkable).
     // A unit with a symbolic power (N m⁻ⁿ) has no fixed dimensions.
     if (item.u && /[ⁿˣ]/.test(item.u)) continue;
@@ -267,6 +269,9 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
       if (r.ok) result.checked++;
       // A general form with symbolic powers (Q = k Mᵃ Lᵇ Tᶜ) has no fixed dimensions to compare.
       else if (/No units were given|its power must be a fixed number/.test(r.message)) result.skipped++;
+      // pH = −log[H⁺], [H⁺] = 10^{−pH}: chemistry takes logarithms of a concentration's (or pressure's) value in
+      // mol L⁻¹ (or atm), dividing by the standard state unwritten. Not checkable, not a failure.
+      else if (/argument of (log|ln)/i.test(r.message) || (/\\log|\\ln|10\s*\^|\be\s*\^|\\exp/.test(statement) && /\[(L⁻³ N|N L⁻³|M L⁻¹ T⁻²)\]|\[(L³ N⁻¹|N⁻¹ L³|M⁻¹ L T²)\]/.test(r.message))) result.skipped++;
       else {
         const names = [...ids.entries()].map(([k, id]) => `${id}=${k}${symbols[id] ? formatDim(symbols[id].dim) : ''}`).join(' ');
         result.failures.push(`${sides[i]} = ${sides[i + 1]}: ${r.message}  [${names}]`);

@@ -27,5 +27,7 @@ export const DIMS_EXCEPTIONS: Record<string, string> = {
   'p-xii-8-59': 'A practical form: λ in nm with ΔE in eV, the constant hc folded into 1240 eV nm.',
   'c-xi-3-62': 'Pauling’s empirical rule: 0.208 carries the units (kcal mol⁻¹)^−½ that make the square root a pure number.',
   'c-xi-4-81': 'The charge of an electron is written as the bare number 1.602 × 10⁻¹⁹, its unit C left unwritten.',
+  'c-xi-6-9': 'BE is one symbol, the bond enthalpy, written with two letters; read as B × E its units can’t agree.',
+  'c-xi-6-74': 'The −57.1 is in kJ mol⁻¹ (the enthalpy of neutralisation of a strong acid by a strong base), written as a bare number.',
   'p-xi-1-173': 'AB, BC and CA name the distances between the spherometer’s leg tips, not products of A, B and C.',
 };

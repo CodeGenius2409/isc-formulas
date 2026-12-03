@@ -282,7 +282,8 @@ export function resolveFormula(entry, subject, sources, constants = {}) {
         continue;
       }
     }
-    if (hit.kind === 'conc') {
+    // [A]_0, [H⁺]_1: which concentration is meant needs the formula's own words.
+    if (hit.kind === 'conc' && /^\[.*\]$/.test(hit.key)) {
       const inner = hit.key.slice(1, -1);
       // [Ar] 3d⁵ 4s¹: a noble-gas core in an electron configuration, not a concentration.
       if (NOBLE_CORES[inner]) {

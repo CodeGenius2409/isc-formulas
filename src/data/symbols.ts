@@ -359,6 +359,8 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
     }
     if (any && (tok.t === 'sub' || tok.t === 'sup')) {
       const arg = argument(c, j + 1);
+      // [HI]^{2}, [A]_0: after a closing bracket a number is a power and a subscript names the concentration.
+      if (parts[parts.length - 1] === ']' && (tok.t === 'sub' || !/[+\-−]/.test(arg.raw))) break;
       const text = tok.t === 'sub' ? subText(arg.raw) : supText(arg.raw);
       parts.push(text);
       lastEnd = c.toks[arg.next - 1].e;
@@ -469,10 +471,12 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         }
         // 22.4\ \text{L}, (\text{kg}), ^\circ\text{C}: a unit, not a species.
         // A number written straight against a formula (2\text{C}) is a coefficient, so a unit needs a space before it.
-        if (c.opts.chemistry && (UNIT_WORDS.has(text) || arg.raw.trim().split(/\s+/).every((w) => UNIT_WORDS.has(w.replace(/\^.*$/, ''))))) {
+        const unitWords = arg.raw.trim().replace(/^\(/, '').replace(/\)$/, '').split(/\s+/);
+        if (c.opts.chemistry && (UNIT_WORDS.has(text) || unitWords.every((w) => UNIT_WORDS.has(w.replace(/\^.*$/, ''))))) {
           const before = c.src.slice(0, tok.s);
           const close = c.src.slice(arg.next < c.toks.length ? c.toks[arg.next].s : c.src.length).trimStart();
-          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')'))) {
+          // \text{J g}^{-1}\text{K}^{-1}: a negative power marks a unit; (kJ g⁻¹) is a unit in brackets.
+          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ\s*\}?(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')')) || /^\^\s*\{\s*-\s*\d/.test(close) || /^\(/.test(arg.raw.trim())) {
             i = arg.next;
             continue;
           }
@@ -786,7 +790,7 @@ const GREEK_CHAR: Record<string, string> = { alpha: 'α', beta: 'β', gamma: 'γ
 function concentration(c: Ctx, i: number, end: number): number | null {
   const save = c.out.length;
   const next = readSpecies(c, i, end);
-  if (next === null) return null;
+  if (next === null) return plainConcentration(c, i, end);
   const hit = c.out[save];
   if (!hit || !hit.key.startsWith('[')) {
     // Not bracketed after all: leave it as a species.
@@ -795,11 +799,53 @@ function concentration(c: Ctx, i: number, end: number): number | null {
   // Expect the closing bracket right after the species.
   if (hit.key.endsWith(']')) {
     const inner = hit.key.slice(1, -1);
-    c.out[save] = { key: `[${inner}]`, tex: hit.tex, kind: 'conc' };
-    return next;
+    const after = concSuffix(c, next, hit.tex, (hit as { at?: [number, number] }).at);
+    c.out[save] = { key: `[${inner}]${after.tail}`, tex: after.tex, kind: 'conc', ...(after.at ? { at: after.at } : {}) } as SymbolHit;
+    return after.next;
   }
   // [Co(NH3)6]3+ is a complex ion, a species.
   return next;
+}
+
+/** [A]_0, [A]_{eq}: which concentration, written after the bracket. */
+function concSuffix(c: Ctx, next: number, tex: string, at?: [number, number]): { tail: string; tex: string; at?: [number, number]; next: number } {
+  if (c.toks[next]?.t !== 'sub') return { tail: '', tex, at, next };
+  const arg = argument(c, next + 1);
+  const endPos = c.toks[arg.next - 1].e;
+  const start = at ? at[0] : c.src.indexOf(tex);
+  return { tail: `_{${normaliseKey(arg.raw.replace(/\s/g, ''))}}`, tex: c.src.slice(start, endPos), at: [start, endPos], next: arg.next };
+}
+
+/** [A], [H^{+}], [OH^{-}], [A^{n+}]: a concentration written in plain letters. */
+function plainConcentration(c: Ctx, i: number, end: number): number | null {
+  let j = i + 1;
+  let name = '';
+  let base = '';
+  while (j < end) {
+    const tok = c.toks[j];
+    if (tok.t === 'ch' && /^[A-Za-z0-9]$/.test(tok.v)) {
+      name += tok.v;
+      base += tok.v;
+      j++;
+      continue;
+    }
+    if ((tok.t === 'sub' || tok.t === 'sup') && name) {
+      const arg = argument(c, j + 1);
+      name += tok.t === 'sub' ? subText(arg.raw) : supText(arg.raw);
+      j = arg.next;
+      continue;
+    }
+    break;
+  }
+  const close = c.toks[j];
+  if (!name || !close || close.t !== 'ch' || close.v !== ']') return null;
+  const letters = base.replace(/[^A-Za-z]/g, '');
+  // One letter ([A], [i]) or a formula ([OH⁻]); not a word.
+  if (!(letters.length === 1 || isFormulaText(letters))) return null;
+  const start = c.toks[i].s;
+  const after = concSuffix(c, j + 1, c.src.slice(start, close.e), [start, close.e]);
+  emit(c, { key: `[${name}]${after.tail}`, ...span(c, start, after.at ? after.at[1] : close.e), kind: 'conc' });
+  return after.next;
 }
 
 /** Is the d at i an operator (dx, d/dt, d²y), not a symbol d? */
@@ -807,8 +853,9 @@ function isDifferential(c: Ctx, i: number): boolean {
   const src = c.src;
   // A derivative is d over d: \frac{dy}{dx}, \frac{d}{dt}, \frac{d^2x}{dt^2}. \frac{d}{2h} is a distance.
   // dW = F·ds, dQ, d\vec r: a differential written on its own.
-  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|\\[,;]\s*d(?:[A-Za-z]|\\(?:tau|theta|phi|omega|lambda|sigma|Omega))(?![a-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![A-Za-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
+  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|\\(?:[,;]|pm)\s*d(?:[A-Za-z]|\\(?:tau|theta|phi|omega|lambda|sigma|Omega))(?![a-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![A-Za-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\(]/.test(src));
   if (!calculus) return false;
+  if (c.toks[i + 1]?.t === 'ch' && (c.toks[i + 1] as { v: string }).v === '(' && /\{\s*d\s*\(/.test(src)) return true; // d(pH)
   const next = c.toks[i + 1];
   const prev = c.toks[i - 1];
   if (prev && prev.t === 'ch' && /[A-Za-z]/.test(prev.v)) return false;

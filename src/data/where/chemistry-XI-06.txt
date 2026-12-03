@@ -1,0 +1,811 @@
+# Chemistry XI, 6. Equilibrium
+# K_c, K_p and K_sp carry units that depend on the reaction, so they are given without one.
+@ K | equilibrium constant | -
+@ K_c | equilibrium constant in molar concentrations; unit (mol L⁻¹) raised to Δn | -
+@ K_p | equilibrium constant in partial pressures; unit atm raised to Δn_g | -
+@ Q | reaction quotient | -
+@ \Delta n_g | moles of gaseous products minus moles of gaseous reactants (from the balanced equation) | no unit
+@ P | total pressure | atm
+@ \alpha | degree of dissociation (fraction dissociated) | no unit
+@ C | molar concentration of the dissolved substance | mol L⁻¹
+@ K_a | acid dissociation constant | mol L⁻¹
+@ K_b | base dissociation constant | mol L⁻¹
+@ K_w | ionic product of water | mol² L⁻²
+@ K_h | hydrolysis constant | mol L⁻¹
+@ K_{a1} | first dissociation constant of the acid | mol L⁻¹
+@ K_{a2} | second dissociation constant of the acid | mol L⁻¹
+@ K_{sp} | solubility product; its unit depends on the salt | -
+@ \text{pH} | pH, −log [H⁺] | no unit
+@ \text{pOH} | pOH, −log [OH⁻] | no unit
+@ h | degree of hydrolysis | no unit
+@ s | molar solubility | mol L⁻¹
+@ [A] | molar concentration of A | mol L⁻¹
+@ [B] | molar concentration of B | mol L⁻¹
+@ [C] | molar concentration of C | mol L⁻¹
+@ [D] | molar concentration of D | mol L⁻¹
+@ a | coefficient of A in the balanced equation | no unit
+@ b | coefficient of B in the balanced equation | no unit
+@ c | coefficient of C in the balanced equation | no unit
+@ d | coefficient of D in the balanced equation | no unit
+
+## Law of Mass Action & Equilibrium Constants
+== Reversible reaction aA + bB ⇌ cC + dD at equilibrium, at a fixed temperature
+c-xi-7-15
+= Law of mass action: each rate is proportional to the product of the concentrations (Guldberg and Waage)
+@ k_f | rate constant of the forward reaction | -
+@ k_r | rate constant of the reverse reaction | -
+
+c-xi-7-17
+= At equilibrium the forward and reverse rates are equal
+@ k_f | rate constant of the forward reaction | -
+@ k_r | rate constant of the reverse reaction | -
+
+c-xi-7-18
+= Gaseous reaction aA + bB ⇌ cC + dD at equilibrium
+@ p_A | partial pressure of A | atm
+@ p_B | partial pressure of B | atm
+@ p_C | partial pressure of C | atm
+@ p_D | partial pressure of D | atm
+
+c-xi-7-20 !beyond
+= Gaseous reaction at equilibrium; P is the total pressure
+@ K_x | equilibrium constant in mole fractions | no unit
+@ x_A | mole fraction of A | no unit
+@ x_B | mole fraction of B | no unit
+@ x_C | mole fraction of C | no unit
+@ x_D | mole fraction of D | no unit
+
+c-xi-7-21
+= Gaseous reaction, ideal gases; R = 0.0821 L atm K⁻¹ mol⁻¹ with pressures in atm
+@ R | gas constant, 0.0821 L atm K⁻¹ mol⁻¹ | L atm K⁻¹ mol⁻¹ | k:R
+
+c-xi-7-22
+= Ideal gases: each partial pressure is the molar concentration times RT
+@ p_i | partial pressure of gas i | atm
+@ n_i | amount of gas i | mol
+@ V | volume of the container | L
+@ [i] | molar concentration of gas i | mol L⁻¹
+@ R | gas constant, 0.0821 L atm K⁻¹ mol⁻¹ | L atm K⁻¹ mol⁻¹ | k:R
+
+c-xi-7-23
+= Gases only; solids and liquids are left out
+
+c-xi-7-24
+= Equal moles of gas on both sides (such as H₂ + I₂ ⇌ 2HI)
+
+c-xi-7-25
+= No unit when Δn_g = 0
+
+c-xi-7-26
+= Concentrations at any moment, not necessarily at equilibrium
+@ Q_c | reaction quotient in concentrations | -
+
+c-xi-7-27
+= Compare Q with K at the same temperature
+@ Q | reaction quotient | -
+
+c-xi-7-28
+= The same reaction written backwards
+@ K_{\text{reverse}} | equilibrium constant of the reverse reaction | -
+@ K_{\text{forward}} | equilibrium constant of the forward reaction | -
+
+c-xi-7-29
+= Equation multiplied by n (n = ½ takes the square root)
+@ K_{\text{new}} | equilibrium constant of the new equation | -
+@ n | the number the equation is multiplied by | no unit
+
+c-xi-7-30
+= Equations added together
+@ K_{\text{net}} | equilibrium constant of the overall reaction | -
+@ K_1 | equilibrium constant of the first reaction | -
+@ K_2 | equilibrium constant of the second reaction | -
+
+c-xi-7-31
+= Heterogeneous equilibria: pure solids and liquids have activity 1
+
+c-xi-7-32
+= Heating limestone in a closed vessel; the solids are left out
+@ p_{\text{CO}_2} | partial pressure of CO₂ | atm
+
+c-xi-7-33
+= Size of K tells how far the reaction goes, not how fast
+
+c-xi-7-34
+= ICE table: x mol L⁻¹ of reaction from the initial concentrations
+@ [A]_{eq} | concentration of A at equilibrium | mol L⁻¹
+@ [A]_0 | initial concentration of A | mol L⁻¹
+@ [C]_{eq} | concentration of C at equilibrium | mol L⁻¹
+@ [C]_0 | initial concentration of C | mol L⁻¹
+@ x | extent of reaction, per unit volume | mol L⁻¹
+
+c-xi-7-35
+= K changes only with temperature
+@ f | a function | -
+
+c-xi-7-36
+= Gaseous equilibrium mixture, ideal gases
+@ P_{\text{total}} | total pressure | atm
+@ p_i | partial pressure of gas i | atm
+@ n_i | amount of gas i | mol
+@ V | volume of the container | L
+@ R | gas constant, 0.0821 L atm K⁻¹ mol⁻¹ | L atm K⁻¹ mol⁻¹ | k:R
+
+c-xi-7-37
+= Equal moles of gas on both sides, so K_c = K_p
+
+c-xi-7-38
+= Haber process: about 700 K, 200 atm, iron catalyst with molybdenum promoter
+@ \Delta H | enthalpy change for the equation as written | kJ
+
+c-xi-7-39
+= Ammonia synthesis at equilibrium
+@ p_{\text{NH}_3} | partial pressure of ammonia | atm
+@ p_{\text{N}_2} | partial pressure of nitrogen | atm
+@ p_{\text{H}_2} | partial pressure of hydrogen | atm
+
+c-xi-7-40
+= Contact process: V₂O₅ catalyst, about 720 K, 1–2 atm
+@ \Delta H | enthalpy change for the equation as written | kJ
+
+c-xi-7-41
+= Contact process at equilibrium
+
+c-xi-7-42
+= Colourless N₂O₄ ⇌ brown NO₂; Δn_g = +1
+@ \Delta H | enthalpy change for the equation as written | kJ
+
+c-xi-7-43
+= Δn_g = +1
+
+c-xi-7-44
+= Acid-catalysed; reversible
+
+c-xi-7-45
+= Acetic acid and ethanol at room temperature
+
+c-xi-7-46
+= Favoured by high temperature; Δn_g = 0
+@ \Delta H | enthalpy change for the equation as written | kJ
+
+## Degree of Dissociation
+== Dissociation in the gas phase, at equilibrium
+c-xi-7-47
+= Fraction of the starting substance that has dissociated, between 0 and 1
+
+c-xi-7-48
+= One molecule giving n molecules of gas; vapour densities at the same temperature and pressure
+@ D | vapour density before dissociation (theoretical) | no unit
+@ d | vapour density observed at equilibrium | no unit
+@ n | molecules formed from one molecule | no unit
+
+c-xi-7-49
+= One molecule giving two (such as PCl₅, N₂O₄)
+@ D | vapour density before dissociation (theoretical) | no unit
+@ d | vapour density observed at equilibrium | no unit
+
+c-xi-7-50
+= A ⇌ nB, from molar masses
+@ M_{\text{theo}} | molar mass before dissociation | g mol⁻¹
+@ M_{\text{obs}} | average molar mass observed at equilibrium | g mol⁻¹
+@ n | molecules formed from one molecule | no unit
+
+c-xi-7-51
+= A ⇌ nB starting from n₀ moles of A
+@ n_{\text{total}} | total moles at equilibrium | mol
+@ n_0 | moles of A at the start | mol
+@ n | molecules formed from one molecule | no unit
+
+c-xi-7-52
+= N₂O₄ ⇌ 2NO₂ at total pressure P
+
+c-xi-7-53
+= N₂O₄ ⇌ 2NO₂ in a closed vessel
+@ C | initial concentration of N₂O₄ | mol L⁻¹
+
+c-xi-7-54
+= PCl₅ ⇌ PCl₃ + Cl₂ at total pressure P
+
+c-xi-7-55
+= PCl₅ ⇌ PCl₃ + Cl₂ in a vessel of volume V
+@ n_0 | moles of PCl₅ at the start | mol
+@ V | volume of the vessel | L
+@ C | initial concentration of PCl₅ | mol L⁻¹
+
+c-xi-7-56
+= 2HI ⇌ H₂ + I₂; does not depend on pressure (Δn_g = 0)
+
+c-xi-7-57
+= H₂ + I₂ ⇌ 2HI starting from a mol H₂ and b mol I₂; the volume cancels
+@ x | moles of H₂ (and I₂) that have reacted | mol
+@ a | moles of H₂ at the start | mol
+@ b | moles of I₂ at the start | mol
+
+c-xi-7-58
+= 2NH₃ ⇌ N₂ + 3H₂ starting from 2 mol NH₃, at total pressure P
+
+c-xi-7-59
+= α small and Δn_g > 0: raising the pressure lowers the dissociation
+
+c-xi-7-60
+= One mole giving two, at constant volume and temperature
+@ P_{\text{eq}} | pressure at equilibrium | atm
+@ P_0 | pressure at the start | atm
+
+c-xi-7-61
+= The degree of dissociation as a percentage
+
+## Le Chatelier's Principle & Factors
+== Le Chatelier's principle: an equilibrium shifts to oppose a change
+c-xi-7-62
+
+c-xi-7-63
+= K stays the same
+
+c-xi-7-64
+= No effect when Δn_g = 0
+
+c-xi-7-65
+= Endothermic reactions: heat acts like a reactant
+@ \Delta H | enthalpy change of the forward reaction | kJ mol⁻¹
+
+c-xi-7-66
+= Exothermic reactions: heat acts like a product
+@ \Delta H | enthalpy change of the forward reaction | kJ mol⁻¹
+
+c-xi-7-67
+= A catalyst speeds up both directions equally
+@ E_a | activation energy | kJ mol⁻¹
+
+c-xi-7-68
+
+c-xi-7-69
+= Exothermic, Δn_g = −2
+
+c-xi-7-70
+= Exothermic, Δn_g = −1
+
+c-xi-7-71
+
+c-xi-7-76
+= Reaction at temperature T; R in J K⁻¹ mol⁻¹ gives ΔG° in J mol⁻¹
+@ \Delta G^\circ | standard Gibbs energy change | J mol⁻¹
+
+c-xi-7-77
+= Constant temperature: negative when Q < K, so the reaction goes forward
+@ \Delta G | Gibbs energy change at that composition | J mol⁻¹
+
+c-xi-7-78
+= Chemical equilibrium in a closed system
+
+c-xi-7-79
+= Physical equilibria at fixed temperature and pressure
+
+c-xi-7-80
+= Ice and water together at the normal melting point
+
+c-xi-7-81
+= Liquid water and its vapour in a closed vessel at fixed temperature
+@ p_{\text{H}_2\text{O}} | vapour pressure of water | atm
+
+c-xi-7-82
+= A gas dissolving in a liquid at constant temperature (Henry's law)
+@ p | partial pressure of the gas above the solution | atm
+@ K_H | Henry's law constant | atm
+@ x | mole fraction of the gas in the solution | no unit
+@ S | solubility of the gas | mol L⁻¹
+
+c-xi-7-83
+= Solid iodine and its vapour in a closed vessel
+@ p_{\text{I}_2} | vapour pressure of iodine | atm
+
+c-xi-7-84
+= A saturated solution in contact with undissolved solute
+
+## Chemical & Ionic
+c-xi-7-1
+= Reaction aA + bB ⇌ cC + dD at equilibrium, at a fixed temperature
+
+c-xi-7-2
+= Gaseous reaction, ideal gases; R = 0.0821 L atm K⁻¹ mol⁻¹ with pressures in atm
+@ R | gas constant, 0.0821 L atm K⁻¹ mol⁻¹ | L atm K⁻¹ mol⁻¹ | k:R
+
+c-xi-7-3
+= Aqueous solutions; [H⁺] in mol L⁻¹
+
+c-xi-7-4
+= Aqueous solutions; [OH⁻] in mol L⁻¹
+
+c-xi-7-5
+= Water and every aqueous solution, at 25 °C
+
+c-xi-7-6
+= Buffer of a weak acid and a salt of its conjugate base (Henderson equation)
+
+c-xi-7-7
+= Weak electrolyte; the approximation holds when α is small
+@ C | molar concentration of the weak acid | mol L⁻¹
+
+c-xi-7-8
+= Sparingly soluble salt in its saturated solution, at a fixed temperature
+@ A_mB_n | the salt | -
+@ s | the solid | -
+@ m | number of A ions in the formula | no unit
+@ n | number of B ions in the formula | no unit
+@ A | the cation, A^{n+} | -
+@ B | the anion, B^{m-} | -
+@ [A^{n+}] | molar concentration of the cation | mol L⁻¹
+@ [B^{m-}] | molar concentration of the anion | mol L⁻¹
+
+c-xi-7-9
+= A weak acid and its conjugate base, in water at 25 °C
+
+c-xi-7-10
+= Weak acid, dilute, α small
+@ C | molar concentration of the weak acid | mol L⁻¹
+
+c-xi-7-11
+= Adding an ion the weak electrolyte already gives
+
+c-xi-7-12 !beyond
+= Buffer solution: the base (or acid) needed to change the pH by one unit
+@ \beta | buffer capacity | mol L⁻¹
+@ n | amount of strong acid or base added, per litre | mol L⁻¹
+
+c-xi-7-13
+= Salt of a weak acid and a strong base
+
+c-xi-7-14
+= Salt of a weak acid and a strong base, at 25 °C
+@ C | molar concentration of the salt | mol L⁻¹
+
+c-xi-7-16
+= Any system at equilibrium
+
+c-xi-7-19
+= Water and every aqueous solution, at 25 °C
+
+## Acids, Bases & Ionisation
+== Aqueous solutions at 25 °C
+c-xi-7-85
+= Arrhenius definitions: acids and bases in water
+
+c-xi-7-86
+= Brønsted–Lowry: an acid gives a proton, a base takes one
+
+c-xi-7-87
+= The stronger the acid, the weaker its conjugate base
+
+c-xi-7-88
+= Lewis definitions: acids accept an electron pair, bases give one
+
+c-xi-7-89
+= Ammonia gives its lone pair to boron trifluoride
+
+c-xi-7-90
+= Species that can either give or take a proton
+
+c-xi-7-91
+= A weak acid in water
+
+c-xi-7-92
+= A weak base in water
+
+c-xi-7-93
+= At 25 °C
+
+c-xi-7-94
+= At 25 °C
+
+c-xi-7-95
+= The smaller pKₐ, the stronger the acid
+
+c-xi-7-96
+= A conjugate acid–base pair at 25 °C
+
+c-xi-7-97
+= Strong acids, in water
+
+c-xi-7-98
+= Pure water ionises slightly
+
+c-xi-7-99
+= Pure (neutral) water at 25 °C
+
+c-xi-7-100
+= Water at 25 °C, with [H₂O] = 55.5 mol L⁻¹
+@ K | dissociation constant of water | mol L⁻¹
+
+c-xi-7-101
+= 14 at 25 °C; falls as the temperature rises
+
+c-xi-7-102
+= [H⁺] in mol L⁻¹
+
+c-xi-7-103
+= Neutral water at any temperature: 7 at 25 °C, about 6.5 at 60 °C
+@ \text{pH}_{\text{neutral}} | pH of neutral water | no unit
+
+c-xi-7-104
+= At 25 °C
+
+c-xi-7-105
+= [OH⁻] in mol L⁻¹
+
+c-xi-7-106
+= Strong monoprotic acid, completely ionised
+@ C | molar concentration of the acid | mol L⁻¹
+
+c-xi-7-107
+= Strong dibasic acid, both steps complete (H₂SO₄ taken as fully ionised)
+@ C | molar concentration of the acid | mol L⁻¹
+
+c-xi-7-108
+= Strong base, completely ionised
+@ C | molar concentration of the base | mol L⁻¹
+
+c-xi-7-109
+= Very dilute strong acid (about 10⁻⁷ mol L⁻¹ or less): the water's own ions count
+@ C | molar concentration of the acid | mol L⁻¹
+
+c-xi-7-110
+= A strong acid cannot make water basic
+
+c-xi-7-111
+= Weak acid, α small
+@ C | molar concentration of the weak acid | mol L⁻¹
+
+c-xi-7-112
+= Weak base, α small
+@ C | molar concentration of the weak base | mol L⁻¹
+
+c-xi-7-113
+= Weak acid, α small (Ostwald's dilution law)
+@ V | dilution: volume in litres holding 1 mol of the acid | L mol⁻¹
+@ C | molar concentration of the weak acid | mol L⁻¹
+
+c-xi-7-114
+= Weak base, α small
+@ C | molar concentration of the weak base | mol L⁻¹
+
+c-xi-7-115
+= Weak acid HA of concentration C, fraction α ionised
+@ C | molar concentration of the weak acid | mol L⁻¹
+
+c-xi-7-116
+= Weak electrolyte at a fixed temperature: dilution raises α
+
+c-xi-7-117
+= Two weak acids of the same concentration
+@ [\text{H}^{+}]_1 | [H⁺] in the first acid | mol L⁻¹
+@ [\text{H}^{+}]_2 | [H⁺] in the second acid | mol L⁻¹
+@ K_{a1} | dissociation constant of the first acid | mol L⁻¹
+@ K_{a2} | dissociation constant of the second acid | mol L⁻¹
+
+c-xi-7-118
+= First step of a diprotic acid
+
+c-xi-7-119
+= Second step of a diprotic acid; K_a2 is far smaller than K_a1
+
+c-xi-7-120
+= Both steps together, H₂A ⇌ 2H⁺ + A²⁻
+@ K_a | overall dissociation constant | mol² L⁻²
+
+c-xi-7-121
+= A diprotic acid alone in water, where [H⁺] ≈ [HA⁻]
+@ \text{A} | (in H₂A) the diprotic acid | -
+
+c-xi-7-122
+= Saturated H₂S solution: [S²⁻] is set by the pH (basis of group II and IV separation)
+
+c-xi-7-123
+= Phosphoric acid ionises in three steps, K_a1 > K_a2 > K_a3
+
+c-xi-7-124
+= Polyprotic acid whose second step is negligible
+@ C | molar concentration of the acid | mol L⁻¹
+
+c-xi-7-125
+= A conjugate acid–base pair in water at 25 °C
+
+c-xi-7-126
+= Strong acid and strong base mixed, acid in excess
+@ N_a | normality of the acid | eq L⁻¹
+@ V_a | volume of the acid | mL
+@ N_b | normality of the base | eq L⁻¹
+@ V_b | volume of the base | mL
+
+c-xi-7-127
+= Strong acid and strong base mixed, base in excess
+@ N_a | normality of the acid | eq L⁻¹
+@ V_a | volume of the acid | mL
+@ N_b | normality of the base | eq L⁻¹
+@ V_b | volume of the base | mL
+
+c-xi-7-128
+= Two strong monoprotic acids mixed; volumes additive
+@ M_1 | molarity of the first acid | mol L⁻¹
+@ V_1 | volume of the first acid | mL
+@ M_2 | molarity of the second acid | mol L⁻¹
+@ V_2 | volume of the second acid | mL
+
+c-xi-7-129
+= A strong monoprotic acid diluted from V₁ to V₂
+@ \text{pH}_2 | pH after dilution | no unit
+@ M_1 | molarity before dilution | mol L⁻¹
+@ V_1 | volume before dilution | mL
+@ V_2 | volume after dilution | mL
+
+c-xi-7-130
+= Strong electrolytes are completely ionised
+
+c-xi-7-131
+= Classified by how far they ionise
+@ \text{COOH} | (in CH₃COOH) acetic acid, a weak electrolyte | -
+
+## Common Ion Effect
+c-xi-7-132
+= Weak acid with a salt that shares its anion
+
+c-xi-7-133
+= Weak base with a salt that shares its cation
+
+c-xi-7-134
+= Sodium acetate added to acetic acid
+@ \text{COONa} | (in CH₃COONa) sodium acetate | -
+
+c-xi-7-135
+= Ammonium chloride added to ammonium hydroxide
+
+c-xi-7-136
+= AgCl in a solution that already has Cl⁻ (from NaCl), [Cl⁻] much larger than s
+
+c-xi-7-137
+= Salt analysis, group III: NH₄Cl keeps [OH⁻] low
+
+c-xi-7-138
+= Salt analysis, group II: dilute HCl keeps [S²⁻] low
+
+c-xi-7-139
+= Salt analysis, group IV: ammoniacal solution raises [S²⁻]
+@ \text{NH}_4 | (in NH₄OH) ammonium hydroxide | -
+
+c-xi-7-140
+= Salt analysis, group V: NH₄Cl keeps Mg²⁺ in solution
+@ \text{NH}_4 | (in NH₄Cl) ammonium chloride | -
+
+## Salt Hydrolysis
+== Salts in water at 25 °C; C is the molar concentration of the salt
+@ C | molar concentration of the salt | mol L⁻¹
+c-xi-7-141
+= Salt of a strong acid and a strong base: neutral
+
+c-xi-7-142
+= Salt of a weak acid and a strong base: basic
+
+c-xi-7-143
+= Salt of a strong acid and a weak base: acidic
+
+c-xi-7-144
+= Salt of a weak acid and a weak base: near neutral
+
+c-xi-7-145
+= Salt of a strong acid and a weak base
+
+c-xi-7-146
+= Salt of a weak acid and a weak base
+@ K_h | hydrolysis constant | no unit
+
+c-xi-7-147
+= Salt of a weak acid and a strong base, h small
+
+c-xi-7-148
+= Salt of a strong acid and a weak base, h small
+
+c-xi-7-149
+= Salt of a weak acid and a weak base, h small; does not depend on C
+
+c-xi-7-150
+= Any hydrolysing salt; the approximation for small h
+
+c-xi-7-151
+= Salt of a weak acid and a strong base (such as sodium acetate)
+
+c-xi-7-152
+= Salt of a strong acid and a weak base (such as ammonium chloride)
+
+c-xi-7-153
+= Salt of a weak acid and a weak base; does not depend on C
+
+c-xi-7-154
+= Sodium carbonate in water: basic
+
+c-xi-7-155
+= Aluminium chloride in water: acidic
+
+c-xi-7-156
+= Copper sulfate in water: acidic
+
+c-xi-7-157
+= Salt of a strong acid and a weak base (such as NH₄Cl)
+
+c-xi-7-158
+= Salt of a weak acid and a strong base (such as CH₃COONa)
+
+## Buffer Solutions
+== Buffer solutions at 25 °C (Henderson equation)
+c-xi-7-160
+= Basic buffer: weak base and its salt (such as NH₄OH + NH₄Cl)
+
+c-xi-7-161
+= Acidic buffer of a weak acid HA and its conjugate base A⁻
+
+c-xi-7-162
+= Equal concentrations of salt and acid: the buffer resists change best
+
+c-xi-7-163
+= Ratio of salt to acid between 1/10 and 10
+
+c-xi-7-164
+= x mol of strong acid added to the buffer
+@ n_{\text{salt}} | moles of salt in the buffer | mol
+@ n_{\text{acid}} | moles of weak acid in the buffer | mol
+@ x | moles of strong acid added | mol
+
+c-xi-7-165
+= x mol of strong base added to the buffer
+@ n_{\text{salt}} | moles of salt in the buffer | mol
+@ n_{\text{acid}} | moles of weak acid in the buffer | mol
+@ x | moles of strong base added | mol
+
+c-xi-7-166 !beyond
+@ \beta | buffer capacity | mol L⁻¹
+
+c-xi-7-167
+= Diluting a buffer keeps the ratio, so the pH stays the same
+@ \beta | buffer capacity | mol L⁻¹
+
+c-xi-7-168
+= Acetic acid with sodium acetate, pKₐ = 4.74
+
+c-xi-7-169
+= Ammonium hydroxide with ammonium chloride, pK_b = 4.74
+
+c-xi-7-171
+= pKₐ₂ of phosphoric acid is about 7.2
+
+c-xi-7-172
+= Acetate buffer: the acetate ion takes up added H⁺
+
+c-xi-7-173
+= Acetate buffer: acetic acid takes up added OH⁻
+
+c-xi-7-174
+= Ammonia buffer: one partner takes up OH⁻, the other H⁺
+
+## Solubility Equilibria
+== Sparingly soluble salts in their saturated solutions, at a fixed temperature
+c-xi-7-175
+@ \text{A}_x\text{B}_y | the salt | -
+@ x | number of A ions in the formula | no unit
+@ y | number of B ions in the formula | no unit
+@ [\text{A}^{y+}] | molar concentration of the cation | mol L⁻¹
+@ [\text{B}^{x-}] | molar concentration of the anion | mol L⁻¹
+@ \text{A}^{y+} | the cation | -
+@ \text{B}^{x-} | the anion | -
+
+c-xi-7-176
+= Salt AₓB_y of molar solubility s
+@ x | number of cations in the formula | no unit
+@ y | number of anions in the formula | no unit
+
+c-xi-7-177
+= 1 : 1 salts
+
+c-xi-7-178
+= 1 : 2 or 2 : 1 salts
+
+c-xi-7-179
+= 1 : 3 or 3 : 1 salts
+
+c-xi-7-180
+= 2 : 3 or 3 : 2 salts
+
+c-xi-7-181
+= 1 : 4 or 4 : 1 salts
+
+c-xi-7-182
+= Converting molar solubility to grams per litre
+@ S | solubility in grams per litre | g L⁻¹
+@ M | molar mass of the salt | g mol⁻¹
+
+c-xi-7-183
+= Compare the ionic product with K_sp
+@ Q_{sp} | ionic product, from the actual concentrations | -
+
+c-xi-7-184
+= Two solutions mixed in equal volumes: each concentration halves
+
+c-xi-7-185
+= AB-type salt, the common ion's concentration much larger than s
+
+c-xi-7-186
+= Salt AB: the least anion concentration at which it starts to precipitate
+@ [\text{B}^{-}]_{\min} | least concentration of the anion for precipitation | mol L⁻¹
+@ [\text{A}^{+}] | molar concentration of the cation | mol L⁻¹
+
+c-xi-7-187
+= Two salts that share an ion, compared at the same concentration
+
+c-xi-7-188
+= A hydroxide M(OH)₂ starts to precipitate
+
+c-xi-7-189
+= Silver chloride at 25 °C
+
+c-xi-7-190
+= Silver chromate, a 2 : 1 salt
+
+c-xi-7-191
+= NH₄⁺ lowers [OH⁻], so the ionic product falls below K_sp
+
+c-xi-7-192
+= The carbonate leaves as CO₂
+
+## Indicators & Titrations
+c-xi-7-193
+= An indicator is a weak acid whose two forms have different colours
+@ K_{In} | dissociation constant of the indicator | mol L⁻¹
+
+c-xi-7-194
+= Henderson equation for an indicator
+@ K_{In} | dissociation constant of the indicator | mol L⁻¹
+
+c-xi-7-195
+= The colour changes over a ratio of 1/10 to 10
+@ K_{In} | dissociation constant of the indicator | mol L⁻¹
+
+c-xi-7-196
+= Used for strong acid–weak base titrations
+
+c-xi-7-197
+= Used for weak base–strong acid titrations
+
+c-xi-7-198
+= Used for weak acid–strong base titrations
+
+c-xi-7-199
+= Acid–base test paper
+
+c-xi-7-200
+= Changes colour near neutral pH
+
+c-xi-7-201
+= Strong acid with strong base: the pH jumps from about 4 to 10 at the equivalence point
+
+c-xi-7-202
+= Weak acid with strong base: the equivalence point is above pH 7
+
+c-xi-7-203
+= Strong acid with weak base: the equivalence point is below pH 7
+
+c-xi-7-204
+= Weak acid with weak base: no sharp change of pH
+
+c-xi-7-205
+= At the end point of a titration
+@ N_a | normality of the acid | eq L⁻¹
+@ V_a | volume of the acid | mL
+@ N_b | normality of the base | eq L⁻¹
+@ V_b | volume of the base | mL
+@ M_a | molarity of the acid | mol L⁻¹
+@ M_b | molarity of the base | mol L⁻¹
+@ n_a | coefficient of the acid in the balanced equation | no unit
+@ n_b | coefficient of the base in the balanced equation | no unit
+
+c-xi-7-206
+= Weak acid titrated with strong base, half the acid neutralised
+
+c-xi-7-207
+= Weak acid titrated with strong base, at the equivalence point
+@ C_{\text{salt}} | molar concentration of the salt formed | mol L⁻¹
