@@ -329,7 +329,7 @@ c-xi-4-158
 
 c-xi-4-159
 = Hydrogen fluoride: zig-zag chains, the strongest hydrogen bonds (about 29 kJ mol⁻¹)
-@ n | number of HF units in a chain | no unit
+@ (\text{HF})_n | a zig-zag chain of n HF molecules | -
 
 c-xi-4-160
 = Ethanol and water: intermolecular hydrogen bonds

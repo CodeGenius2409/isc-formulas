@@ -1,0 +1,492 @@
+# Chemistry XI, 8. Organic Chemistry: Some Basic Principles and Techniques
+@ n | number of carbon atoms | no unit
+@ m | mass of the organic compound taken | g
+@ k | rate constant | -
+@ \Delta | heat | -
+
+## Nomenclature & Isomerism
+c-xi-10-1
+= Any compound CₓHᵧNₓX: O and S do not change it; one ring or π bond for each unit
+@ \text{DBE} | double bond equivalent (degree of unsaturation) | no unit
+@ C | number of carbon atoms | no unit
+@ H | number of hydrogen atoms | no unit
+@ X | number of halogen atoms | no unit
+@ N | number of nitrogen atoms | no unit
+
+c-xi-10-2
+= Open-chain alkanes
+
+c-xi-10-3
+= Open-chain alkenes with one double bond
+
+c-xi-10-4
+= Open-chain alkynes with one triple bond
+
+## General Formulae of Homologous Series
+== Homologous series: the same functional group and general formula
+c-xi-10-5
+= Each member has one more CH₂ (14 u) than the one before
+
+c-xi-10-6
+= Cycloalkanes (rings of 3 or more carbons): isomeric with alkenes
+
+c-xi-10-7
+= Alkyl groups: an alkane less one hydrogen
+
+c-xi-10-8
+= Dienes and cycloalkenes: isomeric with alkynes
+
+c-xi-10-9
+= Benzene and its homologues (n ≥ 6)
+
+c-xii-7-3
+= Haloalkanes; X = F, Cl, Br or I
+
+c-xi-10-11
+= Alcohols: isomeric with ethers
+
+c-xii-7-101
+= Ethers: isomeric with alcohols
+
+c-xi-10-13
+= Aldehydes and ketones (functional isomers for n ≥ 3)
+
+c-xi-10-14
+= Carboxylic acids: isomeric with esters
+
+c-xi-10-15
+= Esters, RCOOR′
+
+c-xi-10-16
+= Primary amines
+
+c-xi-10-17
+= Nitriles, R–C≡N
+
+c-xi-10-18
+= Amides, RCONH₂
+
+c-xi-10-19
+= Nitroalkanes: isomeric with alkyl nitrites
+
+c-xi-10-20
+= Common functional groups
+
+c-xi-10-21
+= Any compound CₓHᵧNₓX: rings plus π bonds; O and S do not change it
+@ \text{DU} | degree of unsaturation | no unit
+@ C | number of carbon atoms | no unit
+@ N | number of nitrogen atoms | no unit
+@ H | number of hydrogen atoms | no unit
+@ X | number of halogen atoms | no unit
+
+c-xi-10-23
+= Benzene: one ring and three double bonds
+
+c-xi-10-25
+= Open-chain saturated compound: the most hydrogens it can hold
+@ \text{H} | number of hydrogen atoms | no unit
+@ C | number of carbon atoms | no unit
+@ N | number of nitrogen atoms | no unit
+@ X | number of halogen atoms | no unit
+
+## Nomenclature (IUPAC)
+== IUPAC nomenclature
+c-xi-10-26
+= Word roots for chains of 1 to 10 carbon atoms
+@ \text{C}_1,\ \text{C}_2,\ \text{C}_3,\ \text{C}_4,\ \text{C}_5,\ \text{C}_6,\ \text{C}_7,\ \text{C}_8,\ \text{C}_9,\ \text{C}_{10} | chains of 1 to 10 carbon atoms | -
+
+c-xi-10-27
+
+c-xi-10-28
+= The group highest in the list is named as the suffix
+
+c-xi-10-29
+
+c-xi-10-30
+
+c-xi-10-31
+
+c-xi-10-32
+= The longest chain holding the principal group
+
+c-xi-10-33
+
+c-xi-10-34
+= Classifying a carbon by how many carbons it is bonded to
+@ \text{C} | a carbon atom | -
+
+c-xi-10-35
+= Common names of branched alkyl groups
+
+c-xi-10-36
+= Disubstituted benzenes
+
+c-xi-10-37
+= Common names that IUPAC accepts
+
+c-xi-10-38
+
+c-xi-10-39
+= Structural (chain) isomers of alkanes
+@ \text{C}_4,\ \text{C}_5,\ \text{C}_6,\ \text{C}_7,\ \text{C}_8,\ \text{C}_9,\ \text{C}_{10} | alkanes with 4 to 10 carbon atoms | -
+
+c-xi-10-40
+= Isomeric alkyl groups
+
+c-xi-10-41
+= Structural isomers, functional ones included
+
+## Isomerism
+c-xi-10-42
+= Chain isomers: different carbon skeletons (butane and isobutane)
+
+c-xi-10-43
+= Position isomers: the same group at different positions
+
+c-xi-10-44
+= Functional isomers: different functional groups, same molecular formula
+
+c-xi-10-45
+= Metamers: different alkyl groups on either side of the same functional group
+
+c-xi-10-46
+= Tautomers: keto and enol forms in equilibrium
+
+c-xi-10-47
+= Ring–chain isomers: an alkene and a cycloalkane
+
+c-xi-10-48
+= Geometrical (cis–trans) isomerism
+
+c-xi-10-49
+= Geometrical isomers of but-2-ene; trans is more stable, cis more polar
+@ \text{CH=CHCH}_3 | (after cis-CH₃) but-2-ene, CH₃CH=CHCH₃ | -
+
+c-xi-10-50 !beyond
+= A polyene with n double bonds and different ends
+@ n | number of double bonds that can show cis–trans isomerism | no unit
+
+c-xi-10-51 !beyond
+= A polyene with n double bonds and identical ends
+@ n | number of double bonds that can show cis–trans isomerism | no unit
+
+c-xi-10-52
+= Optical isomerism needs a carbon bonded to four different groups
+@ \text{C*} | a chiral (asymmetric) carbon atom | -
+
+c-xi-10-53 !beyond
+= n chiral centres and no symmetry in the molecule
+@ n | number of chiral carbon atoms | no unit
+
+c-xi-10-54 !beyond
+= n chiral centres (n even) in a molecule with identical halves
+@ n | number of chiral carbon atoms | no unit
+
+c-xi-10-55 !beyond
+= n chiral centres (n odd) in a molecule with identical halves
+@ n | number of chiral carbon atoms | no unit
+
+c-xi-10-56
+= Measured in a polarimeter at temperature T with light of wavelength λ (usually the sodium D line)
+@ \alpha | specific rotation, written [α] | ° dm⁻¹ g⁻¹ mL
+@ \lambda | wavelength of the light | nm
+@ T | temperature | °C
+@ \alpha_{\text{obs}} | observed angle of rotation | °
+@ l | length of the polarimeter tube | dm
+@ c | concentration of the solution | g mL⁻¹
+
+c-xi-10-57
+= Polarimeter reading for a solution of an optically active compound
+@ \alpha_{\text{obs}} | observed angle of rotation | °
+@ \alpha | specific rotation | ° dm⁻¹ g⁻¹ mL
+@ l | length of the polarimeter tube | dm
+@ c | concentration of the solution | g mL⁻¹
+
+c-xi-10-58
+= Equal amounts of the two enantiomers cancel each other (external compensation)
+@ d | the dextrorotatory form (d or +) | -
+@ l | the laevorotatory form (l or −) | -
+@ \alpha | observed rotation | °
+
+c-xi-10-59
+= Internal compensation: one half of the molecule cancels the other
+@ \alpha | observed rotation | °
+
+c-xi-10-61
+= One chiral carbon: a pair of enantiomers
+@ d | the dextrorotatory form | -
+@ l | the laevorotatory form | -
+
+c-xi-10-62
+= Two identical chiral carbons: d, l and meso forms
+@ d | the dextrorotatory form | -
+@ l | the laevorotatory form | -
+
+## Purification & Analysis
+c-xi-10-100
+= Paper or thin-layer chromatography; always between 0 and 1
+@ R_f | retention factor | no unit
+
+c-xi-10-101
+= Steam distillation of a compound immiscible with water: it boils below 100 °C
+@ P | atmospheric pressure | atm
+@ p_{\text{organic}} | vapour pressure of the organic compound | atm
+@ p_{\text{water}} | vapour pressure of water | atm
+
+c-xi-10-102
+= Steam distillation: the mass ratio of the two liquids in the distillate
+@ w_{\text{org}} | mass of organic compound distilled | g
+@ w_{\text{water}} | mass of water distilled | g
+@ p_{\text{org}} | vapour pressure of the organic compound | atm
+@ M_{\text{org}} | molar mass of the organic compound | g mol⁻¹
+@ p_{\text{water}} | vapour pressure of water | atm
+@ M_{\text{water}} | molar mass of water | g mol⁻¹
+
+c-xi-10-103
+= Liquids that decompose below their normal boiling point (such as glycerol)
+
+c-xi-10-104
+= Lassaigne's test: the compound is fused with sodium metal
+@ \text{X} | a halogen | -
+@ \text{NaX} | a sodium halide | -
+
+c-xi-10-105
+= Lassaigne's test when both N and S are present
+
+c-xi-10-106
+= Test for nitrogen in the sodium fusion extract
+
+c-xi-10-107
+= Prussian blue shows that nitrogen is present
+
+c-xi-10-108
+= Test for sulfur: a black precipitate
+
+c-xi-10-109
+= Test for sulfur: a violet colour
+
+c-xi-10-110
+= N and S present together: a blood-red colour
+
+c-xi-10-111
+= Test for halogens: AgCl white, AgBr pale yellow, AgI yellow
+@ \text{NaX} | a sodium halide | -
+@ \text{AgX} | a silver halide | -
+
+c-xi-10-112
+= AgCl dissolves in ammonia; AgBr only partly; AgI not at all
+
+c-xi-10-113
+= The extract is boiled with concentrated HNO₃ first
+
+c-xi-10-114
+= Test for phosphorus: a yellow precipitate (fuse with Na₂O₂ first)
+
+c-xi-10-115
+= Heating with copper(II) oxide
+
+c-xi-10-116
+= Lime water turns milky; it clears again with excess CO₂
+
+c-xi-10-117
+= White anhydrous copper sulfate turns blue
+
+c-xi-10-119
+= Liebig's method: 44 g of CO₂ contain 12 g of carbon
+@ m_{\text{CO}_2} | mass of CO₂ formed | g
+
+c-xi-10-120
+= Liebig's method: 18 g of water contain 2 g of hydrogen
+@ m_{\text{H}_2\text{O}} | mass of water formed | g
+
+c-xi-10-121
+= Oxygen is found by difference
+
+c-xi-10-125
+= Kjeldahl's method; not for nitro, azo or ring-nitrogen compounds
+@ \text{SO}_4 | (in conc. H₂SO₄) concentrated sulfuric acid | -
+
+c-xi-10-126
+= Kjeldahl's method: the ammonia is absorbed in a known volume of standard acid
+
+c-xi-10-127
+= Kjeldahl's method
+@ N | normality of the acid | eq L⁻¹
+@ V | volume of acid neutralised by the ammonia | mL
+
+c-xi-10-128
+= Kjeldahl's method with sulfuric acid of known molarity
+@ M | molarity of the H₂SO₄ | mol L⁻¹
+@ V | volume of H₂SO₄ neutralised by the ammonia | mL
+
+c-xi-10-129
+= Carius method: heated with fuming HNO₃ and AgNO₃ in a sealed tube
+
+c-xi-10-130
+= Carius method: 143.5 g of AgCl contain 35.5 g of chlorine
+@ m_{\text{AgCl}} | mass of AgCl formed | g
+
+c-xi-10-131
+= Carius method: 188 g of AgBr contain 80 g of bromine
+@ m_{\text{AgBr}} | mass of AgBr formed | g
+
+c-xi-10-132
+= Carius method: 235 g of AgI contain 127 g of iodine
+@ m_{\text{AgI}} | mass of AgI formed | g
+
+c-xi-10-133
+= Carius method: sulfur is weighed as BaSO₄
+
+c-xi-10-134
+= Carius method: 233 g of BaSO₄ contain 32 g of sulfur
+@ m_{\text{BaSO}_4} | mass of BaSO₄ formed | g
+
+c-xi-10-135
+= Phosphorus weighed as magnesium pyrophosphate (magnesia mixture)
+
+c-xi-10-136
+= 222 g of Mg₂P₂O₇ contain 62 g of phosphorus
+@ m_{\text{Mg}_2\text{P}_2\text{O}_7} | mass of Mg₂P₂O₇ formed | g
+
+c-xi-10-137
+= 1877 g of ammonium phosphomolybdate contain 31 g of phosphorus
+@ m_{(\text{NH}_4)_3\text{PO}_4\cdot12\text{MoO}_3} | mass of ammonium phosphomolybdate formed | g
+
+c-xi-10-138
+= Divide each percentage by the atomic mass, then by the smallest
+
+c-xi-10-139
+= Silver salt method for a monobasic acid: the salt is ignited to silver (Ag = 108)
+@ E_{\text{acid}} | equivalent mass of the acid | no unit
+@ m_{\text{salt}} | mass of the silver salt | g
+@ m_{\text{Ag}} | mass of silver left | g
+
+c-xi-10-140
+= Victor Meyer method: vapour volume at STP
+@ M | molar mass | g mol⁻¹
+@ m_{\text{vapour}} | mass of the substance vaporised | g
+@ V_0 | volume of vapour at STP, in mL | mL
+
+## Electronic Effects & Intermediates
+c-xi-10-63
+= Electron-releasing (+I) groups
+
+c-xi-10-64
+= Electron-withdrawing (−I) groups
+
+c-xi-10-65
+= Transmitted through σ bonds; negligible beyond about three carbons
+
+c-xi-10-66
+= More chlorines withdraw more electrons: pKₐ 0.65, 1.29, 2.86, 4.76
+
+c-xi-10-67
+= The +I effect of CH₃ makes acetic acid weaker
+@ K_a | acid dissociation constant | mol L⁻¹
+
+c-xi-10-68
+= Fluorine withdraws electrons most strongly
+
+c-xi-10-69
+= A temporary effect, only while the attacking reagent is present
+
+c-xi-10-70
+= +M groups give their lone pair to the conjugated system
+
+c-xi-10-71
+= −M groups draw π electrons away
+
+c-xi-10-72
+= Benzene's extra stability from delocalisation
+@ E_{\text{res}} | resonance energy | kJ mol⁻¹
+
+c-xi-10-73
+= Only the electrons move between resonance structures; the nuclei stay put
+
+c-xi-10-74
+= More α-hydrogens give more hyperconjugation and a more stable carbocation
+
+c-xi-10-75
+= More alkyl groups on the double bond: more hyperconjugation
+
+c-xi-10-76
+= Non-polar bonds, with heat or light: free radicals form
+@ \text{A-B} | a covalent bond between A and B | -
+@ \text{A}^{\bullet},\ \text{B}^{\bullet} | the free radicals formed | -
+
+c-xi-10-77
+= Polar bonds: a cation and an anion form
+@ \text{A-B} | a covalent bond between A and B | -
+@ \text{A}^{+} | the cation (a carbocation if A is carbon) | -
+@ \text{B}^{-} | the anion | -
+
+c-xi-10-78
+= Hyperconjugation and the +I effect stabilise carbocations
+
+c-xi-10-79
+= Resonance spreads the positive charge: trityl, benzyl and allyl cations are very stable
+
+c-xi-10-80
+= +I groups destabilise carbanions
+
+c-xi-10-81
+= Benzyl and allyl radicals are even more stable
+
+c-xi-10-82
+= Hybridisation of the charged or odd-electron carbon
+
+c-xi-10-83
+= Electron-deficient species
+
+c-xi-10-84
+= Electron-rich species
+
+c-xi-10-85
+= More s-character makes the C–H bond more acidic
+@ K_a | acid dissociation constant | mol L⁻¹
+
+## Types of Reactions & Mechanisms
+c-xi-10-86
+= Substitution: one group replaced by another
+
+c-xi-10-87
+= Addition to a multiple bond
+@ \text{X-Y} | the reagent added | -
+
+c-xi-10-88
+= Elimination: a small molecule removed from neighbouring carbons
+
+c-xi-10-89
+= SN1: unimolecular, in two steps through a carbocation
+
+c-xi-10-90
+= SN1 hydrolysis of a tertiary halide; a chiral substrate racemises
+
+c-xi-10-91
+= SN2: bimolecular, in one step with inversion (Walden inversion)
+
+c-xi-10-92
+= SN2: attack from the back, through a transition state
+@ [\text{HO} | the transition state [HO···CH₃···Br]⁻, bonds half made and half broken | -
+
+c-xi-10-93
+= SN1: the more stable the carbocation, the faster
+
+c-xi-10-94
+= SN2: the less crowded the carbon, the faster
+
+c-xi-10-95
+= The weaker the C–X bond, the better the leaving group
+
+c-xi-10-96
+= E1: unimolecular, through a carbocation
+
+c-xi-10-97
+= E2: one concerted step with a strong base
+
+c-xi-10-98
+= The more substituted alkene is the major product
+
+c-xi-10-99
+= Free-radical halogenation of alkanes

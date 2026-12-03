@@ -29,5 +29,6 @@ export const DIMS_EXCEPTIONS: Record<string, string> = {
   'c-xi-4-81': 'The charge of an electron is written as the bare number 1.602 × 10⁻¹⁹, its unit C left unwritten.',
   'c-xi-6-9': 'BE is one symbol, the bond enthalpy, written with two letters; read as B × E its units can’t agree.',
   'c-xi-6-74': 'The −57.1 is in kJ mol⁻¹ (the enthalpy of neutralisation of a strong acid by a strong base), written as a bare number.',
+  'c-xi-10-140': 'The 22 400 is the molar volume at STP in mL mol⁻¹, written as a bare number.',
   'p-xi-1-173': 'AB, BC and CA name the distances between the spherometer’s leg tips, not products of A, B and C.',
 };

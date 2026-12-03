@@ -339,8 +339,31 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
   const start = pre?.start ?? c.toks[i].s;
   let any = false;
   let bracketDepth = 0;
+  // (CH₃)₃C–, Ca(OH)₂: a bracket the species opens; undone if it never closes.
+  const parenSaves: { len: number; j: number; lastEnd: number }[] = [];
   while (j < end) {
     const tok = c.toks[j];
+    // -\text{NO}_2 in a list of groups: the bond line is part of the group's name (–NO₂, not NO₂).
+    if (j === i && tok.t === 'ch' && tok.v === '-') {
+      parts.push('-');
+      j = skipSpace(c, j + 1);
+      continue;
+    }
+    if (tok.t === 'ch' && tok.v === '(' && (j === i || any) && parts[parts.length - 1] !== ']' && !(parts[parts.length - 1] ?? '').includes('.')) {
+      const k = skipSpace(c, j + 1);
+      const nt = c.toks[k];
+      const inner = nt && nt.t === 'cmd' && TEXTUAL.has(nt.v) ? argument(c, k + 1) : null;
+      const innerText = inner ? plainText(inner.raw) : '';
+      const closesNow = inner && c.toks[skipSpace(c, inner.next)]?.t === 'ch' && (c.toks[skipSpace(c, inner.next)] as { v: string }).v === ')';
+      // (\text{L}), (\text{kg}): a unit in brackets, not a group.
+      if (inner && isFormulaText(innerText) && !(UNIT_WORDS.has(innerText) && closesNow)) {
+        parenSaves.push({ len: parts.length, j, lastEnd });
+        parts.push('(');
+        j = k;
+        continue;
+      }
+      break;
+    }
     if (tok.t === 'cmd' && TEXTUAL.has(tok.v)) {
       const arg = argument(c, j + 1);
       const text = plainText(arg.raw);
@@ -360,7 +383,7 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
     if (any && (tok.t === 'sub' || tok.t === 'sup')) {
       const arg = argument(c, j + 1);
       // [HI]^{2}, [A]_0: after a closing bracket a number is a power and a subscript names the concentration.
-      if (parts[parts.length - 1] === ']' && (tok.t === 'sub' || !/[+\-−]/.test(arg.raw))) break;
+      if (parts[parts.length - 1] === ']' && parts[0] === '[' && (tok.t === 'sub' || !/[+\-−]/.test(arg.raw))) break;
       const text = tok.t === 'sub' ? subText(arg.raw) : supText(arg.raw);
       parts.push(text);
       lastEnd = c.toks[arg.next - 1].e;
@@ -373,7 +396,7 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
       j++;
       continue;
     }
-    if (tok.t === 'ch' && tok.v === '[' && !any) {
+    if (tok.t === 'ch' && tok.v === '[' && (!any || (parts[parts.length - 1] !== ']' && parts[0] !== '['))) {
       bracketDepth++;
       parts.push('[');
       j++;
@@ -390,12 +413,20 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
       // Only a bracket the species opened itself, as in [Co(NH₃)₆]³⁺.
       const joined = parts.join('');
       if ((joined.match(/\(/g) ?? []).length <= (joined.match(/\)/g) ?? []).length) break;
+      parenSaves.pop();
       parts.push(')');
       lastEnd = tok.e;
       j++;
       continue;
     }
     break;
+  }
+  if (parenSaves.length) {
+    const save = parenSaves[0];
+    parts.length = save.len;
+    j = save.j;
+    lastEnd = save.lastEnd;
+    any = parts.some((x) => /[A-Za-z]/.test(x));
   }
   if (!any) return null;
   // A closing bracket we never opened belongs to the formula around us.
@@ -404,6 +435,8 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
     name = name.slice(1);
     bracketDepth--;
   }
+  // (H₂O) on its own: the brackets only group it.
+  if (/^\([^()]*\)$/.test(name)) name = name.slice(1, -1);
   // (e.g. CrO₃ > Cr₂O₃ > CrO): a bracket written inside the text that the species never opened.
   while (name.endsWith(')') && count(name, '(') < count(name, ')')) name = name.slice(0, -1);
   if (!name || !/[A-Z]/.test(name)) return null;
@@ -476,7 +509,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           const before = c.src.slice(0, tok.s);
           const close = c.src.slice(arg.next < c.toks.length ? c.toks[arg.next].s : c.src.length).trimStart();
           // \text{J g}^{-1}\text{K}^{-1}: a negative power marks a unit; (kJ g⁻¹) is a unit in brackets.
-          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ\s*\}?(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')')) || /^\^\s*\{\s*-\s*\d/.test(close) || /^\(/.test(arg.raw.trim())) {
+          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ\s*\}?(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')')) || /^\^\s*\{\s*-\s*\d/.test(close) || /^\(\S+\s/.test(arg.raw.trim())) {
             i = arg.next;
             continue;
           }
@@ -619,6 +652,27 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
     // A plain character.
     if (tok.t === 'ch') {
       const ch = tok.v;
+      // -\text{OH},\ -\text{CN}: a group written with its bond, at the start or after >, < or a comma.
+      if (c.opts.chemistry && ch === '-' && /(?:^|[><,(]|\\quad)(?:\s|\\[ ,;:])*$/.test(c.src.slice(0, tok.s))) {
+        const k = skipSpace(c, i + 1);
+        const nt = c.toks[k];
+        if (nt && nt.t === 'cmd' && TEXTUAL.has(nt.v) && isFormulaText(plainText(argument(c, k + 1).raw))) {
+          const save = c.out.length;
+          const next = readSpecies(c, i, end);
+          if (next !== null && c.out.length > save) {
+            i = next;
+            continue;
+          }
+        }
+      }
+      if (c.opts.chemistry && ch === '(') {
+        const save = c.out.length;
+        const next = readSpecies(c, i, end);
+        if (next !== null && c.out.length > save) {
+          i = next;
+          continue;
+        }
+      }
       if (c.opts.chemistry && ch === '[') {
         const conc = concentration(c, i, end);
         if (conc !== null) {
@@ -960,10 +1014,10 @@ export function symbolsOfLatex(latex: string, opts: SymbolOptions = {}): SymbolH
   const c = run(latex, opts);
   const seen = new Map<string, SymbolHit>();
   for (const hit of c.out) {
-    const prev = seen.get(hit.key);
-    if (!prev) seen.set(hit.key, hit);
+    const prev = seen.get(symbolKey(hit));
+    if (!prev) seen.set(symbolKey(hit), hit);
     // A symbol bound in one place and free in another is free.
-    else if (prev.dummy && !hit.dummy) seen.set(hit.key, { ...prev, dummy: undefined } as SymbolHit);
+    else if (prev.dummy && !hit.dummy) seen.set(symbolKey(hit), { ...prev, dummy: undefined } as SymbolHit);
   }
   return [...seen.values()].map((h) => (h.dummy ? { key: h.key, tex: h.tex, kind: h.kind, dummy: true } : { key: h.key, tex: h.tex, kind: h.kind }));
 }

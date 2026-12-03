@@ -270,3 +270,219 @@ CrO₄²⁻ | chromate ion
 Ag₂CrO₄ | silver chromate
 CaF₂ | calcium fluoride
 BaSO₄ | barium sulfate
+
+# Redox
+Cu | copper
+Sn | tin
+Pb | lead
+Hg | mercury
+S₈ | rhombic sulfur (S₈ molecules)
+P₄ | white phosphorus (P₄ molecules)
+CaH₂ | calcium hydride
+OF₂ | oxygen difluoride
+H₂SO₅ | peroxosulfuric acid (Caro's acid)
+N₂H₄ | hydrazine
+NH₂OH | hydroxylamine
+N₂O₃ | dinitrogen trioxide
+N₂O₅ | dinitrogen pentoxide
+CH₃OH | methanol
+HCHO | formaldehyde (methanal)
+HCOOH | formic acid (methanoic acid)
+ClO⁻ | hypochlorite ion
+ClO₂⁻ | chlorite ion
+ClO₃⁻ | chlorate ion
+ClO₄⁻ | perchlorate ion
+MnO₄⁻ | permanganate ion
+MnO₄²⁻ | manganate ion
+MnO₂ | manganese dioxide
+Cr₂O₇²⁻ | dichromate ion
+CrO₂⁻ | chromite ion
+CuSO₄ | copper(II) sulfate
+ZnSO₄ | zinc sulfate
+KClO₃ | potassium chlorate
+KBr | potassium bromide
+Br₂ | bromine
+H₂O₂ | hydrogen peroxide
+NaClO | sodium hypochlorite
+NaClO₃ | sodium chlorate
+NaH₂PO₂ | sodium hypophosphite
+HNO₂ | nitrous acid
+H₃PO₃ | phosphorous acid
+IO₃⁻ | iodate ion
+C₂O₄²⁻ | oxalate ion
+S₂O₃²⁻ | thiosulfate ion
+S₄O₆²⁻ | tetrathionate ion
+SO₃²⁻ | sulfite ion
+SO₄²⁻ | sulfate ion
+Cu(NO₃)₂ | copper(II) nitrate
+Zn(NO₃)₂ | zinc nitrate
+NH₄NO₃ | ammonium nitrate
+MnCl₂ | manganese(II) chloride
+KMnO₄ | potassium permanganate
+CuI | copper(I) iodide
+H₂C₂O₄ | oxalic acid
+Na₂S₂O₃ | sodium thiosulfate
+
+# Organic: general symbols (R is an alkyl group, X a halogen)
+R-X | an alkyl halide (haloalkane)
+R-Y | the substitution product
+R-O-R' | an ether
+R⁺ | a carbocation
+RO⁻ | an alkoxide ion
+ROH | an alcohol
+HX | a hydrogen halide
+X | a halogen
+X⁻ | a halide ion
+Y⁻ | the attacking nucleophile
+Nu⁻ | a nucleophile
+B⁻ | a base
+AgX | a silver halide
+R₂C=CR₂ | a tetrasubstituted alkene
+R₂C=CHR | a trisubstituted alkene
+R₂C=CH₂ | a 1,1-disubstituted alkene
+RCH=CHR | a 1,2-disubstituted alkene
+RCH=CH₂ | a monosubstituted alkene
+-C(X)-C(Y)- | the addition product, X and Y on neighbouring carbons
+-CH₂-CH(X)- | a haloalkane with H and X on neighbouring carbons
+
+# Organic: groups
+CH₂ | methylene group, –CH₂–
+CH₃ | methyl group
+CH₃- | methyl group
+CH₃CH₂- | ethyl group
+(CH₃)₂CH- | isopropyl group
+(CH₃)₃C- | tert-butyl group
+C₆H₅ | phenyl group
+OH | hydroxyl group
+-OH | hydroxyl group (alcohol)
+-CHO | aldehyde (formyl) group
+CHO | aldehyde (formyl) group
+-COOH | carboxyl group (carboxylic acid)
+COOH | carboxyl group
+-COOR | ester group
+-COX | acid halide group
+-NH₂ | amino group
+NH₂ | amino group
+-NO₂ | nitro group
+-CN | cyano (nitrile) group
+CN | cyano group
+-X | halogen (halo) group
+-O- | ether linkage
+-CONH₂ | amide group
+-SO₃H | sulfonic acid group
+SO₃H | sulfonic acid group
+OR | alkoxy group
+NR₂ | dialkylamino group
+OCOR | acyloxy group
+COR | acyl (keto) group
+
+# Organic: general formulae
+CₙH₂ₙ₊₂ | an alkane with n carbon atoms
+CₙH₂ₙ₊₁ | an alkyl group with n carbon atoms
+CₙH₂ₙ₋₆ | an arene (benzene homologue) with n carbon atoms
+CₙH₂ₙ₊₁X | a haloalkane with n carbon atoms
+CₙH₂ₙ₊₁OH | an alcohol with n carbon atoms
+CₙH₂ₙ₊₂O | an alcohol or ether with n carbon atoms
+CₙH₂ₙO | an aldehyde or ketone with n carbon atoms
+CₙH₂ₙO₂ | a carboxylic acid or ester with n carbon atoms
+Cₙ₋₁H₂ₙ₋₁COOH | the same acid, written with its carboxyl group
+CₙH₂ₙ₊₃N | a primary amine with n carbon atoms
+CₙH₂ₙ₊₁NH₂ | the same amine, written with its amino group
+CₙH₂ₙ₋₁N | a nitrile with n carbon atoms
+Cₙ₋₁H₂ₙ₋₁CN | the same nitrile, written with its cyano group
+CₙH₂ₙ₊₁NO | an amide with n carbon atoms
+Cₙ₋₁H₂ₙ₋₁CONH₂ | the same amide, written with its amide group
+CₙH₂ₙ₊₁NO₂ | a nitroalkane with n carbon atoms
+C₃H₈O | formula C₃H₈O (propanols and methoxyethane)
+C₄H₁₀O | formula C₄H₁₀O (butanols and ethers)
+C₄H₉Cl | formula C₄H₉Cl (chlorobutanes)
+C₈H₁₀ | formula C₈H₁₀ (ethylbenzene and xylenes)
+C₃H₆ | propene or cyclopropane
+
+# Organic: compounds
+CH₃CH₃ | ethane
+CH₃CH₂CH₂CH₃ | butane
+(CH₃)₂CHCH₃ | isobutane (2-methylpropane)
+CH₃CH₂CH₂OH | propan-1-ol
+CH₃CH(OH)CH₃ | propan-2-ol
+CH₃OCH₃ | methoxymethane (dimethyl ether)
+C₂H₅OC₂H₅ | ethoxyethane (diethyl ether)
+CH₃OC₃H₇ | methoxypropane
+CH₃COCH₃ | acetone (propanone), keto form
+CH₃C(OH)=CH₂ | prop-1-en-2-ol, the enol form
+CH₃CH=CH₂ | propene
+CH₂=CH₂ | ethene
+HC≡CH | ethyne
+C₆H₅CH₃ | toluene (methylbenzene)
+C₆H₅OH | phenol
+C₆H₅NH₂ | aniline
+CH₃CH(OH)COOH | lactic acid (2-hydroxypropanoic acid)
+HOOC-CH(OH)-CH(OH)-COOH | tartaric acid (2,3-dihydroxybutanedioic acid)
+Cl₃CCOOH | trichloroacetic acid
+Cl₂CHCOOH | dichloroacetic acid
+ClCH₂COOH | chloroacetic acid
+FCH₂COOH | fluoroacetic acid
+BrCH₂COOH | bromoacetic acid
+ICH₂COOH | iodoacetic acid
+CH₃Br | bromomethane
+C₂H₅Br | bromoethane
+C₂H₅O⁻ | ethoxide ion
+HO⁻ | hydroxide ion
+CN⁻ | cyanide ion
+HCN | hydrogen cyanide
+(CH₃)₃C-Br | 2-bromo-2-methylpropane (tert-butyl bromide)
+(CH₃)₃C-OH | 2-methylpropan-2-ol (tert-butyl alcohol)
+(CH₃)₂C=CH₂ | 2-methylpropene
+CH₃-X | a methyl halide
+
+# Organic: carbocations, carbanions and radicals
+CH₃⁺ | methyl cation
+CH₃CH₂⁺ | ethyl cation
+(CH₃)₂CH⁺ | isopropyl cation
+(CH₃)₃C⁺ | tert-butyl cation
+(C₆H₅)₃C⁺ | triphenylmethyl (trityl) cation
+(C₆H₅)₂CH⁺ | diphenylmethyl cation
+C₆H₅CH₂⁺ | benzyl cation
+CH₂=CHCH₂⁺ | allyl cation
+CH₃⁻ | methyl carbanion
+CH₃• | methyl free radical
+NO₂⁺ | nitronium ion
+Cl⁺ | chloronium ion
+
+# Analysis of organic compounds
+NaCN | sodium cyanide
+NaSCN | sodium thiocyanate
+Na₂S | sodium sulfide
+NaX | a sodium halide
+FeSO₄ | iron(II) sulfate
+Na₄[Fe(CN)₆] | sodium hexacyanidoferrate(II) (sodium ferrocyanide)
+Na₂SO₄ | sodium sulfate
+FeCl₃ | iron(III) chloride
+Fe₄[Fe(CN)₆]₃ | Prussian blue, iron(III) hexacyanidoferrate(II)
+(CH₃COO)₂Pb | lead(II) acetate
+Na₂[Fe(CN)₅NO] | sodium nitroprusside
+Na₄[Fe(CN)₅NOS] | the violet complex with sulfide
+SCN⁻ | thiocyanate ion
+[Fe(SCN)]²⁺ | thiocyanatoiron(III) ion (blood red)
+AgNO₃ | silver nitrate
+NaNO₃ | sodium nitrate
+[Ag(NH₃)₂]Cl | diamminesilver(I) chloride
+Na₃PO₄ | sodium phosphate
+(NH₄)₂MoO₄ | ammonium molybdate
+(NH₄)₃PO₄ | ammonium phosphate
+MoO₃ | molybdenum trioxide
+CuO | copper(II) oxide
+Ca(OH)₂ | calcium hydroxide (lime water)
+(NH₄)₂SO₄ | ammonium sulfate
+BaCl₂ | barium chloride
+MgNH₄PO₄ | magnesium ammonium phosphate
+Mg₂P₂O₇ | magnesium pyrophosphate
+-F | fluoro group
+-Cl | chloro group
+-Br | bromo group
+-I | iodo group
+-C₆H₅ | phenyl group
+-OR | alkoxy group
+-NR₂ | dialkylamino group
+-OCOR | acyloxy group
+-COR | acyl (keto) group
