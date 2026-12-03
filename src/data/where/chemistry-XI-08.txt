@@ -161,7 +161,6 @@ c-xi-10-48
 
 c-xi-10-49
 = Geometrical isomers of but-2-ene; trans is more stable, cis more polar
-@ \text{CH=CHCH}_3 | (after cis-CH₃) but-2-ene, CH₃CH=CHCH₃ | -
 
 c-xi-10-50 !beyond
 = A polyene with n double bonds and different ends
@@ -305,7 +304,6 @@ c-xi-10-121
 
 c-xi-10-125
 = Kjeldahl's method; not for nitro, azo or ring-nitrogen compounds
-@ \text{SO}_4 | (in conc. H₂SO₄) concentrated sulfuric acid | -
 
 c-xi-10-126
 = Kjeldahl's method: the ammonia is absorbed in a known volume of standard acid

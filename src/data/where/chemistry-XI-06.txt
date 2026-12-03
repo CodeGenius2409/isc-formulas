@@ -493,7 +493,6 @@ c-xi-7-120
 
 c-xi-7-121
 = A diprotic acid alone in water, where [H⁺] ≈ [HA⁻]
-@ \text{A} | (in H₂A) the diprotic acid | -
 
 c-xi-7-122
 = Saturated H₂S solution: [S²⁻] is set by the pH (basis of group II and IV separation)
@@ -541,7 +540,6 @@ c-xi-7-130
 
 c-xi-7-131
 = Classified by how far they ionise
-@ \text{COOH} | (in CH₃COOH) acetic acid, a weak electrolyte | -
 
 ## Common Ion Effect
 c-xi-7-132
@@ -552,7 +550,6 @@ c-xi-7-133
 
 c-xi-7-134
 = Sodium acetate added to acetic acid
-@ \text{COONa} | (in CH₃COONa) sodium acetate | -
 
 c-xi-7-135
 = Ammonium chloride added to ammonium hydroxide

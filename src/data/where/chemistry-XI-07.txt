@@ -155,7 +155,6 @@ c-xi-8-48
 
 c-xi-8-49
 = Oxidation number method; H⁺ in acidic medium, OH⁻ in basic
-@ \text{O} | oxygen atoms | -
 
 c-xi-8-50
 = Ion–electron (half-reaction) method

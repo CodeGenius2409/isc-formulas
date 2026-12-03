@@ -486,3 +486,188 @@ Mg₂P₂O₇ | magnesium pyrophosphate
 -NR₂ | dialkylamino group
 -OCOR | acyloxy group
 -COR | acyl (keto) group
+
+# Hydrocarbons
+RH | an alkane
+R-R | an alkane with the chain doubled
+R-R' | an alkane joining R and R′
+RX | an alkyl halide
+R'X | a second alkyl halide
+RLi | an alkyl lithium
+LiX | a lithium halide
+LiI | lithium iodide
+R₂CuLi | lithium dialkylcuprate (Gilman reagent)
+RCu | an alkyl copper
+RMgX | a Grignard reagent (alkylmagnesium halide)
+Mg(OH)X | basic magnesium halide
+Mg(OH)Br | basic magnesium bromide
+RCOOH | a carboxylic acid
+RCOONa | the sodium salt of a carboxylic acid
+RC≡CR | an alkyne
+-R | an alkyl group
+-CH₃ | methyl group
+-NR₃⁺ | trialkylammonium group
+C=O | the carbonyl group
+C=NNH₂ | the hydrazone (C=N–NH₂)
+ArH | an arene
+ArE | the substituted arene
+[ArHE]⁺ | the arenium ion (σ complex)
+C₁--C₄ | alkanes with 1 to 4 carbons
+C₅--C₁₇ | alkanes with 5 to 17 carbons
+C₁₈ | alkanes with 18 or more carbons
+C₂H₆ | ethane
+C₃H₈ | propane
+C₄H₁₀ | butane
+C₄H₈ | butene
+C₅H₁₀ | pentene
+C₆H₁₂ | cyclohexane
+C₆H₁₄ | hexane
+C₇H₁₆ | heptane
+C₁₂H₂₆ | dodecane
+(CH₃)₃CH | isobutane (2-methylpropane)
+CH₃CH=CHCH₃ | but-2-ene
+CH₂=CHCH₂CH₃ | but-1-ene
+HC≡C-CH₃ | propyne
+CH₃C≡CH | propyne
+CH₂=CH-C≡CH | vinylacetylene (but-1-en-3-yne)
+CH₂=CHBr | vinyl bromide (bromoethene)
+CH₂=CHCl | vinyl chloride (chloroethene)
+CH₂=CHCN | acrylonitrile (propenenitrile)
+CH₃COOCH=CH₂ | vinyl acetate
+CF₂=CF₂ | tetrafluoroethene
+(-CH₂-CH₂-)ₙ | polythene
+(-CF₂-CF₂-)ₙ | Teflon (polytetrafluoroethene)
+CHBr=CHBr | 1,2-dibromoethene
+CHBr₂CHBr₂ | 1,1,2,2-tetrabromoethane
+BrCH₂CH₂Br | 1,2-dibromoethane
+ClCH₂CH₂Cl | 1,2-dichloroethane
+ClCH₂CH₂OH | 2-chloroethanol (ethylene chlorohydrin)
+CH₃CHBr₂ | 1,1-dibromoethane
+CH₃CBr₂CH₃ | 2,2-dibromopropane
+CH₃CHBrCH₃ | 2-bromopropane
+CH₃CHBrCH₂CH₃ | 2-bromobutane
+CH₃CH₂Br | bromoethane
+CH₃CH₂CH₂Br | 1-bromopropane
+CH₃CH₂CH₂Cl | 1-chloropropane
+CH₂Cl₂ | dichloromethane
+CH₃I | iodomethane
+CHI₃ | iodoform (triiodomethane)
+I₃CH | iodoform (triiodomethane)
+CH₃MgBr | methylmagnesium bromide
+CH₃CH₂MgBr | ethylmagnesium bromide
+CH₃CH₂OH | ethanol
+H₅OH | (in C₂H₅OH) ethanol
+CH₃CH₂OSO₃H | ethyl hydrogen sulfate
+CH₃CHO | acetaldehyde (ethanal)
+(CH₃)₂CO | acetone (propanone)
+CH₃COCl | acetyl chloride
+CH₃NO₂ | nitromethane
+HOCH₂CH₂OH | ethylene glycol (ethane-1,2-diol)
+HOOC-COOH | oxalic acid
+OHC-CHO | glyoxal
+KOOC-CH₂CH₂-COOK | potassium succinate
+KOOC-CH=CH-COOK | potassium maleate
+HC≡CNa | sodium acetylide
+AgC≡CAg | silver acetylide
+CuC≡CCu | copper(I) acetylide
+NaNH₂ | sodamide
+NH₂NH₂ | hydrazine
+KOH | potassium hydroxide
+Al₄C₃ | aluminium carbide
+CaC₂ | calcium carbide
+Cu₂Cl₂ | copper(I) chloride
+HgSO₄ | mercury(II) sulfate
+Hg²⁺ | mercury(II) ion
+Ba(CN)₂ | barium cyanide
+HIO₃ | iodic acid
+Mo₂O₃ | molybdenum(III) oxide
+ZnBr₂ | zinc bromide
+(CH₃COO)₂Mn | manganese(II) acetate
+(C₆H₅COO)₂ | benzoyl peroxide
+C₆H₅COO• | benzoyloxy radical
+C₆H₅• | phenyl radical
+Br• | bromine atom (free radical)
+Cl• | chlorine atom (free radical)
+Cl-Cl | the Cl–Cl bond of a chlorine molecule
+C₆H₅Br | bromobenzene
+C₆H₅Cl | chlorobenzene
+C₆H₅NO₂ | nitrobenzene
+C₆H₄(NO₂)₂ | dinitrobenzene
+C₆H₅SO₃H | benzenesulfonic acid
+C₆H₅COOH | benzoic acid
+C₆H₅COONa | sodium benzoate
+C₆H₅COCH₃ | acetophenone
+C₆H₅CH(CH₃)₂ | cumene (isopropylbenzene)
+C₆H₅-C₆H₅ | biphenyl
+C₆H₆Cl₆ | benzene hexachloride (BHC)
+C₄H₂O₃ | maleic anhydride
+CH₃C₆H₄NO₂ | nitrotoluene
+O₂NC₆H₄CH₃ | nitrotoluene (o- and p-)
+NC₆H₄CH₃ | nitrotoluene
+[AlCl₄]⁻ | tetrachloridoaluminate ion
+[FeCl₄]⁻ | tetrachloridoferrate(III) ion
+(i)O₃ | step (i): ozone
+(ii)Zn/H₂O | step (ii): zinc and water
+CrO₃ | chromium(VI) oxide
+Lu³⁺ | lutetium ion
+La³⁺ | lanthanum ion
+H₄(NO₂)₂ | (in C₆H₄(NO₂)₂) dinitrobenzene
+
+# Practical chemistry (salt analysis, preparations)
+Ag₃PO₄ | silver phosphate
+Al₂(SO₄)₃ | aluminium sulfate
+BaCO₃ | barium carbonate
+BaCrO₄ | barium chromate
+BaSO₃ | barium sulfite
+Ba²⁺ | barium ion
+CO₃ | (in CO₃²⁻) carbonate
+Ca(HCO₃)₂ | calcium hydrogen carbonate
+CaC₂O₄ | calcium oxalate
+Co(NO₃)₂ | cobalt(II) nitrate
+CoAl₂O₄ | cobalt aluminate (Thénard's blue)
+CoO | cobalt(II) oxide
+CoZnO₂ | cobalt zincate (Rinmann's green)
+Co²⁺ | cobalt(II) ion
+CuCO₃ | copper(II) carbonate
+Cu₂[Fe(CN)₆] | copper(II) hexacyanidoferrate(II) (chocolate brown)
+DMG | dimethylglyoxime
+Fe(CH₃COO)₃ | iron(III) acetate
+Fe(SCN)₃ | iron(III) thiocyanate
+Hg(NH₂)I | iodide of Millon's base (brown)
+HgO | mercury(II) oxide
+KAl(SO₄)₂ | potassium aluminium sulfate (potash alum, anhydrous part)
+K[Al(OH)₄] | potassium tetrahydroxidoaluminate
+K₂SO₄ | potassium sulfate
+K₃[Co(NO₂)₆] | potassium hexanitritocobaltate(III)
+MX₂ | a salt of a dipositive metal
+Mn(OH)₂ | manganese(II) hydroxide
+MnO(OH)₂ | hydrated manganese(IV) oxide (brown)
+NH₄ | (in NH₄⁺ salts) ammonium
+NaHCO₃ | sodium hydrogen carbonate
+NaHSO₄ | sodium hydrogen sulfate
+NaNO₂ | sodium nitrite
+Na₂HPO₄ | disodium hydrogen phosphate
+Na₂SO₃ | sodium sulfite
+Ni(DMG)₂ | nickel dimethylglyoximate (red)
+Ni(OH)₂ | nickel(II) hydroxide
+Ni²⁺ | nickel(II) ion
+Pb(OH)₂ | lead(II) hydroxide
+PbCl₂ | lead(II) chloride
+PbCrO₄ | lead(II) chromate
+PbI₂ | lead(II) iodide
+PbO₂ | lead(IV) oxide
+PbO₂²⁻ | plumbite ion
+PbSO₄ | lead(II) sulfate
+SrSO₄ | strontium sulfate
+Sr²⁺ | strontium ion
+Zn(OH)₂ | zinc hydroxide
+Zn₂[Fe(CN)₆] | zinc hexacyanidoferrate(II)
+[Al(OH)₄]⁻ | tetrahydroxidoaluminate ion
+[Co(SCN)₄]²⁻ | tetrathiocyanatocobaltate(II) ion (blue)
+[Cu(NH₃)₄]²⁺ | tetraamminecopper(II) ion (deep blue)
+[Fe(CN)₅NOS]⁴⁻ | the violet nitroprusside–sulfide complex
+[Fe(CN)₅NO]²⁻ | nitroprusside ion
+[Fe(CN)₆]⁴⁻ | hexacyanidoferrate(II) (ferrocyanide) ion
+[Fe(H₂O)₅NO]²⁺ | pentaaquanitrosyliron(I) ion (the brown ring)
+[HgI₄]²⁻ | tetraiodidomercurate(II) ion (Nessler's reagent)
+[Zn(OH)₄]²⁻ | tetrahydroxidozincate ion

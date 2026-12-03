@@ -332,7 +332,7 @@ function emit(c: Ctx, hit: SymbolHit & { at?: [number, number] }): void {
 const count = (s: string, ch: string): number => s.split(ch).length - 1;
 
 /** Reads a chemical species made of \text runs with subscripts and charges between them. */
-function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomic: string; start: number }): number | null {
+function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomic: string; start: number }, seed?: string): number | null {
   const parts: string[] = [];
   let j = i;
   let lastEnd = c.toks[i].s;
@@ -372,6 +372,13 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
         continue;
       }
       const lead = parts.length === 0;
+      if (lead && seed) {
+        parts.push(seed);
+        any = true;
+        lastEnd = c.toks[arg.next - 1].e;
+        j = arg.next;
+        continue;
+      }
       if (!(lead ? isFormulaText(text) || /^[(\[]/.test(text) : isFormulaText(text.replace(/^[-–=≡]+/, 'C')) || /^[-–=≡()[\]0-9]+$/.test(text) || /^\((aq|s|l|g)\)$/.test(text))) break;
       if (text.includes(' ')) break;
       parts.push(text);
@@ -519,6 +526,19 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           if (next !== null) {
             i = next;
             continue;
+          }
+        }
+        // \text{conc. H}_2\text{SO}_4, \text{m-C}_6\text{H}_4(\text{NO}_2)_2: a formula that starts at the end of a phrase.
+        if (c.opts.chemistry && /\s|-/.test(arg.raw.trim())) {
+          const lastWord = (arg.raw.trim().split(/\s+/).pop() ?? '').replace(/^[([]+/, '').replace(/^(?:o|m|p|cis|trans|n|iso|sec|tert)-/, '');
+          const nt = c.toks[arg.next];
+          if (lastWord && !UNIT_WORDS.has(lastWord) &&lastWord !== plainText(arg.raw) && isFormulaText(lastWord) && nt && (nt.t === 'sub' || nt.t === 'sup' || (nt.t === 'cmd' && TEXTUAL.has(nt.v)) || (nt.t === 'ch' && nt.v === '('))) {
+            const save = c.out.length;
+            const next = readSpecies(c, i, end, undefined, lastWord);
+            if (next !== null && c.out.length > save) {
+              i = next;
+              continue;
+            }
           }
         }
         // A quantity's name written as text: pH, emf, R_f.
