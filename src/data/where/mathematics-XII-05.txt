@@ -1,0 +1,261 @@
+# Mathematics XII, 5. Three-dimensional Geometry
+# Maths symbols carry no units; vectors are flagged v.
+@ x | x-coordinate of a general point | -
+@ y | y-coordinate of a general point | -
+@ z | z-coordinate of a general point | -
+@ x_{0} | x-coordinate of the given point | -
+@ y_{0} | y-coordinate of the given point | -
+@ z_{0} | z-coordinate of the given point | -
+@ x_{1} | x-coordinate of the given (first) point | -
+@ y_{1} | y-coordinate of the given (first) point | -
+@ z_{1} | z-coordinate of the given (first) point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ z_{2} | z-coordinate of the second point | -
+@ x_{3} | x-coordinate of the third point | -
+@ y_{3} | y-coordinate of the third point | -
+@ z_{3} | z-coordinate of the third point | -
+@ l | direction cosine along x | -
+@ m | direction cosine along y | -
+@ n | direction cosine along z | -
+@ a | direction ratio along x (or coefficient of x in a plane) | -
+@ b | direction ratio along y (or coefficient of y in a plane) | -
+@ c | direction ratio along z (or coefficient of z in a plane) | -
+@ d | constant term of the plane (or a distance) | -
+@ k | a constant | -
+@ \lambda | a real parameter | -
+@ \mu | a real parameter | -
+@ \theta | the angle | -
+@ \alpha | angle with the x-axis | -
+@ \beta | angle with the y-axis | -
+@ \gamma | angle with the z-axis | -
+@ p | perpendicular distance of the plane from the origin | -
+@ a_{1} | first direction ratio (or x-coefficient) of the first line or plane | -
+@ b_{1} | second direction ratio (or y-coefficient) of the first | -
+@ c_{1} | third direction ratio (or z-coefficient) of the first | -
+@ d_{1} | constant term of the first plane | -
+@ a_{2} | first direction ratio (or x-coefficient) of the second | -
+@ b_{2} | second direction ratio (or y-coefficient) of the second | -
+@ c_{2} | third direction ratio (or z-coefficient) of the second | -
+@ d_{2} | constant term of the second plane | -
+@ d_{0} | the constant in r·n = d₀ | -
+@ l_{1} | direction cosine of the first line along x | -
+@ m_{1} | direction cosine of the first line along y | -
+@ n_{1} | direction cosine of the first line along z | -
+@ l_{2} | direction cosine of the second line along x | -
+@ m_{2} | direction cosine of the second line along y | -
+@ n_{2} | direction cosine of the second line along z | -
+@ \vec{r} | position vector of a general point | - | v
+@ \vec{a} | position vector of a given point | - | v
+@ \vec{b} | direction of the line | - | v
+@ \vec{c} | a vector (position vector of a third point) | - | v
+@ \vec{n} | normal to the plane | - | v
+@ \hat{n} | unit normal to the plane | - | v
+@ \vec{p} | position vector of the point P | - | v
+@ \vec{p}' | position vector of the image | - | v
+@ \vec{f} | position vector of the foot of the perpendicular | - | v
+@ \vec{a}_{1} | position vector of a point on the first line | - | v
+@ \vec{a}_{2} | position vector of a point on the second line | - | v
+@ \vec{b}_{1} | direction of the first line | - | v
+@ \vec{b}_{2} | direction of the second line | - | v
+@ \vec{n}_{1} | normal to the first plane | - | v
+@ \vec{n}_{2} | normal to the second plane | - | v
+@ \hat{i} | unit vector along x | - | v
+@ \hat{j} | unit vector along y | - | v
+@ \hat{k} | unit vector along z | - | v
+@ \overrightarrow{AB} | the vector from A to B | - | v
+@ \overrightarrow{BC} | the vector from B to C | - | v
+@ \overrightarrow{AP} | from a point A on the line to P | - | v
+@ \overrightarrow{PQ} | from P to the foot Q | - | v
+@ A | a point | -
+@ B | a point | -
+@ C | a point | -
+@ O | the origin | -
+@ P | a point | -
+@ Q | the foot of the perpendicular | -
+@ \mathbb{R} | the set of real numbers | -
+
+## 3-D Geometry
+m-xii-4-6
+= Line through (x₀, y₀, z₀) with direction cosines (or ratios) l, m, n not all zero
+m-xii-4-7
+= a, b, c not all zero; (a, b, c) is normal to the plane
+m-xii-4-8
+= Point (x₁, y₁, z₁) and plane ax + by + cz + d = 0
+m-xii-4-9
+= Planes with normals (a₁, b₁, c₁) and (a₂, b₂, c₂); the acute angle
+
+## 3-D Coordinates and Axes
+== Rectangular coordinates in space
+m-xii-4-121
+m-xii-4-122
+= A zero denominator means that coordinate stays fixed
+m-xii-4-123
+m-xii-4-125
+m-xii-4-127
+m-xii-4-129
+= AB parallel to BC with B common
+
+## Direction Cosines and Ratios of a Line
+== l² + m² + n² = 1 for direction cosines; direction ratios are any multiples
+m-xii-4-130
+= Two distinct points
+m-xii-4-132
+= The two lines not parallel
+m-xii-4-133
+m-xii-4-134
+m-xii-4-135
+= The acute angle
+@ \theta_{\text{lines}} | the angle between the lines | -
+m-xii-4-136
+m-xii-4-137
+m-xii-4-138
+m-xii-4-139
+m-xii-4-140
+m-xii-4-141
+
+## Straight Line in Space
+== b ≠ 0 gives the direction of the line; λ any real number
+m-xii-4-142
+m-xii-4-143
+m-xii-4-144
+m-xii-4-145
+m-xii-4-146
+m-xii-4-147
+= Two distinct points a and b
+@ \vec{b} | position vector of the second point | - | v
+m-xii-4-148
+= Two distinct points
+m-xii-4-149
+= The planes are not parallel
+m-xii-4-150
+= The planes are not parallel
+m-xii-4-151
+= Line through (x₁, y₁, z₁) along the normal (a, b, c)
+m-xii-4-152
+= The two lines not parallel
+m-xii-4-153
+
+## Lines: Coplanarity and Distance
+== Lines r = a₁ + λb₁ and r = a₂ + μb₂
+m-xii-4-154
+m-xii-4-155
+m-xii-4-156
+m-xii-4-157
+m-xii-4-158
+= Skew lines (the denominator is non-zero)
+m-xii-4-159
+= Parallel lines with common direction b
+m-xii-4-160
+= Line r = a + λb, point p
+m-xii-4-161
+= Line r = a + λb, point p
+m-xii-4-162
+= Line through (x₁, y₁, z₁) with direction l, m, n; PQ perpendicular to the line
+m-xii-4-163
+= f is the foot of the perpendicular from p
+m-xii-4-164
+= A a point on the line, b along it
+m-xii-4-165
+m-xii-4-166
+
+## Plane: Equations
+@ a | coefficient of x (or the x-intercept) | -
+@ b | coefficient of y (or the y-intercept) | -
+@ c | coefficient of z (or the z-intercept) | -
+== The normal (a, b, c) or n is not zero
+m-xii-4-167
+m-xii-4-168
+m-xii-4-169
+= p > 0 and n̂ is a unit vector
+m-xii-4-170
+= p > 0
+m-xii-4-171
+= Choose the sign that makes the right side positive
+m-xii-4-172
+m-xii-4-173
+= a, b, c non-zero: the plane does not pass through the origin
+m-xii-4-174
+= a, b, c, d non-zero
+m-xii-4-175
+m-xii-4-176
+= Three points not on one line
+m-xii-4-177
+= Three points not on one line
+m-xii-4-178
+= Three points not on one line
+m-xii-4-179
+= b and c not parallel
+m-xii-4-180
+= P not on the line
+m-xii-4-181
+= c not parallel to b − a
+m-xii-4-182
+= Two planes that meet; λ a real number (the second plane itself is missed)
+m-xii-4-183
+= Two planes that meet
+m-xii-4-184
+= The lines meet and are not parallel
+m-xii-4-185
+= The lines are not parallel
+m-xii-4-186
+m-xii-4-187
+= The two planes not parallel
+m-xii-4-188
+m-xii-4-189
+m-xii-4-190
+m-xii-4-191
+m-xii-4-192
+m-xii-4-193
+= A and B distinct
+m-xii-4-194
+= a, b, c non-zero
+
+## Plane: Angles and Distances
+@ f | f(x, y, z), the left side of the plane's equation | -
+@ P_{1} | the first point | -
+@ P_{2} | the second point | -
+== Planes with non-zero normals
+m-xii-4-195
+= The acute angle
+m-xii-4-196
+m-xii-4-197
+m-xii-4-198
+m-xii-4-199
+= Point a and plane r·n = d₀
+m-xii-4-200
+= Parallel planes with the same a, b, c
+m-xii-4-201
+= Parallel planes r·n = d₁ and r·n = d₂
+m-xii-4-202
+= Foot of the perpendicular from (x₁, y₁, z₁)
+m-xii-4-203
+= Image of (x₁, y₁, z₁) in the plane
+@ x' | x-coordinate of the image | -
+@ y' | y-coordinate of the image | -
+@ z' | z-coordinate of the image | -
+m-xii-4-204
+m-xii-4-205
+= Neither point on the plane
+m-xii-4-206 !beyond
+= Line not parallel to the plane (distance along a line is not in the syllabus)
+m-xii-4-207
+m-xii-4-208
+= Angle with the xy-plane
+
+## Line and Plane
+== Line r = a + λb and plane r·n = d (or ax + by + cz + d = 0)
+m-xii-4-209
+= θ is the angle between the line and the plane
+m-xii-4-210
+m-xii-4-211
+m-xii-4-212
+m-xii-4-213
+m-xii-4-214
+= b·n ≠ 0 (the line is not parallel to the plane)
+m-xii-4-215
+= al + bm + cn ≠ 0
+m-xii-4-216
+m-xii-4-217
+m-xii-4-218
+= l, m, n direction cosines of the line
