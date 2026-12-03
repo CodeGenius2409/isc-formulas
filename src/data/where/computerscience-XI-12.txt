@@ -58,14 +58,17 @@ cs-xi-12-33
 = Highest first; brackets override
 cs-xi-12-34
 cs-xi-12-35
+= Python 3 built-in functions
 @ `int` | Python: converts to a whole number | -
 @ `float` | Python: converts to a decimal number | -
 @ `bool` | Python: converts to True or False | -
 @ `complex` | Python: converts to a complex number | -
 cs-xi-12-36
+= Python 3 built-in functions
 @ `ord` | Python: the code point of a character | -
 @ `chr` | Python: the character for a code point | -
 cs-xi-12-37
+= Python 3 built-in functions
 @ `bin` | Python: binary string of an integer | -
 @ `oct` | Python: octal string of an integer | -
 @ `hex` | Python: hexadecimal string of an integer | -

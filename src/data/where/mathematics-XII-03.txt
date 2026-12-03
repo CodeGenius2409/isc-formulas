@@ -843,23 +843,32 @@ m-xii-3-368
 m-xii-3-369
 m-xii-3-370
 m-xii-3-371
-= n real
+= n real; found with the property f(x) → f(a + b − x)
 m-xii-3-372
 = n real
 m-xii-3-373
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-374
 m-xii-3-375
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-376
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-377
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-378
 = a, b > 0
 @ a | a positive constant | -
 @ b | a positive constant | -
 m-xii-3-379
+= Standard value, found by adding the integrals of ln sin x and ln cos x from 0 to π/2
 m-xii-3-380
+= Standard value, found by adding the integrals of ln sin x and ln cos x from 0 to π/2
 m-xii-3-381
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-382
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-383
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
 m-xii-3-384 !beyond
 = n a positive integer (Wallis formula is not in the syllabus)
 m-xii-3-385 !beyond

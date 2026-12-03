@@ -20,7 +20,7 @@ describe('findFormula', () => {
         }
       }
     }
-    expect(ids.size).toBe(7822);
+    expect(ids.size).toBe(7818); // v11: the four solid-state and surface-chemistry entries left the book (DECISIONS, re-audit)
     const missing: string[] = [];
     for (const id of ids) if (!(await findFormula(id))) missing.push(id);
     expect(missing).toEqual([]);

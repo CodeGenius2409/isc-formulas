@@ -579,7 +579,13 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
               const hit = c.out[save];
               const opens = (hit.key.match(/\(/g) ?? []).length;
               const closes = (hit.key.match(/\)/g) ?? []).length;
-              if (tail.startsWith('(') && closes > opens) c.out[save] = { ...hit, key: `(${hit.key}` };
+              const reopen = tail.startsWith('(') && closes > opens;
+              // Show only the formula, not the words before it: \text{conc. H}_2… shows as H₂SO₄.
+              const at = (hit as { at?: [number, number] }).at;
+              const braceEnd = c.toks[arg.next - 1].e;
+              const word = (reopen ? '(' : '') + tail.replace(/^[([]+/, '');
+              const tex = at && at[1] >= braceEnd ? `\\text{${word}}${c.src.slice(braceEnd, at[1])}` : hit.tex;
+              c.out[save] = { ...hit, ...(reopen ? { key: `(${hit.key}` } : {}), tex };
               i = next;
               continue;
             }

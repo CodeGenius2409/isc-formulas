@@ -1,5 +1,5 @@
 import { LazyLewis } from './LazyLewis';
-import { memo } from 'react';
+import { lazy, memo, Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { pop } from '../lib/motion';
 import { Calculator, Check, Copy, ExternalLink, ListChecks, PenLine, Pencil, Star, Trash2 } from 'lucide-react';
@@ -20,7 +20,8 @@ import { useSolvableIds } from '../solver/index-lite';
 import { startPracticeOn } from '../practice/session-link';
 import { Math } from './Math';
 import { EntryStructures } from './Structures';
-import { RowWhere } from './WhereWhen';
+// The Where line loads with the formula page's Where code, when a row is first opened, so the first screen stays the same size.
+const RowWhere = lazy(() => import('./WhereWhen').then((m) => ({ default: m.RowWhere })));
 
 function placementLabel(p: Placement): string {
   return `${getSubject(p.subject).label} ${p.classLevel}, ${unitTitle(p.unit)}`;
@@ -123,7 +124,7 @@ export const FormulaRow = memo(function FormulaRow({ formula: f, open, onToggle,
           <p className="row-note">
             {f.beyond && <span className="row-beyond">Beyond the syllabus. </span>}
             {f.note}
-            {open && !preview && f.where && f.where.length > 0 && <RowWhere formula={f} />}
+            {open && !preview && f.where && f.where.length > 0 && <Suspense fallback={null}><RowWhere formula={f} /></Suspense>}
             {showWhere && (
               <span className="row-also">
                 {getSubject(f.subject).label} {f.classLevel}, {unitTitle(f.unit)}

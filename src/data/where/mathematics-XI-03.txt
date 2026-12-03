@@ -375,6 +375,8 @@ m-xi-3-107
 = c ≠ 0 (the line does not pass through the origin)
 m-xi-3-108
 = Two intersecting lines; the two signs give the two bisectors
+@ x | x-coordinate of a point on a bisector | -
+@ y | y-coordinate of a point on a bisector | -
 m-xi-3-109
 = Write both lines with c₁, c₂ > 0 first
 m-xi-3-110
