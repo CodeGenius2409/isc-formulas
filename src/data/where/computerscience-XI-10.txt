@@ -1,0 +1,254 @@
+# Computer Science XI, 10. Arrays, Strings
+
+## Arrays & Strings
+cs-xi-3-1
+= An array of n elements in Java (and a Python list)
+@ `n` | the number of elements | -
+
+## Single-Dimensional Arrays
+@ `a` | the array | -
+@ `n` | the number of elements | -
+@ `i` | an index | -
+== Java arrays; indices run from 0 to length − 1
+cs-xi-10-1
+cs-xi-10-2
+cs-xi-10-3
+cs-xi-10-4
+cs-xi-10-5
+= Elements of a newly created array
+cs-xi-10-6
+cs-xi-10-7
+= The ranges must lie inside both arrays
+@ `System.arraycopy` | copies part of one array into another | -
+cs-xi-10-8
+cs-xi-10-9
+cs-xi-10-10
+= n ≥ 1 elements
+@ `sum` | the running total | -
+@ `average` | the mean | -
+cs-xi-10-11
+= n ≥ 1 elements
+@ `max` | the largest so far | -
+cs-xi-10-12
+cs-xi-10-13
+= Positions 0 ≤ p ≤ n, with room for one more element
+@ `p` | the position to insert at | -
+@ `value` | the value inserted | -
+cs-xi-10-14
+= Positions 0 ≤ p < n
+@ `p` | the position deleted | -
+cs-xi-10-15
+= Arrays of m and n elements
+@ `m` | length of the first array | -
+cs-xi-10-16
+= k ≥ 0
+@ `b` | the shifted array | -
+@ `k` | the number of places | -
+cs-xi-10-17
+= ch is a small letter a to z
+@ `count` | an array of 26 counters | -
+@ `ch` | the letter | -
+cs-xi-10-18
+@ `Student` | an example class | -
+@ `s` | the array of references | -
+cs-xi-10-19
+= Import java.util.Arrays
+@ `Arrays.sort` | sorts an array into ascending order | -
+cs-xi-10-20
+= Import java.util.Arrays
+@ `Arrays.toString` | the array as text | -
+@ `Arrays.fill` | sets every element to a value | -
+cs-xi-10-21
+= The array must be sorted in ascending order
+@ `Arrays.binarySearch` | binary search in a sorted array | -
+@ `key` | the value searched for | -
+cs-xi-10-22
+= Import java.util.Arrays
+@ `Arrays.copyOf` | a copy with a new length | -
+@ `Arrays.equals` | compares two arrays element by element | -
+
+## Searching
+@ `a` | the array | -
+@ `n` | the number of elements | -
+@ `key` | the value searched for | -
+@ `low` | index of the first element still in range | -
+@ `high` | index of the last element still in range | -
+@ `mid` | the middle index | -
+== Arrays of n elements
+cs-xi-10-23
+= Sorted or unsorted data
+cs-xi-10-24
+= Each element equally likely to be the one searched for
+cs-xi-10-25
+= The array must be sorted in ascending order
+cs-xi-10-26
+= Same result as (low + high) / 2 without overflow
+cs-xi-10-27
+= Sorted array, n ≥ 1
+cs-xi-10-28
+= The array sorted in descending order
+cs-xi-10-29
+= Sorted array; k halving steps
+
+## Sorting
+@ `a` | the array | -
+@ `n` | the number of elements | -
+@ `i` | the pass number | -
+@ `j` | an index within the pass | -
+@ `key` | the element being inserted | -
+== Arrays of n elements, sorted into ascending order
+cs-xi-10-30
+cs-xi-10-31
+cs-xi-10-32
+cs-xi-10-33
+cs-xi-10-34
+cs-xi-10-35
+cs-xi-10-36
+cs-xi-10-37
+cs-xi-10-38
+cs-xi-10-39
+= An array of Strings, in dictionary order
+
+## Two-Dimensional Arrays
+@ `a` | the 2D array | -
+@ `i` | the row index | -
+@ `j` | the column index | -
+@ `n` | the order of a square matrix | -
+== Java 2D arrays (arrays of rows), indices from 0
+cs-xi-10-40
+@ `r` | the number of rows | -
+@ `c` | the number of columns | -
+cs-xi-10-41
+= Rectangular (not jagged) arrays
+cs-xi-10-42
+cs-xi-10-43
+@ `len` | the length of row i | -
+cs-xi-10-44
+cs-xi-10-45
+@ `rowSum` | the sum of row i | -
+@ `colSum` | the sum of column j | -
+cs-xi-10-46
+= Square matrix of order n
+@ `sum` | the diagonal sum | -
+cs-xi-10-47
+= Square matrix of order n
+@ `sum` | the diagonal sum | -
+cs-xi-10-48
+= Square matrix of order n
+cs-xi-10-49
+= Square matrix of order n
+cs-xi-10-50
+= Square matrix of order n ≥ 2
+cs-xi-10-51
+= A and B of the same order
+@ `A` | the first matrix | -
+@ `B` | the second matrix | -
+@ `C` | the result | -
+cs-xi-10-52
+@ `A` | the matrix | -
+@ `B` | the result | -
+@ `k` | the scalar | -
+cs-xi-10-53
+= Columns of A equal rows of B; C starts at 0
+@ `A` | an m × n matrix | -
+@ `B` | an n × p matrix | -
+@ `C` | the m × p product | -
+@ `k` | the summing index | -
+cs-xi-10-54
+= Columns of the first equal rows of the second
+cs-xi-10-55
+@ `A` | the matrix | -
+@ `B` | its transpose | -
+cs-xi-10-56
+= Square matrix
+@ `A` | the matrix | -
+cs-xi-10-57
+= Square matrix of order n
+@ `k` | the scalar | -
+cs-xi-10-58
+= Square matrix
+cs-xi-10-59
+= An m × n matrix
+@ `zeros` | the number of zero elements | -
+@ `m` | the number of rows | -
+cs-xi-10-60
+= A matrix may have no saddle point
+cs-xi-10-61
+= Square matrix of order n
+@ `A` | the matrix | -
+@ `B` | the rotated matrix | -
+cs-xi-10-62
+= Square matrices; the letters are the entries row by row
+cs-xi-10-63
+= n × n square holding 1 to n²
+cs-xi-10-64
+= Pivot a[i][i] ≠ 0 (swap rows if it is 0)
+@ `m` | the multiplier | -
+@ `k` | the column index | -
+cs-xi-10-65
+= Upper triangular system with non-zero diagonal
+@ `x` | the solution array | -
+@ `b` | the right-hand sides | -
+@ `sum` | the known part of row i | -
+
+## String Handling
+@ `s` | a String | -
+@ `t` | another String | -
+== Java String class
+cs-xi-10-66
+cs-xi-10-67
+cs-xi-10-68
+cs-xi-10-69
+cs-xi-10-70
+cs-xi-10-71
+cs-xi-10-72
+@ `.lastIndexOf` | index of the last occurrence, or −1 | -
+cs-xi-10-73
+= 0 ≤ b ≤ s.length()
+@ `b` | the start index | -
+cs-xi-10-74
+= 0 ≤ b ≤ e ≤ s.length()
+@ `b` | the start index | -
+@ `e` | one past the last index | -
+cs-xi-10-75
+@ `.concat` | joins two strings | -
+cs-xi-10-76
+cs-xi-10-77
+cs-xi-10-78
+@ `.replace` | replaces every occurrence | -
+cs-xi-10-79
+@ `.startsWith` | true if the string begins with the prefix | -
+@ `.endsWith` | true if the string ends with the suffix | -
+cs-xi-10-80
+@ `.contains` | true if the text occurs anywhere | -
+@ `.isEmpty` | true if the length is 0 | -
+cs-xi-10-81
+cs-xi-10-82
+cs-xi-10-83
+@ `.compareToIgnoreCase` | compareTo, ignoring case | -
+cs-xi-10-84
+@ `.toCharArray` | the characters as a char array | -
+@ `String.valueOf` | turns a value (or char array) into a String | -
+cs-xi-10-85
+@ `.split` | breaks the string at each match of the pattern | -
+cs-xi-10-86
+@ `rev` | the reversed string so far | -
+cs-xi-10-87
+cs-xi-10-88
+@ `ch` | the character tested | -
+cs-xi-10-89
+= Words separated by single spaces, no leading or trailing space
+@ `words` | the number of words | -
+@ `spaces` | the number of spaces | -
+cs-xi-10-90
+= A string of n characters
+@ `n` | the length of the string | -
+@ `k` | the length of the substrings | -
+cs-xi-10-91
+= c a small letter; 0 ≤ k ≤ 25
+@ `c` | the letter | -
+@ `k` | the shift | -
+cs-xi-10-92
+= c a letter
+@ `c` | the letter | -
+cs-xi-10-93

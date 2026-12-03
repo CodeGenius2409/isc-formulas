@@ -1,0 +1,41 @@
+# Computer Science XI, 5. Objects
+
+## Objects and Classes
+== Java objects
+cs-xi-5-1
+cs-xi-5-2
+cs-xi-5-3
+@ `Student` | an example class | -
+@ `s` | a reference variable of type Student | -
+cs-xi-5-4
+= Members that the access specifier allows
+@ `obj` | an object reference | -
+cs-xi-5-5
+= a and b are reference variables of the same class
+@ `a` | a reference variable | -
+@ `b` | a reference variable | -
+cs-xi-5-6
+@ `s` | a reference variable | -
+
+## JVM
+cs-xi-5-7
+= Java programs, compiled to bytecode
+
+## Exceptions
+== Java exceptions
+cs-xi-5-8
+= Any program
+cs-xi-5-9
+@ `e` | the exception object caught | -
+cs-xi-5-10
+cs-xi-5-11
+= Exception classes related by inheritance
+cs-xi-5-12
+cs-xi-5-13
+cs-xi-5-14
+@ `e` | the exception object caught | -
+cs-xi-5-15
+= Integer and floating-point arithmetic behave differently
+@ `x` | a number | -
+cs-xi-5-16
+cs-xi-5-17

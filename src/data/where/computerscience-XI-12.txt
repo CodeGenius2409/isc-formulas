@@ -1,0 +1,92 @@
+# Computer Science XI, 12. Introduction to Python
+
+## Basics and Tokens
+== Python 3
+cs-xi-12-1
+cs-xi-12-2
+cs-xi-12-3
+cs-xi-12-4
+= The keyword list of Python 3 (it varies slightly between versions)
+cs-xi-12-5
+cs-xi-12-6
+cs-xi-12-7
+cs-xi-12-8
+cs-xi-12-9
+
+## Data Types
+== Python 3 built-in types
+cs-xi-12-10
+cs-xi-12-11
+cs-xi-12-12
+cs-xi-12-13
+cs-xi-12-14
+@ `type` | gives the class of a value | -
+@ `id` | gives the identity of an object | -
+cs-xi-12-15
+cs-xi-12-16
+@ `d` | a dictionary | -
+
+## Input, Output and Errors
+== Python 3
+cs-xi-12-17
+@ `int` | Python: converts to a whole number | -
+@ `float` | Python: converts to a decimal number | -
+cs-xi-12-18
+@ `sep` | text put between the values | -
+@ `end` | text put after the last value | -
+cs-xi-12-19
+= Python 3.6 and later
+cs-xi-12-20
+
+## Operators and Expressions
+== Python 3 operators
+cs-xi-12-21
+cs-xi-12-22
+cs-xi-12-23
+cs-xi-12-24
+cs-xi-12-25
+= b ≠ 0
+cs-xi-12-26
+cs-xi-12-27
+cs-xi-12-28
+cs-xi-12-29
+cs-xi-12-30
+@ `is` | Python: true if both names refer to the same object | -
+cs-xi-12-31
+cs-xi-12-32
+cs-xi-12-33
+= Highest first; brackets override
+cs-xi-12-34
+cs-xi-12-35
+@ `int` | Python: converts to a whole number | -
+@ `float` | Python: converts to a decimal number | -
+@ `bool` | Python: converts to True or False | -
+@ `complex` | Python: converts to a complex number | -
+cs-xi-12-36
+@ `ord` | Python: the code point of a character | -
+@ `chr` | Python: the character for a code point | -
+cs-xi-12-37
+@ `bin` | Python: binary string of an integer | -
+@ `oct` | Python: octal string of an integer | -
+@ `hex` | Python: hexadecimal string of an integer | -
+cs-xi-12-38
+= round uses "round half to even"
+@ `divmod` | Python: the pair (a // b, a % b) | -
+cs-xi-12-39
+= After import math
+@ `math.sqrt` | Python: square root | -
+
+## Flow of Control
+== Python 3; the colon and indentation mark each block
+cs-xi-12-40
+cs-xi-12-41
+cs-xi-12-42
+cs-xi-12-43
+= Step s > 0
+cs-xi-12-44
+cs-xi-12-45
+cs-xi-12-46
+= The inner loop's count does not depend on the outer loop
+cs-xi-12-47
+cs-xi-12-48
+= n ≥ 0
