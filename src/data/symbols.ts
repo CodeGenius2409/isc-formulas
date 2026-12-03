@@ -610,7 +610,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         }
         const k = skipSpace(c, j);
         // Δ(K + U): an operator on what follows, not a symbol.
-        if (c.toks[k] && ((c.toks[k].t === 'ch' && (c.toks[k] as { v: string }).v === '(') || (c.toks[k].t === 'cmd' && (c.toks[k] as { v: string }).v === 'left'))) {
+        if (c.toks[k] && ((c.toks[k].t === 'ch' && ((c.toks[k] as { v: string }).v === '(' || (c.opts.chemistry && (c.toks[k] as { v: string }).v === '['))) || (c.toks[k].t === 'cmd' && (c.toks[k] as { v: string }).v === 'left'))) {
           i = k;
           continue;
         }
@@ -955,6 +955,7 @@ function isDifferential(c: Ctx, i: number): boolean {
   if (next.t === 'sup') return true; // d^2y
   if (next.t === 'sub') return false; // d_1 is a symbol
   if (next.t === 'ch' && /[A-Za-z]/.test(next.v)) return true;
+  if (next.t === 'ch' && next.v === '[' && c.opts.chemistry) return true; // d[R]/dt
   if (next.t === 'cmd' && (GREEK_NAMES.has(next.v) || DECOR.has(next.v))) return true;
   return false;
 }

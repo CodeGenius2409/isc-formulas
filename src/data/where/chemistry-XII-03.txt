@@ -1,0 +1,288 @@
+# Chemistry XII, 3. Chemical Kinetics
+# The unit of k depends on the order, so k is given without one except where the order is fixed.
+@ k | rate constant | -
+@ t | time | s
+@ [R] | molar concentration of the reactant at time t | mol L⁻¹
+@ [R]_0 | initial molar concentration of the reactant | mol L⁻¹
+@ [A] | molar concentration of A | mol L⁻¹
+@ [A]_0 | initial molar concentration of A | mol L⁻¹
+@ [B] | molar concentration of B | mol L⁻¹
+@ t_{1/2} | half-life | s
+@ E_a | activation energy | J mol⁻¹
+@ A | pre-exponential (frequency) factor, in the units of k | -
+@ T | absolute temperature | K
+@ R | molar gas constant | J K⁻¹ mol⁻¹ | k:R
+
+## Rate Laws
+c-xii-4-1
+= Rate law, found by experiment; the order is m + n
+@ m | order with respect to A | no unit
+@ n | order with respect to B | no unit
+
+c-xii-4-2
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-39
+= First-order reaction: does not depend on the initial concentration
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-5
+= Arrhenius equation: k rises steeply with temperature
+
+c-xii-4-6
+= The same reaction at two temperatures, E_a taken as constant
+@ k_1 | rate constant at T₁ | -
+@ k_2 | rate constant at T₂ | -
+@ T_1 | first temperature | K
+@ T_2 | second temperature | K
+
+c-xii-4-7
+= Zero-order reaction
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-8
+= Zero-order reaction: proportional to the initial concentration
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-10
+= Reaction of order n, concentrations in mol L⁻¹ and time in s
+@ n | order of the reaction | no unit
+@ \mathrm{L}^{n-1} | litres raised to n − 1 | -
+
+c-xii-4-11 !beyond
+= B in large excess, so its concentration hardly changes
+@ k' | pseudo first-order rate constant | s⁻¹
+@ [B]_0 | initial concentration of B | mol L⁻¹
+
+c-xii-4-15 !beyond
+= Collision theory (the syllabus takes it qualitatively)
+@ Z | collision frequency | -
+
+c-xii-4-30
+= Zero-order reaction: the rate does not depend on concentration
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-31
+= Zero-order reaction: [R] against t is a straight line of slope −k
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-32
+= Zero-order reaction
+@ t_{\text{completion}} | time for the reaction to finish | s
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-33
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-34
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-35
+= First-order reaction: ln [R] against t is a straight line of slope −k
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-36
+= First-order reaction: log [R] against t has slope −k/2.303
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-37
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+@ a | initial concentration | mol L⁻¹
+@ x | concentration that has reacted in time t | mol L⁻¹
+
+c-xii-4-38
+= First-order reaction, concentrations measured at two times
+@ k | first-order rate constant | s⁻¹
+@ t_1 | first time | s
+@ t_2 | second time | s
+@ [R]_1 | concentration at t₁ | mol L⁻¹
+@ [R]_2 | concentration at t₂ | mol L⁻¹
+
+c-xii-4-40
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-41
+= First-order reaction: time for three-quarters to react
+@ t_{3/4} | three-quarter life | s
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-42
+= First-order reaction
+@ t_{99.9\%} | time for 99.9% to react | s
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-43
+= First-order reaction
+@ t_{90\%} | time for 90% to react | s
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-44
+= First-order reaction
+@ n | number of half-lives gone by | no unit
+
+c-xii-4-45
+= Zero order: proportional to [R]₀; first order: independent of it
+
+c-xii-4-47 !beyond
+= Water in large excess, acid as catalyst
+@ k' | pseudo first-order rate constant | s⁻¹
+
+c-xii-4-48 !beyond
+= Water in large excess, acid as catalyst
+@ k' | pseudo first-order rate constant | s⁻¹
+
+c-xii-4-49
+= First-order gas reaction A → B + C at constant volume and temperature
+@ k | first-order rate constant | s⁻¹
+@ p_0 | initial pressure of A | atm
+@ p_t | total pressure at time t | atm
+
+c-xii-4-50
+= First-order gas reaction A → B + C at constant volume and temperature
+@ k | first-order rate constant | s⁻¹
+@ p_i | initial pressure of A | atm
+@ p_A | pressure of A at time t | atm
+@ p | decrease in the pressure of A | atm
+@ p_t | total pressure at time t | atm
+
+c-xii-4-51
+= Acid hydrolysis of an ester, followed by titrating with NaOH
+@ k | first-order rate constant | s⁻¹
+@ V_\infty | titre when the reaction is complete | mL
+@ V_0 | titre at the start | mL
+@ V_t | titre at time t | mL
+
+## Rate of Reaction
+c-xii-4-12
+= Over a time interval Δt; mol L⁻¹ s⁻¹
+@ r_{\text{av}} | average rate | mol L⁻¹ s⁻¹
+@ [P] | molar concentration of the product | mol L⁻¹
+@ \Delta t | time interval | s
+
+c-xii-4-13
+= Slope of the tangent to the concentration–time curve
+@ r_{\text{inst}} | instantaneous rate | mol L⁻¹ s⁻¹
+@ [P] | molar concentration of the product | mol L⁻¹
+
+c-xii-4-14
+= Rate of reaction aA + bB → cC + dD: each rate divided by its coefficient
+@ r | rate of the reaction | mol L⁻¹ s⁻¹
+@ a,\ b,\ c | coefficients of A, B and C | no unit
+@ A,\ B,\ C,\ D | the reactants and products | -
+@ [C] | molar concentration of C | mol L⁻¹
+@ [D] | molar concentration of D | mol L⁻¹
+
+c-xii-4-16
+= Each rate of change divided by its coefficient
+
+c-xii-4-17
+= Specific rate constant: the rate when every concentration is 1 mol L⁻¹
+
+c-xii-4-18
+= Order is found by experiment; it may be zero or a fraction
+@ p | order with respect to A | no unit
+@ q | order with respect to B | no unit
+
+c-xii-4-19
+= Molecularity applies only to an elementary step
+
+c-xii-4-20
+= The slowest step sets the overall rate
+
+c-xii-4-21
+= Slow step NO₂Cl → NO₂ + Cl
+
+c-xii-4-22
+= Initial-rate method: only [A] changed between experiments 1 and 2
+@ r_1 | initial rate in experiment 1 | mol L⁻¹ s⁻¹
+@ r_2 | initial rate in experiment 2 | mol L⁻¹ s⁻¹
+@ [A]_1 | concentration of A in experiment 1 | mol L⁻¹
+@ [A]_2 | concentration of A in experiment 2 | mol L⁻¹
+@ p | order with respect to A | no unit
+
+c-xii-4-23
+= Zero-order reaction
+@ k | zero-order rate constant | mol L⁻¹ s⁻¹
+
+c-xii-4-24
+= First-order reaction
+@ k | first-order rate constant | s⁻¹
+
+c-xii-4-25
+= Second-order reaction
+@ k | second-order rate constant | L mol⁻¹ s⁻¹
+
+c-xii-4-27
+= On a metal surface that is fully covered (Pt, Mo or Au catalyst)
+
+c-xii-4-28
+= Decompositions that follow first-order kinetics
+
+## Temperature & Catalyst: Arrhenius
+== Arrhenius equation; E_a and A taken as constant over the range
+c-xii-4-52
+
+c-xii-4-53
+
+c-xii-4-54
+= Plot of log k against 1/T: a straight line, intercept log A
+
+c-xii-4-55
+= From the slope of the log k against 1/T graph
+
+c-xii-4-56
+@ k_1 | rate constant at T₁ | -
+@ k_2 | rate constant at T₂ | -
+@ T_1 | first temperature | K
+@ T_2 | second temperature | K
+
+c-xii-4-57
+@ k_1 | rate constant at T₁ | -
+@ k_2 | rate constant at T₂ | -
+@ T_1 | first temperature | K
+@ T_2 | second temperature | K
+
+c-xii-4-58
+= Near room temperature, a 10 K rise roughly doubles or triples the rate
+@ k_{T+10} | rate constant at T + 10 K | -
+@ k_T | rate constant at T | -
+
+c-xii-4-59 !beyond
+= Fraction of molecules with energy at least E_a (Boltzmann factor)
+
+c-xii-4-60
+= Collision frequency times the orientation factor
+
+c-xii-4-61
+= Energy needed for a collision to react
+@ E_{\text{threshold}} | threshold energy | J mol⁻¹
+@ E_{\text{reactant}} | average energy of the reactants | J mol⁻¹
+
+c-xii-4-62
+= Exothermic when E_a(f) < E_a(r)
+@ \Delta H | enthalpy change of the reaction | J mol⁻¹
+@ E_{a(f)} | activation energy of the forward reaction | J mol⁻¹
+@ E_{a(r)} | activation energy of the reverse reaction | J mol⁻¹
+
+c-xii-4-63
+= A catalyst lowers the energy barrier; ΔH and K stay the same
+@ \Delta H | enthalpy change of the reaction | J mol⁻¹
+@ K | equilibrium constant | -
+
+c-xii-4-64 !beyond
+= Collision theory with the steric factor (qualitative only in the syllabus)
+@ P | probability (steric) factor | no unit
+@ Z_{AB} | collision frequency of A with B | -
+
+c-xii-4-65
+= Collision theory: enough energy and the right orientation
+@ E | energy of the collision | J mol⁻¹
+
+c-xii-4-66
+= A higher temperature gives more molecules with E ≥ E_a
+@ E | energy of a molecule | J mol⁻¹

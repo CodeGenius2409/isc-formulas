@@ -680,3 +680,6 @@ Cd | cadmium
 Ni(OH)₃ | nickel(III) hydroxide
 CdO | cadmium oxide
 Fe₂O₃ | iron(III) oxide
+C₁₂H₂₂O₁₁ | sucrose
+C₆H₁₂O₆ | glucose or fructose (C₆H₁₂O₆)
+NO₂Cl | nitryl chloride
