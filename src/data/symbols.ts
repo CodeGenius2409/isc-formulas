@@ -508,6 +508,11 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         i = arg.next;
         continue;
       }
+      // A^{T}: the transpose mark, not a symbol T.
+      if (tok.t === 'sup' && !c.opts.chemistry && /^\s*(?:T|\\top)\s*$/.test(arg.raw)) {
+        i = arg.next;
+        continue;
+      }
       walk(c, arg.start, arg.end, bound);
       i = arg.next;
       continue;

@@ -1,0 +1,373 @@
+# Mathematics XII, 2. Algebra (Matrices and Determinants)
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Matrices & Determinants
+@ A | a matrix | -
+@ B | a matrix | -
+@ C | a matrix | -
+@ X | the column of unknowns | -
+@ O | the zero matrix (or zero column) | -
+@ I | the identity matrix | -
+@ n | the order of the square matrix | -
+@ k | the summation index | -
+@ a_{ik} | element of A in row i, column k | -
+@ b_{kj} | element of B in row k, column j | -
+@ a | element in row 1, column 1 | -
+@ b | element in row 1, column 2 | -
+@ c | element in row 2, column 1 | -
+@ d | element in row 2, column 2 | -
+@ A_{m\times n} | a matrix with m rows and n columns | -
+@ B_{n\times p} | a matrix with n rows and p columns | -
+@ C_{m\times p} | the product, with m rows and p columns | -
+m-xii-2-1
+= The number of columns of A equals the number of rows of B
+m-xii-2-2
+= AB defined
+m-xii-2-3
+= A square with |A| ≠ 0
+m-xii-2-4
+= A and B square matrices of the same order
+m-xii-2-6
+= A square (3 × 3 in the syllabus); X the column of unknowns, B the constants
+m-xii-2-7
+= 2 × 2 matrix
+m-xii-1-7b
+= 2 × 2 matrix with |A| = ad − bc ≠ 0
+m-xii-1-8b
+= The inner orders must match
+m-xii-1-10b
+= A square
+m-xii-1-11b
+= A square
+m-xii-2-9
+= A square
+m-xii-2-10
+= A square of order n; I the identity of the same order
+m-xii-2-12
+= A and B square and non-singular, same order
+m-xii-2-13
+= A square with |A| ≠ 0
+m-xii-2-15
+= A square of order n
+
+## Types of Matrices
+@ A | a matrix | -
+@ B | a matrix | -
+@ O | the zero matrix | -
+@ I_{n} | the identity matrix of order n | -
+@ a_{ij} | element of A in row i, column j | -
+@ b_{ij} | element of B in row i, column j | -
+@ \delta_{ij} | 1 when i = j, 0 otherwise | -
+@ i | the row number | -
+@ j | the column number | -
+@ m | the number of rows | -
+@ n | the number of columns | -
+@ k | a scalar | -
+m-xii-2-5
+= m rows and n columns
+m-xii-2-11
+= Matrices of the same order
+m-xii-2-16
+= Any order m × n
+m-xii-2-17
+= Square matrix of order n
+m-xii-2-18
+= Square matrix
+m-xii-2-19
+= Square matrix
+m-xii-2-20
+= Square matrix
+m-xii-2-21
+= Named by their shape
+m-xii-2-22
+= Square matrix
+
+## Matrix Operations
+@ A | a matrix | -
+@ B | a matrix | -
+@ C | a matrix | -
+@ O | the zero matrix | -
+@ I | the identity matrix | -
+@ k | a scalar | -
+@ l | a scalar | -
+@ m | a positive integer | -
+@ n | a positive integer | -
+@ a_{ij} | element of A in row i, column j | -
+@ b_{ij} | element of B in row i, column j | -
+@ a | a diagonal entry (or an element) | -
+@ b | a diagonal entry (or an element) | -
+@ c | a diagonal entry (or an element) | -
+@ d | an element | -
+@ p | an element of the second matrix | -
+@ q | an element of the second matrix | -
+@ r | an element of the second matrix | -
+@ s | an element of the second matrix | -
+@ f | a polynomial | -
+@ x | the variable of the polynomial | -
+@ a_{0} | leading coefficient | -
+@ a_{n} | constant term | -
+== The sums and products are defined (orders match)
+m-xii-2-26
+= Matrices of the same order
+m-xii-2-27
+m-xii-2-28
+m-xii-2-29
+= Any scalar k and any matrix
+m-xii-2-30
+m-xii-2-31
+m-xii-2-32
+m-xii-2-33
+m-xii-2-34
+m-xii-2-35
+m-xii-2-36
+m-xii-2-37
+m-xii-2-38
+= A and B square of the same order
+m-xii-2-39
+= A and B square of the same order
+m-xii-2-40
+= A square; m, n positive integers
+m-xii-2-41
+= n a positive integer
+m-xii-2-42
+= A square; I of the same order
+m-xii-2-43
+= 2 × 2 matrices
+m-xii-2-44
+= n a positive integer
+
+## Transpose, Symmetric and Skew-Symmetric
+@ A | a matrix | -
+@ B | a matrix | -
+@ C | a matrix | -
+@ O | the zero matrix | -
+@ k | a scalar | -
+@ n | a positive integer (the order in the last row) | -
+@ m | the number of rows | -
+@ a | the matrix A, element by element | -
+@ a_{ij} | element in row i, column j | -
+@ a_{ji} | element in row j, column i | -
+@ a_{ii} | a diagonal element | -
+@ i | the row number | -
+@ j | the column number | -
+@ A_{m\times n} | a matrix with m rows and n columns | -
+== Any matrices for which the operations are defined
+m-xii-2-45
+m-xii-2-46
+m-xii-2-47
+m-xii-2-48
+m-xii-2-49
+= Square matrix
+m-xii-2-50
+= Square matrix
+m-xii-2-51
+= Any square matrix A
+m-xii-2-52
+= Any square matrix A
+m-xii-2-53
+= Any matrix A
+m-xii-2-54
+= A and B symmetric, of the same order
+m-xii-2-55
+= Same order
+m-xii-2-56
+= A square
+m-xii-2-57
+= A square
+m-xii-2-59
+= A skew-symmetric of odd order n
+
+## Determinants
+@ A | a square matrix | -
+@ \Delta | the determinant | -
+@ a_{1} | entry in row 1, column 1 | -
+@ b_{1} | entry in row 1, column 2 | -
+@ c_{1} | entry in row 1, column 3 | -
+@ a_{2} | entry in row 2, column 1 | -
+@ b_{2} | entry in row 2, column 2 | -
+@ c_{2} | entry in row 2, column 3 | -
+@ a_{3} | entry in row 3, column 1 | -
+@ b_{3} | entry in row 3, column 2 | -
+@ c_{3} | entry in row 3, column 3 | -
+@ M_{ij} | minor of the element in row i, column j | -
+@ A_{ij} | cofactor of the element in row i, column j | -
+@ A_{kj} | cofactor of the element in row k, column j | -
+@ a_{ij} | element in row i, column j | -
+@ a_{11} | first diagonal entry | -
+@ a_{22} | second diagonal entry | -
+@ a_{nn} | last diagonal entry | -
+@ i | a row number | -
+@ j | a column number | -
+@ k | a row number (or a scalar) | -
+@ n | the order of the matrix | -
+@ R_{i} | the ith row | -
+@ R_{j} | the jth row | -
+@ I | the identity matrix | -
+@ x | a variable | -
+@ y | a variable | -
+@ a | a number | -
+@ b | a number | -
+@ c | a number | -
+@ x_{1} | x-coordinate of the first point | -
+@ y_{1} | y-coordinate of the first point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ x_{3} | x-coordinate of the third point | -
+@ y_{3} | y-coordinate of the third point | -
+== Square matrices (up to 3 × 3 in the syllabus)
+m-xii-2-60
+m-xii-2-61
+m-xii-2-62
+= 3 × 3 only
+m-xii-2-63
+m-xii-2-64
+m-xii-2-65
+m-xii-2-66
+= i ≠ k
+m-xii-2-67
+m-xii-2-68
+m-xii-2-69
+m-xii-2-70
+m-xii-2-71
+= k any scalar
+m-xii-2-72
+m-xii-2-73
+= i ≠ j, k any scalar
+m-xii-2-74
+m-xii-2-75
+= Triangular or diagonal matrix
+m-xii-2-76
+m-xii-2-77
+= |A| ≠ 0
+m-xii-2-78
+= Δ(x) a polynomial in x
+@ a | the value of x | -
+m-xii-2-81
+m-xii-2-83
+m-xii-2-84
+m-xii-2-85
+m-xii-2-87
+= Three points in a plane
+
+## Adjoint and Inverse
+@ A | a square matrix | -
+@ B | a square matrix | -
+@ C | a square matrix | -
+@ X | the unknown matrix | -
+@ I | the identity matrix | -
+@ O | the zero matrix | -
+@ A_{ij} | cofactor of the element in row i, column j | -
+@ A_{11} | cofactor of a₁₁ | -
+@ A_{12} | cofactor of a₁₂ | -
+@ A_{13} | cofactor of a₁₃ | -
+@ A_{21} | cofactor of a₂₁ | -
+@ A_{22} | cofactor of a₂₂ | -
+@ A_{23} | cofactor of a₂₃ | -
+@ A_{31} | cofactor of a₃₁ | -
+@ A_{32} | cofactor of a₃₂ | -
+@ A_{33} | cofactor of a₃₃ | -
+@ k | a non-zero scalar | -
+@ n | the order of the matrix | -
+@ m | a positive integer | -
+@ a | an element (or a diagonal entry) | -
+@ b | an element (or a diagonal entry) | -
+@ c | an element (or a diagonal entry) | -
+@ d | an element | -
+@ p | a scalar | -
+@ q | a non-zero scalar | -
+== Square matrices of the same order n
+m-xii-2-89
+m-xii-2-90
+= 2 × 2 matrix
+m-xii-2-91
+= 3 × 3 matrix
+m-xii-2-92
+m-xii-2-93
+m-xii-2-94
+m-xii-2-95
+m-xii-2-96
+m-xii-2-97
+= |A| ≠ 0 (n ≥ 2)
+m-xii-2-98
+m-xii-2-99
+m-xii-2-100
+= |A| ≠ 0
+m-xii-2-101
+m-xii-2-102
+m-xii-2-103
+m-xii-2-104
+m-xii-2-105
+= |A| ≠ 0
+m-xii-2-106
+m-xii-2-107
+m-xii-2-108
+= |A| ≠ 0
+m-xii-2-109
+= |A| ≠ 0
+m-xii-2-110
+= A, B, C all non-singular
+m-xii-2-111
+= |A| ≠ 0, k ≠ 0
+m-xii-2-112
+= |A| ≠ 0
+m-xii-2-113
+= a, b, c all non-zero
+m-xii-2-114
+= 3 × 3 with |A| ≠ 0
+m-xii-2-115
+m-xii-2-116
+= |A| ≠ 0
+m-xii-2-117
+m-xii-2-118
+= q ≠ 0
+m-xii-2-119
+m-xii-2-120
+
+## Systems of Linear Equations
+@ A | the coefficient matrix | -
+@ X | the column of unknowns | -
+@ B | the column of constants | -
+@ O | the zero column | -
+@ x | an unknown | -
+@ y | an unknown | -
+@ z | an unknown | -
+@ \Delta | the determinant of the coefficients | -
+@ a_{1} | coefficient of x in the first equation | -
+@ b_{1} | coefficient of y in the first equation | -
+@ c_{1} | coefficient of z (or the constant) in the first equation | -
+@ a_{2} | coefficient of x in the second equation | -
+@ b_{2} | coefficient of y in the second equation | -
+@ c_{2} | coefficient of z (or the constant) in the second equation | -
+@ a_{3} | coefficient of x in the third equation | -
+@ b_{3} | coefficient of y in the third equation | -
+@ c_{3} | coefficient of z (or the constant) in the third equation | -
+@ d_{1} | constant of the first equation | -
+@ d_{2} | constant of the second equation | -
+@ d_{3} | constant of the third equation | -
+@ a | coefficient of x in the first equation | -
+@ b | coefficient of y in the first equation | -
+@ c | coefficient of x in the second equation | -
+@ d | coefficient of y in the second equation | -
+@ p | constant of the first equation | -
+@ q | constant of the second equation | -
+== Linear equations with as many equations as unknowns (A square)
+m-xii-2-121
+m-xii-2-122
+m-xii-2-123
+m-xii-2-124
+m-xii-2-125
+m-xii-2-126
+m-xii-2-127
+m-xii-2-128
+= Two equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂, coefficients not zero
+m-xii-2-129
+= Two equations, coefficients not zero
+m-xii-2-130
+= Two equations, coefficients not zero
+m-xii-2-133
+m-xii-2-134
+= Three equations aᵢx + bᵢy + cᵢ = 0 in two unknowns
+m-xii-2-135
+= No two of the lines parallel
+m-xii-2-136
+= ad − bc ≠ 0
