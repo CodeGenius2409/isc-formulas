@@ -877,3 +877,32 @@ p-BrC₆H₄OCH₃ | 4-bromoanisole
 o/p-CH₃C₆H₄OCH₃ | 2- and 4-methylanisole
 p-CH₃COC₆H₄OCH₃ | 4-methoxyacetophenone
 o/p-O₂NC₆H₄OCH₃ | 2- and 4-nitroanisole
+
+# Aldehydes, ketones and carboxylic acids
+R-CHO | an aldehyde
+R-CO-R' | a ketone
+R-COOH | a carboxylic acid
+R-COOR' | an ester
+RCN | an alkyl cyanide (nitrile)
+R'MgX | Grignard reagent, an alkylmagnesium halide
+RR'CHOMgX | addition product (magnesium alkoxide)
+RR'CHOH | a secondary alcohol
+C₆H₅CHO | benzaldehyde
+C₆H₅COCl | benzoyl chloride
+C₆H₅CHCl₂ | benzal chloride ((dichloromethyl)benzene)
+Pd-BaSO₄ | palladium on barium sulfate
+CdCl₂ | cadmium chloride
+SnCl₂ | tin(II) chloride
+(CH₃)₂C(OH)CN | acetone cyanohydrin
+NaHSO₃ | sodium hydrogensulfite (sodium bisulfite)
+H₂NNHCONH₂ | semicarbazide
+Ag₂O | silver(I) oxide
+CCl₃COOH | trichloroethanoic acid
+CHCl₂COOH | dichloroethanoic acid
+CH₂ClCOOH | chloroethanoic acid
+P₂O₅ | phosphorus pentoxide
+FeBr₃ | iron(III) bromide
+HgCl₂ | mercury(II) chloride
+Hg₂Cl₂ | mercury(I) chloride (calomel)
+C₆H₄(COOH)₂ | phthalic acid (benzene-1,2-dicarboxylic acid)
+C₆H₄(CO)₂O | phthalic anhydride

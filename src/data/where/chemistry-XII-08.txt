@@ -1,0 +1,572 @@
+# Chemistry XII, 8. Aldehydes, Ketones and Carboxylic Acids
+@ \Delta | heat | -
+@ [\text{O}] | oxygen from the oxidising agent | -
+@ h | Planck constant (with ν, light) | J s | k:h
+@ \nu | frequency of the light | Hz
+
+## Carbonyl Reactions
+c-xii-8-1
+= Aldol condensation: dilute alkali, the aldehyde must have an α-hydrogen
+@ \mathrm{RCH}_{2}\mathrm{CHO} | an aldehyde with α-hydrogens | -
+@ \mathrm{OH}^{-} | hydroxide ion (dilute alkali) | -
+@ \mathrm{RCH}_{2}\mathrm{CH(OH)CHRCHO} | the aldol (a β-hydroxy aldehyde) | -
+
+## Aldehydes & Ketones: General
+c-xii-8-2
+= Saturated aldehydes and ketones with n carbons are isomers of each other
+@ \text{C}_{n}\text{H}_{2n}\text{O} | an aldehyde or ketone with n carbon atoms | -
+
+c-xii-8-3
+= Saturated monocarboxylic acids and esters with n carbons are isomers of each other
+@ \text{C}_{n}\text{H}_{2n}\text{O}_{2} | an acid or ester with n carbon atoms | -
+
+c-xii-8-4
+= The carbonyl carbon is sp² and trigonal; oxygen pulls the electrons, so the carbon is attacked by nucleophiles
+@ \text{C=O} | carbonyl group | -
+@ \delta | a partial charge | -
+@ \text{=O}^{\delta-} | the oxygen, with a partial negative charge | -
+
+c-xii-8-5
+= Alkyl and aryl groups make the carbonyl carbon less positive and more crowded
+
+c-xii-8-6
+= Same molar mass: acids form dimers by hydrogen bonding; aldehydes and ketones are only polar
+
+## Preparation of Aldehydes & Ketones
+c-xii-8-7
+= A mild oxidising agent stops at the aldehyde
+
+c-xii-8-9
+= Dehydrogenation over hot copper at 573 K
+
+c-xii-8-10
+= Ozonolysis, then zinc and water to break up the ozonide
+@ \text{RCH=CHR} | an alkene | -
+
+c-xii-8-12
+= Hydration of an alkyne: dilute H₂SO₄ with HgSO₄ catalyst; ethyne gives ethanal, other alkynes ketones
+
+c-xii-8-14
+= Rosenmund reduction: palladium poisoned with BaSO₄ stops at the aldehyde
+@ \text{Pd-BaSO}_{4} | palladium on barium sulfate | -
+
+c-xii-8-15
+= Rosenmund reduction of benzoyl chloride
+
+c-xii-8-16
+= Dialkylcadmium with an acid chloride gives a ketone
+@ \text{R'}_{2}\text{Cd} | dialkylcadmium | -
+
+c-xii-8-17
+= Stephen reaction: SnCl₂ and HCl reduce the nitrile to an imine, which water turns into the aldehyde
+@ \text{RCH=NH} | aldimine (as its hydrochloride) | -
+
+c-xii-8-18 !beyond
+= DIBAL-H reduces a nitrile to the imine, which water turns into the aldehyde
+
+c-xii-8-19
+= Grignard reagent with a nitrile, then acid hydrolysis: a ketone
+@ \text{RC(=NMgX)R'} | imine magnesium salt | -
+
+c-xii-8-20
+= Dry distillation of a calcium salt of a carboxylic acid
+@ (\text{RCOO})_{2}\text{Ca} | calcium salt of a carboxylic acid | -
+@ \text{RCOR} | a symmetrical ketone | -
+
+c-xii-8-21
+= Dry distillation of calcium acetate gives acetone
+
+c-xii-8-22
+= Calcium formate with calcium acetate gives ethanal
+@ (\text{HCOO})_{2}\text{Ca} | calcium formate | -
+
+c-xii-8-23
+= DIBAL-H at low temperature (195 K), then water: the ester stops at the aldehyde
+
+c-xii-8-24 !beyond
+= Friedel–Crafts acylation with anhydrous AlCl₃ gives an aromatic ketone
+@ \text{C}_{6}\text{H}_{5}\text{COR} | an aromatic ketone | -
+
+c-xii-8-27
+= Étard reaction: chromyl chloride in CS₂, then hydrolysis
+@ \text{CrO}_{2}\text{Cl}_{2} | chromyl chloride | -
+
+c-xii-8-28 !beyond
+= Benzal chloride hydrolysed at 373 K
+
+c-xii-8-29 !beyond
+= Side-chain chlorination of boiling toluene in light
+
+c-xii-8-30 !beyond
+= CrO₃ in acetic anhydride gives benzylidene diacetate, then acid hydrolysis
+@ \text{C}_{6}\text{H}_{5}\text{CH(OCOCH}_{3})_{2} | benzylidene diacetate | -
+
+## Nucleophilic Addition & Condensation
+c-xii-8-31
+= HCN adds across C=O; a trace of base makes CN⁻, the attacking nucleophile
+@ \text{RCH(OH)CN} | cyanohydrin | -
+
+c-xii-8-32
+= Acetone with HCN
+
+c-xii-8-33
+= Acid hydrolysis of a cyanohydrin gives an α-hydroxy acid
+@ \text{RCH(OH)CN} | cyanohydrin | -
+@ \text{RCH(OH)COOH} | α-hydroxy acid | -
+
+c-xii-8-34
+= Aldehydes and most methyl ketones form crystalline bisulfite compounds (used to purify them)
+@ \text{RCH(OH)SO}_{3}\text{Na} | bisulfite addition compound | -
+
+c-xii-8-37
+= Grignard reagent adds; acid hydrolysis gives the alcohol
+
+c-xii-8-38
+= Ammonia derivatives in weakly acidic solution (pH about 4–5): addition, then loss of water
+@ \text{H}_{2}\text{N-Z} | an ammonia derivative | -
+
+c-xii-8-39
+= Oxime, with hydroxylamine
+
+c-xii-8-40
+= Hydrazone, with hydrazine
+
+c-xii-8-41
+= Phenylhydrazone, with phenylhydrazine
+@ \text{H}_{2}\text{NNHC}_{6}\text{H}_{5} | phenylhydrazine | -
+- \text{H}_{5} | part of the phenylhydrazone >C=N–NHC₆H₅
+
+c-xii-8-42
+= 2,4-DNP (Brady's reagent): an orange-red precipitate shows a carbonyl group
+@ \text{H}_{2}\text{NNHC}_{6}\text{H}_{3}(\text{NO}_{2})_{2} | 2,4-dinitrophenylhydrazine | -
+- \text{H}_{3}(\text{NO}_{2})_{2} | part of the 2,4-dinitrophenylhydrazone
+
+c-xii-8-43
+= Semicarbazone, with semicarbazide
+
+c-xii-8-44
+= Aldehyde with ammonia; methanal gives hexamethylenetetramine instead
+@ \text{RCH(OH)NH}_{2} | aldehyde ammonia | -
+
+c-xii-8-46
+= Aldehydes give primary alcohols, ketones secondary alcohols
+@ \text{R}_{2}\text{CO} | a ketone | -
+
+c-xii-8-47
+= Clemmensen reduction: zinc amalgam and concentrated HCl
+@ \text{Zn-Hg} | zinc amalgam | -
+
+c-xii-8-48
+= Wolff–Kishner reduction: hydrazine, then KOH in ethylene glycol at 473 K
+
+c-xii-8-49
+= Red phosphorus and HI at 423 K reduce the carbonyl group to CH₂
+@ \text{RCH}_{2}\text{R'} | an alkane | -
+
+c-xii-8-50
+= Iodoform test: methyl ketones (CH₃CO–) give a yellow precipitate
+@ \text{RCOCH}_{3} | a methyl ketone | -
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-51
+= Ethanal is the only aldehyde that gives the iodoform test
+
+c-xii-8-52
+= α-Hydrogen replaced by halogen, with acid catalyst
+@ \text{CH}_{3}\text{COCH}_{2}\text{Cl} | chloroacetone | -
+
+c-xii-8-53
+= PCl₅ replaces the carbonyl oxygen by two chlorines
+@ \text{RCHCl}_{2} | a gem-dichloride | -
+
+c-xii-8-54
+= Acetone gives 2,2-dichloropropane
+@ \text{CH}_{3}\text{CCl}_{2}\text{CH}_{3} | 2,2-dichloropropane | -
+
+## Aldol, Cannizzaro & Other Named Reactions
+c-xii-8-55
+= Dilute alkali: ethanal gives aldol (3-hydroxybutanal)
+@ \text{CH}_{3}\text{CH(OH)CH}_{2}\text{CHO} | aldol (3-hydroxybutanal) | -
+
+c-xii-8-56
+= Heating the aldol removes water: but-2-enal
+@ \text{CH}_{3}\text{CH(OH)CH}_{2}\text{CHO} | aldol (3-hydroxybutanal) | -
+@ \text{CH}_{3}\text{CH=CHCHO} | but-2-enal (crotonaldehyde) | -
+
+c-xii-8-57
+= Barium hydroxide: diacetone alcohol
+@ (\text{CH}_{3})_{2}\text{C(OH)CH}_{2}\text{COCH}_{3} | diacetone alcohol (4-hydroxy-4-methylpentan-2-one) | -
+
+c-xii-8-58
+= Heating removes water: mesityl oxide
+@ (\text{CH}_{3})_{2}\text{C(OH)CH}_{2}\text{COCH}_{3} | diacetone alcohol | -
+@ (\text{CH}_{3})_{2}\text{C=CHCOCH}_{3} | mesityl oxide (4-methylpent-3-en-2-one) | -
+
+c-xii-8-59
+= Cross aldol: two different carbonyl compounds, both with α-hydrogens, give four products
+@ \text{CH}_{3}\text{CH}_{2}\text{CHO} | propanal | -
+
+c-xii-8-60
+= Claisen–Schmidt: an aromatic aldehyde (no α-H) with a ketone, in alkali
+@ \text{C}_{6}\text{H}_{5}\text{CH=CHCOCH}_{3} | benzalacetone (4-phenylbut-3-en-2-one) | -
+
+c-xii-8-61
+= Aldol condensation needs a hydrogen on the α-carbon
+@ \alpha | the carbon next to the carbonyl group | -
+
+c-xii-8-62
+= Cannizzaro reaction: concentrated alkali; an aldehyde with no α-hydrogen is both oxidised and reduced
+
+c-xii-8-63
+= Cannizzaro reaction of benzaldehyde with concentrated NaOH
+@ \text{C}_{6}\text{H}_{5}\text{CH}_{2}\text{OH} | benzyl alcohol | -
+
+c-xii-8-65
+= Benzoin condensation: ethanolic KCN
+@ \text{C}_{6}\text{H}_{5}\text{CH(OH)COC}_{6}\text{H}_{5} | benzoin | -
+
+c-xii-8-66
+= Perkin reaction: acetic anhydride with sodium acetate at 453 K
+@ \text{C}_{6}\text{H}_{5}\text{CH=CHCOOH} | cinnamic acid | -
+
+c-xii-8-69
+= About 40% methanal in water; a preservative
+
+## Oxidation & Distinguishing Tests
+c-xii-8-70
+= Tollens' reagent: ammoniacal silver nitrate, made fresh
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+
+c-xii-8-71
+= Tollens' test: aldehydes give a silver mirror; ketones do not
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+@ \text{RCOO}^{-} | carboxylate ion | -
+
+c-xii-8-72
+= Fehling's test: aliphatic aldehydes give a red-brown precipitate of Cu₂O
+@ \text{RCOO}^{-} | carboxylate ion | -
+
+c-xii-8-73
+= Mixed in equal volumes just before use
+
+c-xii-8-74
+= Schiff's test: aldehydes restore the pink colour
+
+c-xii-8-75
+= Aldehydes are oxidised even by air and mild oxidising agents
+
+c-xii-8-76
+= Acidified permanganate oxidises aldehydes to acids
+
+c-xii-8-77
+= Methanal has no α-hydrogen; ethanal has
+@ \text{CH}_{3} | part of CH₃CHO, ethanal | -
+
+c-xii-8-78
+= Ketones are not oxidised by mild oxidising agents
+
+c-xii-8-79
+= Benzaldehyde does not reduce Fehling's solution
+
+c-xii-8-80
+= Sodium nitroprusside with NaOH: red colour with acetone
+
+c-xii-8-81
+= –CHO withdraws electrons and directs to the meta position
+@ m\text{-O}_{2}\text{NC}_{6}\text{H}_{4}\text{CHO} | 3-nitrobenzaldehyde | -
+
+c-xii-8-82
+= Meta product
+@ m\text{-ClC}_{6}\text{H}_{4}\text{CHO} | 3-chlorobenzaldehyde | -
+
+c-xii-8-83
+= Meta product
+@ m\text{-HO}_{3}\text{SC}_{6}\text{H}_{4}\text{CHO} | 3-formylbenzenesulfonic acid | -
+
+c-xii-8-84
+= Benzaldehyde gives benzal chloride
+
+c-xii-8-85
+= Benzaldehyde gives benzaldoxime
+@ \text{C}_{6}\text{H}_{5}\text{CH=NOH} | benzaldoxime | -
+
+c-xii-8-86
+= Benzaldehyde gives its phenylhydrazone
+@ \text{H}_{2}\text{NNHC}_{6}\text{H}_{5} | phenylhydrazine | -
+@ \text{C}_{6}\text{H}_{5}\text{CH=NNHC}_{6}\text{H}_{5} | benzaldehyde phenylhydrazone | -
+
+c-xii-8-87
+= Benzaldehyde cyanohydrin
+@ \text{C}_{6}\text{H}_{5}\text{CH(OH)CN} | mandelonitrile (benzaldehyde cyanohydrin) | -
+
+c-xii-8-88
+= Bisulfite addition compound
+@ \text{C}_{6}\text{H}_{5}\text{CH(OH)SO}_{3}\text{Na} | bisulfite addition compound of benzaldehyde | -
+
+c-xii-8-89
+= Catalytic hydrogenation gives benzyl alcohol
+@ \text{C}_{6}\text{H}_{5}\text{CH}_{2}\text{OH} | benzyl alcohol | -
+
+c-xii-8-90
+= Oxidation gives benzoic acid
+
+c-xii-8-91
+= Acetophenone gives iodoform; benzaldehyde does not
+@ \text{C}_{6}\text{H}_{5}\text{COCH}_{3} | acetophenone | -
+
+## Carboxylic Acids: Preparation
+c-xii-8-93
+= Oxidation of an aldehyde
+
+c-xii-8-94
+= Complete hydrolysis of a nitrile, by acid or alkali, through the amide
+
+c-xii-8-95
+= Mild hydrolysis stops at the amide
+@ \text{RCONH}_{2} | an amide | -
+
+c-xii-8-96
+= Grignard reagent with dry ice (CO₂), then acid: one carbon is added
+@ \text{RCOOMgX} | magnesium salt of the acid | -
+
+c-xii-8-97
+= Acid hydrolysis of an amide
+@ \text{RCONH}_{2} | an amide | -
+
+c-xii-8-98
+= Acid hydrolysis of an ester is reversible
+
+c-xii-8-99
+= Acid chlorides and anhydrides are hydrolysed by water
+
+c-xii-8-100
+= Hot alkaline KMnO₄ oxidises the whole side chain to –COOH, then acid
+
+c-xii-8-101
+= Hydrolysis of benzoyl chloride
+
+c-xii-8-102
+= Phenylmagnesium bromide with dry ice, then acid
+
+c-xii-8-103
+= Acid hydrolysis of benzonitrile
+@ \text{C}_{6}\text{H}_{5}\text{CN} | benzonitrile | -
+
+c-xii-8-104
+= A strong acid sets free the weaker formic acid
+
+c-xii-8-105 !beyond
+= Oxalic acid heated with glycerol at about 373 K
+
+c-xii-8-106 !beyond
+= Carbon monoxide with NaOH under pressure gives sodium formate
+
+c-xii-8-107
+= Bacterial oxidation of dilute ethanol: vinegar
+
+c-xii-8-108 !beyond
+= Monsanto process: methanol and CO with a rhodium–iodine catalyst
+
+## Carboxylic Acids: Properties
+c-xii-8-109
+= Hydrogen bonding makes dimers, so acids boil higher than alcohols of similar mass
+@ -\text{COOH} | carboxyl group | -
+@ (\text{RCOOH})_{2} | hydrogen-bonded dimer | -
+
+c-xii-8-110
+= Weak acid in water; a larger K_a means a stronger acid
+@ \text{RCOO}^{-} | carboxylate ion | -
+@ K_{a} | acid dissociation constant | mol L⁻¹
+@ [\text{RCOO}^{-}] | molar concentration of the carboxylate ion | mol L⁻¹
+@ [\text{H}_{3}\text{O}^{+}] | molar concentration of hydronium ions | mol L⁻¹
+@ [\text{RCOOH}] | molar concentration of the undissociated acid | mol L⁻¹
+
+c-xii-8-113
+= Each chlorine withdraws electrons (−I), stabilising the anion
+
+c-xii-8-114
+= Electron-withdrawing groups raise the acidity; electron-donating groups lower it
+@ p\text{-NO}_{2}\text{C}_{6}\text{H}_{4}\text{COOH} | 4-nitrobenzoic acid | -
+@ p\text{-CH}_{3}\text{C}_{6}\text{H}_{4}\text{COOH} | 4-methylbenzoic acid | -
+
+c-xii-8-115
+= The carboxylate ion has two equal resonance forms, so acids are the strongest here
+
+c-xii-8-116
+= Active metals give hydrogen
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-117
+= Neutralisation
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-118
+= Effervescence with NaHCO₃ shows a carboxylic acid; phenols do not react
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-119
+= Carbonates give CO₂
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-120
+= Thionyl chloride: the by-products are gases
+
+c-xii-8-121
+= Phosphorus pentachloride
+
+c-xii-8-122
+= Phosphorus trichloride
+
+c-xii-8-123
+= Heating with P₂O₅ removes water between two molecules
+
+c-xii-8-124
+= Acetyl chloride with sodium acetate
+
+c-xii-8-125
+= Fischer esterification: concentrated H₂SO₄, reversible
+
+c-xii-8-126
+= Ethanoic acid with ethanol, acid catalyst
+
+c-xii-8-127
+= The ammonium salt loses water on heating
+@ \text{RCOONH}_{4} | ammonium salt of the acid | -
+@ \text{RCONH}_{2} | an amide | -
+
+c-xii-8-128
+= Ammonia with an acid chloride gives an amide
+@ \text{RCONH}_{2} | an amide | -
+
+c-xii-8-129
+= An acid chloride with an alcohol gives an ester
+
+c-xii-8-130
+= An anhydride with ammonia gives an amide
+@ \text{RCONH}_{2} | an amide | -
+@ \text{RCOONH}_{4} | ammonium salt of the acid | -
+
+c-xii-8-131
+= Better leaving groups make the derivative more reactive
+@ \text{RCONH}_{2} | an amide | -
+
+c-xii-8-132
+= Soda lime (NaOH with CaO): the alkane has one carbon fewer
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-134
+= Kolbe electrolysis of the sodium salt in water
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+@ \text{R-R} | the alkane formed at the anode | -
+
+c-xii-8-135
+= R–R and CO₂ at the anode; H₂ at the cathode
+@ \text{RCOO}^{-} | carboxylate ion | -
+@ \text{R-R} | the alkane formed | -
+@ e | an electron | -
+
+c-xii-8-136
+= Sodium acetate gives ethane
+
+c-xii-8-137
+= Hell–Volhard–Zelinsky: halogen with red phosphorus replaces an α-hydrogen
+@ \text{RCH}_{2}\text{COOH} | an acid with α-hydrogens | -
+@ \text{X}_{2} | chlorine or bromine | -
+@ \text{RCHXCOOH} | α-halo acid | -
+
+c-xii-8-138
+= Ethanoic acid gives chloroacetic acid
+@ \text{ClCH}_{2}\text{COOH} | chloroethanoic acid | -
+
+c-xii-8-139
+= LiAlH₄ or diborane; NaBH₄ does not reduce –COOH
+
+c-xii-8-140 !beyond
+= HI with red phosphorus reduces the acid to an alkane
+@ \text{RCH}_{3} | an alkane | -
+
+c-xii-8-141
+= –COOH directs to the meta position and deactivates the ring
+@ m\text{-O}_{2}\text{NC}_{6}\text{H}_{4}\text{COOH} | 3-nitrobenzoic acid | -
+
+c-xii-8-142
+= Meta product
+@ m\text{-HO}_{3}\text{SC}_{6}\text{H}_{4}\text{COOH} | 3-sulfobenzoic acid | -
+
+c-xii-8-143
+= Meta product
+@ m\text{-BrC}_{6}\text{H}_{4}\text{COOH} | 3-bromobenzoic acid | -
+
+c-xii-8-144
+= Ammonium benzoate loses water on heating: benzamide
+@ \text{C}_{6}\text{H}_{5}\text{COONH}_{4} | ammonium benzoate | -
+@ \text{C}_{6}\text{H}_{5}\text{CONH}_{2} | benzamide | -
+
+c-xii-8-146
+= Hunsdiecker reaction of silver benzoate
+@ \text{C}_{6}\text{H}_{5}\text{COOAg} | silver benzoate | -
+
+## Formic Acid, Acetic Acid & Tests
+c-xii-8-147
+= Concentrated H₂SO₄ removes water: a laboratory source of CO
+
+c-xii-8-148
+= Formic acid has a –CHO group, so it reduces Tollens' reagent
+@ [\text{Ag(NH}_{3})_{2}]^{+} | diamminesilver(I) ion | -
+
+c-xii-8-149
+= Formic acid reduces Fehling's solution
+
+c-xii-8-150
+= Formic acid decolourises acidified permanganate
+
+c-xii-8-151
+= Formic acid gives a white precipitate of calomel, which turns grey with more formic acid
+
+c-xii-8-152
+= Neutralisation
+
+c-xii-8-153
+= Warm with ethanol and concentrated H₂SO₄: the fruity smell of the ester
+
+c-xii-8-154
+= Neutral FeCl₃: deep red colour; boiling gives a brown precipitate
+@ \text{Fe(CH}_{3}\text{COO)}_{3} | iron(III) acetate | -
+
+c-xii-8-155
+= Neutral FeCl₃: buff precipitate with benzoates
+@ \text{C}_{6}\text{H}_{5}\text{COO}^{-} | benzoate ion | -
+@ \text{Fe(C}_{6}\text{H}_{5}\text{COO)}_{3} | iron(III) benzoate | -
+
+c-xii-8-156
+= Effervescence: benzoic acid is a stronger acid than carbonic acid
+
+c-xii-8-158
+= Ammonium acetate loses water on heating: acetamide
+@ \text{CH}_{3}\text{COONH}_{4} | ammonium acetate | -
+
+c-xii-8-159
+= Pure ethanoic acid freezes at 290 K (about 17 °C)
+
+c-xii-8-160
+= Dicarboxylic acids: two –COOH groups
+@ (\text{COOH})_{2} | oxalic acid (ethanedioic acid) | -
+@ \text{CH}_{2}(\text{COOH})_{2} | malonic acid (propanedioic acid) | -
+@ (\text{CH}_{2}\text{COOH})_{2} | succinic acid (butanedioic acid) | -
+@ \text{CH}_{2} | part of adipic acid, (CH₂)₄(COOH)₂ | -
+
+c-xii-8-161 !beyond
+= Heating oxalic acid
+
+c-xii-8-162 !beyond
+= Concentrated H₂SO₄ removes water from oxalic acid
+
+c-xii-8-163 !beyond
+= Phthalic acid loses water on heating
+
+c-xii-8-164
+= Alkaline hydrolysis (saponification) goes to completion
+@ \text{RCOONa} | sodium salt of a carboxylic acid | -
+
+c-xii-8-165
+= Ammonolysis of an ester gives an amide

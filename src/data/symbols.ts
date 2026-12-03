@@ -555,12 +555,19 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         }
         // \text{conc. H}_2\text{SO}_4, \text{m-C}_6\text{H}_4(\text{NO}_2)_2: a formula that starts at the end of a phrase.
         if (c.opts.chemistry && /\s|-/.test(arg.raw.trim())) {
-          const lastWord = (arg.raw.trim().split(/\s+/).pop() ?? '').replace(/^[([]+/, '').replace(/^(?:o|m|p|cis|trans|n|iso|sec|tert)-/, '');
+          // Zn/H_2O: only the part after the slash runs on into the next group.
+          const tail = (arg.raw.trim().split(/\s+/).pop() ?? '').split('/').pop() ?? '';
+          const lastWord = tail.replace(/^[([]+/, '').replace(/^(?:o|m|p|cis|trans|n|iso|sec|tert)-/, '');
           const nt = c.toks[arg.next];
           if (lastWord && (!UNIT_WORDS.has(lastWord) || numberedSub(c, arg.next)) && lastWord !== plainText(arg.raw) && isFormulaText(lastWord) && nt && (nt.t === 'sub' || nt.t === 'sup' || (nt.t === 'cmd' && TEXTUAL.has(nt.v)) || (nt.t === 'ch' && nt.v === '('))) {
             const save = c.out.length;
             const next = readSpecies(c, i, end, undefined, lastWord);
             if (next !== null && c.out.length > save) {
+              // (COOH)_2 split across \text groups: put back the opening bracket.
+              const hit = c.out[save];
+              const opens = (hit.key.match(/\(/g) ?? []).length;
+              const closes = (hit.key.match(/\)/g) ?? []).length;
+              if (tail.startsWith('(') && closes > opens) c.out[save] = { ...hit, key: `(${hit.key}` };
               i = next;
               continue;
             }
