@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { symbolsOfLatex } from '../../src/data/symbols.ts';
+import { symbolKey, symbolsOfLatex } from '../../src/data/symbols.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const WHERE_DIR = path.join(root, 'src/data/where');
@@ -142,7 +142,7 @@ export function loadSources(dir = WHERE_DIR) {
   return { subjectGlossary, species, code, chapters, blocks };
 }
 
-const keysOf = (latex, chemistry) => symbolsOfLatex(latex, { chemistry }).map((h) => h.key);
+const keysOf = (latex, chemistry) => symbolsOfLatex(latex, { chemistry }).map(symbolKey);
 
 /** Keys an item explains. Code (in backticks) explains itself, by its text. */
 export function itemKeys(item, chemistry) {
@@ -209,6 +209,8 @@ export function indexOfTerm(text, term) {
  * The Where list and When lines for one formula.
  * Returns the lists, and what could not be explained so a check can report it.
  */
+const NOBLE_CORES = { He: 'helium', Ne: 'neon', Ar: 'argon', Kr: 'krypton', Xe: 'xenon', Rn: 'radon' };
+
 export function resolveFormula(entry, subject, sources, constants = {}) {
   const block = sources.blocks.get(entry.id);
   const chemistry = subject === 'chemistry';
@@ -249,8 +251,9 @@ export function resolveFormula(entry, subject, sources, constants = {}) {
   const subjectGloss = cachedGlossary(sources.subjectGlossary[subject], chemistry);
   const covered = new Set();
   for (const hit of hits) {
-    if (covered.has(hit.key)) continue;
-    const mine = own.find((o) => o.keys.includes(hit.key));
+    const key = symbolKey(hit);
+    if (covered.has(key)) continue;
+    const mine = own.find((o) => o.keys.includes(key));
     if (mine) {
       if (!mine.used) {
         mine.used = true;
@@ -260,36 +263,42 @@ export function resolveFormula(entry, subject, sources, constants = {}) {
       mine.keys.forEach((k) => covered.add(k));
       continue;
     }
-    if (skips.has(hit.key)) {
-      result.skipped.push({ key: hit.key, why: skips.get(hit.key).why });
-      covered.add(hit.key);
+    if (skips.has(key)) {
+      result.skipped.push({ key: key, why: skips.get(key).why });
+      covered.add(key);
       continue;
     }
-    const shared = sectionGloss.get(hit.key) ?? unitGloss.get(hit.key) ?? subjectGloss.get(hit.key);
+    const shared = sectionGloss.get(key) ?? unitGloss.get(key) ?? subjectGloss.get(key);
     if (shared) {
       result.where.push(decorate(shared, hit.tex));
-      covered.add(hit.key);
+      covered.add(key);
       continue;
     }
     if (hit.kind === 'species' || hit.kind === 'nuclide') {
       const name = sources.species.get(hit.key);
       if (name) {
         result.where.push({ s: hit.tex, m: name });
-        covered.add(hit.key);
+        covered.add(key);
         continue;
       }
     }
     if (hit.kind === 'conc') {
       const inner = hit.key.slice(1, -1);
+      // [Ar] 3d⁵ 4s¹: a noble-gas core in an electron configuration, not a concentration.
+      if (NOBLE_CORES[inner]) {
+        result.where.push({ s: hit.tex, m: `${NOBLE_CORES[inner]} core: the electron configuration of ${NOBLE_CORES[inner]}` });
+        covered.add(key);
+        continue;
+      }
       const name = sources.species.get(inner);
       if (name) {
         result.where.push({ s: hit.tex, m: `molar concentration of ${name}`, u: 'mol L⁻¹' });
-        covered.add(hit.key);
+        covered.add(key);
         continue;
       }
     }
     if (hit.dummy) {
-      covered.add(hit.key);
+      covered.add(key);
       continue;
     }
     result.unresolved.push(hit);

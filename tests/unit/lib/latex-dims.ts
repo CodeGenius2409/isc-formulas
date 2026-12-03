@@ -1,7 +1,7 @@
 // Checks that a formula's two sides have the same units, from its LaTeX and the units in its Where list (v11).
 // Each symbol is swapped for a placeholder, the rest of the LaTeX becomes mathjs syntax, and the solver's own
 // dimension checker compares the sides. A statement it can't read is reported as skipped, never as passed.
-import { symbolSpans } from '../../../src/data/symbols';
+import { symbolKey, symbolSpans } from '../../../src/data/symbols';
 import { checkEquation, formatDim, type Dim, type SymbolInfo } from '../../../src/solver/dims';
 import { parseExpr, symbolsIn, type Expr } from '../../../src/solver/expr';
 import { dimOfUnit } from '../../../src/solver/units';
@@ -17,7 +17,9 @@ export function mathjsUnit(isc: string): string | null {
   s = s.split(/\s+or\s+|\s*\/\s*(?=[A-Za-z]+\s*$)|;|,/)[0].trim();
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺·⁄]+/g, (m) => `^${[...m].map((c) => SUP[c]).join('')}`);
   const words: Record<string, string> = {
-    lm: 'cd', lx: 'cd/m^2', div: '', rev: '', var: 'V*A', Ω: 'ohm', '°C': 'K', '°': 'deg', Å: 'angstrom', dioptre: 'm^-1', D: 'm^-1', kgf: 'N', u: 'kg', amu: 'kg', Bq: 's^-1', Ci: 's^-1', dB: '', '%': '', 'mm Hg': 'mmHg', torr: 'torr', M: 'mol/L', ly: 'm', AU: 'm', parsec: 'm', sr: '', rpm: 'Hz',
+    lm: 'cd', lx: 'cd/m^2', div: '', rev: '', var: 'V*A', Ω: 'ohm', '°C': 'K', '°F': 'K', '°': 'deg', Å: 'angstrom', dioptre: 'm^-1', D: 'm^-1', kgf: 'N', u: 'kg', amu: 'kg', Bq: 's^-1', Ci: 's^-1', dB: '', '%': '', 'mm Hg': 'mmHg', torr: 'torr', M: 'mol/L', ly: 'm', AU: 'm', parsec: 'm', sr: '', rpm: 'Hz',
+    // A gram equivalent counts like an amount (n-factor × moles); normality is in eq L⁻¹.
+    eq: 'mol', BM: 'A*m^2',
   };
   const parts = s.split(/\s+/).flatMap((token) => {
     const m = /^([^\^]+)(\^.+)?$/.exec(token)!;
@@ -215,10 +217,13 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
   let lastStart = Infinity;
   for (const h of sorted) {
     if (h.at[1] > lastStart) continue; // nested: an outer span already replaced
-    if (!ids.has(h.key)) ids.set(h.key, `S${ids.size}`);
-    text = `${text.slice(0, h.at[0])} ${ids.get(h.key)} ${text.slice(h.at[1])}`;
+    const k = symbolKey(h);
+    if (!ids.has(k)) ids.set(k, `S${ids.size}`);
+    text = `${text.slice(0, h.at[0])} ${ids.get(k)} ${text.slice(h.at[1])}`;
     lastStart = h.at[0];
   }
+  // V(\text{mL}), T\,(\text{K}): the unit a symbol is read in, an annotation rather than a product.
+  text = text.replace(/(S\d+ )(?:\s|\\[,;:! ])*\(\s*(?:\^\\circ\s*)?\\(?:text|mathrm)\{[^{}]*\}\s*\)/g, '$1');
   const symbols: Record<string, SymbolInfo> = {};
   for (const [key, id] of ids) {
     const dim = dims.get(key);

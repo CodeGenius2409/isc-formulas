@@ -9,3 +9,216 @@
 ³₁H | triton (hydrogen-3 nucleus)
 ³₂He | helium-3 nucleus
 ⁴₂He | alpha particle (helium-4 nucleus)
+
+# Chemistry: elements and simple molecules
+H₂ | hydrogen gas
+O₂ | oxygen gas
+N₂ | nitrogen gas
+Cl₂ | chlorine gas
+H₂O | water
+CO₂ | carbon dioxide
+CₓHᵧ | a hydrocarbon with x carbon and y hydrogen atoms
+
+# Acids, bases and salts
+H₂SO₄ | sulfuric acid
+HCl | hydrochloric acid
+NaOH | sodium hydroxide
+Na₂CO₃ | sodium carbonate
+
+# Atoms and ions (Structure of Atom)
+H | hydrogen
+He | helium
+Li | lithium
+Ne | neon
+Mo | molybdenum
+Ag | silver
+Au | gold
+Fe | iron
+Co | cobalt
+Ni | nickel
+Zn | zinc
+Cr(24) | chromium, atomic number 24
+Cu(29) | copper, atomic number 29
+Mn²⁺ | manganese(II) ion
+Fe³⁺ | iron(III) ion
+Cu⁺ | copper(I) ion
+Cu²⁺ | copper(II) ion
+Cr³⁺ | chromium(III) ion
+Zn²⁺ | zinc ion
+N³⁻ | nitride ion
+O²⁻ | oxide ion
+F⁻ | fluoride ion
+Na⁺ | sodium ion
+Mg²⁺ | magnesium ion
+Al³⁺ | aluminium ion
+⁹₄Be | beryllium-9 nucleus
+¹²₆C | carbon-12 nucleus
+⁴₂He²⁺ | alpha particle (helium-4 nucleus, charge +2)
+
+# Periodic table (Classification of Elements)
+B | boron
+Be | beryllium
+C | carbon
+N | nitrogen
+O | oxygen
+F | fluorine
+Na | sodium
+Mg | magnesium
+Al | aluminium
+Si | silicon
+P | phosphorus
+S | sulfur
+Cl | chlorine
+Ar | argon
+K | potassium
+Ca | calcium
+Br | bromine
+Kr | krypton
+Rb | rubidium
+Sr | strontium
+I | iodine
+Xe | xenon
+Cs | caesium
+Ba | barium
+Se | selenium
+Te | tellurium
+Li⁺ | lithium ion
+K⁺ | potassium ion
+Rb⁺ | rubidium ion
+Cs⁺ | caesium ion
+Fe²⁺ | iron(II) ion
+Cl⁻ | chloride ion
+Br⁻ | bromide ion
+I⁻ | iodide ion
+O⁻ | O⁻ ion (an oxygen atom with one extra electron)
+Tl⁺ | thallium(I) ion
+Pb²⁺ | lead(II) ion
+Bi³⁺ | bismuth(III) ion
+MgCl₂ | magnesium chloride
+AlCl₃ | aluminium chloride
+Na₂O | sodium oxide
+MgO | magnesium oxide
+Mg(OH)₂ | magnesium hydroxide
+Al₂O₃ | aluminium oxide
+SiO₂ | silicon dioxide (silica)
+P₄O₁₀ | phosphorus(V) oxide
+SO₃ | sulfur trioxide
+Cl₂O₇ | dichlorine heptoxide
+Na[Al(OH)₄] | sodium tetrahydroxidoaluminate (sodium aluminate)
+ZnO | zinc oxide
+ZnCl₂ | zinc chloride
+Na₂ZnO₂ | sodium zincate
+Na₂SiO₃ | sodium silicate
+H₃PO₄ | phosphoric acid
+HClO₄ | perchloric acid
+H₂CO₃ | carbonic acid
+CO | carbon monoxide
+NO | nitric oxide (nitrogen monoxide)
+N₂O | nitrous oxide (dinitrogen oxide)
+Cr₂O₃ | chromium(III) oxide
+CrO | chromium(II) oxide
+
+# Chemical bonding
+BeCl₂ | beryllium chloride
+BF₃ | boron trifluoride
+PCl₃ | phosphorus trichloride
+PCl₅ | phosphorus pentachloride
+SF₄ | sulfur tetrafluoride
+SF₆ | sulfur hexafluoride
+IF₇ | iodine heptafluoride
+NO₂ | nitrogen dioxide
+NO₂⁻ | nitrite ion
+ClO₂ | chlorine dioxide
+ClF₃ | chlorine trifluoride
+ClF₅ | chlorine pentafluoride
+BrF₃ | bromine trifluoride
+BrF₅ | bromine pentafluoride
+XeF₂ | xenon difluoride
+XeF₄ | xenon tetrafluoride
+XeO₂F₂ | xenon dioxydifluoride
+XeOF₄ | xenon oxytetrafluoride
+I₃⁻ | triiodide ion
+ICl₂⁻ | dichloridoiodate(I) ion
+ICl₄⁻ | tetrachloridoiodate(III) ion
+NaCl | sodium chloride
+NaF | sodium fluoride
+NaBr | sodium bromide
+NaI | sodium iodide
+CaO | calcium oxide
+Ca²⁺ | calcium ion
+S²⁻ | sulfide ion
+Sn²⁺ | tin(II) ion
+Sn⁴⁺ | tin(IV) ion
+LiCl | lithium chloride
+KCl | potassium chloride
+RbCl | rubidium chloride
+CsCl | caesium chloride
+AgF | silver fluoride
+AgCl | silver chloride
+AgBr | silver bromide
+AgI | silver iodide
+CuCl | copper(I) chloride
+CH₄ | methane
+C₂H₄ | ethene
+C₂H₂ | ethyne
+C₆H₆ | benzene
+CₙH₂ₙ | an alkene with n carbon atoms
+CₙH₂ₙ₋₂ | an alkyne with n carbon atoms
+CCl₄ | carbon tetrachloride (tetrachloromethane)
+CH₃Cl | chloromethane
+CHCl₃ | chloroform (trichloromethane)
+NH₃ | ammonia
+NF₃ | nitrogen trifluoride
+PH₃ | phosphine
+AsH₃ | arsine
+H⁺ | hydrogen ion (a proton)
+H₃N | ammonia, giving its lone pair
+NH₄⁺ | ammonium ion
+H₃O⁺ | hydronium ion
+O₃ | ozone
+SO₂ | sulfur dioxide
+HOCl | hypochlorous acid
+HOClO | chlorous acid
+HOClO₂ | chloric acid
+HOClO₃ | perchloric acid
+HClO | hypochlorous acid
+HClO₂ | chlorous acid
+HClO₃ | chloric acid
+HNO₃ | nitric acid
+H₂S | hydrogen sulfide
+H₂Se | hydrogen selenide
+H₂Te | hydrogen telluride
+HF | hydrogen fluoride
+HBr | hydrogen bromide
+HI | hydrogen iodide
+CO₃²⁻ | carbonate ion
+NO₃⁻ | nitrate ion
+C-C | carbon–carbon single bond
+C=C | carbon–carbon double bond
+C≡C | carbon–carbon triple bond
+C-H | carbon–hydrogen bond
+C-O | carbon–oxygen bond
+H-H | hydrogen–hydrogen bond
+H-F | hydrogen–fluorine bond in HF
+O-H | oxygen–hydrogen bond
+O-O | oxygen–oxygen bond
+O=O | oxygen–oxygen double bond
+N-O | nitrogen–oxygen bond
+N≡N | nitrogen–nitrogen triple bond
+O=C=O | carbon dioxide, with its two C=O bonds
+H₂⁺ | hydrogen molecule ion
+H₂⁻ | H₂⁻ ion (hydrogen molecule with an extra electron)
+He₂ | dihelium (does not exist)
+He₂⁺ | helium molecule ion
+Li₂ | dilithium (lithium vapour)
+Be₂ | diberyllium (does not exist)
+B₂ | diboron
+C₂ | dicarbon
+F₂ | fluorine molecule
+Ne₂ | dineon (does not exist)
+O₂⁺ | dioxygenyl ion
+O₂⁻ | superoxide ion
+O₂²⁻ | peroxide ion
+N₂⁺ | N₂⁺ ion (nitrogen molecule less one electron)
+N₂⁻ | N₂⁻ ion (nitrogen molecule with an extra electron)
+N₂²⁻ | N₂²⁻ ion (nitrogen molecule with two extra electrons)

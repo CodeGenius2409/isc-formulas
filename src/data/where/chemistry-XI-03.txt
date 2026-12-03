@@ -1,0 +1,311 @@
+# Chemistry XI, 3. Classification of Elements and Periodicity in Properties
+@ n | principal quantum number of the outermost shell | no unit
+@ r | radius of the atom or ion | pm
+@ Z | atomic number (nuclear charge) | no unit
+@ Z_{\text{eff}} | effective nuclear charge felt by the outer electrons | no unit
+@ \chi | electronegativity | no unit
+@ \Delta_iH | ionisation enthalpy | kJ mol⁻¹
+@ \Delta_iH_1 | first ionisation enthalpy | kJ mol⁻¹
+@ \Delta_iH_2 | second ionisation enthalpy | kJ mol⁻¹
+@ \Delta_iH_3 | third ionisation enthalpy | kJ mol⁻¹
+@ \Delta_{eg}H | electron gain enthalpy | kJ mol⁻¹
+@ e | an electron | -
+
+## Periodic Trends
+c-xi-3-2
+= Main-group elements; exceptions where a filled or half-filled subshell is lost
+
+## Periodic Table & Classification
+c-xi-3-3
+= The basis of the long form of the periodic table (Moseley)
+
+c-xi-3-4
+= Periods 1 to 7 of the long form; period 7 is complete up to Z = 118
+
+c-xi-3-5
+= Any element in the long form of the table
+
+c-xi-3-6
+= s-block elements, groups 1 and 2
+
+c-xi-3-7
+= p-block elements, groups 13 to 18 (IUPAC numbering)
+
+c-xi-3-8
+= d-block elements, groups 3 to 12
+
+c-xi-3-9
+= Main-group (s- and p-block) elements, IUPAC group numbers
+
+c-xi-3-10
+= The block is set by the subshell that receives the last electron
+@ s,\ p,\ d,\ f | the s-, p-, d- and f-blocks | -
+
+c-xi-3-11
+= The 118 known elements, with helium counted in the s-block
+@ s,\ p,\ d,\ f | the s-, p-, d- and f-blocks | -
+
+c-xi-3-12
+= IUPAC temporary names for elements with Z > 100: the roots of the digits, then -ium
+
+c-xi-3-13
+= IUPAC temporary name, now replaced by the official name
+
+c-xi-3-14
+= IUPAC temporary names and symbols
+
+c-xi-3-15
+= IUPAC temporary name, now replaced by the official name
+
+c-xi-3-16
+= Mendeleev's table, ordered by atomic mass
+
+## Atomic & Ionic Radii
+c-xi-3-27
+= Two identical atoms joined by a single covalent bond
+@ r_{\text{cov}} | covalent radius | pm
+@ d_{A-A} | internuclear distance in the A–A bond | pm
+
+c-xi-3-28
+= Single bond between different atoms; ignores the difference in electronegativity
+@ d_{A-B} | length of the A–B bond | pm
+@ r_A | covalent radius of A | pm
+@ r_B | covalent radius of B | pm
+
+c-xi-3-29
+= Atoms in a metallic lattice
+@ r_{\text{metal}} | metallic radius | pm
+
+c-xi-3-30
+= The same element, measured in each way
+@ r_{\text{vdW}} | van der Waals radius | pm
+@ r_{\text{metallic}} | metallic radius | pm
+@ r_{\text{covalent}} | covalent radius | pm
+
+c-xi-3-31
+= Main-group elements; noble gases are compared by their van der Waals radii
+
+c-xi-3-32
+= An atom losing electrons
+@ r_{\text{cation}} | radius of the cation | pm
+@ r_{\text{parent atom}} | radius of the neutral atom | pm
+
+c-xi-3-33
+= An atom gaining electrons
+@ r_{\text{anion}} | radius of the anion | pm
+@ r_{\text{parent atom}} | radius of the neutral atom | pm
+
+c-xi-3-34
+= Isoelectronic species (10 electrons each here)
+
+c-xi-3-35
+= Ions of the same element: more positive charge, smaller ion
+
+c-xi-3-36
+= Lanthanoids, La³⁺ to Lu³⁺: 4f electrons shield the nuclear charge poorly
+
+c-xi-3-37
+= Cations: a higher ionic potential means more polarising power
+@ \phi | ionic potential | pm⁻¹
+@ z | charge number of the ion | no unit
+
+c-xi-3-38
+= Ions of group 1: one more shell each step down
+
+c-xi-3-39
+= Halide ions: one more shell each step down
+
+## Ionisation Enthalpy
+== Isolated gaseous atoms or ions
+c-xi-3-40
+= Removing the most loosely held electron from a gaseous atom; always positive
+@ \text{M} | an atom of any element | -
+@ \text{M}^{+} | its singly charged cation | -
+
+c-xi-3-41
+= Removing an electron from the gaseous cation M⁺
+@ \text{M}^{+} | a singly charged cation | -
+@ \text{M}^{2+} | the doubly charged cation formed | -
+
+c-xi-3-42
+= Each electron is removed from a more positive ion; a big jump when a core electron goes
+
+c-xi-3-43
+= Converting per atom to per mole: 1.602 × 10⁻¹⁹ J × N_A
+
+c-xi-3-44
+= Second period; B and O break the trend (2s² and 2p³ are stable)
+
+c-xi-3-45
+= Filled s² and half-filled p³ subshells are hard to ionise
+
+c-xi-3-46
+= Higher effective nuclear charge and smaller size raise it; screening lowers it
+
+c-xi-3-47
+= Within one shell; electrons that penetrate more are held more tightly
+@ s,\ p,\ d,\ f | electrons in s, p, d and f orbitals of the same shell | -
+
+c-xi-3-48
+= Larger atoms and more screening down a group
+
+c-xi-3-49
+= Groups 1 and 2, values in kJ mol⁻¹
+
+c-xi-3-50
+= Group 18, values in kJ mol⁻¹
+
+c-xi-3-51
+= Main-group elements
+
+c-xi-3-52
+= Gaseous atoms
+
+c-xi-3-53
+= Group 1, values in kJ mol⁻¹
+
+## Electron Gain Enthalpy
+== Adding an electron to an isolated gaseous atom or ion
+c-xi-3-54
+= Negative when energy is released (most atoms)
+@ \text{X} | an atom of any element | -
+@ \text{X}^{-} | the anion formed | -
+
+c-xi-3-55
+= Oxygen; values in kJ mol⁻¹. The second step needs energy: the electron is repelled by O⁻
+
+c-xi-3-56
+= Electron affinity is the energy released at 0 K
+@ \text{E.A.} | electron affinity | kJ mol⁻¹
+
+c-xi-3-57
+= Halogens, values in kJ mol⁻¹; fluorine is less negative than chlorine because it is so small
+
+c-xi-3-58
+= Group 16, magnitudes in kJ mol⁻¹
+
+c-xi-3-59
+= Noble gases: the electron must enter a new shell
+
+c-xi-3-60
+= Filled s, half-filled p, or full octet configurations
+
+c-xi-3-61
+= Main-group elements; the second period is the exception down a group
+
+## Electronegativity
+c-xi-3-62 !beyond
+= Pauling's scale; bond energies in kcal mol⁻¹ (with 0.102 for kJ mol⁻¹)
+@ \chi_A | electronegativity of A | no unit
+@ \chi_B | electronegativity of B | no unit
+@ \Delta | excess bond energy | kcal mol⁻¹
+@ E_{A-B} | energy of the A–B bond | kcal mol⁻¹
+@ E_{A-A} | energy of the A–A bond | kcal mol⁻¹
+@ E_{B-B} | energy of the B–B bond | kcal mol⁻¹
+
+c-xi-3-63 !beyond
+= Pauling's scale with bond energies in kJ mol⁻¹
+@ \chi_A | electronegativity of A | no unit
+@ \chi_B | electronegativity of B | no unit
+@ \Delta | excess bond energy, in kJ mol⁻¹ | kJ mol⁻¹
+
+c-xi-3-64 !beyond
+= Pauling's method; the extra stability of A–B comes from its ionic character
+@ \Delta | excess bond energy | kJ mol⁻¹
+@ E_{A-B} | energy of the A–B bond | kJ mol⁻¹
+@ E_{A-A} | energy of the A–A bond | kJ mol⁻¹
+@ E_{B-B} | energy of the B–B bond | kJ mol⁻¹
+
+c-xi-3-68
+= Pauling scale
+
+c-xi-3-69
+= Main-group elements; fluorine is the most electronegative
+
+c-xi-3-70
+= A rough guide to bond type from the difference in electronegativity
+@ \Delta\chi | difference in electronegativity of the bonded atoms | no unit
+
+c-xi-3-71
+= The same element in different oxidation states (or hybridisations)
+
+c-xi-3-72 !beyond
+= Qualitative (Allred–Rochow)
+
+## Chemical Periodicity & Oxides
+c-xi-3-73
+= Main-group elements, groups 1, 2 and 13 to 17
+
+c-xi-3-74
+= Main-group elements; IUPAC group numbers
+
+c-xi-3-75
+= p-block non-metals; IUPAC group numbers
+
+c-xi-3-76
+= Heavier p-block elements (groups 13 to 15): the lower oxidation state grows more stable down the group
+
+c-xi-3-77
+= Second-period elements have no d orbitals: [BF₄]⁻ exists, but [BF₆]³⁻ does not
+
+c-xi-3-78
+= Li to F: small size, high electronegativity, no d orbitals
+
+c-xi-3-79
+= Diagonal neighbours in periods 2 and 3, with similar charge/size ratios
+
+c-xi-3-80
+= Lithium and magnesium
+
+c-xi-3-81
+= Beryllium and aluminium
+
+c-xi-3-82
+= Boron and silicon
+
+c-xi-3-83
+= Highest oxides of period 3: basic, then amphoteric, then acidic
+
+c-xi-3-84
+= A basic oxide dissolving in water
+
+c-xi-3-85
+= A basic oxide reacting with water
+
+c-xi-3-86
+= Al₂O₃ acting as a base
+
+c-xi-3-87
+= Al₂O₃ acting as an acid
+
+c-xi-3-88
+= ZnO is amphoteric: it reacts with both acids and bases
+
+c-xi-3-89
+= Silica reacts only with hot, concentrated alkali
+
+c-xi-3-90
+= An acidic oxide dissolving in water
+
+c-xi-3-91
+= An acidic oxide dissolving in water
+
+c-xi-3-92
+= The most acidic oxide of period 3
+
+c-xi-3-93
+= An acidic oxide; the reaction is reversible
+
+c-xi-3-94
+= Oxides that are neither acidic nor basic
+
+c-xi-3-95
+= Main-group elements
+
+c-xi-3-96
+= Oxides of the same metal in different oxidation states
+
+c-xi-3-97
+= Gaseous ions dissolving in water; small, highly charged ions are hydrated most
+@ \Delta_{hyd}H | hydration enthalpy | kJ mol⁻¹
+@ z | charge on the ion | no unit

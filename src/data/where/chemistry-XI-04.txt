@@ -1,0 +1,573 @@
+# Chemistry XI, 4. Chemical Bonding and Molecular Structure
+@ e | an electron | -
+@ \sigma | a sigma (σ) bond | -
+@ \mu | dipole moment | D
+@ \chi_A | electronegativity of atom A | no unit
+@ \chi_B | electronegativity of atom B | no unit
+@ \Delta\chi | difference in electronegativity of the bonded atoms | no unit
+@ \text{B.O.} | bond order | no unit
+@ \text{S.N.} | steric number: bonded atoms plus lone pairs on the central atom | no unit
+@ \Delta_fH^\circ | standard enthalpy of formation of the ionic solid | kJ mol⁻¹
+@ \Delta_{sub}H | enthalpy of sublimation of the metal | kJ mol⁻¹
+@ \Delta_iH | ionisation enthalpy of the metal | kJ mol⁻¹
+@ \Delta_{diss}H | bond dissociation enthalpy of the non-metal molecule | kJ mol⁻¹
+@ \Delta_{eg}H | electron gain enthalpy of the non-metal | kJ mol⁻¹
+@ \Delta_{\text{lattice}}H | lattice enthalpy | kJ mol⁻¹
+
+## Lewis Structures & Octet Rule
+c-xi-4-9
+= Drawing a Lewis structure: add electrons for negative charge, take them away for positive
+
+c-xi-4-10
+= Main-group atoms; H, Li and Be reach a duplet (2 electrons)
+
+c-xi-4-11
+= Molecules whose central atom has fewer than 8 electrons
+
+c-xi-4-12
+= Central atoms of period 3 and beyond, with d orbitals to use
+
+c-xi-4-13
+= Molecules with an odd number of electrons
+
+c-xi-4-14
+= The best Lewis structure has the smallest formal charges
+@ FC | formal charge on each atom | no unit
+
+c-xi-4-15
+= Nitrogen in NH₄⁺: 5 valence electrons, no lone pairs, 8 bonding electrons
+@ FC | formal charge on N | no unit
+
+c-xi-4-16
+= Ozone, in one of its resonance structures
+
+c-xi-4-17
+= Oxygen in OH⁻: 6 valence electrons, 3 lone pairs, 2 bonding electrons
+@ FC | formal charge on O | no unit
+
+## Ionic Bond & Lattice Enthalpy
+c-xi-4-18
+= Ionic compounds
+
+c-xi-4-19
+= Sodium gives its electron to chlorine; the ions attract
+
+c-xi-4-20
+= Two lithium atoms give one electron each to an oxygen atom
+
+c-xi-4-21
+= Magnesium gives two electrons to oxygen
+
+c-xi-4-22
+= Calcium gives two electrons to oxygen
+
+c-xi-4-23
+= Magnesium gives one electron to each of two fluorine atoms
+
+c-xi-4-24
+= Two sodium atoms give one electron each to a sulfur atom
+
+c-xi-4-25
+= What favours an ionic bond between a metal and a non-metal
+
+c-xi-4-26
+= Born–Haber cycle for NaCl, with lattice enthalpy taken as the energy released when the gaseous ions form the crystal (negative)
+
+c-xi-4-27
+= Born–Haber cycle for MgCl₂: two ionisations, the whole Cl₂ molecule dissociated, and two Cl⁻ formed
+@ \Delta_iH_1 | first ionisation enthalpy of Mg | kJ mol⁻¹
+@ \Delta_iH_2 | second ionisation enthalpy of Mg | kJ mol⁻¹
+
+c-xi-4-28
+= Born–Haber cycle for a 1:1 ionic solid, lattice enthalpy as the energy released on forming the crystal
+
+c-xi-4-29
+= The other convention: lattice enthalpy as the energy to break the crystal into gaseous ions (positive)
+@ \text{MX} | an ionic solid of a metal M and a non-metal X | -
+@ \text{M}^{+} | the metal cation | -
+@ \text{X}^{-} | the anion | -
+
+c-xi-4-30
+= Born–Haber cycle with lattice enthalpy taken positive (energy to break the crystal)
+
+c-xi-4-32
+= Ionic solids of the same structure: smaller, more highly charged ions give a larger lattice enthalpy
+@ q | charge on each ion (q⁺ on the cation, q⁻ on the anion) | C
+@ r | radius of each ion (r⁺ of the cation, r⁻ of the anion) | pm
+
+c-xi-4-33
+= Ionic solids: higher charges and smaller ions give larger lattice enthalpies
+
+c-xi-4-34 !beyond
+= Hannay–Smyth equation, an empirical estimate
+
+c-xi-4-35 !beyond
+= Pauling's estimate from electronegativities
+
+c-xi-4-36 !beyond
+= From the measured dipole moment and the value for a full charge transfer, μ = e × d
+@ \mu_{\text{observed}} | measured dipole moment | D
+@ \mu_{\text{ionic (100\%)}} | dipole moment if the bond were fully ionic | D
+
+c-xi-4-37
+= Heavy p-block elements: the ns² pair stays unused (inert pair effect)
+
+c-xi-4-38
+= Transition and some p-block metals form ions of more than one charge
+
+c-xi-4-39
+= Typical properties of ionic solids
+
+## Fajans' Rules
+== Fajans' rules: how much covalent character an ionic bond has
+c-xi-4-41
+
+c-xi-4-42
+
+c-xi-4-43
+
+c-xi-4-44
+= Chlorides across period 3: the cation grows smaller and more highly charged
+
+c-xi-4-45
+= Group 1 chlorides: the cation grows larger down the group
+
+c-xi-4-46
+= Silver halides: the anion grows larger and more polarisable
+
+c-xi-4-47
+= Cations of similar size: 18-electron cations polarise more than 8-electron ones
+
+c-xi-4-48
+= More covalent character lowers the melting point; m.p. in °C
+
+c-xi-4-49
+
+## Covalent Bond & Bond Parameters
+c-xi-4-50
+= Single, double and triple covalent bonds
+
+c-xi-4-51
+= Count every bond: each single bond is σ; a double bond adds one π, a triple two
+
+c-xi-4-52
+= Benzene, with its delocalised π electrons
+
+c-xi-4-53
+= Open-chain alkanes with n carbon atoms
+@ n | number of carbon atoms | no unit
+@ \text{H}_{2n+2} | the hydrogen count of an alkane, CₙH₂ₙ₊₂ | -
+
+c-xi-4-54
+= Open-chain alkenes with one double bond
+@ n | number of carbon atoms | no unit
+
+c-xi-4-55
+= Open-chain alkynes with one triple bond
+@ n | number of carbon atoms | no unit
+
+c-xi-4-56
+= Head-on overlap is greater than sideways overlap
+
+c-xi-4-57
+= Bonds between the same pair of atoms
+
+c-xi-4-58
+= Bonds between the same pair of atoms; average values
+
+c-xi-4-59
+= Lewis structures
+
+c-xi-4-60
+= Species with equivalent resonance structures
+
+c-xi-4-61
+= Ozone: two equivalent resonance structures, both O–O bonds 128 pm
+
+c-xi-4-62
+= Carbonate ion: three equivalent resonance structures
+
+c-xi-4-63
+= Nitrate ion: three equivalent resonance structures
+
+c-xi-4-64 !beyond
+= Benzene's resonance energy is about 150 kJ mol⁻¹
+@ E_{\text{resonance}} | resonance energy | kJ mol⁻¹
+@ \Delta H_{\text{calculated (localised)}} | enthalpy calculated for one structure with fixed bonds | kJ mol⁻¹
+@ \Delta H_{\text{observed}} | enthalpy found by experiment | kJ mol⁻¹
+
+c-xi-4-65
+= Typical bond lengths
+
+c-xi-4-66
+= Depends on the hybridisation and the lone pairs on the central atom
+
+c-xi-4-67
+= Average bond enthalpies, in kJ mol⁻¹
+
+c-xi-4-68
+= Atoms of different electronegativity; B is the more electronegative
+@ \delta | partial charge (δ⁺ or δ⁻) | -
+@ \text{A} | the less electronegative atom | -
+@ \text{B}^{\delta-} | the more electronegative atom, with its partial negative charge | -
+
+c-xi-4-69
+= Coordinate bond: nitrogen gives its lone pair to H⁺
+
+c-xi-4-70
+= Coordinate bond: oxygen gives a lone pair to H⁺
+
+c-xi-4-71
+= Coordinate bond: one O of O₂ gives a lone pair to an oxygen atom
+
+c-xi-4-72
+= Oxyacids of chlorine, with chlorine's oxidation state in brackets
+
+c-xi-4-73
+= Number of coordinate (Cl → O) bonds in each oxyacid
+
+c-xi-4-74
+= More oxygen atoms spread the anion's charge, so the acid is stronger
+
+c-xi-4-75
+= Nitric acid: one coordinate N → O bond
+@ \text{H-O-N} | the H–O–N part of nitric acid | -
+@ \text{O} | the oxygen atom receiving the lone pair | -
+
+c-xi-4-76
+= Promoting a 3s electron to 3d lets phosphorus form five bonds
+
+c-xi-4-77
+= Promoting electrons to 3d lets sulfur form four or six bonds
+
+c-xi-4-78
+= Promoting electrons to 3d lets chlorine form three, five or seven bonds
+
+c-xi-4-79
+= Typical properties
+
+## Dipole Moment & Polarity
+c-xi-4-80
+= The debye (D), the usual unit of dipole moment
+
+c-xi-4-81
+= Full charge transfer: charge e separated by the bond length d
+@ \mu | dipole moment | C m
+@ e | charge of an electron (magnitude) | C | k:e
+@ d | bond length | m
+
+c-xi-4-82
+= Two bond moments at an angle θ, added as vectors
+@ \mu_1 | first bond moment | D
+@ \mu_2 | second bond moment | D
+@ \theta | angle between the bond moments | rad
+
+c-xi-4-83
+= Two equal bond moments at the bond angle θ (such as H₂O)
+@ \mu_{\text{bond}} | moment of each bond | D
+@ \theta | bond angle | rad
+
+c-xi-4-84
+= Water: bent molecule
+@ \theta | bond angle | rad
+
+c-xi-4-85
+= Symmetrical molecules: the bond moments cancel
+
+c-xi-4-86
+= Hydrogen halides; values in D
+
+c-xi-4-87
+= In NF₃ the N–F bond moments oppose the lone pair's moment
+
+c-xi-4-88
+= Geometrical isomers of a 1,2-disubstituted ethene
+@ \mu_{\text{cis}} | dipole moment of the cis isomer | D
+@ \mu_{\text{trans}} | dipole moment of the trans isomer | D
+
+c-xi-4-89
+= Disubstituted benzenes with two identical groups
+@ \mu_o | dipole moment of the ortho isomer | D
+@ \mu_m | dipole moment of the meta isomer | D
+@ \mu_p | dipole moment of the para isomer | D
+@ p | the para isomer | -
+
+c-xi-4-90
+= Polar molecules; values in D
+
+c-xi-4-91
+= A molecule is polar when its bond moments do not cancel
+
+## Resonance & Hydrogen Bonding
+c-xi-4-152
+= Molecules that no single Lewis structure describes
+
+c-xi-4-153
+= Carbon dioxide's three resonance structures; the real C–O bond (115 pm) is in between
+@ \text{O}^{-} | oxygen with a negative formal charge | -
+@ \text{C}\equiv\text{O}^{+} | a C≡O bond with a positive formal charge on O | -
+@ \text{O}^{+}\equiv\text{C} | the same, written the other way round | -
+
+c-xi-4-154
+= Carbonate ion; C–O is 129 pm
+
+c-xi-4-155
+= Nitrate ion: planar
+
+c-xi-4-156
+= Ozone; O–O is 128 pm
+@ \text{OOO} | the O–O–O bond angle | -
+
+c-xi-4-157
+= X and Y are small, very electronegative atoms (F, O or N); Y has a lone pair
+@ \text{X-H} | a hydrogen atom bonded to X | -
+@ \text{X} | the electronegative atom bonded to H | -
+@ \text{Y} | the electronegative atom with a lone pair | -
+
+c-xi-4-158
+= Both conditions must hold
+
+c-xi-4-159
+= Hydrogen fluoride: zig-zag chains, the strongest hydrogen bonds (about 29 kJ mol⁻¹)
+@ n | number of HF units in a chain | no unit
+
+c-xi-4-160
+= Ethanol and water: intermolecular hydrogen bonds
+@ \text{C}_2\text{H}_5\text{O-H} | an ethanol molecule | -
+@ \text{O(H)C}_2\text{H}_5 | the oxygen of a second ethanol molecule | -
+@ \text{H-OH} | a second water molecule | -
+
+c-xi-4-161
+= Ice: each O has 2 covalent bonds and 2 hydrogen bonds, in an open cage
+
+c-xi-4-162
+= Intramolecular hydrogen bond: within one molecule
+
+c-xi-4-163
+= Intermolecular hydrogen bonds: between molecules
+
+c-xi-4-164
+= Hydrides of groups 15 to 17: hydrogen bonding makes the first member boil highest
+
+## VBT, MOT, VSEPR
+c-xi-4-1
+= Each atom in a Lewis structure
+@ FC | formal charge on the atom | no unit
+@ V | valence electrons of the free atom | no unit
+@ N | non-bonding (lone-pair) electrons on the atom | no unit
+@ B | bonding (shared) electrons around the atom | no unit
+
+c-xi-4-2
+= Molecular orbital theory
+@ BO | bond order | no unit
+@ N_b | electrons in bonding molecular orbitals | no unit
+@ N_a | electrons in antibonding molecular orbitals | no unit
+
+c-xi-4-3
+= Two charges ±q a distance d apart
+@ \mu | dipole moment | C m
+@ q | magnitude of each charge | C
+@ d | distance between the charges | m
+
+c-xi-4-4
+= Steric number of the central atom
+@ \text{SN} | steric number | no unit
+
+c-xi-4-5
+= sp hybridisation: linear
+
+c-xi-4-6
+= sp² hybridisation: trigonal planar
+
+c-xi-4-7
+= sp³ hybridisation: tetrahedral
+
+c-xi-4-8
+= Fajans' rules
+
+## VSEPR Theory & Geometry
+== VSEPR theory, for the central atom
+c-xi-4-92
+= Steric number of the central atom from its valence electrons
+@ V | valence electrons of the central atom | no unit
+@ M | monovalent atoms bonded to it | no unit
+@ C | charge on a cation | no unit
+@ A | charge on an anion | no unit
+
+c-xi-4-93
+= Sulfate ion: V = 6, no monovalent atoms, anion charge 2
+
+c-xi-4-94
+= Ammonium ion: V = 5, four H atoms, cation charge 1
+
+c-xi-4-95
+= ICl₂⁻: V = 7, two Cl atoms, anion charge 1
+
+c-xi-4-96
+= XeF₄: V = 8, four F atoms
+
+c-xi-4-97
+@ \text{L.P.} | lone pairs on the central atom | no unit
+
+c-xi-4-98
+= Lone pairs take up more room than bonding pairs
+
+c-xi-4-99
+= Hybridisation
+
+c-xi-4-100
+
+c-xi-4-101
+
+c-xi-4-102
+
+c-xi-4-103
+
+c-xi-4-104
+
+c-xi-4-105
+
+c-xi-4-106
+= Steric number 3 with one lone pair
+
+c-xi-4-107
+= Steric number 4 with one lone pair
+
+c-xi-4-108
+= Steric number 4 with two lone pairs
+
+c-xi-4-109
+= Steric number 5 with one lone pair, in an equatorial position
+
+c-xi-4-110
+= Steric number 5 with two lone pairs, both equatorial
+
+c-xi-4-111
+= Steric number 5 with three lone pairs, all equatorial
+
+c-xi-4-112
+= Steric number 6 with one lone pair
+
+c-xi-4-113
+= Steric number 6 with two lone pairs, opposite each other
+
+c-xi-4-114
+= Group 15 hydrides: the angle shrinks as the central atom grows less electronegative
+
+c-xi-4-115
+= Steric number 4 with 0, 1 and 2 lone pairs
+
+c-xi-4-116
+= Carbon in alkanes, alkenes and alkynes
+@ \sigma | σ bonds formed | -
+
+c-xi-4-117
+= More s-character: higher electronegativity and shorter, stronger bonds
+
+c-xi-4-118
+= Standard examples
+
+c-xi-4-119
+= Tetrahedral arrangement of electron pairs in both
+
+c-xi-4-120
+= Ethene: planar, H–C–H about 117°
+@ p | p orbitals overlapping sideways to form the π bond | -
+
+c-xi-4-121
+= Ethyne: linear
+
+c-xi-4-122
+= The nitrogen molecule's triple bond
+@ p_z,\ p_x,\ p_y | the three 2p orbitals of each N atom | -
+
+c-xi-4-123
+= Carbon dioxide: linear and non-polar
+@ C | the carbon atom | -
+
+c-xi-4-124
+= Valence bond theory: axial overlap gives σ, lateral overlap gives π
+@ s,\ p | s and p orbitals | -
+
+c-xi-4-125
+= More s-character in the bonding orbitals shortens the bond
+@ C | a carbon atom | -
+
+## Molecular Orbital Theory
+== Molecular orbital theory, homonuclear diatomic molecules of the first two periods
+@ \sigma | a σ molecular orbital (bonding) | -
+@ \sigma^{*} | a σ* molecular orbital (antibonding) | -
+@ K | K shell: KK stands for the filled 1s orbitals of both atoms | -
+c-xi-4-126
+= Linear combination of atomic orbitals A and B
+@ \psi_{\sigma} | bonding molecular orbital | -
+@ \psi_A | atomic orbital of atom A | -
+@ \psi_B | atomic orbital of atom B | -
+@ \psi_{\sigma^{*}} | antibonding molecular orbital | -
+
+c-xi-4-127
+@ N_b | electrons in bonding molecular orbitals | no unit
+@ N_a | electrons in antibonding molecular orbitals | no unit
+
+c-xi-4-128
+= O₂, F₂ and Ne₂ (no s–p mixing)
+
+c-xi-4-129
+= Li₂ to N₂ (s–p mixing raises σ2p_z above π2p)
+
+c-xi-4-130
+
+c-xi-4-131
+
+c-xi-4-132
+
+c-xi-4-133
+
+c-xi-4-134
+
+c-xi-4-135
+
+c-xi-4-136
+
+c-xi-4-137
+
+c-xi-4-138
+
+c-xi-4-139
+
+c-xi-4-140
+
+c-xi-4-141
+
+c-xi-4-142
+= Higher bond order: more stable
+
+c-xi-4-143
+= Higher bond order: shorter bond
+
+c-xi-4-144
+
+c-xi-4-145
+= Higher bond order: more stable
+
+c-xi-4-146
+= O₂ has two unpaired electrons in π* orbitals; spin-only formula μ = √(n(n + 2)) BM
+@ \mu | magnetic moment | BM
+
+c-xi-4-147
+= One more bonding than antibonding electron
+
+c-xi-4-148
+= Paramagnetic: unpaired electrons in the molecular orbitals
+
+c-xi-4-149
+= Linear combination of atomic orbitals
+
+c-xi-4-150
+= Atomic orbitals combine well only under these conditions
+
+c-xi-4-151
+= Bonding orbitals lie below the atomic orbitals, antibonding ones above
+@ E_{\sigma} | energy of the bonding molecular orbital | J
+@ E_{\text{AO}} | energy of the atomic orbitals | J
+@ E_{\sigma^{*}} | energy of the antibonding molecular orbital | J

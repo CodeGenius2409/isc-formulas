@@ -99,6 +99,8 @@ function isMarkSup(raw: string): boolean {
 /** Letter runs in plain maths that are one name, not a product. */
 const WORD_SYMBOLS = ['mol', 'pOH', 'pH', 'pKa', 'pKb', 'pKw', 'pK', 'emf', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR'];
 /** Words inside \text that are a quantity's name, so they count as symbols. */
+/** Units written in \text that read like element symbols (K, C, Pa): a unit when a number or ( comes just before. */
+const UNIT_WORDS = new Set(['K', 'L', 'mL', 'dL', 'Pa', 'kPa', 'bar', 'atm', 'torr', 'mmHg', 'C', 'J', 'kJ', 'cal', 'kcal', 'g', 'kg', 'mg', 'mol', 'mmol', 's', 'min', 'h', 'm', 'cm', 'mm', 'nm', 'pm', 'V', 'mV', 'A', 'W', 'Hz', 'eV', 'u', 'amu', 'M', 'D', 'S', 'F', 'N', 'BM']);
 const TEXT_SYMBOLS = new Set(['pH', 'pOH', 'pK', 'pK_a', 'pK_b', 'pK_w', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'RMS', 'Re', 'Im', 'arg', 'R_f', 'Rf', 'PI', 'TE', 'O.N.']);
 
 const ELEMENTS = new Set(
@@ -327,6 +329,8 @@ function emit(c: Ctx, hit: SymbolHit & { at?: [number, number] }): void {
   c.out.push(hit);
 }
 
+const count = (s: string, ch: string): number => s.split(ch).length - 1;
+
 /** Reads a chemical species made of \text runs with subscripts and charges between them. */
 function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomic: string; start: number }): number | null {
   const parts: string[] = [];
@@ -373,7 +377,7 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
       j++;
       continue;
     }
-    if (any && tok.t === 'ch' && tok.v === ']' && bracketDepth > 0) {
+    if (any && tok.t === 'ch' && tok.v === ']' && (bracketDepth > 0 || count(parts.join(''), '[') > count(parts.join(''), ']'))) {
       bracketDepth--;
       parts.push(']');
       lastEnd = tok.e;
@@ -398,6 +402,8 @@ function readSpecies(c: Ctx, i: number, end: number, pre?: { mass: string; atomi
     name = name.slice(1);
     bracketDepth--;
   }
+  // (e.g. CrO₃ > Cr₂O₃ > CrO): a bracket written inside the text that the species never opened.
+  while (name.endsWith(')') && count(name, '(') < count(name, ')')) name = name.slice(0, -1);
   if (!name || !/[A-Z]/.test(name)) return null;
   if (pre) {
     const key = `${supText(pre.mass)}${subText(pre.atomic)}${name}`;
@@ -461,7 +467,17 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           i = after.next;
           continue;
         }
-        if (c.opts.chemistry && (isFormulaText(text) || /^[(\[]/.test(text))) {
+        // 22.4\ \text{L}, (\text{kg}), ^\circ\text{C}: a unit, not a species.
+        // A number written straight against a formula (2\text{C}) is a coefficient, so a unit needs a space before it.
+        if (c.opts.chemistry && (UNIT_WORDS.has(text) || arg.raw.trim().split(/\s+/).every((w) => UNIT_WORDS.has(w.replace(/\^.*$/, ''))))) {
+          const before = c.src.slice(0, tok.s);
+          const close = c.src.slice(arg.next < c.toks.length ? c.toks[arg.next].s : c.src.length).trimStart();
+          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')'))) {
+            i = arg.next;
+            continue;
+          }
+        }
+        if (c.opts.chemistry && (isFormulaText(text) || (/^[(\[]/.test(text) && !/\s[a-z]{2,}/.test(arg.raw)))) {
           const next = readSpecies(c, i, end);
           if (next !== null) {
             i = next;
@@ -625,6 +641,32 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           i++;
           continue;
         }
+        // sp, sp^{2}, sp^{3}d^{2}: a hybridisation is a label.
+        if (c.opts.chemistry && ch === 's' && c.toks[i + 1]?.t === 'ch' && (c.toks[i + 1] as { v: string }).v === 'p' && !isLetter(c.toks[i - 1]) && !isLetter(c.toks[i + 2])) {
+          let j = i + 2;
+          if (c.toks[j]?.t === 'sup') j = argument(c, j + 1).next;
+          if (c.toks[j]?.t === 'ch' && (c.toks[j] as { v: string }).v === 'd' && !isLetter(c.toks[j + 1])) {
+            j++;
+            if (c.toks[j]?.t === 'sup') j = argument(c, j + 1).next;
+          }
+          i = j;
+          continue;
+        }
+        // 3d^{5}4s^{1}, (n-1)d, ns^{2}: a subshell's letter in an electron configuration is a label.
+        if (c.opts.chemistry && /^[spdf]$/.test(ch)) {
+          const prev = c.toks[i - 1];
+          const next = c.toks[i + 1];
+          const afterNumber = prev && prev.t === 'ch' && /^[0-9n)]$/.test(prev.v) && prev.e === tok.s;
+          const filled = next && next.t === 'sup' && /^\s*\{?\s*[0-9]/.test(c.src.slice(next.e));
+          if (afterNumber || filled) {
+            // 2p_x, 3d^{5}: the orbital's subscript and the filling go with it.
+            let j = i + 1;
+            if (c.toks[j]?.t === 'sub') j = argument(c, j + 1).next;
+            if (c.toks[j]?.t === 'sup') j = argument(c, j + 1).next;
+            i = j;
+            continue;
+          }
+        }
         const atom = readAtom(c, i);
         if (atom) {
           emit(c, { key: atom.key, ...span(c, tok.s, atom.texEnd), kind: 'sym', ...(bound.has(atom.key) ? { dummy: true as const } : {}) });
@@ -765,7 +807,7 @@ function isDifferential(c: Ctx, i: number): boolean {
   const src = c.src;
   // A derivative is d over d: \frac{dy}{dx}, \frac{d}{dt}, \frac{d^2x}{dt^2}. \frac{d}{2h} is a distance.
   // dW = F·ds, dQ, d\vec r: a differential written on its own.
-  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|\\[,;]\s*d[A-Za-z](?![a-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![a-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
+  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|\\[,;]\s*d(?:[A-Za-z]|\\(?:tau|theta|phi|omega|lambda|sigma|Omega))(?![a-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![A-Za-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
   if (!calculus) return false;
   const next = c.toks[i + 1];
   const prev = c.toks[i - 1];
@@ -862,6 +904,9 @@ function run(latex: string, opts: SymbolOptions): Ctx {
   walk(c, 0, c.toks.length);
   return c;
 }
+
+/** A key that keeps a species (F, fluorine) apart from a symbol written the same way (F, a force). */
+export const symbolKey = (h: { key: string; kind: SymbolKind }): string => (h.kind === 'sym' ? h.key : `${h.kind}:${h.key}`);
 
 /** Every symbol in a formula, in order, each key once (its first appearance). */
 export function symbolsOfLatex(latex: string, opts: SymbolOptions = {}): SymbolHit[] {
