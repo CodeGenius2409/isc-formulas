@@ -114,7 +114,6 @@ c-xi-10-33
 
 c-xi-10-34
 = Classifying a carbon by how many carbons it is bonded to
-@ \text{C} | a carbon atom | -
 
 c-xi-10-35
 = Common names of branched alkyl groups

@@ -326,6 +326,13 @@ function numberedSub(c: Ctx, k: number): boolean {
   return c.toks[k]?.t === 'sub' && /^\s*\{?\s*[0-9]/.test(c.src.slice(c.toks[k].e));
 }
 
+/** 298 K, dil., 4-7 atm, (o): words that set the conditions of a reaction, with no formula among them. */
+function isConditions(raw: string): boolean {
+  const words = raw.replace(/[(),;:]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!words.some((w) => /^[0-9]/.test(w))) return false;
+  return words.every((w) => /^[0-9][0-9.,\u2013-]*$/.test(w) || UNIT_WORDS.has(w) || /^[a-z]+\.?,?$/.test(w));
+}
+
 function span(c: Ctx, start: number, end: number): { tex: string; at: [number, number] } {
   return { tex: c.src.slice(start, end), at: [start, end] };
 }
@@ -527,8 +534,20 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
             continue;
           }
         }
-        if (c.opts.chemistry && (isFormulaText(text) || (/^[(\[]/.test(text) && !/\s[a-z]{2,}/.test(arg.raw)))) {
+        // \text{343 K}, \text{dil., 298 K}: reaction conditions, not a formula.
+        if (c.opts.chemistry && isConditions(arg.raw)) {
+          i = arg.next;
+          continue;
+        }
+        if (c.opts.chemistry && (isFormulaText(text) || (/^[(\[]/.test(text) && !/^\([ivx]+\)/.test(text) && !/\s[a-z]{2,}/.test(arg.raw)))) {
+          const save = c.out.length;
           const next = readSpecies(c, i, end);
+          // 2,4,6\text{-Br}_{3}\text{C}_{6}\text{H}_{2}\text{OH}: the ring positions go with the formula.
+          const hit = c.out[save] as (SymbolHit & { at?: [number, number] }) | undefined;
+          const locants = /(\d(?:,\d)*)$/.exec(c.src.slice(0, tok.s));
+          if (next !== null && hit && hit.at && hit.key.startsWith('-') && locants) {
+            c.out[save] = { ...hit, key: locants[1] + hit.key, ...span(c, tok.s - locants[1].length, hit.at[1]) };
+          }
           if (next !== null) {
             i = next;
             continue;

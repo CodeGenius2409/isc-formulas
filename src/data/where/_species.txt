@@ -821,3 +821,59 @@ CCl₃NO₂ | chloropicrin (trichloronitromethane)
 CCl₂F₂ | dichlorodifluoromethane (Freon-12)
 CCl₃F | trichlorofluoromethane (Freon-11)
 CF₂Cl₂ | dichlorodifluoromethane (Freon-12)
+
+# Alcohols, phenols and ethers
+RCH₂OH | a primary alcohol
+R₂CHOH | a secondary alcohol
+R₃COH | a tertiary alcohol
+RCHO | an aldehyde
+R'CHO | an aldehyde
+RCOR' | a ketone
+RCH(OH)R' | a secondary alcohol
+RCOOR' | an ester
+RCOCl | an acid chloride
+(RCO)₂O | an acid anhydride
+RONa | sodium alkoxide
+R'I | an alkyl iodide
+B₂H₆ | diborane
+NaBH₄ | sodium borohydride
+NaB(OH)₄ | sodium tetrahydroxidoborate
+(C₆H₁₀O₅)ₙ | starch
+C₂H₅ONa | sodium ethoxide
+CH₃ONa | sodium methoxide
+(CH₃)₃COH | 2-methylpropan-2-ol (tert-butyl alcohol)
+(CH₃)₃CCl | 2-chloro-2-methylpropane (tert-butyl chloride)
+(CH₃)₃CBr | 2-bromo-2-methylpropane (tert-butyl bromide)
+(CH₃)₃CI | 2-iodo-2-methylpropane (tert-butyl iodide)
+(CH₃)₃CONa | sodium tert-butoxide
+(CH₃)₃COCH₃ | 2-methoxy-2-methylpropane (tert-butyl methyl ether)
+(CH₃)₂CHOH | propan-2-ol
+(CH₃)₂CHCl | 2-chloropropane
+C₂H₅CN | propanenitrile
+C₂H₅COOH | propanoic acid
+C₃H₇OH | propan-1-ol
+CH₃CONH₂ | ethanamide (acetamide)
+CH₃NH₂ | methanamine
+C₃H₅(OH)₃ | glycerol (propane-1,2,3-triol)
+C₃H₅(ONO₂)₃ | nitroglycerine (glyceryl trinitrate)
+C₆H₅C(CH₃)₂OOH | cumene hydroperoxide
+C₆H₅OCOCH₃ | phenyl ethanoate
+(CH₃CO)₂O | ethanoic anhydride (acetic anhydride)
+2,4,6-Br₃C₆H₂OH | 2,4,6-tribromophenol
+CS₂ | carbon disulfide
+o/p-BrC₆H₄OH | o- and p-bromophenol
+o/p-O₂NC₆H₄OH | o- and p-nitrophenol
+2,4,6-(NO₂)₃C₆H₂OH | picric acid (2,4,6-trinitrophenol)
+HOC₆H₄SO₃H | hydroxybenzenesulfonic acid (o- or p-phenolsulfonic acid)
+HOC₆H₄COONa | sodium salicylate
+HOC₆H₄COOH | salicylic acid (2-hydroxybenzoic acid)
+HOC₆H₄CHO | salicylaldehyde (2-hydroxybenzaldehyde)
+[Fe(OC₆H₅)₆]³⁻ | hexaphenoxidoferrate(III) ion (violet)
+p-HOC₆H₄-N=N-C₆H₅ | p-hydroxyazobenzene (an orange dye)
+C₆H₄O₂ | p-benzoquinone
+C₆H₅OCH₃ | anisole (methoxybenzene)
+CH₃CHCl-O-C₂H₅ | 1-chloroethyl ethyl ether (α-chlorodiethyl ether)
+p-BrC₆H₄OCH₃ | 4-bromoanisole
+o/p-CH₃C₆H₄OCH₃ | 2- and 4-methylanisole
+p-CH₃COC₆H₄OCH₃ | 4-methoxyacetophenone
+o/p-O₂NC₆H₄OCH₃ | 2- and 4-nitroanisole
