@@ -1,0 +1,297 @@
+# Mathematics XII, 1. Relations and Functions
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Types of Relations
+@ R | a relation on the set A | -
+@ A | the set | -
+@ a | an element of A | -
+@ b | an element of A | -
+@ c | an element of A | -
+@ x | an element of A | -
+@ I_{A} | the identity relation on A | -
+@ n | n(X): the number of elements in X | -
+@ B | a set | -
+== R is a relation on a non-empty set A
+m-xii-1-6
+m-xii-1-7
+m-xii-1-8
+m-xii-1-9
+m-xii-1-10
+m-xii-1-11
+m-xii-1-12
+m-xii-1-15
+m-xii-1-16
+= R an equivalence relation; the classes split A into disjoint parts
+
+## Counting Relations
+@ n | the number of elements of the set (n(X) for a set X) | -
+@ A | a finite set | -
+@ B | a finite set | -
+m-xii-1-17
+= A and B finite
+m-xii-1-21
+= A finite with n elements: the n pairs (a, a) must be in
+m-xii-1-22
+= A finite with n elements
+
+## Types of Functions
+@ f | a function from A to B | -
+@ A | the domain | -
+@ B | the co-domain | -
+@ x | an element of A | -
+@ y | an element of B | -
+@ x_{1} | an element of A | -
+@ x_{2} | an element of A | -
+@ n | the number of elements in each set | -
+== f: A → B
+m-xii-1-24
+m-xii-1-26
+m-xii-1-27
+m-xii-1-28
+m-xii-1-29
+m-xii-1-30
+m-xii-1-31
+= f real and strictly increasing (or decreasing) on its domain
+m-xii-1-32
+= A and B finite with the same number of elements
+
+## Counting Functions
+@ A | the domain, with m elements | -
+@ B | the co-domain, with n elements | -
+@ m | number of elements of A | -
+@ n | number of elements of B (n(X) for a set X) | -
+m-xii-1-33
+= A and B finite
+m-xii-1-36 !beyond
+= m ≥ n; there are none if m < n (counting onto functions is not in the syllabus)
+@ r | the summation index | -
+m-xii-1-37
+= m ≥ 2
+
+## Standard Real Functions
+@ f | a real function | -
+@ g | a real function | -
+@ x | a real number in the domain | -
+m-xii-1-47
+= The domain is symmetric about 0
+m-xii-1-48
+= x in both domains; g(x) ≠ 0 for the quotient
+
+## Composite and Inverse Functions
+@ f | a function | -
+@ g | a function | -
+@ x | an element of the domain | -
+@ y | the image f(x) | -
+@ D_{f} | the domain of f | -
+@ D_{g} | the domain of g | -
+@ I_{A} | the identity function on A | -
+@ I_{B} | the identity function on B | -
+@ a | a constant (not zero) | -
+@ b | a constant | -
+@ c | a constant | -
+m-xii-1-49
+= f(x) must lie in the domain of g
+m-xii-1-52
+= f: A → B
+m-xii-1-53
+= f: A → B and g: B → C
+m-xii-1-54
+= f: A → B and g: B → C
+m-xii-1-55
+= f: A → B
+m-xii-1-56
+= f: A → B and g: B → A
+m-xii-1-57
+= f and g both invertible
+m-xii-1-58
+= f invertible
+m-xii-1-59
+= f: A → A
+m-xii-1-60
+= f a bijection, so the equation can be solved uniquely for x
+m-xii-1-61
+= f invertible; same scale on both axes
+m-xii-1-62
+= a ≠ 0
+m-xii-1-63
+= a, b, c, d constants with ad − bc ≠ 0 and c ≠ 0; x ≠ −d/c (and x ≠ a/c for the inverse)
+m-xii-1-64
+= Real functions f and g
+
+## Types & Inverse Trigonometric
+@ x | a real number (in the domain of the inverse function) | -
+@ y | a real number | -
+@ f | a bijective function | -
+@ R | a relation on A | -
+@ a | an element | -
+@ b | an element | -
+@ c | an element | -
+@ \mathbb{R} | the set of real numbers | -
+== Principal values of the inverse functions
+m-xii-1-1
+= R a relation on a set A
+m-xii-1-2
+= f a bijection; x in the right domain for each side
+m-xii-1-3
+= −1 ≤ x ≤ 1
+m-xii-1-4
+= Every real x
+m-xii-1-5
+= xy < 1
+m-xii-1-5b
+= xy > −1
+m-xii-1-5c
+= −1 ≤ x ≤ 1
+m-xii-1-5d
+= −1 ≤ x ≤ 1
+m-xii-1-5e
+= Every real x
+m-xii-1-5f
+= |x| ≤ 1
+m-xii-1-5g
+= x ≥ 0
+m-xii-1-5h
+= |x| < 1
+m-xii-1-5i
+m-xii-1-5j
+m-xii-1-5k
+m-xii-1-5l
+= −1 ≤ x ≤ 1
+m-xii-1-5m
+= x, y in [−1, 1] with xy ≤ 0 or x² + y² ≤ 1
+m-xii-1-5n
+= x, y in [−1, 1] with x + y ≥ 0
+
+## Principal Value Branches
+@ x | a real number | -
+@ y | the value | -
+@ \mathbb{R} | the set of real numbers | -
+== Principal value branches
+m-xii-1-65
+m-xii-1-66
+m-xii-1-67
+m-xii-1-68
+m-xii-1-69
+m-xii-1-70
+m-xii-1-71
+
+## Principal Values Table
+== Principal values, in radians
+m-xii-1-72
+m-xii-1-73
+m-xii-1-74
+m-xii-1-75
+m-xii-1-76
+m-xii-1-77
+m-xii-1-78
+@ x | the variable | -
+
+## Inverse Trig Identities
+@ x | a real number | -
+@ \theta | the angle sin⁻¹x | -
+@ \mathbb{R} | the set of real numbers | -
+== x in the stated range; principal values throughout
+m-xii-1-79
+m-xii-1-80
+m-xii-1-81
+m-xii-1-82
+m-xii-1-83
+m-xii-1-84
+m-xii-1-85
+m-xii-1-86
+m-xii-1-87
+m-xii-1-88
+m-xii-1-89
+m-xii-1-90
+m-xii-1-91
+m-xii-1-92
+m-xii-1-93
+m-xii-1-94
+m-xii-1-95
+m-xii-1-96
+m-xii-1-97
+m-xii-1-98
+m-xii-1-99
+= x ≠ 0
+m-xii-1-100
+= x ≠ 0
+m-xii-1-101
+= x ≠ 0
+m-xii-1-102
+m-xii-1-103
+m-xii-1-104
+m-xii-1-105
+m-xii-1-106
+m-xii-1-107
+m-xii-1-108
+= −1 < x < 1, θ in (−π/2, π/2)
+m-xii-1-109
+= −1 ≤ x ≤ 1 for cos⁻¹x; every real x for tan⁻¹x
+m-xii-1-110
+= −1 ≤ x ≤ 1 for sin⁻¹x; every real x for tan⁻¹x
+m-xii-1-111
+= |x| < 1 for sin⁻¹x; 0 < |x| ≤ 1 for cos⁻¹x
+
+## Inverse Trig Sum and Difference
+@ x | a real number | -
+@ y | a real number | -
+@ z | a real number | -
+== Principal values; x, y in the stated range
+m-xii-1-112
+m-xii-1-113
+m-xii-1-114
+m-xii-1-115
+m-xii-1-116
+= xy + yz + zx ≠ 1 and the sum lies in (−π/2, π/2)
+m-xii-1-117
+m-xii-1-118
+m-xii-1-119
+m-xii-1-120
+m-xii-1-121
+m-xii-1-122
+m-xii-1-123
+m-xii-1-124
+= −1 ≤ x ≤ 1 for the first; every real x for the second
+
+## Multiple Angle Inverse Trig
+@ x | a real number | -
+== x in the stated range, so that the angle stays in the principal branch
+m-xii-1-125
+m-xii-1-126
+m-xii-1-127
+m-xii-1-128
+m-xii-1-129
+m-xii-1-130
+m-xii-1-131
+m-xii-1-132
+m-xii-1-133
+= 0 ≤ x ≤ 1
+
+## Standard Simplifications
+@ x | a real number (an angle in the second and third rows) | -
+@ y | a real number | -
+@ z | a real number | -
+@ a | a positive constant | -
+@ b | a positive constant | -
+m-xii-1-134
+= x ≠ 0
+m-xii-1-135
+= −π/4 < x < 3π/4 (so π/4 − x is in the principal branch)
+m-xii-1-136
+= a/b and (a/b) tan x keep the result in the principal branch
+m-xii-1-137
+= |x| < a
+m-xii-1-138
+= 0 < |x| ≤ 1
+m-xii-1-139
+= Principal values
+m-xii-1-140
+= Principal values
+m-xii-1-141
+= Principal values
+m-xii-1-142
+= Principal values
+m-xii-1-143
+= x, y, z real with the sum equal to π
+m-xii-1-144
+= Reduce the angle into the principal branch first
