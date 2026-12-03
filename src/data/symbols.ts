@@ -45,8 +45,10 @@ function tokenize(src: string): Tok[] {
         out.push({ t: 'cmd', v: m[1], s: i, e: i + m[0].length });
         i += m[0].length;
       } else {
-        out.push({ t: 'cmd', v: src[i + 1] ?? '', s: i, e: i + 2 });
-        i += 2;
+        // \\[4pt]: a line break with extra space; the length is not a symbol.
+        const gap = /^\\\\\s*\[[^\]]*\]/.exec(src.slice(i));
+        out.push({ t: 'cmd', v: src[i + 1] ?? '', s: i, e: gap ? i + gap[0].length : i + 2 });
+        i += gap ? gap[0].length : 2;
       }
     } else if (c === '{') {
       out.push({ t: 'open', s: i, e: i + 1 });
