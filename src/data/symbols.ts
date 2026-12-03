@@ -321,6 +321,11 @@ function suffixes(c: Ctx, i: number): { next: number; keyTail: string; texEnd: n
 }
 
 /** Where a symbol is written: its text and its place in the source. */
+/** C_{6}, Cl_{2}: a subscript that counts atoms, so the letters before it are a formula, not a unit. */
+function numberedSub(c: Ctx, k: number): boolean {
+  return c.toks[k]?.t === 'sub' && /^\s*\{?\s*[0-9]/.test(c.src.slice(c.toks[k].e));
+}
+
 function span(c: Ctx, start: number, end: number): { tex: string; at: [number, number] } {
   return { tex: c.src.slice(start, end), at: [start, end] };
 }
@@ -512,7 +517,8 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         // 22.4\ \text{L}, (\text{kg}), ^\circ\text{C}: a unit, not a species.
         // A number written straight against a formula (2\text{C}) is a coefficient, so a unit needs a space before it.
         const unitWords = arg.raw.trim().replace(/^\(/, '').replace(/\)$/, '').split(/\s+/);
-        if (c.opts.chemistry && (UNIT_WORDS.has(text) || unitWords.every((w) => UNIT_WORDS.has(w.replace(/\^.*$/, ''))))) {
+        // 2\,\text{C}_{6}\text{H}_{6}: a unit never takes a subscript, so that C is carbon.
+        if (c.opts.chemistry && !numberedSub(c, arg.next) && (UNIT_WORDS.has(text) || unitWords.every((w) => UNIT_WORDS.has(w.replace(/\^.*$/, ''))))) {
           const before = c.src.slice(0, tok.s);
           const close = c.src.slice(arg.next < c.toks.length ? c.toks[arg.next].s : c.src.length).trimStart();
           // \text{J g}^{-1}\text{K}^{-1}: a negative power marks a unit; (kJ g⁻¹) is a unit in brackets.
@@ -532,7 +538,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         if (c.opts.chemistry && /\s|-/.test(arg.raw.trim())) {
           const lastWord = (arg.raw.trim().split(/\s+/).pop() ?? '').replace(/^[([]+/, '').replace(/^(?:o|m|p|cis|trans|n|iso|sec|tert)-/, '');
           const nt = c.toks[arg.next];
-          if (lastWord && !UNIT_WORDS.has(lastWord) &&lastWord !== plainText(arg.raw) && isFormulaText(lastWord) && nt && (nt.t === 'sub' || nt.t === 'sup' || (nt.t === 'cmd' && TEXTUAL.has(nt.v)) || (nt.t === 'ch' && nt.v === '('))) {
+          if (lastWord && (!UNIT_WORDS.has(lastWord) || numberedSub(c, arg.next)) && lastWord !== plainText(arg.raw) && isFormulaText(lastWord) && nt && (nt.t === 'sub' || nt.t === 'sup' || (nt.t === 'cmd' && TEXTUAL.has(nt.v)) || (nt.t === 'ch' && nt.v === '('))) {
             const save = c.out.length;
             const next = readSpecies(c, i, end, undefined, lastWord);
             if (next !== null && c.out.length > save) {
@@ -735,6 +741,29 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           // e^{…}: the exponential, not a symbol.
           i++;
           continue;
+        }
+        // p\text{-ClC}_{6}\text{H}_{4}\ldots, o/p\text{-}\ldots: a ring position written in maths before a formula.
+        if (c.opts.chemistry && /^[omp]$/.test(ch) && !isLetter(c.toks[i - 1])) {
+          let k = i + 1;
+          let prefix = ch;
+          const slash = c.toks[k];
+          const other = c.toks[k + 1];
+          if (slash?.t === 'ch' && slash.v === '/' && other?.t === 'ch' && /^[omp]$/.test(other.v)) {
+            prefix += `/${other.v}`;
+            k += 2;
+          }
+          const t = c.toks[k];
+          if (t?.t === 'cmd' && TEXTUAL.has(t.v) && /^\s*-/.test(argument(c, k + 1).raw)) {
+            const save = c.out.length;
+            const next = readSpecies(c, k, end);
+            const hit = c.out[save] as (SymbolHit & { at?: [number, number] }) | undefined;
+            if (next !== null && hit && hit.key.startsWith('-') && hit.at) {
+              c.out[save] = { ...hit, key: prefix + hit.key, ...span(c, tok.s, hit.at[1]) };
+              i = next;
+              continue;
+            }
+            c.out.length = save;
+          }
         }
         // dsp^{2}: a hybridisation is a label.
         if (c.opts.chemistry && ch === 'd' && !isLetter(c.toks[i - 1]) && c.toks[i + 1]?.t === 'ch' && (c.toks[i + 1] as { v: string }).v === 's' && c.toks[i + 2]?.t === 'ch' && (c.toks[i + 2] as { v: string }).v === 'p' && !isLetter(c.toks[i + 3])) {

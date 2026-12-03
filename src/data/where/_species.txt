@@ -762,3 +762,62 @@ Na[Ag(CN)₂] | sodium dicyanidoargentate(I)
 [Fe(CN)₆]³⁻ | hexacyanidoferrate(III) ion
 Fe₃[Fe(CN)₆]₂ | Turnbull's blue, iron(II) hexacyanidoferrate(III)
 Cu(NH₃)₄²⁺ | tetraamminecopper(II) ion
+
+# Haloalkanes and haloarenes
+RCH₂X | a primary alkyl halide
+R₂CHX | a secondary alkyl halide
+R₃CX | a tertiary alkyl halide
+C-F | carbon–fluorine bond
+C-Cl | carbon–chlorine bond
+C-Br | carbon–bromine bond
+C-I | carbon–iodine bond
+RI | an alkyl iodide
+RBr | an alkyl bromide
+RCl | an alkyl chloride
+RF | an alkyl fluoride
+R-I | an alkyl iodide
+R-Cl | an alkyl chloride
+R-OH | an alcohol
+R-H | an alkane
+R-CN | an alkyl cyanide (nitrile)
+R-NC | an alkyl isocyanide
+R-O-N=O | an alkyl nitrite
+R-NO₂ | a nitroalkane
+R'OH | an alcohol
+RNH₂ | a primary amine
+RCOOAg | silver salt of a carboxylic acid
+C₂H₅Cl | chloroethane (ethyl chloride)
+CH₃CH₂Cl | chloroethane (ethyl chloride)
+CH₃CH₂CHBrCH₃ | 2-bromobutane
+POCl₃ | phosphorus oxychloride (phosphoryl chloride)
+SOCl₂ | thionyl chloride
+H₃C-Br | bromomethane
+H₃C-F | fluoromethane
+CH₃F | fluoromethane
+SbF₃ | antimony trifluoride
+SbBr₃ | antimony tribromide
+SbCl₅ | antimony pentachloride
+KCN | potassium cyanide
+AgCN | silver cyanide
+AgNO₂ | silver nitrite
+LiAlH₄ | lithium aluminium hydride
+C₆H₅N₂⁺Cl⁻ | benzenediazonium chloride
+Cu₂Br₂ | copper(I) bromide
+Cu₂O | copper(I) oxide
+C₆H₅I | iodobenzene
+o/p-ClC₆H₄NO₂ | o- and p-chloronitrobenzene
+p-ClC₆H₄SO₃H | 4-chlorobenzenesulfonic acid
+o/p-ClC₆H₄CH₃ | o- and p-chlorotoluene
+p-ClC₆H₄COCH₃ | 4-chloroacetophenone
+C₆H₅ONa | sodium phenoxide
+C₆H₅MgBr | phenylmagnesium bromide
+CCl₃COCH₃ | 1,1,1-trichloroacetone
+(CH₃COO)₂Ca | calcium acetate
+CCl₃CHO | chloral (trichloroethanal)
+HCOONa | sodium formate
+COCl₂ | phosgene (carbonyl chloride)
+C₂H₅O-CO-OC₂H₅ | diethyl carbonate
+CCl₃NO₂ | chloropicrin (trichloronitromethane)
+CCl₂F₂ | dichlorodifluoromethane (Freon-12)
+CCl₃F | trichlorofluoromethane (Freon-11)
+CF₂Cl₂ | dichlorodifluoromethane (Freon-12)
