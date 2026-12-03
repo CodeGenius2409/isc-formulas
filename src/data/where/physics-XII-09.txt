@@ -1,0 +1,282 @@
+# Physics XII, 9. Electronic Devices
+# The 2028 syllabus treats energy bands and rectifier circuits qualitatively; diode V–I numericals and
+# the Zener regulator are in.
+@ E_g | energy gap between the valence and conduction bands | eV
+@ n_e | number of free electrons per unit volume | m⁻³
+@ n_h | number of holes per unit volume | m⁻³
+@ n_i | number of electrons (or holes) per unit volume in the pure semiconductor | m⁻³
+@ \mu_e | mobility of electrons | m² V⁻¹ s⁻¹
+@ \mu_h | mobility of holes | m² V⁻¹ s⁻¹
+@ N_D | donor atoms per unit volume | m⁻³
+@ N_A | acceptor atoms per unit volume | m⁻³
+@ \sigma | electrical conductivity | S m⁻¹
+@ R_L | load resistance | Ω
+@ r_f | forward resistance of the diode | Ω
+@ V_m | peak value of the input voltage | V
+@ I_m | peak current | A
+@ I_{dc} | dc (average) current | A
+@ V_{dc} | dc (average) voltage across the load | V
+@ I_{rms} | rms current | A
+@ \eta | efficiency | no unit
+@ V_Z | Zener (breakdown) voltage | V
+@ I_Z | current through the Zener diode | A
+@ I_L | load current | A
+
+## Energy Bands & Intrinsic Semiconductors
+p-xii-9-4
+= Qualitative classification at room temperature
+
+p-xii-9-5
+= At room temperature
+
+p-xii-9-6 !beyond
+= Pure silicon and germanium at about 300 K
+
+p-xii-9-7 !beyond
+= Pure semiconductor; the exponential term dominates, so conductivity rises steeply with temperature
+@ T | absolute temperature | K
+@ k_B | Boltzmann constant | J K⁻¹ | k:kB
+@ E_g | energy gap | J
+
+p-xii-9-8
+= Impurities added in small amounts to silicon or germanium (group IV)
+
+p-xii-9-54
+= Pure (intrinsic) semiconductor: each electron freed leaves one hole
+
+## Conductivity of Semiconductors
+p-xii-9-9 !beyond
+= Electrons and holes both carry current
+@ \rho | resistivity | Ω m
+
+p-xii-9-10 !beyond
+= Pure semiconductor, n_e = n_h = n_i
+@ \sigma_i | conductivity of the pure semiconductor | S m⁻¹
+
+p-xii-9-11 !beyond
+= Electron and hole currents add, though the two drift in opposite directions
+@ I | total current | A
+@ I_e | current carried by electrons | A
+@ I_h | current carried by holes | A
+@ A | cross-sectional area | m²
+@ v_e | drift speed of electrons | m s⁻¹
+@ v_h | drift speed of holes | m s⁻¹
+@ v | drift speed | m s⁻¹
+@ \mu | mobility | m² V⁻¹ s⁻¹
+@ E | electric field | V m⁻¹
+
+p-xii-9-12 !beyond
+= n-type semiconductor, donor concentration much larger than n_i; electrons are the majority carriers
+
+p-xii-9-13 !beyond
+= p-type semiconductor, acceptor concentration much larger than n_i; holes are the majority carriers
+
+p-xii-9-14 !beyond
+= Doped semiconductor: the crystal as a whole is neutral
+
+## Diodes & Transistors
+p-xii-9-1 !beyond
+= Any semiconductor in thermal equilibrium, pure or doped
+
+p-xii-9-2 !beyond
+= Half-wave rectifier, sine-wave input; the syllabus treats rectifiers qualitatively
+
+p-xii-9-3
+= Zener diode in reverse breakdown: the voltage across it stays nearly constant
+
+## p–n Junction & Diode
+p-xii-9-15
+= Typical values at room temperature
+@ V_0 | barrier potential | V
+
+p-xii-9-16 !beyond
+= Unbiased p–n junction at temperature T
+@ V_0 | barrier (contact) potential | V
+@ k_B | Boltzmann constant | J K⁻¹ | k:kB
+@ T | absolute temperature | K
+
+p-xii-9-17 !beyond
+= Unbiased junction; an order of magnitude only
+@ E | electric field in the depletion region | V m⁻¹
+@ V_0 | barrier potential | V
+@ w | width of the depletion region | m
+
+p-xii-9-18
+= Unbiased junction in equilibrium
+@ I_{\text{diffusion}} | diffusion current (majority carriers) | A
+@ I_{\text{drift}} | drift current (minority carriers) | A
+@ I_{\text{net}} | net current | A
+
+p-xii-9-19
+= p–n junction with a bias V applied
+@ V_B | height of the barrier with bias | V
+@ V_0 | barrier potential without bias | V
+@ V | applied bias voltage | V
+
+p-xii-9-22
+= From the slope of the diode's V–I graph; r_r is far larger than r_f
+@ r_f | forward (dynamic) resistance | Ω
+@ \Delta V_F | small change in forward voltage | V
+@ \Delta I_F | the change in forward current it causes | A
+@ r_r | reverse resistance | Ω
+@ \Delta V_R | small change in reverse voltage | V
+@ \Delta I_R | the change in reverse current it causes | A
+
+p-xii-9-23
+= Diode forward biased in series with a resistor; V_D ≈ 0.7 V (Si) or 0.3 V (Ge) while it conducts
+@ I | current in the circuit | A
+@ V_s | supply voltage | V
+@ V_D | voltage across the conducting diode | V
+@ R | series resistance | Ω
+
+p-xii-9-24
+= Forward bias: p side to the positive terminal
+@ V_p | potential of the p side | V
+@ V_n | potential of the n side | V
+
+p-xii-9-25
+= Reverse bias: p side to the negative terminal
+@ V_p | potential of the p side | V
+@ V_n | potential of the n side | V
+@ I_0 | reverse saturation current (minority carriers) | A
+
+## Rectifiers
+== Sine-wave input; the 2028 syllabus treats rectifiers qualitatively (circuits and graphs)
+p-xii-9-26 !beyond
+= Half-wave rectifier, diode with forward resistance r_f
+
+p-xii-9-27 !beyond
+= Half-wave rectifier; with an ideal diode V_dc = V_m/π
+
+p-xii-9-28 !beyond
+= Half-wave rectifier
+
+p-xii-9-29 !beyond
+= Half-wave rectifier
+@ \gamma | ripple factor | no unit
+
+p-xii-9-30 !beyond
+= Half-wave rectifier; the efficiency approaches 40.6% when r_f ≪ R_L
+@ P_{dc} | dc power delivered to the load | W
+@ P_{ac} | ac power supplied | W
+
+p-xii-9-31
+= Half-wave rectifier: one output pulse for each cycle of the input
+@ f_{\text{ripple}} | frequency of the output pulses | Hz
+@ f_{\text{in}} | frequency of the ac input | Hz
+
+p-xii-9-32 !beyond
+= Full-wave rectifier
+
+p-xii-9-33 !beyond
+= Full-wave rectifier
+
+p-xii-9-34 !beyond
+= Full-wave rectifier
+@ \gamma | ripple factor | no unit
+
+p-xii-9-35 !beyond
+= Full-wave rectifier; the efficiency approaches 81.2% when r_f ≪ R_L
+
+p-xii-9-36
+= Full-wave (centre-tap) rectifier: two output pulses for each cycle of the input
+@ f_{\text{ripple}} | frequency of the output pulses | Hz
+@ f_{\text{in}} | frequency of the ac input | Hz
+@ V_m | peak voltage across half the secondary | V
+
+p-xii-9-37 !beyond
+= Any rectifier output
+@ \gamma | ripple factor | no unit
+@ I_{ac,\,rms} | rms value of the ac part of the output current | A
+
+p-xii-9-38 !beyond
+
+p-xii-9-39
+= Sine-wave voltage from the transformer's secondary
+@ V_m | peak voltage | V
+@ V_{rms} | rms voltage | V
+
+p-xii-9-55 !beyond
+= Any rectifier
+@ P_{dc} | dc power delivered to the load | W
+@ P_{ac} | ac power supplied | W
+
+## Zener Diode & Voltage Regulation
+== Zener diode in reverse breakdown, with a series resistor R_S and the load across the diode
+@ R_S | series resistance | Ω
+@ V_{in} | input (unregulated) voltage | V
+@ I_S | current through the series resistor | A
+p-xii-9-40
+
+p-xii-9-41
+
+p-xii-9-42
+
+p-xii-9-43
+= Zener diode in breakdown; it must not dissipate more than its rated power
+@ P_Z | power dissipated in the Zener diode | W
+@ I_{Z,\max} | greatest safe Zener current | A
+@ P_{\max} | power rating of the Zener diode | W
+
+p-xii-9-44
+= Breakdown region of the V–I graph
+@ r_z | dynamic resistance of the Zener diode | Ω
+@ \Delta V_Z | small change in voltage across it | V
+@ \Delta I_Z | the change in current it causes | A
+
+p-xii-9-45
+= Regulation holds only while the Zener current stays in this range
+@ I_{Z,\min} | least Zener current that keeps it in breakdown | A
+@ I_{Z,\max} | greatest safe Zener current | A
+
+p-xii-9-46 !beyond
+= Heavily doped diodes break down by the Zener effect, lightly doped ones by avalanche
+
+## LED, Photodiode & Solar Cell
+p-xii-9-47
+= Each photon's energy is about the band gap; the last form gives λ in nm with E_g in eV
+@ \lambda | wavelength of the light emitted | m
+@ h | Planck constant | J s | k:h
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ E_g | energy gap | J
+
+p-xii-9-48
+= LED in forward bias; about 1.8 V to 3 V depending on colour
+@ V_f | forward voltage across the LED | V
+@ E_g | energy gap | J
+
+p-xii-9-49
+= LED with a series resistor to limit its current
+@ R | series resistance | Ω
+@ V_s | supply voltage | V
+@ V_f | forward voltage across the LED | V
+@ I_F | forward current wanted | A
+
+p-xii-9-50
+= Reverse-biased photodiode: only photons with energy at least E_g are detected
+@ h | Planck constant | J s | k:h
+@ \nu | frequency of the light | Hz
+@ \lambda | wavelength of the light | m
+@ E_g | energy gap | J
+
+p-xii-9-51
+= Reverse-biased photodiode; the reverse current grows in proportion to the light's intensity
+@ I_{ph} | photocurrent | A
+@ I_{\text{light}} | intensity of the light | W m⁻²
+
+p-xii-9-52 !beyond
+= Solar cell at its best operating point
+@ P_m | greatest power output | W
+@ V_m | voltage at greatest power | V
+@ I_m | current at greatest power | A
+@ V_{oc} | open-circuit voltage | V
+@ I_{sc} | short-circuit current | A
+
+p-xii-9-53 !beyond
+= Solar cell in sunlight
+@ P_{out} | electrical power output | W
+@ P_{in} | power of the light falling on the cell | W
+@ V_m | voltage at greatest power | V
+@ I_m | current at greatest power | A
+@ I_{\text{rad}} | intensity of the sunlight | W m⁻²
+@ A | area of the cell | m²

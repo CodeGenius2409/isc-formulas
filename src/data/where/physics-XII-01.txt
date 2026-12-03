@@ -1,0 +1,655 @@
+# Physics XII, 1. Electrostatics
+@ q | charge | C
+@ Q | charge | C
+@ q_1 | first charge | C
+@ q_2 | second charge | C
+@ r | distance from the charge (or centre) | m
+@ E | electric field intensity | N C⁻¹
+@ \vec E | electric field intensity | N C⁻¹ | v
+@ V | electric potential | V
+@ p | electric dipole moment | C m
+@ \vec p | electric dipole moment | C m | v
+@ a | half the length of the dipole (charges 2a apart) | m
+@ C | capacitance | F
+@ A | area of each plate | m²
+@ d | separation of the plates | m
+@ K | dielectric constant | no unit
+@ \varepsilon_r | relative permittivity of the medium | no unit
+@ \varepsilon | permittivity of the medium | C² N⁻¹ m⁻²
+@ \sigma | surface charge density | C m⁻²
+@ \lambda | linear charge density | C m⁻¹
+@ U | electric potential energy | J
+@ u | energy density (energy per unit volume) | J m⁻³
+@ \theta | angle | rad
+@ R | radius of the sphere (or shell) | m
+@ \Phi_E | electric flux | N m² C⁻¹
+@ \Phi | electric flux | N m² C⁻¹
+@ C_1 | capacitance of the first capacitor | F
+@ C_2 | capacitance of the second capacitor | F
+@ V_1 | potential of the first | V
+@ V_2 | potential of the second | V
+@ Q_1 | charge on the first | C
+@ Q_2 | charge on the second | C
+@ V_A | potential at A | V
+@ V_B | potential at B | V
+@ k | Coulomb constant, 1/(4πε₀) | N m² C⁻² | k:k
+@ m | mass of the particle | kg
+@ \hat r | unit vector pointing away from the charge | no unit | v
+
+## Coulomb’s Law & Fields
+p-xii-1-1
+= Point charges at rest in vacuum (or air)
+@ F | force between the charges | N
+@ r | distance between the charges | m
+
+p-xii-1-2
+= Point charge in vacuum
+
+p-xii-1-3
+= Short dipole (r ≫ 2a), point on its axis; along p
+
+p-xii-1-4
+= Short dipole (r ≫ 2a), point on the equatorial line; opposite to p
+
+p-xii-1-5
+= Any closed surface; Q_enc is the charge inside it
+@ \vec A | area vector of the closed (Gaussian) surface | m² | v
+@ Q_{\text{enc}} | charge enclosed by the surface | C
+
+p-xii-1-6
+= Point charge in vacuum; V = 0 at infinity
+
+p-xii-1-7
+= Field along r; it points towards falling potential
+
+p-xii-1-8
+= Parallel plates close together, vacuum (or air) between them
+
+p-xii-1-9
+= Uniform field over a flat area; θ between E and the area vector
+@ A | area | m²
+@ \vec A | area vector (normal to the surface) | m² | v
+@ \theta | angle between E and the normal to the area | rad
+
+p-xii-1-12
+= Electric field in vacuum
+
+p-xii-1-13
+= Any distance r on the equatorial line; opposite to p
+@ r | distance from the centre of the dipole | m
+
+p-xii-1-17
+= Conductor holding charge Q at potential V
+@ Q | charge on the conductor | C
+@ V | its potential (or the potential difference across the capacitor) | V
+
+p-xii-1-18
+= Charged capacitor
+@ V | potential difference across the capacitor | V
+@ Q | charge on the capacitor | C
+
+p-xii-1-19
+= Capacitors in series carry the same charge
+
+p-xii-1-20
+= Capacitors in parallel have the same potential difference
+
+p-xii-1-21
+= Two equal and opposite charges a distance 2a apart; p points from −q to +q
+@ q | magnitude of each charge | C
+@ \vec a | half the vector from −q to +q | m | v
+
+p-xii-1-22
+= Dipole in a uniform electric field
+@ \vec\tau | torque on the dipole | N m | v
+
+p-xii-1-24
+= Capacitor filled completely with the dielectric
+@ C | capacitance with the dielectric | F
+@ C_0 | capacitance with vacuum | F
+
+p-xii-1-25
+= Dielectric filling the whole space between the plates
+
+p-xii-1-27 !beyond
+= Linear dielectric; the syllabus treats polarisation qualitatively
+@ P | polarisation (dipole moment per unit volume) | C m⁻²
+@ \chi | electric susceptibility | no unit
+
+## Charge & Coulomb Force
+p-xii-1-10
+= Every charge is a whole multiple of e
+@ n | a whole number | no unit
+
+p-xii-1-11
+= Charge gained or lost as electrons
+@ n | number of electrons | no unit
+
+p-xii-1-14
+= Identical conducting spheres touched together, then separated
+@ q_1' | charge on the first after touching | C
+@ q_2' | charge on the second after touching | C
+
+p-xii-1-15
+= Point charges in vacuum
+@ \vec F_{12} | force on charge 1 due to charge 2 | N | v
+@ r_{21} | distance between the charges | m
+@ \hat r_{21} | unit vector from charge 2 to charge 1 | no unit | v
+
+p-xii-1-16
+= Point charges in vacuum at positions r₁ and r₂
+@ \vec F_{12} | force on charge 1 due to charge 2 | N | v
+@ \vec r_1 | position vector of charge 1 | m | v
+@ \vec r_2 | position vector of charge 2 | m | v
+
+p-xii-1-23
+= Two point charges: equal and opposite forces along the line joining them
+@ \vec F_{12} | force on 1 due to 2 | N | v
+@ \vec F_{21} | force on 2 due to 1 | N | v
+
+p-xii-1-26
+= Point charges in a uniform medium of relative permittivity ε_r
+@ F | force in the medium | N
+@ F_{\text{vac}} | force between the same charges in vacuum | N
+@ r | distance between the charges | m
+
+p-xii-1-29
+= Same charges, same separation
+@ F_{\text{vacuum}} | force in vacuum | N
+@ F_{\text{medium}} | force in the medium | N
+
+p-xii-1-30
+= Forces of several charges add as vectors
+@ \vec F_1 | net force on charge 1 | N | v
+@ \vec F_{12}, \vec F_{13}, \vec F_{14} | forces on charge 1 due to charges 2, 3, 4 | N | v
+@ \vec F_{1j} | force on charge 1 due to charge j | N | v
+
+p-xii-1-31
+= Electron and proton at the same distance; both forces go as 1/r²
+@ F_e | electric force | N
+@ F_g | gravitational force | N
+@ G | universal gravitational constant | N m² kg⁻² | k:G
+@ m_e | mass of the electron | kg | k:me
+@ m_p | mass of the proton | kg | k:mp
+
+p-xii-1-32
+= Two protons at the same distance
+@ F_e | electric force | N
+@ F_g | gravitational force | N
+@ G | universal gravitational constant | N m² kg⁻² | k:G
+@ m_p | mass of the proton | kg | k:mp
+
+p-xii-1-33
+= Two equal small charged balls hanging from threads of the same length, at rest
+@ \theta | angle of each thread with the vertical | rad
+@ F_e | electric force between the balls | N
+@ m | mass of each ball | kg
+@ q | charge on each ball | C
+@ x | distance between the balls | m
+
+p-xii-1-160
+= Two like charges d apart: the point between them where the field is zero
+@ x | distance of the null point from q₁ | m
+@ d | distance between the charges | m
+
+## Electric Field & Dipole
+p-xii-1-34
+= Test charge small enough not to disturb the charges producing the field
+@ q_0 | small positive test charge | C
+@ \vec F | force on the test charge | N | v
+
+p-xii-1-35
+= Charge q in an electric field E
+@ \vec F | force on the charge | N | v
+
+p-xii-1-36
+= Only the electric force acts
+@ \vec a | acceleration | m s⁻² | v
+
+p-xii-1-37
+= Point charge in vacuum
+
+p-xii-1-38
+= Superposition: fields of several charges add as vectors
+@ \vec E_i | field due to the ith charge | N C⁻¹ | v
+@ q_i | the ith charge | C
+@ r_i | distance from the ith charge | m
+@ \hat r_i | unit vector from the ith charge to the point | no unit | v
+
+p-xii-1-39
+= Point charge in a uniform medium
+@ E_{\text{vac}} | field of the same charge in vacuum | N C⁻¹
+
+p-xii-1-40
+= Charge spread along a line, over a surface, or through a volume
+@ q | charge (dq on a small element) | C
+@ l | length (dl: a small element) | m
+@ A | area (dA: a small element) | m²
+@ \rho | volume charge density | C m⁻³
+@ V | volume (dV: a small element) | m³
+
+p-xii-1-41
+= Continuous distribution of charge, by integration over its elements
+@ q | charge (dq on a small element) | C
+@ r | distance of the element from the point | m
+
+p-xii-1-42
+= Two equal and opposite charges 2a apart; direction from −q to +q
+@ q | magnitude of each charge | C
+
+p-xii-1-43
+= Dipole in a uniform field: the forces cancel
+@ \vec F_{\text{net}} | net force on the dipole | N | v
+@ q | magnitude of each charge | C
+
+p-xii-1-44
+= Dipole in a uniform field; θ between p and E
+@ \tau | torque | N m
+
+p-xii-1-45
+= Dipole in a uniform field; U = 0 when p is perpendicular to E
+
+p-xii-1-46
+= Dipole in a uniform field
+
+p-xii-1-47
+= Dipole turned slowly in a uniform field
+@ W | work done by the external agent | J
+@ \theta_1 | starting angle between p and E | rad
+@ \theta_2 | final angle | rad
+
+p-xii-1-48
+= Dipole turned slowly from θ = 0
+@ W | work done | J
+@ W_{0^\circ\to180^\circ} | work to turn it through 180° | J
+
+p-xii-1-49
+= Any point on the axis at distance r from the centre (r > a)
+@ E_{\text{axial}} | field on the axis | N C⁻¹
+
+p-xii-1-50 !beyond
+= Short dipole; θ measured from p
+
+p-xii-1-51 !beyond
+= Short dipole; θ measured from p
+@ E_r | radial component of the field | N C⁻¹
+@ E_\theta | transverse component of the field | N C⁻¹
+
+p-xii-1-52
+= Short dipole (r ≫ 2a)
+@ \vec E_{\text{axial}} | field on the axis | N C⁻¹ | v
+@ \vec E_{\text{eq}} | field on the equatorial line | N C⁻¹ | v
+
+p-xii-1-53
+= Short dipole, same distance r
+@ E_{\text{axial}} | field on the axis | N C⁻¹
+@ E_{\text{equatorial}} | field on the equatorial line | N C⁻¹
+
+## Flux & Gauss Law
+p-xii-1-57
+= Any surface; θ between E and the area element's normal
+@ A | area (dA: a small element) | m²
+@ \vec A | area vector (d\vec A: a small element) | m² | v
+
+p-xii-1-58
+= Uniform field over a flat area A
+@ A | area | m²
+
+p-xii-1-59
+= Any closed surface
+@ q_{\text{net}} | net charge enclosed | C
+@ q_i | each charge enclosed | C
+
+p-xii-1-60
+= Closed surface with no charge inside
+@ \vec A | area vector of the surface | m² | v
+
+p-xii-1-61
+= Point charge at the centre of a sphere of radius r
+@ r | radius of the sphere | m
+
+p-xii-1-62
+= Point charge at the centre of a cube
+@ \Phi_{\text{face}} | flux through one face | N m² C⁻¹
+
+p-xii-1-66
+= Hemisphere in a uniform field along its axis
+@ R | radius of the hemisphere | m
+
+## Field of Standard Charge Distributions
+p-xii-1-67
+= Infinitely long uniform line charge; r perpendicular to the line
+
+p-xii-1-69
+= Infinite uniformly charged non-conducting sheet
+
+p-xii-1-70
+= Just outside the surface of a charged conductor; zero inside
+@ \hat n | unit vector normal to the surface, outward | no unit | v
+
+p-xii-1-71
+= Two large parallel plates with equal and opposite charge densities
+
+p-xii-1-72
+= Two large parallel plates with equal charge densities of the same sign
+
+p-xii-1-73
+= Uniform field between parallel plates
+@ V | potential difference between the plates | V
+
+p-xii-1-74
+= Outside a thin uniformly charged spherical shell (r ≥ R)
+@ Q | total charge on the shell | C
+
+p-xii-1-75
+= Inside a thin uniformly charged shell (r < R)
+
+p-xii-1-76
+= At the surface of a charged conducting sphere or thin shell
+@ E_{\text{surface}} | field at the surface | N C⁻¹
+@ Q | total charge | C
+
+p-xii-1-85
+= Charge entering at right angles to a uniform field between plates of length L
+@ y | sideways deflection on leaving the plates | m
+@ L | length of the plates | m
+@ v_0 | speed on entering | m s⁻¹
+
+## Units & Dimensions (Electrostatics)
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+== Dimensional formula and SI unit
+p-xii-1-152
+p-xii-1-153
+p-xii-1-154
+p-xii-1-155
+p-xii-1-156
+@ \varepsilon_0 | permittivity of free space | C² N⁻¹ m⁻²
+p-xii-1-157
+p-xii-1-158
+p-xii-1-159
+
+## Potential & Potential Energy
+p-xii-1-86
+= Work done slowly against the field per unit positive test charge from infinity
+@ W | work done | J
+@ q_0 | test charge | C
+
+p-xii-1-87
+= Work by an external agent moving q₀ slowly from B to A; the path doesn't matter
+@ W_{B\to A} | work done from B to A | J
+@ q_0 | test charge | C
+
+p-xii-1-88
+= Point charge q in vacuum
+@ r_A | distance of A from the charge | m
+@ r_B | distance of B from the charge | m
+
+p-xii-1-89
+= Potentials add algebraically, each with its sign
+@ q_i | the ith charge | C
+@ r_i | distance from the ith charge | m
+
+p-xii-1-90
+= Charge q moved from A to B
+@ \Delta U | change in potential energy | J
+
+p-xii-1-91
+= Work done by the field as q moves from A to B
+@ W_{A\to B} | work done by the field | J
+@ \Delta U | change in potential energy | J
+
+p-xii-1-92
+= Charge starting from rest; speeds much less than c
+@ K | kinetic energy gained | J
+@ V | potential difference | V
+@ v | speed gained | m s⁻¹
+
+p-xii-1-94
+= Electron starting from rest; non-relativistic (V up to a few kV); V in volts
+@ v | speed gained | m s⁻¹
+@ V | accelerating potential difference | V
+@ m_e | mass of an electron | kg | k:me
+
+p-xii-1-95
+= Two point charges; U = 0 when they are infinitely far apart
+@ r_{12} | distance between the charges | m
+
+p-xii-1-96 !beyond
+= Three point charges, every pair counted once
+@ q_3 | third charge | C
+@ r_{12}, r_{13}, r_{23} | distances between the pairs | m
+
+p-xii-1-97 !beyond
+= Every pair counted once
+@ q_i, q_j | the ith and jth charges | C
+@ r_{ij} | distance between them | m
+
+p-xii-1-98 !beyond
+= Three equal charges at the corners of an equilateral triangle
+@ a | side of the triangle | m
+
+p-xii-1-99 !beyond
+= Four equal charges at the corners of a square
+@ a | side of the square | m
+
+p-xii-1-100
+= Short dipole (r ≫ 2a); θ measured from p
+
+p-xii-1-101
+= Short dipole
+@ V_{\text{axial}} | potential on the axis | V
+@ V_{\text{equatorial}} | potential on the equatorial line | V
+
+p-xii-1-102
+= Point on the axis at distance r from the centre (r > a)
+
+p-xii-1-103
+= Charged conducting sphere or thin shell; constant inside
+@ V_{\text{out}} | potential outside (r ≥ R) | V
+@ V_{\text{in}} | potential inside | V
+@ V_{\text{surface}} | potential at the surface | V
+@ Q | charge on it | C
+
+p-xii-1-107 !beyond
+= Infinite line charge; V can't be zero at infinity
+@ r_A | distance of A from the line | m
+@ r_B | distance of B from the line | m
+
+p-xii-1-108
+= Uniform field between parallel plates
+@ V | potential difference between the plates | V
+
+p-xii-1-109
+= Field from the rate of change of potential in each direction
+@ x, y, z | coordinates | m
+@ \hat i | unit vector along x | no unit | v
+@ \hat j | unit vector along y | no unit | v
+@ \hat k | unit vector along z | no unit | v
+
+p-xii-1-110
+= Along any path from A to B (the field is conservative)
+@ A | starting point | -
+@ B | end point | -
+
+p-xii-1-111
+= Electrostatic field: work round any closed path is zero
+@ \vec l | displacement along the path (d\vec l: a small step) | m | v
+
+p-xii-1-112
+= Charge moved along an equipotential surface
+@ W | work done | J
+@ \Delta V | potential difference along the surface (zero) | V
+
+p-xii-1-113
+= Two conducting spheres far apart, joined by a thin wire (same potential)
+@ Q_1 | charge on the first sphere | C
+@ Q_2 | charge on the second sphere | C
+@ R_1 | radius of the first sphere | m
+@ R_2 | radius of the second sphere | m
+@ \sigma_1 | surface charge density on the first | C m⁻²
+@ \sigma_2 | surface charge density on the second | C m⁻²
+
+p-xii-1-114
+= Two conducting spheres far apart, joined by a thin wire
+@ V | common potential | V
+@ R_1 | radius of the first sphere | m
+@ R_2 | radius of the second sphere | m
+
+p-xii-1-161
+= Two unlike charges d apart: the point between them where V = 0
+@ x | distance of the point from q₁ | m
+@ d | distance between the charges | m
+@ q_1, q_2 | magnitudes of the two charges | C
+
+## Capacitors & Dielectrics
+p-xii-1-117
+= The farad is very large; capacitors are usually μF or pF
+@ \mu | micro, the prefix for 10⁻⁶ | no unit
+
+p-xii-1-118
+= Isolated sphere in vacuum
+
+p-xii-1-121
+= n plates with alternate plates joined: n − 1 capacitors in parallel
+@ n | number of plates | no unit
+
+p-xii-1-122
+= Parallel-plate capacitor with vacuum between the plates
+@ V | potential difference across the plates | V
+
+p-xii-1-123
+= Slab of thickness t (< d) and dielectric constant K between the plates
+@ t | thickness of the slab | m
+
+p-xii-1-124
+= Metal slab of thickness t between the plates
+@ t | thickness of the metal slab | m
+
+p-xii-1-125
+= Two slabs filling the gap, one after the other (t₁ + t₂ = d)
+@ t_1 | thickness of the first slab | m
+@ t_2 | thickness of the second slab | m
+@ K_1 | dielectric constant of the first | no unit
+@ K_2 | dielectric constant of the second | no unit
+
+p-xii-1-126
+= Two dielectrics side by side, each filling the gap (two capacitors in parallel)
+@ K_1 | dielectric constant of the first | no unit
+@ K_2 | dielectric constant of the second | no unit
+@ A_1 | area covered by the first | m²
+@ A_2 | area covered by the second | m²
+
+p-xii-1-127
+= Isolated capacitor (charge constant), dielectric filling the gap
+@ E_0 | field without the dielectric | N C⁻¹
+@ E | field with the dielectric | N C⁻¹
+@ V_0 | potential difference without the dielectric | V
+@ V | potential difference with it | V
+@ C | capacitance with the dielectric | F
+@ C_0 | capacitance without it | F
+
+p-xii-1-128
+= Isolated capacitor (charge constant), dielectric filling the gap
+@ E' | field with the dielectric | N C⁻¹
+@ E_0 | field without it | N C⁻¹
+@ V' | potential difference with the dielectric | V
+@ V_0 | potential difference without it | V
+
+p-xii-1-129
+= Dielectric filling the gap
+@ Q_i | induced charge on the dielectric's surface | C
+@ Q | free charge on the plate | C
+@ \sigma_i | induced surface charge density | C m⁻²
+
+p-xii-1-130
+= Dielectric between the plates
+@ E | net field in the dielectric | N C⁻¹
+@ E_0 | field of the free charges alone | N C⁻¹
+@ E_{\text{ind}} | field of the induced charges | N C⁻¹
+@ \sigma_i | induced surface charge density | C m⁻²
+
+p-xii-1-131
+= Dielectric slipped in after the battery is disconnected (Q fixed)
+@ Q' | charge after (unchanged) | C
+@ C' | capacitance after | F
+@ V' | potential difference after | V
+@ E' | field after | N C⁻¹
+@ U' | energy stored after | J
+@ V | potential difference before | V
+@ U | energy stored before | J
+
+p-xii-1-132
+= Dielectric slipped in with the battery still connected (V fixed)
+@ V' | potential difference after (unchanged) | V
+@ C' | capacitance after | F
+@ Q' | charge after | C
+@ E' | field after | N C⁻¹
+@ U' | energy stored after | J
+@ V | potential difference before | V
+@ U | energy stored before | J
+
+p-xii-1-133
+= Parallel-plate capacitor: energy density times the volume Ad
+@ U | energy stored | J
+
+p-xii-1-134
+= Field in a dielectric of constant K
+
+p-xii-1-135
+= Between the plates of a parallel-plate capacitor in vacuum
+
+p-xii-1-136 !beyond
+= Isolated parallel-plate capacitor; the plates attract
+@ F | force between the plates | N
+@ V | potential difference | V
+
+p-xii-1-137 !beyond
+= Isolated capacitor (Q constant), plates pulled slowly apart
+@ W | work done | J
+@ \Delta d | increase in separation | m
+
+p-xii-1-138
+= Capacitor charged from a battery through a resistance
+@ W_{\text{battery}} | work done by the battery | J
+@ U | energy stored | J
+@ H | energy lost as heat | J
+@ V | emf of the battery | V
+
+p-xii-1-139
+= Two charged capacitors joined, like plates together; charge conserved
+@ V | common potential | V
+
+p-xii-1-140
+= Two charged capacitors joined; the energy lost goes as heat (and radiation)
+@ \Delta U | energy lost | J
+
+p-xii-1-141
+= Two capacitors in series
+
+p-xii-1-142
+= n identical capacitors
+@ C_{\text{series}} | capacitance in series | F
+@ C_{\text{parallel}} | capacitance in parallel | F
+@ n | number of capacitors | no unit
+
+p-xii-1-143
+= Two capacitors in series across a potential difference V
+@ V | total potential difference | V
+
+p-xii-1-144
+= Two capacitors in parallel sharing a total charge Q
+@ Q | total charge | C
+
+p-xii-1-145
+= The dielectric breaks down above its dielectric strength
+@ V_{\max} | greatest safe potential difference | V
+@ E_{\text{break}} | dielectric strength (field at breakdown) | V m⁻¹
+@ Q_{\max} | greatest charge | C
+
+p-xii-1-151 !beyond
+= Uniformly polarised slab
+@ E_{\text{ind}} | field due to the polarisation | N C⁻¹
+@ P | polarisation | C m⁻²

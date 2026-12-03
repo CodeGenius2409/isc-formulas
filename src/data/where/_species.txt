@@ -1,0 +1,11 @@
+# Chemical species and nuclides, by the key the symbol reader gives them: species | name.
+# Physics nuclides
+²³⁵₉₂U | uranium-235 nucleus
+¹₀n | neutron
+¹⁴¹₅₆Ba | barium-141 nucleus
+⁹²₃₆Kr | krypton-92 nucleus
+¹₁H | proton (hydrogen-1 nucleus)
+²₁H | deuteron (hydrogen-2 nucleus)
+³₁H | triton (hydrogen-3 nucleus)
+³₂He | helium-3 nucleus
+⁴₂He | alpha particle (helium-4 nucleus)

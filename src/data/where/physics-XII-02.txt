@@ -1,0 +1,541 @@
+# Physics XII, 2. Current Electricity
+@ V | potential difference | V
+@ I | current | A
+@ R | resistance | Ω
+@ r | internal resistance of the cell | Ω
+@ \mathcal{E} | emf of the cell | V
+@ \rho | resistivity (specific resistance) | Ω m
+@ \sigma | conductivity | S m⁻¹
+@ l | length of the conductor | m
+@ A | area of cross-section | m²
+@ n | number of free electrons per unit volume | m⁻³
+@ v_d | drift velocity | m s⁻¹
+@ \tau | relaxation time | s
+@ m | mass of an electron | kg | k:me
+@ E | electric field in the conductor | V m⁻¹
+@ \vec E | electric field in the conductor | V m⁻¹ | v
+@ P | power | W
+@ t | time | s
+@ \alpha | temperature coefficient of resistance | K⁻¹
+@ R_1 | first resistance | Ω
+@ R_2 | second resistance | Ω
+@ G | conductance | S
+@ J | current density | A m⁻²
+@ \mu | mobility of the electrons | m² V⁻¹ s⁻¹
+@ k | potential gradient of the potentiometer wire | V m⁻¹
+@ L | length of the potentiometer (or bridge) wire | m
+@ r_{\text{eq}} | equivalent internal resistance | Ω
+@ \mathcal{E}_{\text{eq}} | equivalent emf | V
+@ \mathcal{E}_1 | emf of the first cell | V
+@ \mathcal{E}_2 | emf of the second cell | V
+@ r_1 | internal resistance of the first cell | Ω
+@ r_2 | internal resistance of the second cell | Ω
+@ l_1 | first balancing length | m
+@ l_2 | second balancing length | m
+
+## Ohm’s Law & Circuits
+p-xii-2-1
+= Ohmic conductor at constant temperature
+
+p-xii-2-2
+= Uniform conductor at a given temperature
+
+p-xii-2-3
+= Small temperature range; α taken as constant
+@ R | resistance after the rise | Ω
+@ R_0 | resistance at the starting temperature (often 0 °C) | Ω
+@ \Delta T | rise in temperature | K
+
+p-xii-2-4
+= Power in a resistor; the last two forms need Ohm's law
+
+p-xii-2-5
+= At any junction (charge is conserved)
+@ I_{\text{in}} | currents flowing into the junction | A
+@ I_{\text{out}} | currents flowing out | A
+
+p-xii-2-6
+= Round any closed loop (energy is conserved)
+@ \Delta V | change in potential across each element | V
+
+p-xii-2-7
+= Balanced bridge: no current through the galvanometer
+@ P, Q | resistances in the ratio arms | Ω
+@ R | known resistance | Ω
+@ S | unknown resistance | Ω
+
+p-xii-2-8
+= Balanced metre bridge; l in cm from the end next to R
+@ R | resistance in the left gap | Ω
+@ S | resistance in the right gap | Ω
+@ l | balancing length from the left end | cm
+
+p-xii-2-9
+= Cell delivering current I to an external resistance R
+@ V | terminal potential difference | V
+@ R | external resistance | Ω
+
+p-xii-2-10
+= Free electron model; uniform field in the conductor
+@ e | charge of an electron | C | k:e
+
+p-xii-2-11
+= Uniform conductor
+@ e | charge of an electron | C | k:e
+
+p-xii-2-12
+= Resistors in series carry the same current
+@ R | equivalent resistance | Ω
+
+p-xii-2-13
+= Resistors in parallel have the same potential difference
+@ R | equivalent resistance | Ω
+
+p-xii-2-14
+= Potentiometer: steady current in a uniform wire; no current drawn from the cells at balance
+@ E_1 | emf of the first cell | V
+@ E_2 | emf of the second cell | V
+@ l_1 | balancing length for the first cell | m
+@ l_2 | balancing length for the second cell | m
+
+p-xii-2-22
+= Cell delivering current (discharging)
+@ V | terminal potential difference | V
+
+p-xii-2-23
+= Two cells in series, helping each other
+
+p-xii-2-24
+= n identical cells in parallel
+@ n | number of cells | no unit
+
+## Current & Drift Velocity
+p-xii-2-15
+= Q/t for a steady current only
+@ q | charge flowing (dq in time dt) | C
+@ Q | charge flowing in time t | C
+
+p-xii-2-16
+= Area under the current–time graph
+@ Q | charge | C
+
+p-xii-2-17
+= Current carried by electrons
+@ N | number of electrons passing in time t | no unit
+@ e | charge of an electron | C | k:e
+
+p-xii-2-18
+= Uniform current over the cross-section
+@ e | charge of an electron | C | k:e
+
+p-xii-2-19
+= Free electron model; the minus sign: electrons drift against E
+@ \vec a | acceleration of an electron | m s⁻² | v
+@ e | charge of an electron | C | k:e
+@ \vec v_d | drift velocity | m s⁻¹ | v
+
+p-xii-2-20
+= Free electron model
+@ e | charge of an electron | C | k:e
+
+p-xii-2-21
+= Uniform conductor
+@ e | charge of an electron | C | k:e
+
+p-xii-2-25
+= Conductor of length l with a steady potential difference V
+@ e | charge of an electron | C | k:e
+
+p-xii-2-26
+= Free electron model
+@ e | charge of an electron | C | k:e
+
+p-xii-2-27
+= Free electron model; depends on the material and temperature, not the shape
+@ e | charge of an electron | C | k:e
+
+p-xii-2-28
+= Ohmic material (microscopic form of Ohm's law)
+@ \vec J | current density | A m⁻² | v
+
+p-xii-2-29
+= Uniform conductor, free electron model
+@ e | charge of an electron | C | k:e
+
+p-xii-2-30
+= Free electron model
+@ \lambda_{\text{mfp}} | mean free path of the electrons | m
+@ \bar v | mean random (thermal) speed | m s⁻¹
+
+p-xii-2-31
+= Definitions; 1 S = 1 Ω⁻¹
+
+p-xii-2-32
+= Ohmic conductor: the V–I graph is a straight line through the origin
+
+p-xii-2-33
+= Equal for ohmic conductors; differ for a diode or a lamp filament
+@ R_{\text{static}} | static (d.c.) resistance | Ω
+@ R_{\text{dynamic}} | dynamic resistance, the slope dV/dI | Ω
+
+## Resistance & Resistivity
+p-xii-2-34
+= Uniform wire of circular cross-section
+@ r | radius of the wire | m
+@ d | diameter of the wire | m
+
+p-xii-2-35
+= Wire stretched n times as long, volume (and resistivity) unchanged
+@ R' | new resistance | Ω
+@ n | factor by which the length increases | no unit
+
+p-xii-2-36
+= Small stretch at constant volume
+@ \Delta R | change in resistance | Ω
+@ \Delta l | increase in length | m
+
+p-xii-2-37
+= Uniform wire cut into n equal parts, joined side by side
+@ R_{\text{eq}} | equivalent resistance | Ω
+@ R | resistance of the whole wire | Ω
+@ n | number of parts | no unit
+
+p-xii-2-38
+= Uniform ring; θ is the angle the shorter arc subtends at the centre
+@ R_{AB} | resistance between A and B | Ω
+@ R | resistance of the whole ring | Ω
+@ \theta | angle subtended at the centre | rad
+
+p-xii-2-39
+= Small temperature range
+@ R_T | resistance at the higher temperature | Ω
+@ R_0 | resistance at the starting temperature | Ω
+@ \Delta T | rise in temperature | K
+
+p-xii-2-40
+= α referred to 0 °C; t₁ and t₂ in °C
+@ R_1 | resistance at t₁ | Ω
+@ R_2 | resistance at t₂ | Ω
+@ t_1 | first temperature | °C
+@ t_2 | second temperature | °C
+
+p-xii-2-41
+= Limited range of temperature
+@ \rho_T | resistivity at T | Ω m
+@ \rho_0 | resistivity at T₀ | Ω m
+@ T | temperature | K
+@ T_0 | reference temperature | K
+
+p-xii-2-42
+= Metals: resistance rises with temperature; semiconductors: falls; manganin and constantan: nearly constant
+@ \alpha_{\text{metal}} | temperature coefficient of a metal | K⁻¹
+@ \alpha_{\text{semiconductor}} | temperature coefficient of a semiconductor | K⁻¹
+@ \alpha_{\text{manganin, constantan}} | temperature coefficient of these alloys | K⁻¹
+
+p-xii-2-43 !beyond
+= Intrinsic semiconductor
+@ E_g | band gap | J
+@ k_B | Boltzmann constant | J K⁻¹ | k:kB
+@ T | absolute temperature | K
+
+## Electric Energy & Power
+p-xii-2-71
+= Energy used in time t; the last two forms need Ohm's law
+@ W | electrical energy | J
+
+p-xii-2-72
+= Heat produced in the resistor, in calories (1 cal = 4.186 J)
+@ H | heat produced | cal
+
+p-xii-2-73
+= Exact: 1 kW for 1 h
+
+p-xii-2-75
+= P in watts, t in hours; one unit is 1 kWh
+@ P | power | W
+@ t | time used | h
+
+p-xii-2-76
+= Appliance's rated values; resistance taken as constant
+@ V_{\text{rated}} | rated voltage | V
+@ P_{\text{rated}} | rated power | W
+
+p-xii-2-77
+= Same appliance at a different voltage, resistance constant
+@ P' | power at V′ | W
+@ P | rated power at V | W
+@ V' | the new voltage | V
+@ V | the rated voltage | V
+
+p-xii-2-78
+= Bulbs in series share the current; in parallel they share the voltage
+@ P_{\text{series}} | power of a bulb in series | W
+@ P_{\text{parallel}} | power of a bulb in parallel | W
+
+p-xii-2-79
+= A fraction η of the electrical energy heats the liquid
+@ \eta | efficiency of heating | no unit
+@ m | mass of the liquid | kg
+@ s | specific heat capacity of the liquid | J kg⁻¹ K⁻¹
+@ \Delta T | rise in temperature | K
+
+p-xii-2-80
+= Cell of emf ℰ and internal resistance r driving an external resistance R
+@ P_R | power delivered to R | W
+@ R | external resistance | Ω
+
+p-xii-2-81 !beyond
+= Greatest power when the external resistance equals the internal resistance
+@ R | external resistance | Ω
+@ P_{\max} | greatest power delivered | W
+
+p-xii-2-82
+= Cell driving an external resistance R
+@ \eta | efficiency of the cell | no unit
+@ P_{\text{out}} | power delivered to the load | W
+@ P_{\text{total}} | total power produced by the cell | W
+@ R | external resistance | Ω
+@ V | terminal potential difference | V
+
+p-xii-2-83 !beyond
+= Joule heating at a point inside the conductor
+@ P | power converted to heat (per unit volume on the left) | W
+
+## Units & Dimensions (Current Electricity)
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+@ K | dimension of temperature | -
+== Dimensional formula and SI unit
+p-xii-2-101
+p-xii-2-102
+p-xii-2-103
+p-xii-2-104
+p-xii-2-105
+
+## Series, Parallel & Kirchhoff
+p-xii-2-47
+= Two resistors in parallel
+@ R | equivalent resistance | Ω
+
+p-xii-2-48
+= n identical resistors, each R
+@ R_{\text{series}} | in series | Ω
+@ R_{\text{parallel}} | in parallel | Ω
+@ n | number of resistors | no unit
+
+p-xii-2-49
+= Two resistors in series across V
+@ V | total potential difference | V
+@ V_1 | across the first | V
+@ V_2 | across the second | V
+
+p-xii-2-50
+= Two resistors in parallel sharing a total current I
+@ I | total current | A
+@ I_1 | current in the first | A
+@ I_2 | current in the second | A
+
+p-xii-2-51
+= Conductances in parallel add
+@ G | total conductance | S
+@ G_1 | first conductance | S
+@ G_2 | second conductance | S
+
+p-xii-2-52
+= Kirchhoff's loop rule; a cell's internal resistance is treated as a resistor
+@ \Delta V | change in potential | V
+
+p-xii-2-53
+= Round any closed loop
+
+p-xii-2-54
+= Balanced Wheatstone bridge (P/Q = R/S): the galvanometer arm can be removed
+@ R_{\text{eq}} | equivalent resistance between the input terminals | Ω
+@ P, Q, R, S | resistances in the four arms | Ω
+
+## Cells, EMF & Internal Resistance
+p-xii-2-55
+= Work done by the source per unit charge taken round
+@ W | work done by the source | J
+@ q | charge | C
+
+p-xii-2-56
+= Energy given by the cell in time dt = heat in R + heat in r
+@ R | external resistance | Ω
+
+p-xii-2-57
+= Single cell and external resistance R
+@ R | external resistance | Ω
+
+p-xii-2-58
+= Cell delivering current to an external resistance
+@ V | terminal potential difference | V
+@ R | external resistance | Ω
+
+p-xii-2-59
+= Cell delivering current; V is the terminal potential difference
+@ V | terminal potential difference | V
+@ R | external resistance | Ω
+
+p-xii-2-60
+= Terminals joined with no external resistance
+@ I_{sc} | short-circuit current | A
+
+p-xii-2-61
+= No current drawn (open circuit)
+@ V | terminal potential difference | V
+
+p-xii-2-62
+= Cell being charged: current enters its positive terminal
+@ V | terminal potential difference | V
+
+p-xii-2-63
+= n identical cells in series with external resistance R
+@ n | number of cells | no unit
+@ R | external resistance | Ω
+
+p-xii-2-64
+= m identical cells in parallel with external resistance R
+@ m | number of cells | no unit
+@ R | external resistance | Ω
+
+p-xii-2-65
+= m rows in parallel, each of n identical cells in series
+@ m | number of rows | no unit
+@ n | cells in each row | no unit
+@ R | external resistance | Ω
+
+p-xii-2-66
+= Mixed grouping: greatest current when R = nr/m
+@ m | number of rows | no unit
+@ n | cells in each row | no unit
+@ R | external resistance | Ω
+@ I_{\max} | greatest current | A
+
+p-xii-2-67
+= n cells in series; a reversed cell counts as −ℰ
+@ \mathcal{E}_n | emf of the nth cell | V
+@ r_n | internal resistance of the nth cell | Ω
+
+p-xii-2-68
+= Two cells in series opposing each other, ℰ₁ > ℰ₂
+
+p-xii-2-69
+= Two cells of unequal emf in parallel, like terminals joined
+
+p-xii-2-70 !beyond
+= n unequal cells in parallel, like terminals joined
+@ \mathcal{E}_i | emf of the ith cell | V
+@ r_i | internal resistance of the ith cell | Ω
+
+## Wheatstone, Metre Bridge & Potentiometer
+p-xii-2-84
+= Balanced Wheatstone bridge
+@ R | unknown resistance | Ω
+@ P, Q | resistances in the ratio arms | Ω
+@ S | known resistance | Ω
+
+p-xii-2-85
+= Balanced metre bridge; R in the left gap, X in the right; l in cm from the left end
+@ X | unknown resistance | Ω
+@ R | known resistance | Ω
+@ l | balancing length from the left end | cm
+
+p-xii-2-86
+= Uniform bridge wire: resistance proportional to length
+@ R_3 | resistance of the wire's left part | Ω
+@ R_4 | resistance of the wire's right part | Ω
+@ l_1 | length of the left part | m
+@ l_2 | length of the right part | m
+@ \rho | resistance per unit length of the bridge wire | Ω m⁻¹
+
+p-xii-2-87
+= Smallest percentage error when the null point is near the middle
+@ l | balancing length | cm
+@ R | known resistance | Ω
+@ X | unknown resistance | Ω
+
+p-xii-2-88
+= Wire of uniform circular cross-section
+@ X | resistance of the wire | Ω
+@ r | radius of the wire | m
+@ L | length of the wire | m
+@ d | diameter of the wire | m
+
+p-xii-2-89
+= Small errors
+@ \Delta\rho | absolute error in the resistivity | Ω m
+@ X | resistance of the wire | Ω
+@ \Delta X | absolute error in X | Ω
+@ r | radius of the wire | m
+@ \Delta r | absolute error in the radius | m
+@ L | length of the wire | m
+@ \Delta L | absolute error in the length | m
+
+p-xii-2-90
+= Uniform wire carrying a steady current
+@ V | potential difference across length l | V
+@ l | length of wire | m
+
+p-xii-2-91
+= Uniform wire of resistance R_AB and length L carrying current I
+@ V_{AB} | potential difference across the whole wire | V
+@ R_{AB} | resistance of the whole wire | Ω
+
+p-xii-2-92
+= Driver cell of emf ℰ, rheostat R_h, and the potentiometer wire in series
+@ \mathcal{E} | emf of the driver cell | V
+@ R_{AB} | resistance of the potentiometer wire | Ω
+@ R_h | resistance of the rheostat | Ω
+@ r | internal resistance of the driver cell | Ω
+
+p-xii-2-93
+= At balance no current flows from the cell
+@ l | balancing length | m
+
+p-xii-2-94
+= ℰ₁ > ℰ₂; l₁ with the cells aiding, l₂ with them opposing
+@ l_1 | balancing length with the cells aiding | m
+@ l_2 | balancing length with the cells opposing | m
+
+p-xii-2-95
+= l₁ with the cell on open circuit; l₂ with the shunt R across it
+@ R | shunt resistance across the cell | Ω
+@ l_1 | balancing length on open circuit | m
+@ l_2 | balancing length with the shunt | m
+
+p-xii-2-96
+= Smaller potential gradient means a more sensitive potentiometer
+@ V_{AB} | potential difference across the wire | V
+
+## Practical: Current Electricity
+p-xii-2-97
+= Ohm's law experiment: slope of the V–I graph
+@ \Delta V | change in potential difference | V
+@ \Delta I | change in current | A
+
+p-xii-2-98
+= Uniform wire used in the V–I experiment
+@ L | length of wire, in cm | cm
+
+p-xii-2-99
+= Potentiometer wire carrying a constant current
+@ \Delta V | change in potential difference | V
+@ \Delta l | change in length | m
+@ l | length along the wire | m
+
+p-xii-2-100
+= Uniform wire of diameter d carrying constant current I
+@ d | diameter of the wire | m
+
+p-xii-2-106
+= Voltmeter of resistance R_V across R: it takes some current, so the reading is low
+@ R_{\text{measured}} | resistance found from the meter readings | Ω
+@ R_V | resistance of the voltmeter | Ω
+
+p-xii-2-107
+= Ammeter of resistance R_A in series with R
+@ R_{\text{measured}} | resistance found from the meter readings | Ω
+@ R_A | resistance of the ammeter | Ω

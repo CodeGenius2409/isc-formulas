@@ -97,7 +97,7 @@ function isMarkSup(raw: string): boolean {
 }
 
 /** Letter runs in plain maths that are one name, not a product. */
-const WORD_SYMBOLS = ['mol', 'pOH', 'pH', 'pKa', 'pKb', 'pKw', 'pK', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'TE', 'ZE', 'ZC'];
+const WORD_SYMBOLS = ['mol', 'pOH', 'pH', 'pKa', 'pKb', 'pKw', 'pK', 'emf', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR'];
 /** Words inside \text that are a quantity's name, so they count as symbols. */
 const TEXT_SYMBOLS = new Set(['pH', 'pOH', 'pK', 'pK_a', 'pK_b', 'pK_w', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'RMS', 'Re', 'Im', 'arg', 'R_f', 'Rf', 'PI', 'TE', 'O.N.']);
 
@@ -188,6 +188,8 @@ function subText(raw: string): string {
 export function normaliseKey(raw: string): string {
   let s = raw.replace(/\\(?:,|;|:|!| )/g, '').replace(/\s+/g, ' ').trim();
   s = s.replace(/\\(text|mathrm|textrm|operatorname)\s*\{([^{}]*)\}/g, '$2');
+  // K_{\max} and K_{max} are the same symbol.
+  s = s.replace(/\\(max|min)(?![A-Za-z])/g, '$1');
   // \vec p → \vec{p}
   s = s.replace(/\\(vec|hat|bar|dot|ddot|tilde|mathbf|boldsymbol|bm|mathbb|mathcal|overline|overrightarrow|widehat|underline)\s*([A-Za-z]|\\[A-Za-z]+)/g, '\\$1{$2}');
   // _x → _{x}, ^x → ^{x}
@@ -679,6 +681,18 @@ function readAtom(c: Ctx, i: number): { key: string; next: number; texEnd: numbe
 
 /** {}^{n}C_{r} and ^{n}P_{r}: the letters are operators. {}^{A}_{Z}\text{X}: a nuclide. */
 function prescript(c: Ctx, i: number, end: number, bound: Set<string>): number | null {
+  // {}_1n_2: a relative refractive index, medium 2 relative to medium 1. One symbol, with its left script.
+  if (c.toks[i]?.t === 'sub') {
+    const pre = argument(c, i + 1);
+    const k = skipSpace(c, pre.next);
+    const tok = c.toks[k];
+    if (!tok || !(tok.t === 'ch' && /^[A-Za-z]$/.test(tok.v))) return null;
+    const atom = readAtom(c, k);
+    if (!atom) return null;
+    const s = c.toks[i].s;
+    emit(c, { key: `{}_{${pre.raw.replace(/[{}\s]/g, '')}}${atom.key}`, ...span(c, c.src.slice(s - 2, s) === '{}' ? s - 2 : s, atom.texEnd), kind: 'sym' });
+    return atom.next;
+  }
   if (c.toks[i]?.t !== 'sup') return null;
   const sup = argument(c, i + 1);
   let j = sup.next;
@@ -751,7 +765,7 @@ function isDifferential(c: Ctx, i: number): boolean {
   const src = c.src;
   // A derivative is d over d: \frac{dy}{dx}, \frac{d}{dt}, \frac{d^2x}{dt^2}. \frac{d}{2h} is a distance.
   // dW = F·ds, dQ, d\vec r: a differential written on its own.
-  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![a-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
+  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|\\[,;]\s*d[A-Za-z](?![a-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![a-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
   if (!calculus) return false;
   const next = c.toks[i + 1];
   const prev = c.toks[i - 1];
@@ -804,7 +818,7 @@ function binder(c: Ctx, i: number, end: number, bound: Set<string>): number {
         j = arg.next;
         continue;
       }
-      const m = lone ? [lone[0], lone[1]] : /^\s*([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?|\\[a-z]+)\s*(=|\\to|\\rightarrow|\\in)/.exec(arg.raw);
+      const m = lone ? [lone[0], lone[1]] : /^\s*([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?|\\[a-z]+)\s*(=|\\to|\\rightarrow|\\in|\\neq?(?![a-z]))/.exec(arg.raw);
       if (m && !INTEGRALS.has(v)) {
         const key = normaliseKey(m[1]);
         inner.add(key);

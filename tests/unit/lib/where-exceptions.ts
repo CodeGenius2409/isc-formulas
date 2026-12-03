@@ -13,7 +13,10 @@ export const DIMS_EXCEPTIONS: Record<string, string> = {
   'p-xi-8-98': 'The logarithm of a temperature difference: read with T in a fixed unit, the unit cancels between the two logarithms.',
   'p-xi-10-139': 'The 273 is 273 K, so T/273 is a pure number.',
   'p-xi-10-205': 'The 273s are kelvin and 0.61 is in m s⁻¹ °C⁻¹: an empirical formula with t in °C.',
+  'p-xii-2-8': 'The 100 is the bridge wire’s 100 cm, so l/(100 − l) is a ratio of two lengths.',
+  'p-xii-7-34': 'A practical form: λ in ångström and V in volts, with the constants folded into 12.27 and 150.',
   'p-xi-2-66': 'tan θ is the slope measured in the graph’s own scales, so it stands for a velocity here.',
   'p-xi-2-67': 'tan θ is the slope measured in the graph’s own scales, so it stands for an acceleration here.',
+  'p-xii-8-8': 'BE is one symbol, the binding energy, written with two letters; read as B × E its units can’t agree.',
   'p-xi-1-173': 'AB, BC and CA name the distances between the spherometer’s leg tips, not products of A, B and C.',
 };

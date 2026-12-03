@@ -4,7 +4,7 @@
 //    in src/data/where, which is the documented list of exceptions.
 //  - Physics and Chemistry: both sides of every equation have the same units, by the solver's dimension checker.
 //  - No formula is left without "When it applies", unless it is marked needsReview.
-// Set WHERE_ONLY=physics-XI-03 to check one chapter while writing it.
+// Set WHERE_ONLY=physics-XI-03 to check one chapter while writing it, or WHERE_ONLY=physics- for a subject.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -53,7 +53,7 @@ function allFormulas(): Placed[] {
       }
     }
   }
-  return out.filter((p) => !ONLY || p.file === ONLY);
+  return out.filter((p) => !ONLY || p.file === ONLY || (ONLY.endsWith('-') && p.file.startsWith(ONLY)));
 }
 
 const formulas = allFormulas();

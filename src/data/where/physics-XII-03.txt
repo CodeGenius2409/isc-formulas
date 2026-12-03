@@ -1,0 +1,417 @@
+# Physics XII, 3. Magnetic Effects of Current and Magnetism
+@ B | magnetic field (flux density) | T
+@ \vec B | magnetic field (flux density) | T | v
+@ I | current | A
+@ r | distance from the wire (or point) | m
+@ R | radius of the loop (or coil) | m
+@ N | number of turns | no unit
+@ n | number of turns per unit length | m⁻¹
+@ q | charge of the particle | C
+@ v | speed of the particle | m s⁻¹
+@ \vec v | velocity of the particle | m s⁻¹ | v
+@ m | magnetic dipole moment | A m²
+@ \vec m | magnetic dipole moment | A m² | v
+@ A | area of the loop | m²
+@ \vec A | area vector of the loop | m² | v
+@ \theta | angle | rad
+@ F | force | N
+@ \vec F | force | N | v
+@ \tau | torque | N m
+@ x | distance from the centre along the axis | m
+@ l | length of the conductor | m
+@ \vec l | length of the conductor, along the current (d\vec l: a small element) | m | v
+@ \Phi_B | magnetic flux | Wb
+@ G | resistance of the galvanometer | Ω
+@ I_g | current for full-scale deflection of the galvanometer | A
+@ S | shunt resistance | Ω
+@ \phi | angle | rad
+@ c | torsional constant of the spring | N m rad⁻¹
+@ \mu_r | relative permeability | no unit
+@ \mu | permeability of the medium | T m A⁻¹
+@ \chi_m | magnetic susceptibility | no unit
+@ H | magnetic intensity | A m⁻¹
+@ M | magnetisation | A m⁻¹
+@ \vec H | magnetic intensity | A m⁻¹ | v
+@ \vec M | magnetisation | A m⁻¹ | v
+
+## Biot–Savart, Ampere, Force
+p-xii-3-1
+= Field of a small current element; r from the element to the point
+@ \vec B | magnetic field (d\vec B: due to the element) | T | v
+@ \hat r | unit vector from the element towards the point | no unit | v
+
+p-xii-3-2
+= Centre of a single circular loop of radius R
+
+p-xii-3-3
+= Infinitely long straight wire; r perpendicular to it
+
+p-xii-3-4
+= Any closed loop; I_enc is the current threading it
+@ \vec l | displacement along the loop (d\vec l: a small step) | m | v
+@ I_{\text{enc}} | current enclosed by the loop | A
+
+p-xii-3-5
+= Charge moving in a magnetic field (the magnetic part of the Lorentz force)
+
+p-xii-3-6
+= Straight wire in a uniform field; l along the current
+
+p-xii-3-7
+= Plane current loop in a uniform field
+@ \vec\tau | torque on the loop | N m | v
+
+p-xii-3-11
+= Point on the axis of a circular loop, x from its centre
+
+p-xii-3-12
+= Two long parallel wires d apart: attract for currents in the same direction
+@ F | force on a length l of either wire | N
+@ I_1 | current in the first wire | A
+@ I_2 | current in the second wire | A
+@ d | distance between the wires | m
+
+p-xii-3-13
+= Plane loop; A along the normal by the right-hand rule
+
+p-xii-3-14
+= Straight wire of finite length; θ₁, θ₂ from the perpendicular at the point
+@ d | perpendicular distance from the wire | m
+@ \theta_1 | angle to one end | rad
+@ \theta_2 | angle to the other end | rad
+
+p-xii-3-16
+= Inside a long solenoid, far from its ends (Ampere's law, qualitative in the syllabus)
+
+p-xii-3-18
+= Small element of a current-carrying wire
+@ \vec F | force (d\vec F: on the element) | N | v
+
+p-xii-3-20
+= Plane coil of N turns, each of area A
+
+## Biot–Savart & Ampere Applications
+p-xii-3-9
+= Small current element; θ between dl and the line to the point
+@ B | magnetic field (dB: due to the element) | T
+@ l | length (dl: a small element) | m
+
+p-xii-3-10
+= Points on the line of the wire itself
+
+p-xii-3-15
+= Long wire ending at the foot of the perpendicular from the point
+@ d | perpendicular distance from the end | m
+
+p-xii-3-17
+= Centre of a flat circular coil of N turns
+
+p-xii-3-19
+= Centre of a circular arc subtending θ (radians) at the centre
+@ \theta | angle subtended at the centre | rad
+
+p-xii-3-21
+= On the axis of a flat coil of N turns
+
+p-xii-3-22
+= On the axis, far from the loop (x ≫ R): it acts as a magnetic dipole
+
+p-xii-3-24
+= Centre of a square loop of side a
+@ a | side of the square | m
+
+p-xii-3-25
+= Charge moving slowly (v ≪ c)
+@ \hat r | unit vector from the charge to the point | no unit | v
+
+p-xii-3-26 !beyond
+= Long straight wire of radius R with current spread uniformly over its cross-section
+@ R | radius of the wire | m
+
+p-xii-3-27
+= Near one end of a long solenoid
+@ B_{\text{end}} | field at the end | T
+@ l | length of the solenoid | m
+
+p-xii-3-28
+= Long solenoid with a core of relative permeability μ_r
+
+p-xii-3-29 !beyond
+= Inside a toroid; zero outside
+@ r | mean radius of the toroid | m
+
+p-xii-3-30 !beyond
+= Point on the axis of a solenoid of finite length
+@ \alpha_1, \alpha_2 | angles the lines to the two ends make with the axis | rad
+
+p-xii-3-31
+= Uniform field over a flat area; θ between B and the normal
+
+p-xii-3-32
+= Any surface, by integration over its elements
+
+p-xii-3-33
+= Any closed surface: there are no isolated magnetic poles
+
+p-xii-3-34
+= Exact unit relations; 1 T = 10⁴ gauss
+
+## Force on Charges & Currents
+p-xii-3-35
+= Charge moving through both electric and magnetic fields
+@ \vec E | electric field | V m⁻¹ | v
+
+p-xii-3-36
+= θ between v and B
+
+p-xii-3-37
+= The magnetic force is perpendicular to the velocity, so it does no work
+@ W | work done by the magnetic force | J
+@ t | time | s
+
+p-xii-3-38
+= v perpendicular to a uniform field B
+@ r | radius of the circular path | m
+@ m | mass of the particle | kg
+@ p | momentum of the particle | kg m s⁻¹
+@ K | kinetic energy of the particle | J
+
+p-xii-3-39
+= Particle accelerated from rest through V, then moving at right angles to B
+@ r | radius of the path | m
+@ m | mass of the particle | kg
+@ V | accelerating potential difference | V
+
+p-xii-3-40
+= Charge moving at right angles to a uniform field; the same for every speed
+@ T | time for one revolution | s
+@ m | mass of the particle | kg
+@ \omega | angular frequency | rad s⁻¹
+
+p-xii-3-41
+= v at angle θ to a uniform field: a helix
+@ r | radius of the helix | m
+@ m | mass of the particle | kg
+
+p-xii-3-42
+= Different particles in the same field, at the same speed, accelerating voltage or kinetic energy
+@ r | radius of the path | m
+@ m | mass of the particle | kg
+@ V | accelerating potential difference | V
+@ K | kinetic energy | J
+
+p-xii-3-43
+= E and B perpendicular to each other and to v: the electric and magnetic forces balance
+@ E | electric field | V m⁻¹
+
+p-xii-3-48
+= Straight wire in a uniform field; θ between the current and B
+
+p-xii-3-49
+= Any wire in a uniform field
+@ L_{\text{eff}} | straight-line distance between the wire's ends | m
+
+p-xii-3-50
+= Closed loop in a uniform field: the forces cancel, only a torque may act
+@ \vec F_{\text{net}} | net force on the loop | N | v
+
+p-xii-3-52
+= Two long parallel wires 1 m apart in vacuum, each carrying 1 A
+@ F | force on a length l | N
+
+p-xii-3-53
+= Coil of N turns in a uniform field; φ between B and the normal to the coil
+@ \phi | angle between B and the normal to the coil | rad
+
+p-xii-3-54
+= Radial field (moving coil galvanometer): B always in the plane of the coil
+
+p-xii-3-55
+= Charge q moving in a circle of radius r
+@ \mu | magnetic moment | A m²
+@ T | period of revolution | s
+@ m | mass of the particle | kg
+@ L | angular momentum | kg m² s⁻¹
+
+p-xii-3-56
+= Electron in a circular orbit (Bohr model); opposite to L as the electron is negative
+@ \vec\mu_l | orbital magnetic moment | A m² | v
+@ \mu_l | its magnitude | A m²
+@ e | charge of an electron | C | k:e
+@ m | mass of an electron | kg | k:me
+@ \vec L | orbital angular momentum | kg m² s⁻¹ | v
+@ L | its magnitude | kg m² s⁻¹
+
+p-xii-3-57
+= Charge q circling at speed v in a circle of radius r
+@ r | radius of the orbit | m
+
+## Moving Coil Galvanometer
+p-xii-3-58
+= Radial field; the coil comes to rest where the spring's torque balances
+@ \phi | deflection | rad
+@ K | galvanometer constant, c/NAB | A rad⁻¹
+
+p-xii-3-59
+= Moving coil galvanometer in a radial field
+@ \phi | deflection | rad
+
+p-xii-3-60
+= Moving coil galvanometer in a radial field
+@ \phi | deflection | rad
+@ V | potential difference across the coil | V
+@ R_G | resistance of the galvanometer | Ω
+
+p-xii-3-61
+= Same galvanometer
+@ S_V | voltage sensitivity | rad V⁻¹
+@ S_I | current sensitivity | rad A⁻¹
+@ R_G | resistance of the galvanometer | Ω
+
+p-xii-3-62
+= Shunt S in parallel with the galvanometer
+@ I | full-scale current of the ammeter | A
+
+p-xii-3-63
+= Shunt S in parallel with the galvanometer
+@ n | range factor, I/I_g | no unit
+@ I | full-scale current of the ammeter | A
+
+p-xii-3-64
+= Galvanometer with a small shunt
+@ R_A | resistance of the ammeter | Ω
+
+p-xii-3-65
+= Resistance R in series with the galvanometer
+@ R | series resistance | Ω
+@ V | full-scale voltage of the voltmeter | V
+
+p-xii-3-66
+= Resistance R in series with the galvanometer
+@ R | series resistance | Ω
+@ n | range factor, V/(I_g G) | no unit
+@ V | full-scale voltage of the voltmeter | V
+
+p-xii-3-67
+= Galvanometer with a large series resistance
+@ R_V | resistance of the voltmeter | Ω
+@ R | series resistance | Ω
+@ V | full-scale voltage | V
+
+p-xii-3-68
+= Half-deflection method; S ≪ R
+@ R | series resistance | Ω
+@ S | shunt that halves the deflection | Ω
+
+p-xii-3-69
+= Current per division of deflection
+@ k | figure of merit | A div⁻¹
+@ \theta | deflection in divisions | div
+@ \mathcal{E} | emf of the cell | V
+@ R | resistance in series | Ω
+
+## Units & Dimensions (Magnetism)
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+== Dimensional formula and SI unit
+p-xii-3-96
+p-xii-3-97
+p-xii-3-98
+p-xii-3-99
+p-xii-3-100
+= M and H have the same dimensions
+@ M | magnetisation (left); the dimension of mass in the other formulas | A m⁻¹
+
+## Magnetic Dipole & Bar Magnet
+p-xii-3-70
+= Bar magnet of magnetic length 2l
+@ q_m | pole strength | A m
+@ l | half the magnetic length | m
+
+p-xii-3-71
+= Short bar magnet (r ≫ l), on its axis (end-on)
+@ B_{\text{axial}} | field on the axis | T
+
+p-xii-3-72
+= Short bar magnet (r ≫ l), on its equatorial line (broadside-on)
+@ B_{\text{eq}} | field on the equatorial line | T
+
+p-xii-3-73 !beyond
+= Bar magnet of length 2l; r from its centre
+@ B_{\text{axial}} | field on the axis | T
+@ B_{\text{eq}} | field on the equatorial line | T
+@ l | half the magnetic length | m
+
+p-xii-3-74
+= Short magnet, same distance r
+@ B_{\text{axial}} | field on the axis | T
+@ B_{\text{eq}} | field on the equatorial line | T
+
+p-xii-3-75 !beyond
+= Short magnet; θ from its axis
+
+p-xii-3-76
+= Magnetic dipole in a uniform field; θ between m and B
+
+p-xii-3-77
+= Magnetic dipole in a uniform field; U = 0 when m is perpendicular to B
+@ U | potential energy | J
+
+p-xii-3-78
+= Magnet turned slowly in a uniform field
+@ W | work done | J
+@ \theta_1 | starting angle between m and B | rad
+@ \theta_2 | final angle | rad
+
+p-xii-3-81
+= Magnet cut across its length into n equal parts
+@ m' | magnetic moment of each part | A m²
+@ n | number of parts | no unit
+
+## Magnetism of Matter
+p-xii-3-82
+= Net magnetic moment per unit volume
+@ m_{\text{net}} | net magnetic moment | A m²
+@ V | volume | m³
+
+p-xii-3-83
+= Inside a magnetic material
+
+p-xii-3-84
+= Inside a magnetic material
+
+p-xii-3-85
+= Linear magnetic material
+
+p-xii-3-86
+= Linear magnetic material
+
+p-xii-3-87
+= Linear magnetic material
+
+p-xii-3-88
+= Dia-, para- and ferromagnetic materials
+
+p-xii-3-89
+= Paramagnetic materials; T in kelvin
+@ C | Curie constant | K
+@ T | absolute temperature | K
+
+p-xii-3-90 !beyond
+= Ferromagnetic material above its Curie temperature
+@ C | Curie constant | K
+@ T | absolute temperature | K
+@ T_c | Curie temperature | K
+
+p-xii-3-91 !beyond
+= Energy lost per unit volume per cycle: the area of the B–H loop
+@ W | energy lost per unit volume per cycle | J m⁻³
+
+## Earth's Magnetism & Tangent Galvanometer
+p-xii-3-93 !beyond
+= Earth's magnetic field at a place
+@ \delta | angle of dip | rad
+@ B_V | vertical component of the Earth's field | T
+@ B_H | horizontal component of the Earth's field | T
