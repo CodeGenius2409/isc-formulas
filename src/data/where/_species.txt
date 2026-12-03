@@ -683,3 +683,43 @@ Fe₂O₃ | iron(III) oxide
 C₁₂H₂₂O₁₁ | sucrose
 C₆H₁₂O₆ | glucose or fructose (C₆H₁₂O₆)
 NO₂Cl | nitryl chloride
+
+# d- and f-block
+Sc | scandium
+Ti | titanium
+V | vanadium
+Cr | chromium
+Mn | manganese
+Zr | zirconium
+Nb | niobium
+Ta | tantalum
+Sc³⁺ | scandium ion
+Ti³⁺ | titanium(III) ion
+Ti⁴⁺ | titanium(IV) ion
+V³⁺ | vanadium(III) ion
+Ce⁴⁺ | cerium(IV) ion
+Eu²⁺ | europium(II) ion
+Tb⁴⁺ | terbium(IV) ion
+Yb²⁺ | ytterbium(II) ion
+Mn⁺⁶ | manganese in the +6 state
+Mn⁺⁷ | manganese in the +7 state
+(COOH)₂ | oxalic acid
+FeCr₂O₄ | chromite ore (iron(II) chromite)
+Fe₂(SO₄)₃ | iron(III) sulfate
+Fe₃C | iron carbide (cementite)
+Fe₃H | an interstitial iron hydride
+Mn₄N | an interstitial manganese nitride
+TiC | titanium carbide
+TiH₁.₇ | an interstitial titanium hydride
+VF₅ | vanadium(V) fluoride
+KNO₂ | potassium nitrite
+K₂Cr₂O₇ | potassium dichromate
+K₂MnO₄ | potassium manganate
+MnSO₄ | manganese(II) sulfate
+Na₂CrO₄ | sodium chromate
+Na₂Cr₂O₇ | sodium dichromate
+X₂ | a halogen
+Cu+Zn+Ni | copper, zinc and nickel (German silver)
+Ni+Cr+Fe | nickel, chromium and iron (nichrome)
+Ni(+C) | nickel (with carbon)
+[O₃Cr-O-CrO₃]²⁻ | dichromate ion: two CrO₃ units bridged by an oxygen
