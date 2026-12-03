@@ -157,7 +157,7 @@ c-xi-4-52
 c-xi-4-53
 = Open-chain alkanes with n carbon atoms
 @ n | number of carbon atoms | no unit
-@ \text{H}_{2n+2} | the hydrogen count of an alkane, CₙH₂ₙ₊₂ | -
+@ \text{C}_n\text{H}_{2n+2} | an alkane with n carbon atoms | -
 
 c-xi-4-54
 = Open-chain alkenes with one double bond

@@ -323,7 +323,7 @@ function suffixes(c: Ctx, i: number): { next: number; keyTail: string; texEnd: n
 /** Where a symbol is written: its text and its place in the source. */
 /** C_{6}, Cl_{2}: a subscript that counts atoms, so the letters before it are a formula, not a unit. */
 function numberedSub(c: Ctx, k: number): boolean {
-  return c.toks[k]?.t === 'sub' && /^\s*\{?\s*[0-9]/.test(c.src.slice(c.toks[k].e));
+  return c.toks[k]?.t === 'sub' && /^\s*\{?\s*[0-9n]/.test(c.src.slice(c.toks[k].e));
 }
 
 /** 298 K, dil., 4-7 atm, (o): words that set the conditions of a reaction, with no formula among them. */
@@ -554,7 +554,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           }
         }
         // \text{conc. H}_2\text{SO}_4, \text{m-C}_6\text{H}_4(\text{NO}_2)_2: a formula that starts at the end of a phrase.
-        if (c.opts.chemistry && /\s|-/.test(arg.raw.trim())) {
+        if (c.opts.chemistry && /\s|-|\//.test(arg.raw.trim())) {
           // Zn/H_2O: only the part after the slash runs on into the next group.
           const tail = (arg.raw.trim().split(/\s+/).pop() ?? '').split('/').pop() ?? '';
           const lastWord = tail.replace(/^[([]+/, '').replace(/^(?:o|m|p|cis|trans|n|iso|sec|tert)-/, '');

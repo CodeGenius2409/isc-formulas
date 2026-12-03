@@ -906,3 +906,19 @@ HgCl₂ | mercury(II) chloride
 Hg₂Cl₂ | mercury(I) chloride (calomel)
 C₆H₄(COOH)₂ | phthalic acid (benzene-1,2-dicarboxylic acid)
 C₆H₄(CO)₂O | phthalic anhydride
+
+# Amines, cyanides and diazonium salts
+R₂NH | a secondary amine
+R₃N | a tertiary amine
+(CH₃)₂NH | N-methylmethanamine (dimethylamine)
+(CH₃)₃N | N,N-dimethylmethanamine (trimethylamine)
+(C₂H₅)₂NH | N-ethylethanamine (diethylamine)
+(C₂H₅)₃N | N,N-diethylethanamine (triethylamine)
+C₂H₅NH₂ | ethanamine (ethylamine)
+RCONH₂ | an amide
+RNC | an alkyl isocyanide
+RR'NH | a secondary amine
+C₆H₅SO₂Cl | benzenesulfonyl chloride (Hinsberg's reagent)
+KX | potassium halide
+KI | potassium iodide
+CuCN | copper(I) cyanide
