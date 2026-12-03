@@ -18,6 +18,8 @@ export interface CustomFormula {
   latex: string;
   note?: string;
   variables?: CustomVariable[];
+  /** "When it applies": one condition a line (v11). */
+  when?: string[];
   /** In solver form, such as F = m*a. With variables defined, this makes the formula solvable. */
   equation?: string;
   /** A compound, or a reaction written reactants>>products. */
@@ -146,7 +148,7 @@ export function exportCustom(): CustomBackup {
 }
 
 const SUBJECTS = ['physics', 'chemistry', 'mathematics', 'computerscience'];
-const LIMITS = { name: 200, latex: 4000, note: 2000, smiles: 1000, subtopic: 120, variables: 30 };
+const LIMITS = { name: 200, latex: 4000, note: 2000, smiles: 1000, subtopic: 120, variables: 30, when: 8 };
 const isText = (x: unknown, max: number): x is string => typeof x === 'string' && x.length <= max;
 const optional = (x: unknown, max: number) => x === undefined || isText(x, max);
 
@@ -167,6 +169,7 @@ export function problemWith(x: unknown): string | null {
       if (!isText(v?.symbol, 40) || !isText(v?.meaning, 200) || !isText(v?.unit, 40)) return 'its variables are not readable';
     }
   }
+  if (f.when !== undefined && !(Array.isArray(f.when) && f.when.length <= LIMITS.when && f.when.every((line) => isText(line, 300)))) return 'its conditions are not readable';
   if (f.lewis !== undefined && !(Array.isArray(f.lewis) && f.lewis.every((id) => isText(id, 60)))) return 'its structure is not readable';
   if (typeof f.createdAt !== 'number' || typeof f.updatedAt !== 'number') return 'its dates are missing';
   return null;

@@ -20,6 +20,7 @@ import { useSolvableIds } from '../solver/index-lite';
 import { startPracticeOn } from '../practice/session-link';
 import { Math } from './Math';
 import { EntryStructures } from './Structures';
+import { RowWhere } from './WhereWhen';
 
 function placementLabel(p: Placement): string {
   return `${getSubject(p.subject).label} ${p.classLevel}, ${unitTitle(p.unit)}`;
@@ -118,9 +119,11 @@ export const FormulaRow = memo(function FormulaRow({ formula: f, open, onToggle,
         >
           <Star size={17} fill={saved ? 'currentColor' : 'none'} aria-hidden />
         </button>}
-        {(f.note || elsewhere.length > 0 || showWhere) && (
+        {(f.note || elsewhere.length > 0 || showWhere || f.beyond || (open && !preview && f.where?.length)) && (
           <p className="row-note">
+            {f.beyond && <span className="row-beyond">Beyond the syllabus. </span>}
             {f.note}
+            {open && !preview && f.where && f.where.length > 0 && <RowWhere formula={f} />}
             {showWhere && (
               <span className="row-also">
                 {getSubject(f.subject).label} {f.classLevel}, {unitTitle(f.unit)}

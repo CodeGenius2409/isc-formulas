@@ -19,6 +19,16 @@ const MathField = lazyRetry(() => import('../components/custom/MathField'));
 
 const NEW_SECTION = '__new__';
 
+/** The conditions typed, one a line, without blank lines: at most 8 of 300 characters, as a backup file allows. */
+function whenLines(text: string): string[] | undefined {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim().slice(0, 300))
+    .filter(Boolean)
+    .slice(0, 8);
+  return lines.length ? lines : undefined;
+}
+
 /** What was on the page when it went away. A reload, including one that picks up an update, brings it back. */
 const DRAFT_KEY = 'isc-editor-draft';
 
@@ -28,6 +38,8 @@ interface Draft {
   name: string;
   note: string;
   variables: CustomVariable[];
+  /** When it applies, one condition a line. */
+  when?: string;
   equation: string;
   mode: StructureMode;
   smiles: string;
@@ -87,6 +99,7 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
   const [name, setName] = useState(draft?.name ?? '');
   const [note, setNote] = useState(draft?.note ?? '');
   const [variables, setVariables] = useState<CustomVariable[]>(draft?.variables ?? []);
+  const [when, setWhen] = useState(draft?.when ?? '');
   const [equation, setEquation] = useState(draft?.equation ?? '');
   const [mode, setMode] = useState<StructureMode>(draft?.mode ?? 'none');
   const [structureWanted, setStructureWanted] = useState(draft?.structureWanted ?? false);
@@ -126,8 +139,8 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
   const discarded = useRef(false);
   useEffect(() => {
     const keep = () => {
-      if (!discarded.current && (latex.trim() || name.trim() || note.trim() || smiles.trim() || variables.length)) {
-        keepDraft({ where: window.location.hash, latex, name, note, variables, equation, mode, smiles, lewisId, structureWanted, subject, level, unit, section, newSection, step });
+      if (!discarded.current && (latex.trim() || name.trim() || note.trim() || smiles.trim() || when.trim() || variables.length)) {
+        keepDraft({ where: window.location.hash, latex, name, note, variables, when, equation, mode, smiles, lewisId, structureWanted, subject, level, unit, section, newSection, step });
       }
     };
     window.addEventListener('pagehide', keep);
@@ -147,6 +160,7 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
     setName(existing.name);
     setNote(existing.note ?? '');
     setVariables(existing.variables ?? []);
+    setWhen((existing.when ?? []).join('\n'));
     setEquation(existing.equation ?? '');
     setSmiles(existing.smiles ?? '');
     setMode(existing.smiles ? (existing.smiles.includes('>>') ? 'reaction' : 'smiles') : existing.lewis?.length ? 'lewis' : 'none');
@@ -182,6 +196,7 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
     name: name.trim() || 'Your formula',
     latex: latex.trim() || '\\square',
     note: note.trim() || undefined,
+    when: whenLines(when),
     custom: 1,
     subject,
     classLevel: level,
@@ -224,6 +239,7 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
       latex: latex.trim(),
       note: note.trim() || undefined,
       variables: vars.length ? vars : undefined,
+      when: whenLines(when),
       equation: equation.trim() || undefined,
       smiles: (mode === 'smiles' || mode === 'reaction') && smilesOk ? smiles.trim() : undefined,
       lewis: mode === 'lewis' && lewisId ? [lewisId] : undefined,
@@ -317,8 +333,8 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
             </section>
 
             <section className="today-section" aria-labelledby="vars-h">
-              <h2 id="vars-h">Variables</h2>
-              <p className="mt-1 text-ink-2">Optional. They let you find this by symbol. With an equation too, the solver can use it.</p>
+              <h2 id="vars-h">Where</h2>
+              <p className="mt-1 text-ink-2">Optional. Each symbol, what it means and its unit, listed under the formula. They also let you find it by symbol or by what a symbol means, and with an equation too, the solver can use it.</p>
               {variables.map((v, i) => (
                 <div key={i} className="custom-variable">
                   <input className="field num" aria-label={`Symbol ${i + 1}`} placeholder="F" autoComplete="off" spellCheck={false} value={v.symbol} onChange={(e) => setVariables((list) => list.map((x, j) => (j === i ? { ...x, symbol: e.target.value } : x)))} />
@@ -330,7 +346,7 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
                 </div>
               ))}
               <button type="button" className="btn btn-line mt-2" onClick={() => setVariables((list) => [...list, { symbol: '', meaning: '', unit: '' }])}>
-                <Plus size={15} aria-hidden /> Add a variable
+                <Plus size={15} aria-hidden /> Add a symbol
               </button>
               {variables.length > 0 && (
                 <div className="mt-2">
@@ -350,6 +366,14 @@ export default function FormulaEditor({ editId }: { editId: string | null }) {
                   )}
                 </div>
               )}
+            </section>
+
+            <section className="today-section" aria-labelledby="when-h">
+              <h2 id="when-h">When it applies</h2>
+              <label className="mt-1 block text-ink-2" htmlFor="custom-when">
+                Optional. The conditions it holds under, one a line, such as <q>Constant acceleration only</q> or <q>θ in radians</q>.
+              </label>
+              <textarea id="custom-when" className="field mt-1" rows={3} autoComplete="off" value={when} onChange={(e) => setWhen(e.target.value)} />
             </section>
 
             {showStructure ? (

@@ -1,0 +1,135 @@
+/* "Where" and "When it applies" on a formula page (v11). Loaded with the page, never on the first screen.
+   A key like a textbook's: the symbol set as it is in the formula, a hairline between rows, the meaning in text. */
+
+.where-when {
+  max-width: var(--measure);
+  margin-top: 1.25rem;
+}
+
+.where-when > section + section {
+  margin-top: 1.25rem;
+}
+
+.where-h {
+  font-size: var(--step-1);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.where-list {
+  margin: 0;
+}
+
+.where-row {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, max-content) 1fr;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.where-row dt {
+  font-size: 1.1rem;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.where-row dt .java-code {
+  font-size: var(--step-0);
+}
+
+.where-row dd {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.where-unit {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--ink-2);
+}
+
+.where-const {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.when-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.when-list li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.45;
+}
+
+.when-list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--ink-3);
+}
+
+.where-review {
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+/* Beyond the syllabus: said in words, quietly, beside the name. */
+.beyond-mark {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* A chapter's list: under an opened row, one quiet wrapping line. */
+.row-where {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-2);
+}
+
+.row-where-h {
+  font-style: italic;
+}
+
+.row-where-item .katex {
+  font-size: 1.05em;
+  color: var(--ink);
+}
+
+.row-where-item .java-code {
+  font-size: 0.95em;
+}
+
+.row-beyond {
+  font-style: italic;
+}
+
+@media (pointer: coarse) {
+  .where-const {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+  }
+}
+
+@media print {
+  .where-row,
+  .when-list li {
+    border-color: #999;
+  }
+}

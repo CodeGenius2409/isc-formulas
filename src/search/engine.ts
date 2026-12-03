@@ -16,11 +16,11 @@ function normaliseTerm(term: string): string {
 
 const OPTIONS: Options<SearchDoc> = {
   idField: 'id',
-  fields: ['name', 'aka', 'topic', 'symbols', 'latexText', 'note'],
+  fields: ['name', 'aka', 'topic', 'symbols', 'latexText', 'note', 'meanings'],
   storeFields: ['name', 'subject', 'classLevel', 'alsoSubjects', 'alsoClasses', 'custom'],
   processTerm: (term) => normaliseTerm(term) || null,
   searchOptions: {
-    boost: { name: 5, aka: 4, symbols: 1.5, topic: 1.5, latexText: 1, note: 1 },
+    boost: { name: 5, aka: 4, symbols: 1.5, topic: 1.5, latexText: 1, note: 1, meanings: 0.8 },
     prefix: (term) => term.length > 1,
     fuzzy: (term) => (term.length > 3 ? 0.25 : false),
   },
