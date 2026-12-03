@@ -1,0 +1,42 @@
+# Computer Science XII, 3. Methods - Object as parameter and return data type
+
+## Objects as Parameters
+== Java passes a copy of the reference for object parameters
+cs-xii-3-6
+@ `Student` | an example class | -
+@ `s` | the parameter, a copy of the caller's reference | -
+cs-xii-3-7
+@ `Student` | an example class | -
+@ `t` | the new object returned | -
+cs-xii-3-10
+= Inside an instance method
+@ `obj` | another object | -
+cs-xii-3-11
+cs-xii-3-12
+@ `a` | a reference | -
+@ `b` | a reference | -
+cs-xii-3-13
+= The class has a copy constructor
+@ `Student` | an example class | -
+cs-xii-3-16
+cs-xii-3-17
+@ `Student` | an example class | -
+cs-xii-3-18
+= Java frees the memory automatically; the time is not fixed
+cs-xii-3-19
+= A class Complex with fields re and im
+cs-xii-3-20
+= A class Complex with fields re and im
+cs-xii-3-21
+= Fractions a/b and c/d with b, d ≠ 0; reduce by the gcd afterwards
+@ `num` | the numerator of the result | -
+@ `den` | the denominator of the result | -
+cs-xii-3-22
+= Times in hours and minutes; int arithmetic
+@ `total` | the total in minutes | -
+@ `h` | the hours of the result | -
+@ `m` | the minutes of the result | -
+cs-xii-3-23
+= Distances in feet and inches; int arithmetic
+@ `in` | inches | -
+@ `ft` | feet | -

@@ -1,0 +1,53 @@
+# Computer Science XII, 6. Inheritance and Interfaces
+
+## Inheritance
+== Java classes
+cs-xii-6-1
+@ `Sub` | the subclass | -
+@ `Super` | the superclass | -
+cs-xii-6-2
+cs-xii-6-3
+cs-xii-6-4
+cs-xii-6-5
+cs-xii-6-6
+cs-xii-6-7
+cs-xii-6-8
+cs-xii-6-9
+cs-xii-6-10
+@ `Super` | the superclass | -
+@ `Sub` | the subclass | -
+@ `ref` | a reference of the superclass type | -
+cs-xii-6-11
+cs-xii-6-12
+@ `Super` | the superclass | -
+@ `Sub` | the subclass | -
+cs-xii-6-13
+@ `obj` | the reference tested | -
+@ `ClassName` | the class | -
+cs-xii-6-14
+cs-xii-6-15
+cs-xii-6-16
+cs-xii-6-17
+cs-xii-6-18
+cs-xii-6-19
+@ `toString` | the object as text | -
+@ `hashCode` | a number from the object's contents or identity | -
+@ `getClass` | the object's class | -
+cs-xii-6-20
+
+## Interfaces
+== Java interfaces (Java 6 and 7 rules: no method bodies)
+cs-xii-6-21
+@ `I` | the interface | -
+cs-xii-6-22
+@ `C` | the class | -
+cs-xii-6-23
+cs-xii-6-24
+@ `I` | the interface | -
+@ `C` | a class implementing it | -
+@ `ref` | a reference of the interface type | -
+cs-xii-6-25
+@ `C` | the class | -
+@ `Super` | the superclass | -
+cs-xii-6-26
+cs-xii-6-27

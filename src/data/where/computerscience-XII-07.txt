@@ -1,0 +1,121 @@
+# Computer Science XII, 7. Programming in Python
+
+## Strings in Python
+@ `s` | a string | -
+@ `sub` | the text searched for | -
+== Python 3 str; strings are immutable, so methods return new strings
+cs-xii-7-1
+= 0 ≤ i < len(s) for s[i]; 1 ≤ i ≤ len(s) for s[−i]
+@ `i` | the index | -
+cs-xii-7-2
+@ `start` | first index taken | -
+@ `stop` | index where it stops (not taken) | -
+@ `step` | the step | -
+cs-xii-7-3
+cs-xii-7-4
+= 0 ≤ a, b ≤ len(s)
+@ `a` | the start index | -
+@ `b` | the stop index | -
+cs-xii-7-5
+cs-xii-7-6
+cs-xii-7-7
+cs-xii-7-8
+@ `ch` | each character in turn | -
+cs-xii-7-9
+cs-xii-7-10
+@ `.capitalize` | first character capital, the rest small | -
+@ `.title` | first letter of every word capital | -
+cs-xii-7-11
+@ `.lower` | the string in small letters | -
+@ `.upper` | the string in capitals | -
+cs-xii-7-12
+@ `.count` | the number of non-overlapping occurrences | -
+cs-xii-7-13
+@ `.find` | lowest index of sub, or −1 | -
+cs-xii-7-14
+@ `.index` | lowest index of sub; ValueError if absent | -
+cs-xii-7-15
+@ `.startswith` | True if s begins with the prefix | -
+@ `.endswith` | True if s ends with the suffix | -
+cs-xii-7-16
+@ `.isalnum` | True if only letters and digits | -
+@ `.isalpha` | True if only letters | -
+cs-xii-7-17
+@ `.isdigit` | True if only digits | -
+@ `.isspace` | True if only whitespace | -
+cs-xii-7-18
+@ `.islower` | True if all cased letters are small | -
+@ `.isupper` | True if all cased letters are capitals | -
+cs-xii-7-19
+@ `.strip` | removes whitespace at both ends | -
+cs-xii-7-20
+@ `.replace` | replaces occurrences | -
+cs-xii-7-21
+@ `.join` | joins the items with sep between them | -
+@ `sep` | the separator string | -
+cs-xii-7-22
+@ `.partition` | splits at the first sep into three parts | -
+@ `sep` | the separator | -
+cs-xii-7-23
+@ `.split` | breaks the string into a list | -
+cs-xii-7-24
+@ `sum` | Python: adds the values | -
+
+## Lists
+@ `L` | a list | -
+@ `x` | an item | -
+== Python 3 lists (mutable)
+cs-xii-7-25
+cs-xii-7-26
+cs-xii-7-27
+cs-xii-7-28
+cs-xii-7-29
+@ `del` | Python: deletes an item or slice | -
+cs-xii-7-30
+cs-xii-7-31
+cs-xii-7-32
+@ `.extend` | adds each item of another sequence | -
+cs-xii-7-33
+@ `.insert` | inserts before an index | -
+cs-xii-7-34
+@ `.count` | how many times x occurs | -
+@ `.index` | first position of x | -
+cs-xii-7-35
+@ `.remove` | removes the first occurrence | -
+cs-xii-7-36
+@ `.pop` | removes and returns an item | -
+cs-xii-7-37
+@ `.reverse` | reverses the list in place | -
+cs-xii-7-38
+@ `.sort` | sorts the list in place | -
+@ `sorted` | Python: a new sorted list | -
+cs-xii-7-39
+= Items that can be compared (or added, for sum)
+@ `min` | Python: the smallest item | -
+@ `max` | Python: the largest item | -
+@ `sum` | Python: the total | -
+cs-xii-7-40
+@ `M` | another name for a list | -
+cs-xii-7-41
+cs-xii-7-42
+@ `key` | the value searched for | -
+cs-xii-7-43
+
+## Tuples
+@ `t` | a tuple | -
+== Python 3 tuples (immutable)
+cs-xii-7-44
+cs-xii-7-45
+cs-xii-7-46
+cs-xii-7-47
+cs-xii-7-48
+@ `sorted` | Python: a new sorted list | -
+cs-xii-7-49
+= The number of names equals the number of items
+cs-xii-7-50
+cs-xii-7-51
+cs-xii-7-52
+cs-xii-7-53
+= A non-empty list or tuple of numbers
+@ `seq` | the list or tuple | -
+@ `sum` | Python: the total | -

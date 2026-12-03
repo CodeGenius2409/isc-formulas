@@ -1,0 +1,97 @@
+# Computer Science XII, 4. Arrays (Single and Double dimensional), String handling
+
+## Address Calculation
+@ `B` | the base address (address of the first element) | -
+@ `W` | size of one element, in bytes | -
+@ `i` | the row index (or the index in 1D) | -
+@ `j` | the column index | -
+@ `LB` | lower bound of the index | -
+@ `UB` | upper bound of the index | -
+@ `LBr` | lower bound of the row index | -
+@ `UBr` | upper bound of the row index | -
+@ `LBc` | lower bound of the column index | -
+@ `UBc` | upper bound of the column index | -
+@ `R` | the number of rows | -
+@ `C` | the number of columns | -
+@ `address` | the address of the element | -
+== Elements stored one after another in memory, each W bytes
+cs-xii-4-4
+@ `n` | the number of elements | -
+cs-xii-4-5
+cs-xii-4-6
+cs-xii-4-7
+= Row-major storage
+cs-xii-4-8
+= Column-major storage
+cs-xii-4-9
+= Row-major, indices from 0 (as in Java)
+cs-xii-4-10
+= Column-major, indices from 0
+cs-xii-4-11
+@ `n` | the number of elements | -
+cs-xii-4-12
+= Indices from 0
+@ `k` | position in the linear order | -
+cs-xii-4-13
+cs-xii-4-14
+= Row-major storage; one element's address known
+
+## StringBuffer
+@ `sb` | a StringBuffer | -
+== java.lang.StringBuffer
+cs-xii-4-15
+cs-xii-4-16
+@ `n` | the starting capacity | -
+@ `s` | a String | -
+cs-xii-4-17
+= The exact rule belongs to the Java library
+@ `newCapacity` | the capacity after growing | -
+@ `required` | the length now needed | -
+@ `old` | the previous capacity | -
+cs-xii-4-18
+@ `.capacity` | the space reserved, in characters | -
+cs-xii-4-19
+@ `x` | the value added | -
+cs-xii-4-20
+= 0 ≤ pos ≤ length
+@ `pos` | the index to insert at | -
+@ `x` | the value inserted | -
+cs-xii-4-21
+= 0 ≤ start ≤ end
+@ `.delete` | removes a range of characters | -
+@ `start` | the first index removed | -
+@ `end` | one past the last index removed | -
+cs-xii-4-22
+@ `.deleteCharAt` | removes one character | -
+cs-xii-4-23
+cs-xii-4-24
+@ `start` | the first index replaced | -
+@ `end` | one past the last index replaced | -
+@ `str` | the new text | -
+cs-xii-4-25
+@ `.setCharAt` | changes one character | -
+@ `ch` | the new character | -
+cs-xii-4-26
+@ `.setLength` | sets the length | -
+cs-xii-4-27
+@ `lastIndexOf` | index of the last occurrence, or −1 | -
+@ `toString` | the contents as a String | -
+cs-xii-4-28
+@ `.toString` | the contents as a String | -
+cs-xii-4-29
+@ `s` | the String tested | -
+@ `.toString` | the contents as a String | -
+
+## String Handling (Class XII)
+@ `s` | the String | -
+== Java String
+cs-xii-4-30
+= Words separated by single spaces
+@ `count` | the number of words | -
+@ `spaces` | the number of spaces | -
+cs-xii-4-31
+= s holds only small letters
+@ `count` | an array of 26 counters | -
+cs-xii-4-32
+= A space follows the word (use length() for the last word)
+@ `start` | index where the word starts | -
