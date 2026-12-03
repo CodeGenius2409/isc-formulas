@@ -517,6 +517,11 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
       if (TEXTUAL.has(v)) {
         const arg = argument(c, i + 1);
         const text = plainText(arg.raw);
+        // \operatorname{Re}, \operatorname{arg}: the name of a function, not a symbol.
+        if (v === 'operatorname') {
+          i = arg.next;
+          continue;
+        }
         if (TEXT_SYMBOLS.has(text)) {
           const after = suffixes(c, arg.next);
           emit(c, { key: normaliseKey(text) + after.keyTail, ...span(c, tok.s, after.texEnd), kind: 'sym' });
