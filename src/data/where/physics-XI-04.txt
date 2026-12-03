@@ -1,0 +1,570 @@
+# Physics XI, 4. Work, Power and Energy
+@ W | work done | J
+@ K | kinetic energy | J
+@ U | potential energy | J
+@ \Delta K | change in kinetic energy | J
+@ \Delta U | change in potential energy | J
+@ h | height | m
+@ k | spring constant (force constant) | N m⁻¹
+@ x | extension or compression of the spring | m
+@ P | power | W
+@ \theta | angle between the force and the displacement | rad
+@ \vec s | displacement | m | v
+@ F | magnitude of the force | N
+@ s | displacement | m
+@ \eta | efficiency | no unit
+@ e | coefficient of restitution | no unit
+@ u_1 | velocity of the first body before the collision | m s⁻¹
+@ u_2 | velocity of the second body before the collision | m s⁻¹
+@ v_1 | velocity of the first body after the collision | m s⁻¹
+@ v_2 | velocity of the second body after the collision | m s⁻¹
+@ \mu | reduced mass, m₁m₂/(m₁ + m₂) | kg
+@ M | mass | kg
+@ \rho | density of the liquid | kg m⁻³
+@ V | volume | m³
+@ Q | volume of liquid flowing per second | m³ s⁻¹
+@ h_0 | height from which the ball is dropped | m
+
+## Work–Energy
+p-xi-4-1
+= Constant force; θ is the angle between F and s
+
+p-xi-4-2
+= Speeds much less than c (classical mechanics)
+
+p-xi-4-3
+= W_net is the work done by all the forces together
+@ W_{net} | work done by the net force | J
+@ K_f | final kinetic energy | J
+@ K_i | initial kinetic energy | J
+
+p-xi-4-4
+= Near the Earth's surface (h much less than the Earth's radius); U = 0 at the chosen level
+@ U | gravitational potential energy | J
+@ h | height above the chosen zero level | m
+
+p-xi-4-5
+= Within the elastic limit (Hooke's law); U = 0 at the natural length
+@ U | elastic potential energy | J
+
+p-xi-4-6
+= Instantaneous power; F and v at the same instant
+@ t | time | s
+
+p-xi-4-7
+= Only conservative forces do work (no friction or air resistance)
+
+p-xi-4-8
+= Elastic collision in one dimension (head-on)
+
+p-xi-4-9
+= Work done W in time t
+@ P_{av} | average power | W
+
+p-xi-4-10
+= Always less than 100% for a real machine
+@ P_{out} | useful power output | W
+@ P_{in} | power input | W
+
+p-xi-4-11 !beyond
+= Head-on collision; μ is the reduced mass, not the coefficient of friction
+@ u_{rel} | speed of approach (relative speed before) | m s⁻¹
+
+p-xi-4-12 !beyond
+= Head-on collision; speeds measured along the line of impact
+
+## Work
+p-xi-4-13
+= Variable force along any path from r₁ to r₂
+@ \vec r_1 | starting position | m | v
+@ \vec r_2 | final position | m | v
+@ \vec F | force | N | v
+
+p-xi-4-14
+= Variable force along a straight line: the area under the F–x graph
+@ x_1 | starting position | m
+@ x_2 | final position | m
+@ F | force, a function of x | N
+@ x | position | m
+
+p-xi-4-15
+= Constant force; θ is the angle between F and s
+
+p-xi-4-16
+= Constant force; displacement components x, y, z
+@ F_x | x-component of the force | N
+@ F_y | y-component of the force | N
+@ F_z | z-component of the force | N
+@ x | x-component of the displacement | m
+@ y | y-component of the displacement | m
+@ z | z-component of the displacement | m
+
+p-xi-4-17
+= A small displacement ds, over which F is constant
+@ W | work | J
+@ \vec F | force | N | v
+
+p-xi-4-18
+= Near the Earth's surface; y measured upward
+@ W_g | work done by gravity | J
+@ y_1 | starting height | m
+@ y_2 | final height | m
+
+p-xi-4-19
+= Lifted at constant speed (no change in kinetic energy) near the Earth's surface
+
+p-xi-4-20
+= Smooth incline; pulled up at constant speed
+@ \theta | angle of the incline with the horizontal | rad
+@ l | distance along the incline | m
+@ h | height gained | m
+
+p-xi-4-21
+= Rough incline; pulled up along the plane at constant speed
+@ \theta | angle of the incline with the horizontal | rad
+@ \mu | coefficient of kinetic friction | no unit
+@ l | distance along the incline | m
+
+p-xi-4-23
+= Within the elastic limit, from the natural length
+@ x | final extension | m
+
+p-xi-4-24
+= Within the elastic limit
+@ x_1 | starting extension | m
+@ x_2 | final extension | m
+
+p-xi-4-25
+= Spring stretched or compressed by x from its natural length
+@ W_s | work done by the spring force | J
+
+p-xi-4-26
+= Conservative force, round any closed path
+@ \vec F | conservative force | N | v
+@ \vec r | position | m | v
+
+p-xi-4-27
+= The force is perpendicular to the displacement at every instant
+
+p-xi-4-28
+= Uniform chain, all of it hanging, pulled up slowly onto a smooth table
+@ M | mass of the chain | kg
+@ L | length of the chain | m
+
+p-xi-4-29
+= Uniform chain with length l hanging, pulled up slowly
+@ M | mass of the chain | kg
+@ l | length hanging | m
+@ L | length of the chain | m
+
+p-xi-4-30
+= n identical bricks, each laid flat, stacked one on another
+@ n | number of bricks | no unit
+@ m | mass of each brick | kg
+@ h | thickness (height) of each brick | m
+
+p-xi-4-31
+= Water raised slowly through height h
+@ V | volume of water raised | m³
+@ h | height through which it is raised | m
+
+p-xi-4-32
+= Force F = kxⁿ along a line, n ≠ −1
+@ k | constant in F = kxⁿ | N m⁻ⁿ
+@ n | the power | no unit
+@ x_1 | starting position | m
+@ x_2 | final position | m
+
+p-xi-4-33
+= Exact conversion
+
+p-xi-4-34
+= Constant torque, θ in radians
+@ \tau | torque | N m
+@ \theta | angle turned | rad
+
+p-xi-4-35
+= Work done by all forces added; for a constant net force
+@ W_{net} | net work done | J
+@ W_i | work done by the ith force | J
+@ \vec F_{net} | net force | N | v
+
+## Kinetic Energy and Work-Energy Theorem
+p-xi-4-36
+= Speeds much less than c
+@ p | momentum | kg m s⁻¹
+
+p-xii-7-47
+= Speeds much less than c; a charge q accelerated from rest through a potential difference V
+@ p | momentum | kg m s⁻¹
+@ q | charge of the particle | C
+@ V | accelerating potential difference | V
+
+p-xi-4-38
+= Two bodies with the same momentum
+@ K_1 | kinetic energy of the first body | J
+@ K_2 | kinetic energy of the second body | J
+
+p-xi-4-39
+= Two bodies with the same kinetic energy
+@ p_1 | momentum of the first body | kg m s⁻¹
+@ p_2 | momentum of the second body | kg m s⁻¹
+
+p-xi-4-40
+= Same mass
+@ K_1 | kinetic energy at speed v₁ | J
+@ K_2 | kinetic energy at speed v₂ | J
+@ v_1 | first speed | m s⁻¹
+@ v_2 | second speed | m s⁻¹
+
+p-xi-4-41
+= Net force F along x; speed changes from u to v
+@ F | net force | N
+@ x | position | m
+@ v | final speed | m s⁻¹
+@ u | initial speed | m s⁻¹
+
+p-xi-4-42
+= Net force along a line
+@ x_1 | starting position | m
+@ x_2 | final position | m
+@ F | net force | N
+@ v_1 | speed at x₁ | m s⁻¹
+@ v_2 | speed at x₂ | m s⁻¹
+
+p-xi-4-43
+= Motion along a line; F is the net force
+@ F | net force | N
+@ x | position | m
+
+p-xi-4-44
+= Constant force on a body starting from rest
+
+p-xi-4-45
+= Constant acceleration
+
+p-xi-4-46
+= Constant stopping force on a level surface
+@ F | stopping force | N
+@ s | stopping distance | m
+@ v | initial speed | m s⁻¹
+
+p-xi-4-47
+= Small changes, mass constant
+@ \Delta v | change in speed | m s⁻¹
+
+p-xi-4-48
+= Any mass; used without derivation
+@ E | energy equivalent | J
+
+p-xi-4-49
+= Mass lost in a nuclear reaction appears as energy; 1 u ≡ 931.5 MeV
+@ E | energy released | J
+@ \Delta m | mass defect (mass lost) | kg
+
+## Potential Energy and Conservation of Energy
+p-xi-4-52
+= Conservative force; the force points towards lower potential energy
+@ F | conservative force | N
+@ x | position | m
+@ \vec F | conservative force | N | v
+
+p-xi-4-53
+= Conservative force; ΔU is the negative of the work it does
+@ W_{cons} | work done by the conservative force | J
+@ U_f | final potential energy | J
+@ U_i | initial potential energy | J
+
+p-xi-4-54
+= Conservative force along a line; U = 0 at x₀
+@ x | position | m
+@ x_0 | reference position, where U = 0 | m
+@ F | conservative force | N
+
+p-xi-4-55
+= Near the Earth's surface
+@ \Delta h | change in height | m
+
+p-xi-4-56
+= Falling freely, air resistance neglected
+
+p-xi-4-57
+= Released from rest at height H; air resistance neglected
+@ H | height of release | m
+@ h | present height | m
+
+p-xi-4-58
+= Simple pendulum released from rest at angle θ₀; no air resistance
+@ l | length of the pendulum | m
+@ \theta_0 | angle of release from the vertical | rad
+
+p-xi-4-59
+= Mass on a spring, no friction
+@ A | amplitude (greatest extension) | m
+@ K_{max} | greatest kinetic energy | J
+@ U_{max} | greatest potential energy | J
+
+p-xi-4-60
+= Smooth surface; spring compressed by x, then released
+@ v | speed of the block on leaving the spring | m s⁻¹
+
+p-xi-4-61
+= Mass hanging at rest on the spring
+@ x_0 | extension at equilibrium | m
+
+p-xi-4-62
+= Mass released from rest at the natural length; no losses
+@ x_{max} | greatest extension | m
+
+p-xi-4-63
+= Mass dropped from rest at height h above the spring; no losses
+@ h | height above the top of the spring | m
+@ x | greatest compression | m
+
+p-xi-4-64
+= Rough level surface; the block slides to rest
+@ \mu_k | coefficient of kinetic friction | no unit
+@ v | initial speed | m s⁻¹
+@ s | distance slid | m
+
+p-xi-4-65
+= Non-conservative forces (friction, a push) change the mechanical energy
+@ W_{nc} | work done by non-conservative forces | J
+@ E_f | final mechanical energy | J
+@ E_i | initial mechanical energy | J
+
+p-xi-4-66
+= Kinetic friction over distance d
+@ Q | heat produced | J
+@ f_k | kinetic friction | N
+@ d | distance slid | m
+@ \mu_k | coefficient of kinetic friction | no unit
+@ N | normal reaction | N
+
+p-xi-4-67
+= Equilibrium where the force −dU/dx is zero
+@ x | position | m
+
+p-xi-4-68
+= Conservative forces only
+@ W_{A\to B} | work done from A to B | J
+
+## Power and Efficiency
+p-xi-4-69
+= Net force on a body of constant mass
+@ t | time | s
+@ a | acceleration | m s⁻²
+
+p-xi-4-70
+= Rotation about a fixed axis
+@ \tau | torque | N m
+@ \omega | angular speed | rad s⁻¹
+
+p-xi-4-71
+= Conversions; 1 hp = 746 W
+
+p-xi-4-72
+= E in kWh when P is in kW and t in hours
+@ E | energy used | kWh
+@ P | power | kW
+@ t | time | h
+
+p-xi-4-73
+= Load lifted at constant speed
+@ h | height raised | m
+@ t | time taken | s
+@ v | speed of lifting | m s⁻¹
+
+p-xi-4-74
+= Pump raising water through height h, with no losses
+@ V | volume raised in time t | m³
+@ t | time taken | s
+
+p-xi-4-75
+= Pump raising water through h and delivering it at speed v
+@ v | speed of the water leaving | m s⁻¹
+
+p-xi-4-76
+= Vehicle going up a slope θ against a resistive force f, with acceleration a
+@ \theta | angle of the slope | rad
+@ f | resistive force | N
+@ a | acceleration | m s⁻²
+@ v | speed | m s⁻¹
+
+p-xi-4-77
+= Constant force on a body starting from rest; this is the power at time t
+@ a | acceleration | m s⁻²
+
+p-xi-4-78
+= Constant power, starting from rest, no losses
+@ v | speed at time t | m s⁻¹
+
+p-xi-4-79
+= Constant power, starting from rest, no losses
+@ s | distance covered in time t | m
+
+p-xi-4-80
+= Starting from rest, no losses
+@ P_{av} | average power | W
+
+p-xi-4-81
+= Level road at top speed: the driving force equals the resistance
+@ v_{max} | greatest speed | m s⁻¹
+@ F_{resist} | resistive force at that speed | N
+
+p-xi-4-82
+= Kinetic energy carried per second by a stream of fluid
+@ \rho | density of the fluid | kg m⁻³
+@ A | area of cross-section | m²
+@ v | speed of the stream | m s⁻¹
+
+p-xi-4-83
+= Always less than 100% for a real machine
+@ E_{out} | useful energy output | J
+@ E_{in} | energy input | J
+
+p-xi-4-84
+= Any real machine
+
+p-xi-4-85
+= Water falling through height h, converted with efficiency η
+@ h | height of the fall | m
+
+## Collisions in One Dimension
+== Head-on collision in one dimension, no external force during the impact
+p-xi-4-86
+= Every collision, elastic or not, if no external force acts
+p-xi-4-87
+= Elastic collision: kinetic energy conserved
+p-xi-4-88
+= Elastic head-on collision: speed of approach equals speed of separation
+p-xi-4-89 !beyond
+= Head-on collision; 0 ≤ e ≤ 1
+p-xi-4-90 !beyond
+= Head-on collisions
+p-xi-4-91
+= Elastic head-on collision with the second body at rest (u₂ = 0)
+p-xi-4-92
+= Elastic head-on collision of equal masses: velocities exchanged
+p-xi-4-93
+= Elastic head-on collision; much heavier body hits a light one at rest
+p-xi-4-94
+= Elastic head-on collision; light body hits a much heavier one at rest
+p-xi-4-95
+= Elastic head-on collision with the second body at rest
+@ \Delta K | kinetic energy passed to the second body | J
+@ K | kinetic energy of the first body before | J
+p-xi-4-96
+= Perfectly inelastic: the bodies stick together
+@ v | common velocity after the collision | m s⁻¹
+p-xi-4-97
+= Perfectly inelastic head-on collision
+@ \Delta K | loss of kinetic energy | J
+p-xi-4-98
+= Perfectly inelastic, second body at rest
+@ \Delta K | loss of kinetic energy | J
+@ K | kinetic energy before the collision | J
+p-xi-4-99 !beyond
+= Head-on collision with coefficient of restitution e
+p-xi-4-100 !beyond
+= Head-on collision with coefficient of restitution e
+p-xi-4-101
+= Two bodies
+@ \mu | reduced mass | kg
+p-xi-4-102
+= Two bodies; no external force, so v_cm is the same after
+@ v_{cm} | velocity of the centre of mass | m s⁻¹
+p-xi-4-103
+= Bullet stays in the block, which swings up a height h; no losses after the impact
+@ u | speed of the bullet | m s⁻¹
+@ m | mass of the bullet | kg
+@ M | mass of the block | kg
+@ h | height the block rises | m
+p-xi-4-104
+= Two bodies on a smooth surface, one with a light spring; maximum compression when they move together
+@ x_{max} | greatest compression | m
+@ u | relative speed of approach | m s⁻¹
+p-xi-4-105
+= Block on a smooth surface hits a light spring fixed to a wall
+@ x_{max} | greatest compression | m
+@ u | speed of the block | m s⁻¹
+p-xi-4-106 !beyond
+= Ball dropped on a fixed floor
+@ h_1 | height of the drop | m
+@ h_2 | height of the rebound | m
+@ v | speed just after the bounce | m s⁻¹
+@ u | speed just before the bounce | m s⁻¹
+p-xi-4-107 !beyond
+= Ball dropped from h₀ on a fixed floor; same e at every bounce
+@ h_n | height reached after the nth bounce | m
+@ n | number of bounces | no unit
+p-xi-4-108 !beyond
+= Ball dropped from h₀ on a fixed floor; same e at every bounce
+@ v_n | speed just after the nth bounce | m s⁻¹
+@ n | number of bounces | no unit
+p-xi-4-109 !beyond
+= Ball dropped from h₀, bouncing until it stops; same e every time
+@ D | total distance travelled | m
+p-xi-4-110 !beyond
+= Ball dropped from h₀, bouncing until it stops; same e every time
+@ T | total time | s
+p-xi-4-111 !beyond
+= Body striking a fixed wall normally at speed u
+@ J | impulse given by the wall | N s
+@ u | speed before striking | m s⁻¹
+p-xi-4-112 !beyond
+= Body striking a fixed wall normally at speed u
+@ \Delta K | loss of kinetic energy | J
+@ u | speed before striking | m s⁻¹
+
+## Collisions in Two Dimensions
+p-xi-4-113
+= Second body at rest; x along the first body's initial velocity; no external force
+@ \theta_1 | angle of the first body's path after, from the x-axis | rad
+@ \theta_2 | angle of the second body's path after, from the x-axis | rad
+@ v_1 | speed of the first body after | m s⁻¹
+@ v_2 | speed of the second body after | m s⁻¹
+
+p-xi-4-114
+= Elastic collision of equal masses, one at rest; not head-on
+@ \theta_1 | angle of the first body's path after | rad
+@ \theta_2 | angle of the second body's path after | rad
+
+p-xi-4-115
+= Elastic collision with the second body at rest
+@ v_1 | speed of the first body after | m s⁻¹
+@ v_2 | speed of the second body after | m s⁻¹
+
+p-xi-4-116 !beyond
+= Smooth wall: only the velocity component normal to the wall changes
+@ v_{\parallel} | velocity component along the wall | m s⁻¹
+@ v_{\perp} | velocity component normal to the wall, before | m s⁻¹
+@ v_{\perp}' | velocity component normal to the wall, after | m s⁻¹
+
+p-xi-4-117
+= Elastic collision with a smooth fixed wall; θ from the normal
+@ \theta_{reflection} | angle of rebound from the normal | rad
+@ \theta_{incidence} | angle of incidence from the normal | rad
+@ \Delta p | change in momentum (along the normal) | kg m s⁻¹
+@ u | speed of the body | m s⁻¹
+@ \theta | angle of incidence from the normal | rad
+
+p-xi-4-118 !beyond
+= Smooth spheres; components along the line of centres
+@ v_{1n} | normal velocity of the first after | m s⁻¹
+@ v_{2n} | normal velocity of the second after | m s⁻¹
+@ u_{1n} | normal velocity of the first before | m s⁻¹
+@ u_{2n} | normal velocity of the second before | m s⁻¹
+
+p-xi-4-119
+= Smooth spheres: no force along the common tangent
+@ v_{1t} | tangential velocity of the first after | m s⁻¹
+@ u_{1t} | tangential velocity of the first before | m s⁻¹
+@ v_{2t} | tangential velocity of the second after | m s⁻¹
+@ u_{2t} | tangential velocity of the second before | m s⁻¹
+
+p-xi-4-120 !beyond
+= Smooth fixed wall; θ is the angle of incidence from the normal
+@ v | speed after the impact | m s⁻¹
+@ u | speed before the impact | m s⁻¹
+@ \theta | angle of incidence from the normal | rad

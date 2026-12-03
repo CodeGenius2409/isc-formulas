@@ -17,7 +17,7 @@ export function mathjsUnit(isc: string): string | null {
   s = s.split(/\s+or\s+|\s*\/\s*(?=[A-Za-z]+\s*$)|;|,/)[0].trim();
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺·⁄]+/g, (m) => `^${[...m].map((c) => SUP[c]).join('')}`);
   const words: Record<string, string> = {
-    Ω: 'ohm', '°C': 'K', '°': 'deg', Å: 'angstrom', dioptre: 'm^-1', D: 'm^-1', kgf: 'N', u: 'kg', amu: 'kg', Bq: 's^-1', Ci: 's^-1', dB: '', '%': '', 'mm Hg': 'mmHg', torr: 'torr', M: 'mol/L', ly: 'm', AU: 'm', parsec: 'm', sr: '', rpm: 'Hz',
+    lm: 'cd', lx: 'cd/m^2', Ω: 'ohm', '°C': 'K', '°': 'deg', Å: 'angstrom', dioptre: 'm^-1', D: 'm^-1', kgf: 'N', u: 'kg', amu: 'kg', Bq: 's^-1', Ci: 's^-1', dB: '', '%': '', 'mm Hg': 'mmHg', torr: 'torr', M: 'mol/L', ly: 'm', AU: 'm', parsec: 'm', sr: '', rpm: 'Hz',
   };
   const parts = s.split(/\s+/).flatMap((token) => {
     const m = /^([^\^]+)(\^.+)?$/.exec(token)!;
@@ -102,7 +102,8 @@ const FUNCS = ['arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sin', 'cos
 export function toMathjs(tex: string): string {
   let s = tex;
   s = s.replace(/\\(left|right|big|Big|bigg|Bigg|bigl|bigr|displaystyle|limits|nolimits)(?![A-Za-z])/g, ' ');
-  s = s.replace(/\\[,;:!]|\\ |~/g, ' ');
+  // An explicit space (\, \; ¦) ends a function's argument: u\cos\theta\;t is u cos θ · t, not u cos(θt).
+  s = s.replace(/\\[,;:!]|\\ |~/g, ' ¦ ');
   s = s.replace(/\^\{?\\circ\}?/g, '');
   s = s.replace(/\\(cdot|times|ast)(?![A-Za-z])/g, '*').replace(/\\div(?![A-Za-z])/g, '/');
   s = s.replace(/\\(pm|mp)(?![A-Za-z])/g, '+');
@@ -132,7 +133,7 @@ export function toMathjs(tex: string): string {
       arg = s.slice(j + 1, close);
       j = close + 1;
     } else {
-      const run = /^([0-9.]*\s*(?:S\d+|pi|\([^()]*\))(?:\s*(?:S\d+|\^\{[^{}]*\}|\^\d))*)/.exec(s.slice(j));
+      const run = /^([0-9.]*[ ]*(?:S\d+|pi|\([^()]*\))(?:[ ]*(?:S\d+|\^\{[^{}]*\}|\^\d))*)/.exec(s.slice(j));
       if (!run) throw new Error('function argument');
       arg = run[1];
       j += run[1].length;
@@ -142,6 +143,7 @@ export function toMathjs(tex: string): string {
     const call = `${fn}(${arg})`;
     s = `${s.slice(0, start)} ${power && power !== '-1' ? `(${call})^(${power})` : call} ${s.slice(j)}`;
   }
+  s = s.replace(/¦/g, ' ');
   s = s.replace(/\^\{([^{}]*)\}/g, '^($1)');
   for (let guard = 0; guard < 10 && /\{/.test(s); guard++) s = s.replace(/\{([^{}]*)\}/g, '($1)');
   // |x| → abs(x), pairing bars in order.
@@ -178,8 +180,17 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
   const { src, hits } = symbolSpans(latex, { chemistry });
   // Symbol key → dimension.
   const dims = new Map<string, Dim>();
-  for (const item of where) {
+  for (let item of where) {
     let dim: Dim;
+    // "same unit as a": the dimensions of a, when a's are known; otherwise left unknown (its statements aren't checkable).
+    // A unit with a symbolic power (N m⁻ⁿ) has no fixed dimensions.
+    if (item.u && /[ⁿˣ]/.test(item.u)) continue;
+    const same = item.u ? /^same unit as (.+)$/.exec(item.u) : null;
+    if (same) {
+      const other = where.find((w) => w.s.replace(/\s/g, '') === same[1].replace(/\s/g, ''));
+      if (!other?.u || /^same unit/.test(other.u)) continue;
+      item = { ...item, u: other.u };
+    }
     try {
       dim = dimOfIsc(item.u);
     } catch {
@@ -205,7 +216,7 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
     if (dim) symbols[id] = { dim };
   }
   // Statements: split at top-level separators. Thin spaces first, so \, isn't read as a comma.
-  text = text.replace(/\\[,;:!]/g, ' ');
+  text = text.replace(/\\[,;:!]|\\ /g, ' ¦ ');
   const statements = splitTop(text, /^(\\quad|\\qquad|;|,|\\Rightarrow|\\Leftrightarrow|\\iff|\\implies|\\therefore|\\text\{\s*(?:and|or|with|where|for|if)\s*\})/);
   for (const statement of statements) {
     if (!RELATIONS.test(statement)) continue;
@@ -234,7 +245,8 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
         continue;
       }
       if (r.ok) result.checked++;
-      else if (/No units were given/.test(r.message)) result.skipped++;
+      // A general form with symbolic powers (Q = k Mᵃ Lᵇ Tᶜ) has no fixed dimensions to compare.
+      else if (/No units were given|its power must be a fixed number/.test(r.message)) result.skipped++;
       else {
         const names = [...ids.entries()].map(([k, id]) => `${id}=${k}${symbols[id] ? formatDim(symbols[id].dim) : ''}`).join(' ');
         result.failures.push(`${sides[i]} = ${sides[i + 1]}: ${r.message}  [${names}]`);

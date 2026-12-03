@@ -93,11 +93,11 @@ const INTEGRALS = new Set(['int', 'iint', 'iiint', 'oint']);
 /** Superscripts that are part of a symbol's name, not a power: E°, E^⊖, x*, f′. */
 function isMarkSup(raw: string): boolean {
   const s = raw.replace(/[{}\s]/g, '');
-  return /^(\\circ|\\ominus|\\minuso|\\theta|\*|\\ast|\\star|\\prime+|'+|\\dagger|o|\\text\{o\}|\\mathrm\{o\}|\\circ\\prime|0)$/.test(s);
+  return /^(\\circ|\\ominus|\\minuso|\\theta|\*|\\ast|\\star|\\prime+|'+|\\dagger|o|\\text\{o\}|\\mathrm\{o\}|\\circ\\prime)$/.test(s);
 }
 
 /** Letter runs in plain maths that are one name, not a product. */
-const WORD_SYMBOLS = ['pOH', 'pH', 'pKa', 'pKb', 'pKw', 'pK', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'TE', 'ZE', 'ZC'];
+const WORD_SYMBOLS = ['mol', 'pOH', 'pH', 'pKa', 'pKb', 'pKw', 'pK', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'TE', 'ZE', 'ZC'];
 /** Words inside \text that are a quantity's name, so they count as symbols. */
 const TEXT_SYMBOLS = new Set(['pH', 'pOH', 'pK', 'pK_a', 'pK_b', 'pK_w', 'emf', 'KE', 'PE', 'MSD', 'VSD', 'MSR', 'VSR', 'VSC', 'PSR', 'CSR', 'LC', 'RMS', 'Re', 'Im', 'arg', 'R_f', 'Rf', 'PI', 'TE', 'O.N.']);
 
@@ -521,6 +521,11 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           j = arg.next;
         }
         const k = skipSpace(c, j);
+        // Δ(K + U): an operator on what follows, not a symbol.
+        if (c.toks[k] && ((c.toks[k].t === 'ch' && (c.toks[k] as { v: string }).v === '(') || (c.toks[k].t === 'cmd' && (c.toks[k] as { v: string }).v === 'left'))) {
+          i = k;
+          continue;
+        }
         if (isAtomStart(c.toks[k]) && !(c.toks[k].t === 'ch' && c.toks[k].v === 'd' && false)) {
           const atom = readAtom(c, k);
           if (atom) {
@@ -732,7 +737,8 @@ function concentration(c: Ctx, i: number, end: number): number | null {
 function isDifferential(c: Ctx, i: number): boolean {
   const src = c.src;
   // A derivative is d over d: \frac{dy}{dx}, \frac{d}{dt}, \frac{d^2x}{dt^2}. \frac{d}{2h} is a distance.
-  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
+  // dW = F·ds, dQ, d\vec r: a differential written on its own.
+  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|(?:^|[^A-Za-z\\])d\\vec|(?:^|[^A-Za-z\\])d[A-Z](?![a-z])/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
   if (!calculus) return false;
   const next = c.toks[i + 1];
   const prev = c.toks[i - 1];

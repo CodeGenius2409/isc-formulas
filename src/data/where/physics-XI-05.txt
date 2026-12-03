@@ -1,0 +1,580 @@
+# Physics XI, 5. Motion of System of Particles and Rigid Body
+@ M | total mass of the system (or the body) | kg
+@ m_i | mass of the ith particle | kg
+@ x_{cm} | x-coordinate of the centre of mass | m
+@ \vec r_{cm} | position vector of the centre of mass | m | v
+@ \vec r_i | position vector of the ith particle | m | v
+@ \vec v_{cm} | velocity of the centre of mass | m s⁻¹ | v
+@ \vec v_i | velocity of the ith particle | m s⁻¹ | v
+@ \vec a_{cm} | acceleration of the centre of mass | m s⁻² | v
+@ \vec F_{ext} | net external force on the system | N | v
+@ \vec P | total linear momentum of the system | kg m s⁻¹ | v
+@ I | moment of inertia | kg m²
+@ \omega | angular velocity | rad s⁻¹
+@ \alpha | angular acceleration | rad s⁻²
+@ \tau | torque | N m
+@ \vec\tau | torque | N m | v
+@ L | angular momentum | kg m² s⁻¹
+@ \vec L | angular momentum | kg m² s⁻¹ | v
+@ \Delta L | change in angular momentum | kg m² s⁻¹
+@ R | radius | m
+@ k | radius of gyration | m
+@ K | kinetic energy | J
+@ I_1 | moment of inertia in the first state | kg m²
+@ I_2 | moment of inertia in the second state | kg m²
+@ \omega_1 | angular velocity in the first state | rad s⁻¹
+@ \omega_2 | angular velocity in the second state | rad s⁻¹
+@ \omega_0 | initial angular velocity | rad s⁻¹
+@ \theta | angle | rad
+@ \vec r | position vector of the point where the force acts, from the axis or point | m | v
+@ r | distance from the axis (or point) | m
+
+## Centre of Mass
+p-xi-5-7
+= Two particles on a line (the x-axis)
+@ x_1 | position of the first particle | m
+@ x_2 | position of the second particle | m
+
+p-xi-5-13
+= Two particles a distance d apart; distances measured from the centre of mass
+@ r_1 | distance of the first particle from the centre of mass | m
+@ r_2 | distance of the second particle from the centre of mass | m
+@ d | distance between the particles | m
+
+p-xi-5-14
+= n particles; M is the sum of their masses
+@ x_i, y_i, z_i | coordinates of the ith particle | m
+@ y_{cm}, z_{cm} | y- and z-coordinates of the centre of mass | m
+
+p-xi-5-20 !beyond
+= A continuous body, by integration over its mass
+@ \vec r | position vector of the mass element dm | m | v
+@ m | mass (dm: a small element of it) | kg
+
+p-xi-5-21
+= Any system of particles
+
+p-xi-5-23
+= Any system of particles
+@ \vec a_i | acceleration of the ith particle | m s⁻² | v
+
+p-xi-5-24
+= Internal forces cancel in pairs, so only external forces move the centre of mass
+
+p-xi-5-25
+= Any system of particles
+
+p-xi-5-26
+= No net external force on the system
+
+p-xi-5-27
+= Any system of particles: the mass-weighted positions about the centre of mass add to zero
+
+p-xi-5-28
+= Two bodies, no external force, centre of mass initially at rest
+@ \Delta x_1 | displacement of the first body | m
+@ \Delta x_2 | displacement of the second body | m
+
+p-xi-5-29
+= Any system: kinetic energy of the centre of mass plus that relative to it
+@ v_{cm} | speed of the centre of mass | m s⁻¹
+@ K_{\text{about cm}} | kinetic energy of the motion relative to the centre of mass | J
+
+p-xi-5-30
+= Two bodies
+@ \mu | reduced mass | kg
+
+p-xi-5-31
+= Uniform rod, measured from one end
+@ L | length of the rod | m
+
+## Centre of Mass & Rotation
+p-xi-5-1
+= Any system of particles
+
+p-xi-5-2
+= θ is the angle between r and F
+@ F | magnitude of the force | N
+@ \vec F | force | N | v
+
+p-xi-5-3
+= L = Iω for rotation about a fixed symmetry axis
+@ \vec p | linear momentum of the particle | kg m s⁻¹ | v
+
+p-xi-5-4
+= Rigid body rotating about a fixed axis; τ = Iα needs I constant
+@ \vec\alpha | angular acceleration | rad s⁻² | v
+
+p-xi-5-5
+= Thin uniform rod, axis through its centre and perpendicular to it
+@ L | length of the rod | m
+
+p-xi-5-6
+= Uniform disc, axis through its centre and perpendicular to its plane
+
+p-xi-5-8
+= Rigid body rotating about a fixed axis
+
+p-xi-5-10
+= Uniform solid sphere, axis along a diameter
+
+p-xi-5-11
+= Thin hollow sphere (spherical shell), axis along a diameter
+
+p-xi-5-12
+= Thin ring, axis through its centre and perpendicular to its plane
+
+p-xi-5-51
+= Torque acting over a time interval; I constant
+@ t | time | s
+
+p-xi-5-17
+= Axis parallel to one through the centre of mass
+@ I_{cm} | moment of inertia about the parallel axis through the centre of mass | kg m²
+@ d | distance between the two axes | m
+
+p-xi-5-18
+= Plane lamina only; z-axis perpendicular to the lamina, x and y in its plane through the same point
+@ I_z | moment of inertia about the z-axis | kg m²
+@ I_x | moment of inertia about the x-axis | kg m²
+@ I_y | moment of inertia about the y-axis | kg m²
+
+p-xi-5-19
+= Any body and axis: k is the distance at which all the mass would give the same I
+
+p-xi-5-22
+= No net external torque on the system
+
+## Torque and Angular Momentum
+p-xi-5-43
+= θ is the angle between r and F
+@ F | force | N
+@ r_{\perp} | perpendicular distance of the line of action from the axis (moment arm) | m
+@ F_{\perp} | component of the force perpendicular to r | N
+
+p-xi-5-44
+= Force in the xy-plane, about the origin
+@ \tau_z | torque about the z-axis | N m
+@ x | x-coordinate of the point of application | m
+@ y | y-coordinate of the point of application | m
+@ F_x | x-component of the force | N
+@ F_y | y-component of the force | N
+
+p-xi-5-45
+= About the origin; right-handed axes
+@ \hat i | unit vector along x | no unit | v
+@ \hat j | unit vector along y | no unit | v
+@ \hat k | unit vector along z | no unit | v
+@ x | x-coordinate of the point of application | m
+@ y | y-coordinate of the point of application | m
+@ z | z-coordinate of the point of application | m
+@ F_x | x-component of the force | N
+@ F_y | y-component of the force | N
+@ F_z | z-component of the force | N
+
+p-xi-5-46
+= Two equal and opposite parallel forces; the same about any point
+@ F | magnitude of each force | N
+@ d | perpendicular distance between their lines of action | m
+
+p-xi-5-47
+= Uniform gravitational field: the weight acts at the centre of mass
+@ \vec\tau_{cm} | torque of the weight about the centre of mass | N m | v
+
+p-xi-5-48
+= About a point; θ is the angle between r and v
+@ v | speed of the particle | m s⁻¹
+@ p | linear momentum | kg m s⁻¹
+@ r_{\perp} | perpendicular distance of the line of motion from the point | m
+
+p-xi-5-49
+= Particle in a circle, about the centre
+@ v | speed | m s⁻¹
+
+p-xi-5-50
+= About a fixed point; v is parallel to p, so v × p = 0
+@ t | time | s
+@ \vec v | velocity | m s⁻¹ | v
+@ \vec p | linear momentum | kg m s⁻¹ | v
+@ \vec F | net force | N | v
+
+p-xi-5-52
+= No net external torque about the axis or point
+@ \vec\tau_{ext} | net external torque | N m | v
+
+p-xi-5-53
+= Angular momentum conserved while I changes
+@ K_1 | kinetic energy in the first state | J
+@ K_2 | kinetic energy in the second state | J
+
+p-xi-5-54
+= Rotation about a fixed axis
+
+p-xi-5-55
+= No external torque (skater, diver, ballet dancer)
+
+p-xi-5-56
+= Turntable free to turn; a person of mass m steps on at radius R
+@ I | moment of inertia of the turntable | kg m²
+@ \omega | angular speed before | rad s⁻¹
+@ m | mass of the person | kg
+@ R | distance of the person from the axis | m
+@ \omega_f | angular speed after | rad s⁻¹
+
+p-xi-6-118
+= A planet under the Sun's gravity alone (a central force, so L is conserved)
+@ A | area swept by the line from the Sun to the planet | m²
+@ t | time | s
+@ L | angular momentum of the planet about the Sun | kg m² s⁻¹
+@ m | mass of the planet | kg
+@ r | distance from the Sun | m
+
+p-xi-5-58
+= About the origin: the motion of the centre of mass plus the spin about it
+@ \vec L_{cm} | angular momentum about the centre of mass (spin) | kg m² s⁻¹ | v
+@ \vec R_{cm} | position vector of the centre of mass | m | v
+
+p-xi-5-60
+= About the point of projection; air resistance neglected
+@ u | speed of projection | m s⁻¹
+@ \theta | angle of projection | rad
+@ t | time since projection | s
+
+## Rotational Kinematics and Analogy
+p-xi-5-101
+= Rotation about a fixed axis
+@ t | time | s
+
+p-xi-5-102
+= Constant angular acceleration
+@ t | time | s
+
+p-xi-5-103
+= Constant angular acceleration
+@ t | time | s
+@ \theta | angular displacement | rad
+
+p-xi-5-104
+= Constant angular acceleration
+@ \theta | angular displacement | rad
+
+p-xi-5-105
+= Constant angular acceleration
+@ \theta | angular displacement | rad
+@ t | time | s
+
+p-xi-5-106
+= Constant angular acceleration; θₙ is the angle turned in the nth second
+@ \theta_n | angular displacement in the nth second | rad
+@ n | which second | no unit
+
+p-xi-5-107
+= Rotation about a fixed axis; r is the point's distance from the axis
+@ s | arc length | m
+@ v | linear speed | m s⁻¹
+@ a_t | tangential acceleration | m s⁻²
+@ a_c | centripetal acceleration | m s⁻²
+
+p-xi-5-108
+= n in revolutions per second, N in revolutions per minute
+@ n | frequency of rotation | Hz
+@ N | revolutions per minute | rpm
+
+p-xi-5-109
+= Constant torque, θ in radians
+
+p-xi-5-110
+= Constant torque; rigid body about a fixed axis
+
+p-xi-5-111
+= Rotation about a fixed axis
+@ P | power | W
+
+p-xi-5-112
+= Rigid body about a fixed axis, I constant
+@ t | time | s
+
+p-xi-5-113
+= Matching quantities in straight-line and rotational motion
+@ x | linear displacement | m
+@ v | linear velocity | m s⁻¹
+@ a | linear acceleration | m s⁻²
+
+p-xi-5-114
+= Matching quantities in straight-line and rotational motion
+@ F | force | N
+@ p | linear momentum | kg m s⁻¹
+
+p-xi-5-115
+= Matching laws; τ = Iα needs I constant
+@ F | force | N
+@ a | acceleration | m s⁻²
+@ p | linear momentum | kg m s⁻¹
+@ t | time | s
+
+p-xi-5-116
+= Matching energies and powers
+@ v | speed | m s⁻¹
+@ W | work done | J
+@ F | force | N
+@ s | displacement | m
+@ P | power | W
+
+p-xi-5-117
+= Constant force or torque over Δt
+@ F | force | N
+@ \Delta t | time interval | s
+@ \Delta p | change in linear momentum | kg m s⁻¹
+
+p-xi-5-118
+= No net external force (for p) or torque (for L)
+@ p | linear momentum of each body | kg m s⁻¹
+
+p-xi-5-119
+= Constant acceleration (or angular acceleration)
+@ v | final velocity | m s⁻¹
+@ u | initial velocity | m s⁻¹
+@ a | acceleration | m s⁻²
+@ t | time | s
+@ s | displacement | m
+
+## Rotational Dynamics and Rolling
+p-xi-5-120
+= String wound on a wheel of radius R, without slipping; frictionless axle
+@ a | acceleration of the hanging mass | m s⁻²
+@ m | hanging mass | kg
+@ I | moment of inertia of the wheel | kg m²
+@ R | radius at which the string is wound | m
+
+p-xi-5-121
+= String wound on a wheel of radius R, without slipping
+@ T | tension in the string | N
+@ m | hanging mass | kg
+@ I | moment of inertia of the wheel | kg m²
+
+p-xi-5-122
+= String doesn't slip on the pulley; frictionless axle
+@ a | acceleration of the masses | m s⁻²
+@ I | moment of inertia of the pulley | kg m²
+@ R | radius of the pulley | m
+
+p-xi-5-123
+= String doesn't slip on the pulley; m₁ > m₂, so m₁ moves down
+@ T_1 | tension on the m₁ side | N
+@ T_2 | tension on the m₂ side | N
+@ a | acceleration of the masses | m s⁻²
+
+p-xi-5-124
+= Mass falls from rest through h; no friction at the axle
+@ v | speed of the mass after falling h | m s⁻¹
+@ h | distance fallen | m
+@ I | moment of inertia of the pulley | kg m²
+@ m | falling mass | kg
+@ R | radius of the pulley | m
+
+p-xi-5-125
+= Uniform rod pivoted at one end, at the instant it is released horizontal
+@ L | length of the rod | m
+
+p-xi-5-126
+= Uniform rod pivoted at one end, released from horizontal; no friction
+@ \omega | angular speed when vertical | rad s⁻¹
+@ L | length of the rod | m
+
+p-xi-5-127
+= Uniform rod pivoted at one end, released from horizontal; no friction
+@ v | speed of the free end at the lowest point | m s⁻¹
+@ L | length of the rod | m
+
+p-xi-5-128
+= Two discs on one axis brought together; no external torque
+@ \omega | common angular velocity | rad s⁻¹
+@ I_1 | moment of inertia of the first disc | kg m²
+@ I_2 | moment of inertia of the second disc | kg m²
+@ \omega_1 | angular velocity of the first disc | rad s⁻¹
+@ \omega_2 | angular velocity of the second disc | rad s⁻¹
+
+p-xi-5-129
+= Two rotors coupled on one axis; the energy goes as heat in the coupling
+@ \Delta K | loss of kinetic energy | J
+@ I_1 | moment of inertia of the first rotor | kg m²
+@ I_2 | moment of inertia of the second rotor | kg m²
+@ \omega_1 | angular velocity of the first rotor | rad s⁻¹
+@ \omega_2 | angular velocity of the second rotor | rad s⁻¹
+
+p-xi-5-135 !beyond
+= Rolling without slipping
+@ K_{trans} | translational kinetic energy | J
+@ K_{rot} | rotational kinetic energy | J
+
+## Equilibrium of Rigid Bodies
+p-xi-5-152
+= Rigid body in equilibrium: no net force and no net torque about any point
+@ \vec F | each force on the body | N | v
+
+p-xi-5-153
+= Body in rotational equilibrium; moments taken about the same point
+@ \tau_{clockwise} | clockwise moments | N m
+@ \tau_{anticlockwise} | anticlockwise moments | N m
+
+p-xi-5-154
+= Ideal lever (no friction, light lever)
+@ M.A. | mechanical advantage | no unit
+
+p-xi-5-155
+= Lever in equilibrium; distances from the fulcrum
+@ F_1 | first force | N
+@ d_1 | its perpendicular distance from the fulcrum | m
+@ F_2 | second force | N
+@ d_2 | its perpendicular distance from the fulcrum | m
+
+p-xi-5-156
+= Light beam on two supports L apart; load W at x from support 1
+@ R_1 | reaction at support 1 | N
+@ R_2 | reaction at support 2 | N
+@ W | load | N
+@ L | distance between the supports | m
+@ x | distance of the load from support 1 | m
+
+p-xi-5-157
+= Uniform beam on supports at its ends; moments about support 1
+@ R_1 | reaction at support 1 | N
+@ R_2 | reaction at support 2 | N
+@ W_{beam} | weight of the beam | N
+@ W | load | N
+@ L | length of the beam | m
+@ x | distance of the load from support 1 | m
+
+p-xi-5-158
+= Uniform block on a rough incline that doesn't let it slide
+@ \theta | angle of the incline | rad
+@ b | width of the base | m
+@ h | height of the centre of gravity above the base | m
+
+p-xi-5-159
+= Uniform block on a rough floor, about to tip about an edge
+@ F | horizontal force | N
+@ h | height at which the force acts | m
+@ b | width of the base | m
+
+p-xi-5-160
+= Three non-parallel coplanar forces keeping a rigid body in equilibrium
+@ \vec F | each force | N | v
+
+## Moment of Inertia
+p-xi-5-61
+= About a given axis; r is each particle's distance from it
+@ r_i | distance of the ith particle from the axis | m
+@ r | distance of the element dm from the axis | m
+@ m | mass (dm: a small element of it) | kg
+
+p-xi-5-62
+= Rigid body rotating about a fixed axis
+@ v_i | speed of the ith particle | m s⁻¹
+@ r_i | distance of the ith particle from the axis | m
+
+p-xi-5-63
+= Point mass at distance r from the axis
+
+p-xi-5-64
+= Two point masses d apart, axis through their centre of mass perpendicular to the line joining them
+@ \mu | reduced mass | kg
+@ d | distance between the masses | m
+
+p-xi-5-65
+= Moments of inertia about the same axis add
+@ I_1 | moment of inertia of the first part | kg m²
+@ I_2 | moment of inertia of the second part | kg m²
+
+p-xi-5-66
+= n equal particles
+@ r_1, r_2, \ldots, r_n | distances of the particles from the axis | m
+@ n | number of particles | no unit
+
+p-xi-5-67
+= Thin ring, axis along a diameter (perpendicular axis theorem)
+
+p-xi-5-68
+= Thin ring, axis a tangent in its plane (parallel axis theorem)
+
+p-xi-5-69
+= Thin ring, axis a tangent perpendicular to its plane
+
+p-xi-5-70
+= Uniform disc, axis along a diameter (perpendicular axis theorem)
+
+p-xi-5-71
+= Uniform disc, axis a tangent in its plane
+
+p-xi-5-72
+= Uniform disc, axis a tangent perpendicular to its plane
+@ I_{\text{disc, tangent}\perp} | moment of inertia of the disc about that tangent | kg m²
+
+p-xi-5-74 !beyond
+= Uniform solid cylinder of length L, axis through its centre perpendicular to its length
+@ L | length of the cylinder | m
+
+p-xi-5-75 !beyond
+= Uniform solid cylinder of length L, axis along a diameter of one end face
+@ L | length of the cylinder | m
+
+p-xi-5-76 !beyond
+= Thin hollow cylinder of length L, axis through its centre perpendicular to its length
+@ L | length of the cylinder | m
+
+p-xi-5-77
+= Thin uniform rod, axis through one end perpendicular to it
+@ L | length of the rod | m
+
+p-xi-5-78
+= Thin uniform rod, axis perpendicular to it at distance x from its centre
+@ L | length of the rod | m
+@ x | distance of the axis from the centre | m
+
+p-xi-5-86
+= Uniform solid sphere, axis a tangent (parallel axis theorem)
+
+p-xi-5-87
+= Thin hollow sphere, axis a tangent (parallel axis theorem)
+
+p-xi-5-91
+= Ring and disc, axis through the centre perpendicular to the plane
+@ k_{ring} | radius of gyration of the ring | m
+@ k_{disc} | radius of gyration of the disc | m
+
+p-xi-5-92
+= Spheres, axis along a diameter
+@ k_{solid} | radius of gyration of the solid sphere | m
+@ k_{hollow} | radius of gyration of the hollow sphere | m
+
+p-xi-5-93
+= Thin uniform rod, axes perpendicular to it
+@ k_{centre} | radius of gyration about the centre | m
+@ k_{end} | radius of gyration about one end | m
+@ L | length of the rod | m
+
+p-xi-5-94
+= Uniform solid cylinder about its own axis
+
+p-xi-5-95
+= Axis parallel to one through the centre of mass
+@ k_{cm} | radius of gyration about the centre-of-mass axis | m
+@ d | distance between the axes | m
+
+p-xi-5-96
+= Ring (or any lamina symmetric about two diameters)
+@ I_{diameter} | moment of inertia about a diameter | kg m²
+@ I_z | moment of inertia about the axis perpendicular to the plane | kg m²
+
+p-xi-5-97
+= Lamina symmetric about the x and y axes (disc, ring, square)
+@ I_x | about the x-axis | kg m²
+@ I_y | about the y-axis | kg m²
+@ I_z | about the z-axis, perpendicular to the lamina | kg m²
+
+p-xi-5-100
+= Equal masses and radii, axis through the centre (perpendicular to the plane, or a diameter for spheres)
+@ I_{ring} | ring | kg m²
+@ I_{disc} | disc | kg m²
+@ I_{sphere} | solid sphere | kg m²
+@ I_{hollow\ sph} | hollow sphere | kg m²

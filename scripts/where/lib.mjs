@@ -45,6 +45,7 @@ export function parseSource(text, file) {
   const glossary = [];
   const blocks = new Map();
   const sectionDefaults = new Map();
+  const sectionGlossaries = new Map();
   let block = null;
   let section = null;
   text.split(/\r?\n/).forEach((raw, index) => {
@@ -77,7 +78,13 @@ export function parseSource(text, file) {
     }
     if (line.startsWith('@ ')) {
       const item = parseItem(line.slice(2), file, lineNo);
-      (block ? block.items : glossary).push(item);
+      if (block) block.items.push(item);
+      else if (section) {
+        // Under a section heading, before its first formula: the section's own symbols.
+        const list = sectionGlossaries.get(section) ?? [];
+        list.push(item);
+        sectionGlossaries.set(section, list);
+      } else glossary.push(item);
       return;
     }
     if (line.startsWith('- ')) {
@@ -89,7 +96,7 @@ export function parseSource(text, file) {
     }
     throw new Error(`${file}:${lineNo}: can't read "${line}"`);
   });
-  return { glossary, blocks, sectionDefaults };
+  return { glossary, blocks, sectionDefaults, sectionGlossaries };
 }
 
 export function loadSources(dir = WHERE_DIR) {
@@ -237,6 +244,7 @@ export function resolveFormula(entry, subject, sources, constants = {}) {
   const hits = symbolsOfLatex(entry.latex, { chemistry });
   const own = block.items.map((item) => ({ item, keys: itemKeys(item, chemistry), used: false }));
   const skips = new Map(block.skip.map((s) => [keysOf(s.s, chemistry)[0] ?? s.s, s]));
+  const sectionGloss = cachedGlossary(chapter.sectionGlossaries.get(block.section), chemistry);
   const unitGloss = cachedGlossary(chapter.glossary, chemistry);
   const subjectGloss = cachedGlossary(sources.subjectGlossary[subject], chemistry);
   const covered = new Set();
@@ -257,7 +265,7 @@ export function resolveFormula(entry, subject, sources, constants = {}) {
       covered.add(hit.key);
       continue;
     }
-    const shared = unitGloss.get(hit.key) ?? subjectGloss.get(hit.key);
+    const shared = sectionGloss.get(hit.key) ?? unitGloss.get(hit.key) ?? subjectGloss.get(hit.key);
     if (shared) {
       result.where.push(decorate(shared, hit.tex));
       covered.add(hit.key);
