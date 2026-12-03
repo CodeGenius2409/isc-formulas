@@ -671,3 +671,12 @@ Zn₂[Fe(CN)₆] | zinc hexacyanidoferrate(II)
 [Fe(H₂O)₅NO]²⁺ | pentaaquanitrosyliron(I) ion (the brown ring)
 [HgI₄]²⁻ | tetraiodidomercurate(II) ion (Nessler's reagent)
 [Zn(OH)₄]²⁻ | tetrahydroxidozincate ion
+CaCl₂ | calcium chloride
+K₄[Fe(CN)₆] | potassium hexacyanidoferrate(II) (potassium ferrocyanide)
+Pt | platinum
+MnO(OH) | manganese(III) oxide hydroxide
+Zn(Hg) | zinc amalgam
+Cd | cadmium
+Ni(OH)₃ | nickel(III) hydroxide
+CdO | cadmium oxide
+Fe₂O₃ | iron(III) oxide

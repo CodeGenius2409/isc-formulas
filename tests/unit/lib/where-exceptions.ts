@@ -30,5 +30,9 @@ export const DIMS_EXCEPTIONS: Record<string, string> = {
   'c-xi-6-9': 'BE is one symbol, the bond enthalpy, written with two letters; read as B × E its units can’t agree.',
   'c-xi-6-74': 'The −57.1 is in kJ mol⁻¹ (the enthalpy of neutralisation of a strong acid by a strong base), written as a bare number.',
   'c-xi-10-140': 'The 22 400 is the molar volume at STP in mL mol⁻¹, written as a bare number.',
+  'c-xii-2-30': 'The 55.5 is the moles of water in 1 kg (mol kg⁻¹), written as a bare number.',
+  'c-xii-3-57': 'The 0.0591 is in volts (2.303RT/F at 298 K), written as a bare number.',
+  'c-xii-3-64': 'The 0.0591 is in volts (2.303RT/F at 298 K), written as a bare number.',
+  'c-xii-3-14': 'The 96 500 is the Faraday constant in C mol⁻¹, written as a bare number.',
   'p-xi-1-173': 'AB, BC and CA name the distances between the spherometer’s leg tips, not products of A, B and C.',
 };

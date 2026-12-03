@@ -387,6 +387,7 @@ c-xi-11-121
 c-xi-11-122
 = Planar, cyclic, fully conjugated rings with (4n + 2) π electrons
 @ n | 0, 1, 2, … | no unit
+@ \pi | pi (π) electrons | -
 
 c-xi-11-123
 = Planar, cyclic, conjugated rings: 4n π electrons make the ring anti-aromatic

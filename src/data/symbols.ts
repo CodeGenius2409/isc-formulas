@@ -516,7 +516,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
           const before = c.src.slice(0, tok.s);
           const close = c.src.slice(arg.next < c.toks.length ? c.toks[arg.next].s : c.src.length).trimStart();
           // \text{J g}^{-1}\text{K}^{-1}: a negative power marks a unit; (kJ g⁻¹) is a unit in brackets.
-          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ\s*\}?(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')')) || /^\^\s*\{\s*-\s*\d/.test(close) || /^\(\S+\s/.test(arg.raw.trim())) {
+          if (/(?:[\d}](?:\s|\\[ ,;:]|~)+|\\circ\s*\}?(?:\s|\\[ ,;:]|~)*)$/.test(before) || (/\(\s*$/.test(before) && close.startsWith(')')) || /^\^\s*\{\s*-\s*\d/.test(close) || /^\(\S+\s/.test(arg.raw.trim()) || (unitWords.length > 1 && /\(\s*$/.test(before))) {
             i = arg.next;
             continue;
           }
@@ -639,7 +639,9 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         continue;
       }
       if (GREEK_NAMES.has(v) || DECOR.has(v)) {
-        if (v === 'pi') {
+        // π is the number, except in chemistry where it stands alone: osmotic pressure (π = CRT), a π bond.
+        // After a number (2π, h/4π) it is still the number.
+        if (v === 'pi' && !(c.opts.chemistry && !/[\d.]\s*(?:\\[,;]\s*)?$/.test(c.src.slice(0, tok.s)))) {
           i = suffixes(c, i + 1).next;
           continue;
         }
@@ -683,6 +685,21 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
             i = next;
             continue;
           }
+        }
+      }
+      // (s), (l), (g), (aq), (g, 1 bar): a state symbol, not symbols s, l, g, a, q.
+      if (c.opts.chemistry && ch === '(') {
+        const state = /^\(\s*(?:s|l|g|aq)\s*([,)])/.exec(c.src.slice(tok.s));
+        if (state) {
+          let depth = 0;
+          let j = i;
+          for (; j < end; j++) {
+            const t = c.toks[j];
+            if (t.t === 'ch' && t.v === '(') depth++;
+            else if (t.t === 'ch' && t.v === ')' && --depth === 0) break;
+          }
+          i = j + 1;
+          continue;
         }
       }
       if (c.opts.chemistry && ch === '(') {

@@ -328,7 +328,6 @@ c-xi-7-7
 c-xi-7-8
 = Sparingly soluble salt in its saturated solution, at a fixed temperature
 @ A_mB_n | the salt | -
-@ s | the solid | -
 @ m | number of A ions in the formula | no unit
 @ n | number of B ions in the formula | no unit
 @ A | the cation, A^{n+} | -

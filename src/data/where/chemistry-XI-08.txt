@@ -388,6 +388,7 @@ c-xi-10-68
 
 c-xi-10-69
 = A temporary effect, only while the attacking reagent is present
+@ \pi | pi (π) electrons | -
 
 c-xi-10-70
 = +M groups give their lone pair to the conjugated system

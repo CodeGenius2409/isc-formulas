@@ -1,6 +1,7 @@
 # Chemistry XI, 4. Chemical Bonding and Molecular Structure
 @ e | an electron | -
 @ \sigma | a sigma (σ) bond | -
+@ \pi | a pi (π) bond | -
 @ \mu | dipole moment | D
 @ \chi_A | electronegativity of atom A | no unit
 @ \chi_B | electronegativity of atom B | no unit
@@ -498,6 +499,8 @@ c-xi-4-125
 @ \sigma | a σ molecular orbital (bonding) | -
 @ \sigma^{*} | a σ* molecular orbital (antibonding) | -
 @ K | K shell: KK stands for the filled 1s orbitals of both atoms | -
+@ \pi | a π molecular orbital (bonding) | -
+@ \pi^{*} | a π* molecular orbital (antibonding) | -
 c-xi-4-126
 = Linear combination of atomic orbitals A and B
 @ \psi_{\sigma} | bonding molecular orbital | -

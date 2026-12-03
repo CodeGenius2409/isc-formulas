@@ -15,6 +15,7 @@ export function mathjsUnit(isc: string): string | null {
   if (!s || /^(no unit|none|dimensionless|pure number)$/i.test(s)) return null;
   // Alternatives ("J or eV", "m or cm"): the first is the SI one.
   s = s.split(/\s+or\s+|\s*\/\s*(?=[A-Za-z]+\s*$)|;|,/)[0].trim();
+  s = s.replace(/\bmm Hg\b/g, 'mmHg');
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺·⁄]+/g, (m) => `^${[...m].map((c) => SUP[c]).join('')}`);
   const words: Record<string, string> = {
     lm: 'cd', lx: 'cd/m^2', div: '', rev: '', var: 'V*A', Ω: 'ohm', '°C': 'K', '°F': 'K', '°': 'deg', Å: 'angstrom', dioptre: 'm^-1', D: 'm^-1', kgf: 'N', u: 'kg', amu: 'kg', Bq: 's^-1', Ci: 's^-1', dB: '', '%': '', 'mm Hg': 'mmHg', torr: 'torr', M: 'mol/L', ly: 'm', AU: 'm', parsec: 'm', sr: '', rpm: 'Hz',
