@@ -295,6 +295,13 @@ function suffixes(c: Ctx, i: number): { next: number; keyTail: string; texEnd: n
     }
     if (tok.t === 'sup') {
       const arg = argument(c, i + 1);
+      // C_v^{mix}: a word of three or more letters as a superscript is a label, part of the name (a^{mn} stays a power).
+      if (/^\{?\s*[A-Za-z]{3,}\s*\}?$/.test(arg.raw)) {
+        keyTail += `^{${arg.raw.replace(/[{}\s]/g, '')}}`;
+        texEnd = c.toks[arg.next - 1]?.e ?? texEnd;
+        i = arg.next;
+        continue;
+      }
       if (isMarkSup(arg.raw)) {
         const mark = normaliseKey(arg.raw.replace(/[{}]/g, '')).replace(/\\ominus|\\minuso|\\text\{o\}|\\mathrm\{o\}|^o$|^0$/, '\\circ').replace(/\\theta/, '\\circ');
         keyTail += mark === "'" || mark === "''" ? mark : `^{${mark}}`;
@@ -431,6 +438,12 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
         }
       }
       const arg = argument(c, i + 1);
+      // (dP/dV)_{iso}: a label after a bracket is a word. (dU/dT)_V names the constant quantity, a symbol.
+      const prev = c.toks[i - 1];
+      if (tok.t === 'sub' && prev && prev.t === 'ch' && (prev.v === ')' || prev.v === ']') && /^[A-Za-z]{2,}$/.test(plainText(arg.raw))) {
+        i = arg.next;
+        continue;
+      }
       walk(c, arg.start, arg.end, bound);
       i = arg.next;
       continue;
@@ -593,7 +606,7 @@ function walk(c: Ctx, i: number, end: number, bound: Set<string> = new Set()): v
       }
       if (/^[A-Za-z]$/.test(ch)) {
         // A name of several letters: pH, emf.
-        const word = WORD_SYMBOLS.find((w) => matchesWord(c, i, w));
+        const word = WORD_SYMBOLS.find((w) => i + w.length <= end && matchesWord(c, i, w));
         if (word) {
           const j = i + word.length;
           const after = suffixes(c, j);
@@ -738,7 +751,7 @@ function isDifferential(c: Ctx, i: number): boolean {
   const src = c.src;
   // A derivative is d over d: \frac{dy}{dx}, \frac{d}{dt}, \frac{d^2x}{dt^2}. \frac{d}{2h} is a distance.
   // dW = F·ds, dQ, d\vec r: a differential written on its own.
-  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|(?:^|[^A-Za-z\\])d\\vec|(?:^|[^A-Za-z\\])d[A-Z](?![a-z])/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
+  const calculus = /\\(?:int|iint|oint)(?![A-Za-z])|(?:^|[=({/]\s*)d(?:\\vec\s*\{?)?[A-Za-z](?![a-z])|d[A-Z]\s*=/.test(src) || (/\\[dt]?frac\s*\{\s*(?:\\mathrm\{)?d/.test(src) && /\}\s*\{\s*(?:\\mathrm\{)?d\s*\}?\s*[A-Za-z\\]/.test(src));
   if (!calculus) return false;
   const next = c.toks[i + 1];
   const prev = c.toks[i - 1];
@@ -779,7 +792,19 @@ function binder(c: Ctx, i: number, end: number, bound: Set<string>): number {
     if (tok.t === 'sub') {
       definite = true;
       // The bound variable is the symbol before = or \to, if there is one.
-      const m = /^\s*([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?|\\[a-z]+)\s*(=|\\to|\\rightarrow|\\in)/.exec(arg.raw);
+      // \sum_{i=1}, \lim_{x\to a}, \sum_i, \sum_{i<j}: the letters before =, \to, \in or <, or a lone letter.
+      const lone = /^\s*([A-Za-z])\s*$/.exec(arg.raw);
+      const pair = /^\s*([A-Za-z])\s*<\s*([A-Za-z])\s*$/.exec(arg.raw);
+      if (pair && !INTEGRALS.has(v)) {
+        inner.add(pair[1]);
+        inner.add(pair[2]);
+        const before = c.out.length;
+        walk(c, arg.start, arg.end, inner);
+        for (let n = before; n < c.out.length; n++) if (inner.has(c.out[n].key)) c.out[n] = { ...c.out[n], dummy: true };
+        j = arg.next;
+        continue;
+      }
+      const m = lone ? [lone[0], lone[1]] : /^\s*([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?|\\[a-z]+)\s*(=|\\to|\\rightarrow|\\in)/.exec(arg.raw);
       if (m && !INTEGRALS.has(v)) {
         const key = normaliseKey(m[1]);
         inner.add(key);

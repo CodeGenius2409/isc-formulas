@@ -1,0 +1,736 @@
+# Physics XI, 10. Oscillations and Waves
+@ y | displacement from the mean position | m
+@ x | displacement from the mean position | m
+@ A | amplitude | m
+@ \omega | angular frequency | rad s⁻¹
+@ t | time | s
+@ \phi | phase constant (epoch) | rad
+@ T | time period | s
+@ f | frequency | Hz
+@ k | force constant | N m⁻¹
+@ v | velocity | m s⁻¹
+@ a | acceleration | m s⁻²
+@ K | kinetic energy | J
+@ U | potential energy | J
+@ E | total energy | J
+@ l | effective length of the pendulum | m
+@ \lambda | wavelength | m
+@ \Delta\phi | phase difference | rad
+@ \mu | mass per unit length of the string | kg m⁻¹
+@ L | length | m
+@ n | a whole number (1, 2, 3 …) | no unit
+@ \gamma | ratio of the specific heats of the gas | no unit
+@ \rho | density of the medium | kg m⁻³
+@ M | molar mass of the gas | kg mol⁻¹
+@ R | molar gas constant | J mol⁻¹ K⁻¹ | k:R
+@ v_{max} | greatest speed | m s⁻¹
+@ k_1 | force constant of the first spring | N m⁻¹
+@ k_2 | force constant of the second spring | N m⁻¹
+@ k_{eq} | equivalent force constant | N m⁻¹
+@ e | end correction | m
+@ f_1 | fundamental frequency (first harmonic) | Hz
+
+## Periodic Motion and SHM Fundamentals
+== Simple harmonic motion
+p-xi-10-17
+= Any periodic motion; ω = 2πf for SHM
+
+p-xi-10-18
+= Any periodic function of time with period T
+
+p-xi-10-19
+= SHM: restoring force proportional to the displacement, towards the mean position
+@ F | restoring force | N
+
+p-xi-10-20
+= SHM; mass m on a spring of force constant k
+
+p-xi-10-21
+= SHM; y measured from the mean position
+
+p-xi-10-22
+= Two SHMs of the same ω along one line; tan φ = b/a
+@ a | amplitude of the sine part | m
+@ b | amplitude of the cosine part | m
+@ A | amplitude of the result | m
+
+p-xi-10-25
+= SHM
+@ \Phi | phase at time t | rad
+
+p-xi-10-28
+= Same SHM at two instants
+@ \Delta t | time interval | s
+
+p-xi-10-34
+= SHM, y = A sin(ωt + φ)
+
+p-xi-10-35
+= SHM; acceleration always towards the mean position
+
+p-xi-10-36
+= SHM: greatest speed at the mean position, greatest acceleration at the extremes
+@ a_{max} | greatest acceleration | m s⁻²
+
+p-xi-10-37
+= SHM, at y = A/2
+
+p-xi-10-38
+= SHM, from any one displacement and its acceleration
+@ y | displacement | m
+@ a | acceleration at that displacement | m s⁻²
+
+p-xi-10-39
+= SHM, from two positions and the speeds there
+@ v_1 | speed at displacement y₁ | m s⁻¹
+@ v_2 | speed at displacement y₂ | m s⁻¹
+@ y_1 | first displacement | m
+@ y_2 | second displacement | m
+
+p-xi-10-40
+= SHM, from two positions and the speeds there
+@ v_1 | speed at displacement y₁ | m s⁻¹
+@ v_2 | speed at displacement y₂ | m s⁻¹
+@ y_1 | first displacement | m
+@ y_2 | second displacement | m
+
+p-xi-10-41
+= SHM: the velocity–displacement graph is an ellipse
+
+p-xi-10-42
+= SHM: phase relations between displacement, velocity and acceleration
+
+p-xi-10-43
+= Projection on a diameter of a particle in uniform circular motion
+@ A | radius of the reference circle (the amplitude) | m
+@ \omega | angular speed of the particle on the circle | rad s⁻¹
+
+p-xi-10-44
+= Starting at the mean position (sine) or at an extreme (cosine)
+
+p-xi-10-45
+= SHM, times from the mean position or between the given points
+
+p-xi-10-46
+= SHM over a whole cycle
+@ \bar v_{\text{cycle}} | average velocity over a cycle | m s⁻¹
+
+p-xi-10-49
+= SHM: y, v, a have period T; K and U have period T/2
+
+## Energy in SHM
+== SHM with no friction or damping
+p-xi-10-50
+= SHM: U = 0 at the mean position
+p-xi-10-51
+p-xi-10-52
+= Total energy stays the same throughout the motion
+@ K_{max} | greatest kinetic energy | J
+@ U_{max} | greatest potential energy | J
+p-xi-10-53
+p-xi-10-54
+p-xi-10-55
+p-xi-10-56
+= Averages over a whole cycle
+p-xi-10-57
+p-xi-10-58
+p-xi-10-59
+= At half the amplitude
+p-xi-10-60
+p-xi-10-61
+= K and U each go through two cycles for every cycle of the motion
+@ f_{energy} | frequency of the variation of K (or U) | Hz
+p-xi-10-62
+
+## Spring-Mass System
+== Light spring obeying Hooke's law; no friction
+p-xi-10-63
+p-xi-10-64
+= Mass hanging on a light spring; e is its extension at rest
+@ e | extension of the spring with the mass hanging at rest | m
+p-xi-10-65
+= Mass hanging at rest on a light spring
+@ e | extension of the spring | m
+p-xi-10-66
+= Spring practical: slope of the T²–m graph
+p-xi-10-67
+= Light spring; the graph of T² against m is a straight line through the origin
+p-xi-10-68
+= Light spring; the graph of T against √m is a straight line
+p-xi-10-69
+= Spring of mass m_s, much lighter than the load
+@ m_s | mass of the spring | kg
+p-xi-10-70
+= Two light springs joined end to end
+p-xi-10-71
+= Two light springs side by side, stretched equally
+p-xi-10-72
+= Mass between two springs fixed to walls on either side
+p-xi-10-73
+= Uniform spring cut into n equal pieces
+@ k' | force constant of each piece | N m⁻¹
+@ n | number of equal pieces | no unit
+p-xi-10-75
+= The period of a spring-mass system doesn't depend on g
+p-xi-10-76
+= Block resting on a platform in horizontal SHM; it slips if the amplitude is larger
+@ A_{max} | greatest amplitude without slipping | m
+@ \mu_s | coefficient of static friction | no unit
+p-xi-10-77
+= Block resting on a platform in vertical SHM; it leaves the platform if the amplitude is larger
+@ A_{max} | greatest amplitude with contact | m
+p-xi-10-78
+p-xi-10-79
+= Same two springs and the same mass
+@ T_{series} | period with the springs in series | s
+@ T_{parallel} | period with the springs in parallel | s
+
+## Simple and Physical Pendulum
+== Simple pendulum, small swings (about 10° or less)
+p-xi-10-80
+p-xi-10-81
+= Small angles, sin θ ≈ θ in radians
+@ F | restoring force | N
+@ \theta | angle of the string with the vertical | rad
+@ x | displacement of the bob along the arc | m
+p-xi-10-82
+= Simple pendulum, small swings
+p-xi-10-83
+= l is measured to the centre of the bob
+@ L | length of the string | m
+@ r | radius of the bob | m
+p-xi-10-84
+= Pendulum practical: slope of the T²–l graph
+p-xi-10-85
+= Pendulum practical: the graph of T against √l is a straight line
+p-xi-10-86
+= Seconds pendulum, period 2 s, at g = 9.8 m s⁻²
+p-xi-10-87
+= Small changes in length
+@ \Delta T | change in the period | s
+@ \Delta l | change in length | m
+p-xi-10-88
+= Small changes in g
+@ \Delta T | change in the period | s
+@ \Delta g | change in g | m s⁻²
+p-xi-10-89
+= A day is 86 400 s; ΔT/T small
+@ \Delta t | time lost or gained per day | s
+@ \Delta T | change in the period | s
+p-xi-10-92
+= In free fall there is no restoring force, so no oscillation
+@ g_{eff} | effective acceleration due to gravity | m s⁻²
+p-xi-10-95
+= Pendulum at height h above the Earth's surface
+@ g_h | acceleration due to gravity at height h | m s⁻²
+@ R | radius of the Earth | m
+@ h | height above the surface | m
+p-xi-10-97
+= Bob at angle θ, moving at speed v
+@ T_{str} | tension in the string | N
+@ \theta | angle with the vertical | rad
+@ v | speed of the bob | m s⁻¹
+p-xi-10-98
+= Released from rest at θ₀; no air resistance
+@ \theta_0 | angle of release | rad
+
+## SHM & Waves
+p-xi-10-1
+= SHM
+
+p-xi-10-2
+= SHM, at displacement x
+
+p-xi-10-3
+= SHM: acceleration proportional to displacement, opposite in direction
+
+p-xi-10-4
+= Light spring obeying Hooke's law
+
+p-xi-10-5
+= Small swings (sin θ ≈ θ)
+
+p-xi-10-6
+= SHM with no damping
+
+p-xi-10-7
+= Harmonic wave travelling along +x
+@ y | displacement of a particle of the medium | m
+@ k | angular wave number, 2π/λ | rad m⁻¹
+@ x | position along the wave | m
+
+p-xi-10-8
+= Any wave
+@ v | wave speed | m s⁻¹
+@ k | angular wave number | rad m⁻¹
+
+p-xi-10-9
+= Sound in an ideal gas (Laplace: adiabatic)
+@ v | speed of sound | m s⁻¹
+@ P | pressure of the gas | Pa
+@ T | absolute temperature | K
+
+p-xi-10-10
+= Two sounds of nearly equal frequency
+@ f_{beat} | beat frequency (beats per second) | Hz
+@ f_1 | first frequency | Hz
+@ f_2 | second frequency | Hz
+
+p-xi-10-12
+= Stationary wave with a node at x = 0
+@ x | position of a node | m
+
+p-xi-10-13
+= String fixed at both ends, vibrating in its fundamental mode
+@ f | fundamental frequency | Hz
+@ L | length of the vibrating string | m
+@ T | tension in the string | N
+
+p-xi-10-14
+= Pipe open at both ends; end correction neglected
+@ f | fundamental frequency | Hz
+@ v | speed of sound | m s⁻¹
+@ L | length of the pipe | m
+
+p-xi-10-15
+= Pipe closed at one end; end correction neglected
+@ f | fundamental frequency | Hz
+@ v | speed of sound | m s⁻¹
+@ L | length of the pipe | m
+
+p-xi-10-16 !beyond
+= Plane sound wave of displacement amplitude a
+@ I | intensity of sound | W m⁻²
+@ P | power | W
+@ A | area | m²
+@ a | displacement amplitude | m
+@ v | speed of sound | m s⁻¹
+
+p-xi-10-23
+= Harmonic wave travelling along +x
+@ y | displacement of a particle of the medium | m
+@ v | wave speed | m s⁻¹
+@ x | position along the wave | m
+
+p-xi-10-24
+= Transverse wave on a stretched string
+@ v | wave speed | m s⁻¹
+@ T | tension in the string | N
+
+p-xi-10-27
+= Stationary wave on a string fixed at x = 0
+@ y | displacement of a particle of the string | m
+@ A | amplitude of each travelling wave | m
+@ x | position along the string | m
+@ v | wave speed | m s⁻¹
+
+p-xi-10-29
+= Pipe open at both ends; end correction neglected
+@ n | frequency of the pth harmonic | Hz
+@ p | harmonic number (1, 2, 3 …) | no unit
+@ L | length of the pipe | m
+@ v | speed of sound | m s⁻¹
+
+p-xi-10-30
+= Pipe closed at one end: odd harmonics only
+@ n | frequency of the (2p − 1)th harmonic | Hz
+@ p | 1, 2, 3 … | no unit
+@ L | length of the pipe | m
+@ v | speed of sound | m s⁻¹
+
+p-xi-10-31
+= Per open end; a pipe open at both ends adds 0.6d
+@ r | radius of the pipe | m
+@ d | diameter of the pipe | m
+@ L_{eff} | effective length | m
+@ L | length of the pipe | m
+
+## Wave Motion
+@ y | displacement of a particle of the medium | m
+@ x | position along the wave | m
+@ k | angular wave number, 2π/λ | rad m⁻¹
+@ v | wave speed | m s⁻¹
+p-xi-10-121
+= Any harmonic wave
+
+p-xi-10-122
+= Harmonic wave travelling along +x
+
+p-xi-10-123
+= Harmonic wave travelling along −x
+
+p-xi-10-124
+= Any wave keeping its shape: − for travel along +x, + along −x
+@ f | the wave's shape (a function) | -
+
+p-xi-10-125
+= Harmonic wave; the velocity of a particle of the medium, not the wave
+@ v_p | velocity of a particle of the medium | m s⁻¹
+@ v_{p,max} | greatest particle velocity | m s⁻¹
+
+p-xi-10-126
+= Wave travelling along +x without change of shape
+@ v_p | velocity of a particle of the medium | m s⁻¹
+
+p-xi-10-127
+= Harmonic wave
+@ a_p | acceleration of a particle of the medium | m s⁻²
+
+p-xi-10-128 !beyond
+= Waves in one dimension
+
+p-xi-10-129
+= Same wave; Δx = λ means a phase difference of 2π
+@ \Delta x | path difference | m
+
+p-xi-10-131
+= Harmonic wave
+@ \phi | phase at x and t | rad
+@ \phi_0 | initial phase | rad
+
+p-xi-10-132
+= Wire of circular cross-section; transverse waves
+@ r | radius of the wire | m
+@ T | tension | N
+@ \rho | density of the wire's material | kg m⁻³
+
+p-xi-10-133
+= Longitudinal waves in a thin solid rod
+@ Y | Young's modulus | N m⁻²
+
+p-xi-10-134
+= Transverse waves in a solid
+@ \eta | modulus of rigidity | N m⁻²
+
+p-xi-10-135
+= Longitudinal waves in a liquid
+@ B | bulk modulus | N m⁻²
+
+p-xi-10-136
+= General formula for speed of sound (no derivation)
+@ E | elastic modulus of the medium | N m⁻²
+
+p-xi-10-137
+= Newton assumed the compressions were isothermal: about 15% too low
+@ P | pressure of the air | Pa
+
+p-xi-10-138
+= Laplace: the compressions are adiabatic; air, γ = 1.4
+@ v_{\text{Laplace}} | speed by Laplace's formula | m s⁻¹
+@ v_{\text{Newton}} | speed by Newton's formula | m s⁻¹
+
+p-xi-10-139
+= Same gas; T in kelvin
+@ v_T | speed of sound at T | m s⁻¹
+@ v_0 | speed of sound at 0 °C | m s⁻¹
+@ T | absolute temperature | K
+
+p-xi-10-140
+= Air near room temperature; t in °C, the result in m s⁻¹
+@ v_t | speed of sound at t °C | m s⁻¹
+@ t | temperature in degrees Celsius | °C
+
+p-xi-10-141
+= Small changes in temperature
+@ \Delta v | change in the speed of sound | m s⁻¹
+@ \Delta T | change in temperature | K
+@ T | absolute temperature | K
+
+p-xi-10-142
+= Ideal gas at constant temperature: P/ρ is constant
+@ T | temperature | K
+@ P | pressure | Pa
+
+p-xi-10-143
+= Different ideal gases at the same temperature
+@ T | temperature (the same for both) | K
+
+p-xi-10-144
+= Moist air is less dense than dry air at the same pressure and temperature
+@ \rho_{\text{moist air}} | density of moist air | kg m⁻³
+@ \rho_{\text{dry air}} | density of dry air | kg m⁻³
+@ v_{\text{moist}} | speed of sound in moist air | m s⁻¹
+@ v_{\text{dry}} | speed of sound in dry air | m s⁻¹
+
+p-xi-10-145
+= Ideal gas
+@ \bar c | mean speed of the gas molecules | m s⁻¹
+
+p-xi-10-146
+= Human hearing (about 20 Hz to 20 kHz)
+
+p-xi-10-147
+= Wave passing into a new medium: the frequency stays the same
+@ \lambda_1 | wavelength in the first medium | m
+@ \lambda_2 | wavelength in the second medium | m
+@ v_1 | speed in the first medium | m s⁻¹
+@ v_2 | speed in the second medium | m s⁻¹
+
+p-xi-10-148
+= Sound reflected straight back; t is the time for the echo
+@ d | distance of the reflector | m
+@ v | speed of sound | m s⁻¹
+@ t | time from the sound to its echo | s
+
+p-xi-10-149 !beyond
+= Source faster than sound (M > 1): θ is the half-angle of the shock cone
+@ M | Mach number | no unit
+@ v_{\text{source}} | speed of the source | m s⁻¹
+@ v_{\text{sound}} | speed of sound | m s⁻¹
+@ \theta | half-angle of the cone | rad
+
+p-xi-10-150 !beyond
+= Harmonic wave on a stretched string
+@ P_{av} | average power carried | W
+
+p-xi-10-151 !beyond
+= Sound wave of displacement amplitude A
+@ p_0 | pressure amplitude | Pa
+@ I | intensity | W m⁻²
+
+p-xi-10-152
+= Point source radiating equally in all directions, no absorption
+@ I | intensity at distance r | W m⁻²
+@ P | power of the source | W
+@ r | distance from the source | m
+@ I_1 | intensity at r₁ | W m⁻²
+@ I_2 | intensity at r₂ | W m⁻²
+@ r_1 | first distance | m
+@ r_2 | second distance | m
+
+p-xi-10-153
+= Point source in three dimensions (I ∝ A², I ∝ 1/r²)
+@ r | distance from the source | m
+
+p-xi-10-154
+= Harmonic waves in the same medium
+@ I | intensity | W m⁻²
+
+p-xi-10-159
+= Reflection at a rigid boundary: a phase change of π
+@ y_i | incident wave | m
+@ y_r | reflected wave | m
+
+p-xi-10-160
+= Reflection at a free (open) end: no phase change
+@ y_r | reflected wave | m
+
+## Superposition, Interference and Beats
+p-xi-10-161
+= Waves in the same medium; displacements add
+@ y | resultant displacement | m
+@ y_1, y_2 | displacements due to each wave alone | m
+
+p-xi-10-162
+= Two waves of the same frequency with phase difference Δφ
+@ A | resultant amplitude | m
+@ A_1 | amplitude of the first wave | m
+@ A_2 | amplitude of the second wave | m
+
+p-xi-10-163
+= Two waves of equal amplitude a and the same frequency
+@ A | resultant amplitude | m
+@ a | amplitude of each wave | m
+
+p-xi-10-164
+= Two coherent waves (same frequency, constant phase difference)
+@ I | resultant intensity | W m⁻²
+@ I_1 | intensity of the first wave | W m⁻²
+@ I_2 | intensity of the second wave | W m⁻²
+
+p-xi-10-165
+= Coherent waves in phase: constructive interference
+@ n | 0, 1, 2 … | no unit
+@ \Delta x | path difference | m
+
+p-xi-10-166
+= Coherent waves out of phase: destructive interference
+@ n | 0, 1, 2 … | no unit
+@ \Delta x | path difference | m
+
+p-xi-10-167
+= Two coherent sources
+@ I_{max} | greatest intensity | W m⁻²
+@ I_{min} | least intensity | W m⁻²
+@ I_1 | intensity of the first wave | W m⁻²
+@ I_2 | intensity of the second wave | W m⁻²
+
+p-xi-10-168
+= Two coherent waves
+@ I_{max} | greatest intensity | W m⁻²
+@ I_{min} | least intensity | W m⁻²
+@ A_1 | amplitude of the first wave | m
+@ A_2 | amplitude of the second wave | m
+
+p-xi-10-169 !beyond
+= Two waves of equal amplitude and close frequencies (beats are qualitative in the syllabus)
+@ \Delta f | difference of the frequencies | Hz
+@ \bar f | mean of the frequencies | Hz
+@ f_2 | second frequency | Hz
+
+p-xi-10-170
+= Two sounds of close frequencies
+@ T_{beat} | time between successive beats | s
+@ f_2 | second frequency | Hz
+
+p-xi-10-171
+= Tuning fork compared with a known one; the sign is decided by loading or filing
+@ f_x | unknown frequency | Hz
+@ f_0 | known frequency | Hz
+@ n_b | beats per second | Hz
+
+p-xi-10-172
+= Two waves of the same speed v
+@ n_b | beats per second | Hz
+@ \lambda_1 | first wavelength | m
+@ \lambda_2 | second wavelength | m
+
+## Standing Waves and Vibrating Strings
+@ T | tension in the string | N
+@ L | length of the vibrating string | m
+@ x | position along the string | m
+@ y | displacement of a particle of the string | m
+@ k | angular wave number, 2π/λ | rad m⁻¹
+@ v | wave speed on the string | m s⁻¹
+p-xi-10-173
+= Two identical waves travelling in opposite directions; fixed end at x = 0
+@ A | amplitude of each travelling wave | m
+@ \omega | angular frequency | rad s⁻¹
+@ t | time | s
+
+p-xi-10-174
+= Stationary wave; fixed end at x = 0
+@ A_s | amplitude at position x | m
+@ A | amplitude of each travelling wave | m
+
+p-xi-10-175
+= Stationary wave with a node at x = 0
+@ x | position of a node | m
+@ n | 0, 1, 2 … | no unit
+
+p-xi-10-176
+= Stationary wave with a node at x = 0
+@ x | position of an antinode | m
+@ n | 0, 1, 2 … | no unit
+
+p-xi-10-177
+= Any stationary wave
+
+p-xi-10-178
+= String fixed at both ends
+@ \lambda_n | wavelength of the nth mode | m
+
+p-xi-10-179
+= String fixed at both ends
+@ f_n | frequency of the nth harmonic | Hz
+
+p-xi-10-180
+= String fixed at both ends: every harmonic is present
+@ f_2 | second harmonic | Hz
+@ f_3 | third harmonic | Hz
+
+p-xi-10-181
+= Laws of a stretched string, each with the other two quantities fixed
+
+p-xi-10-182
+= Wire of circular cross-section, μ = πr²ρ
+@ r | radius of the wire | m
+@ \rho | density of the wire's material | kg m⁻³
+
+p-xi-10-183
+= Sonometer in resonance with the fork; the tension is the weight Mg
+@ L | resonant length | m
+@ M | mass hung from the wire | kg
+
+p-xi-10-184
+= Same wire and tension
+@ f_1 | first frequency | Hz
+@ f_2 | second frequency | Hz
+@ L_1 | resonant length for f₁ | m
+@ L_2 | resonant length for f₂ | m
+
+p-xi-10-185
+= Same wire, the same frequency
+@ L_1 | resonant length at tension T₁ | m
+@ L_2 | resonant length at tension T₂ | m
+@ T_1 | first tension | N
+@ T_2 | second tension | N
+
+p-xi-10-186
+= Sonometer load fully immersed in a liquid
+@ f' | frequency with the load in the liquid | Hz
+@ \sigma | density of the liquid | kg m⁻³
+@ \rho | density of the load | kg m⁻³
+
+p-xi-10-190
+= String fixed at one end, free at the other: odd harmonics only
+@ f_n | frequency of the (2n − 1)th harmonic | Hz
+
+## Organ Pipes and Resonance Tube
+@ L | length of the pipe | m
+@ v | speed of sound in air | m s⁻¹
+== End correction neglected unless it is written in
+p-xi-10-192
+= Pipe open at both ends
+@ \lambda_n | wavelength of the nth mode | m
+p-xi-10-193
+= Pipe closed at one end
+@ \lambda_n | wavelength of the nth mode | m
+p-xi-10-194
+= Pipe closed at one end: the first overtone is the third harmonic
+@ f_{\text{1st overtone}} | frequency of the first overtone | Hz
+p-xi-10-195
+= Pipes of the same length
+@ f_{open} | fundamental of the open pipe | Hz
+@ f_{closed} | fundamental of the closed pipe | Hz
+p-xi-10-196
+= Open pipes have all harmonics; closed pipes only the odd ones
+p-xi-10-197
+= Per open end of a pipe
+@ r | radius of the pipe | m
+@ d | diameter of the pipe | m
+p-xi-10-198
+= Pipe closed at one end, with the end correction
+@ r | radius of the pipe | m
+@ d | diameter of the pipe | m
+p-xi-10-199
+= Pipe open at both ends, with an end correction at each end
+@ r | radius of the pipe | m
+@ d | diameter of the pipe | m
+p-xi-10-200
+= Resonance tube (closed at the water surface), first resonance
+@ l_1 | length of the air column at the first resonance | m
+p-xi-10-201
+= Resonance tube, second resonance
+@ l_2 | length of the air column at the second resonance | m
+p-xi-10-202
+= Resonance tube: the end correction cancels
+@ l_1 | length at the first resonance | m
+@ l_2 | length at the second resonance | m
+p-xi-10-203
+= Resonance tube with a tuning fork of frequency f
+@ l_1 | length at the first resonance | m
+@ l_2 | length at the second resonance | m
+p-xi-10-204
+= Resonance tube, from the two resonance lengths
+@ l_1 | length at the first resonance | m
+@ l_2 | length at the second resonance | m
+p-xi-10-205
+= Air; t in °C; the second form is approximate
+@ v_0 | speed of sound at 0 °C | m s⁻¹
+@ v_t | speed of sound at t °C | m s⁻¹
+@ t | temperature | °C
+p-xi-10-206
+= Resonance tube with several tuning forks: l₁ against 1/f is a straight line
+@ l_1 | length at the first resonance | m
+p-xi-10-207
+= Resonance column, the same speed of sound
+@ l | resonant length | m
+p-xi-10-208
+= Same pipe at two temperatures
+@ f_T | frequency at temperature T | Hz
+@ f_0 | frequency at temperature T₀ | Hz
+@ T | absolute temperature | K
+@ T_0 | the other absolute temperature | K
+p-xi-10-209
+= Same pipe with different gases at the same temperature

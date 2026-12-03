@@ -1,0 +1,741 @@
+# Physics XI, 8. Heat and Thermodynamics
+@ T | absolute temperature | K
+@ \Delta T | change in temperature | K
+@ Q | heat | J
+@ W | work done by the gas (system) | J
+@ U | internal energy | J
+@ \Delta U | change in internal energy | J
+@ \Delta Q | heat supplied to the system | J
+@ \Delta W | work done by the system | J
+@ P | pressure of the gas | Pa
+@ V | volume of the gas | m³
+@ \Delta V | change in volume | m³
+@ n | number of moles of the gas | mol
+@ R | molar gas constant | J mol⁻¹ K⁻¹ | k:R
+@ \gamma | ratio of the principal specific heats, C_P/C_V | no unit
+@ C_P | molar heat capacity at constant pressure | J mol⁻¹ K⁻¹
+@ C_V | molar heat capacity at constant volume | J mol⁻¹ K⁻¹
+@ C_p | molar heat capacity at constant pressure | J mol⁻¹ K⁻¹
+@ C_v | molar heat capacity at constant volume | J mol⁻¹ K⁻¹
+@ c | specific heat capacity | J kg⁻¹ K⁻¹
+@ \eta | efficiency | no unit
+@ \sigma | Stefan–Boltzmann constant | W m⁻² K⁻⁴ | k:sigma
+@ \epsilon | emissivity of the surface | no unit
+@ A | surface area | m²
+@ K | coefficient of thermal conductivity | W m⁻¹ K⁻¹
+@ L | length of the conductor | m
+@ H | rate of flow of heat (heat current) | W
+@ T_1 | temperature of the hot end (or source) | K
+@ T_2 | temperature of the cold end (or sink) | K
+@ T_s | temperature of the surroundings | K
+@ k | cooling constant | s⁻¹
+@ \alpha | coefficient of linear expansion | K⁻¹
+@ \beta | coefficient of area expansion | K⁻¹
+@ V_1 | initial volume | m³
+@ V_2 | final volume | m³
+@ P_1 | initial pressure | Pa
+@ P_2 | final pressure | Pa
+@ Q_1 | heat taken from the source (hot reservoir) | J
+@ Q_2 | heat given to the sink (cold reservoir) | J
+
+## Temperature Scales
+p-xi-8-2
+= Readings of the same temperature on the three scales
+@ C | temperature in degrees Celsius | °C
+@ F | temperature in degrees Fahrenheit | °F
+@ K | temperature in kelvin | K
+
+p-xi-8-7
+= Converting a temperature (not a difference)
+@ F | temperature in degrees Fahrenheit | °F
+@ C | temperature in degrees Celsius | °C
+
+p-xi-8-12
+= Converting a temperature (not a difference)
+@ C | temperature in degrees Celsius | °C
+@ F | temperature in degrees Fahrenheit | °F
+
+p-xi-8-14
+= Often taken as 273 in calculations
+@ T | temperature in kelvin | K
+@ t | temperature in degrees Celsius | °C
+
+p-xi-8-15
+= Temperature differences: a kelvin and a Celsius degree are the same size
+@ \Delta T | difference in kelvin | K
+@ \Delta t | difference in degrees Celsius | °C
+@ \Delta F | difference in degrees Fahrenheit | °F
+
+p-xi-8-19
+= The one temperature with the same reading on both scales
+@ C | temperature in degrees Celsius | °C
+@ F | temperature in degrees Fahrenheit | °F
+
+p-xi-8-20
+= The thermometric property X varies linearly with temperature between the fixed points
+@ X | value of the thermometric property at the temperature t | -
+@ X_L | its value at the lower fixed point (0 °C) | -
+@ X_U | its value at the upper fixed point (100 °C) | -
+@ t | temperature in degrees Celsius | °C
+
+p-xi-8-21
+= Constant-volume gas thermometer, low pressure (gas nearly ideal)
+@ P_{tp} | pressure at the triple point of water | Pa
+
+p-xi-8-22
+= Constant-pressure gas thermometer, low pressure
+@ V_{tp} | volume at the triple point of water | m³
+
+p-xi-8-23
+= Resistance taken to vary linearly with temperature
+@ t | temperature in degrees Celsius | °C
+@ R_t | resistance at t °C | Ω
+@ R_0 | resistance at 0 °C | Ω
+@ R_{100} | resistance at 100 °C | Ω
+
+## Thermal Expansion
+p-xi-8-25
+= Small changes in temperature; α taken as constant
+@ \Delta L | change in length | m
+@ L_0 | original length | m
+@ L | length after heating | m
+
+p-xi-8-26
+= Small changes in temperature; isotropic solid
+@ \Delta A | change in area | m²
+@ A_0 | original area | m²
+@ A | area after heating | m²
+
+p-xi-8-27
+= Small changes in temperature
+@ \Delta V | change in volume | m³
+@ \gamma | coefficient of volume expansion | K⁻¹
+@ V_0 | original volume | m³
+@ V | volume after heating | m³
+
+p-xi-8-28
+= Isotropic solid, small expansion
+@ \gamma | coefficient of volume expansion | K⁻¹
+
+p-xi-8-29
+= Isotropic solid, small changes
+@ \Delta L | change in length | m
+@ \Delta A | change in area | m²
+
+p-xi-8-30
+= Small γΔT; mass unchanged
+@ \rho_T | density after heating | kg m⁻³
+@ \rho_0 | original density | kg m⁻³
+@ \gamma | coefficient of volume expansion | K⁻¹
+
+p-xi-8-31
+= Liquid heated in a vessel that also expands
+@ \gamma_{real} | real coefficient of expansion of the liquid | K⁻¹
+@ \gamma_{app} | apparent coefficient of expansion | K⁻¹
+@ \gamma_{vessel} | coefficient of volume expansion of the vessel | K⁻¹
+
+p-xi-8-32
+= A hole in a plate expands as if it were made of the plate's material
+@ \Delta d | change in diameter of the hole | m
+@ d | diameter of the hole | m
+
+p-xi-8-33
+= Pendulum clock correct at the lower temperature; small αΔT
+@ \Delta t | time lost in the interval | s
+
+p-xi-8-34
+= Simple pendulum, small αΔT
+@ T' | period after heating | s
+@ T | period before heating | s
+
+p-xi-8-35
+= Rod with both ends rigidly held, heated by ΔT
+@ Y | Young's modulus of the rod | N m⁻²
+
+p-xi-8-36
+= Two strips of the same length L joined together, heated by ΔT
+@ \Delta L_1 | expansion of the first strip | m
+@ \Delta L_2 | expansion of the second strip | m
+@ \alpha_1 | coefficient of linear expansion of the first | K⁻¹
+@ \alpha_2 | coefficient of linear expansion of the second | K⁻¹
+
+p-xi-8-37
+= Ideal gas at constant pressure; t in °C
+@ V_t | volume at t °C | m³
+@ V_0 | volume at 0 °C | m³
+@ t | temperature | °C
+
+p-xi-8-38
+= Ideal gas at constant volume; t in °C
+@ P_t | pressure at t °C | Pa
+@ P_0 | pressure at 0 °C | Pa
+@ t | temperature | °C
+
+p-xi-8-39
+= All ideal gases, measured from 0 °C
+@ \gamma_V | coefficient of volume expansion at constant pressure | °C⁻¹
+@ \gamma_P | coefficient of pressure increase at constant volume | °C⁻¹
+
+p-xi-8-40
+= Water at normal pressure: densest at 4 °C
+@ \rho_{max} | greatest density of water | kg m⁻³
+
+p-xi-8-41
+= Length–temperature graph of a rod; small changes
+@ L_0 | original length | m
+
+p-xi-8-42
+= Ideal gas at constant pressure
+@ \gamma | coefficient of volume expansion | K⁻¹
+
+## Calorimetry
+p-xi-8-43
+= No change of state; c constant over the range
+@ m | mass | kg
+
+p-xi-8-44
+= No change of state
+@ C | heat capacity | J K⁻¹
+@ m | mass | kg
+
+p-xi-8-45
+= No change of state
+@ m | mass | kg
+
+p-xi-8-46
+= Per mole of the substance
+@ C_{molar} | molar heat capacity | J mol⁻¹ K⁻¹
+@ n | number of moles | mol
+@ M | molar mass | kg mol⁻¹
+
+p-xi-8-47
+= Water equivalent: mc divided by water's specific heat gives a mass of water
+@ W | water equivalent (heat capacity) of the body | J K⁻¹
+@ m | mass of the body | kg
+
+p-xi-8-48
+= At constant temperature (melting, boiling)
+@ m | mass changing state | kg
+@ L | specific latent heat | J kg⁻¹
+
+p-xi-8-49
+= No heat lost to or gained from the surroundings
+
+p-xi-8-50
+= Two substances mixed, no change of state, no heat lost
+@ T | final temperature | K
+@ m_1 | mass of the first | kg
+@ m_2 | mass of the second | kg
+@ c_1 | specific heat capacity of the first | J kg⁻¹ K⁻¹
+@ c_2 | specific heat capacity of the second | J kg⁻¹ K⁻¹
+@ T_1 | starting temperature of the first | K
+@ T_2 | starting temperature of the second | K
+
+p-xi-8-51
+= Two masses of the same liquid mixed, no heat lost
+@ T | final temperature | K
+@ m_1 | mass of the first portion | kg
+@ m_2 | mass of the second portion | kg
+@ T_1 | temperature of the first portion | K
+@ T_2 | temperature of the second portion | K
+
+p-xi-8-52
+= Water, calorimeter and a body; no heat lost to the surroundings
+@ T | final temperature | K
+@ m_w | mass of water | kg
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+@ T_w | starting temperature of the water | K
+@ m_c | mass of the calorimeter | kg
+@ c_c | specific heat capacity of the calorimeter | J kg⁻¹ K⁻¹
+@ T_c | starting temperature of the calorimeter | K
+@ m_1 | mass of the body | kg
+@ c_1 | specific heat capacity of the body | J kg⁻¹ K⁻¹
+@ T_1 | starting temperature of the body | K
+
+p-xi-8-53
+= Ice below 0 °C heated to steam above 100 °C at normal pressure
+@ m | mass | kg
+@ c_i | specific heat capacity of ice | J kg⁻¹ K⁻¹
+@ \Delta T_1 | rise in temperature of the ice | K
+@ L_f | specific latent heat of fusion | J kg⁻¹
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+@ \Delta T_2 | rise in temperature of the water (0 to 100 °C) | K
+@ L_v | specific latent heat of vaporisation | J kg⁻¹
+@ c_s | specific heat capacity of steam | J kg⁻¹ K⁻¹
+@ \Delta T_3 | rise in temperature of the steam | K
+
+p-xi-8-54
+= Ice at 0 °C added to warm water; not all the ice melts, so the mixture ends at 0 °C
+@ m_{ice} | mass of ice melted | kg
+@ m_w | mass of water | kg
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+@ T | starting temperature of the water | °C
+@ L_f | specific latent heat of fusion of ice | J kg⁻¹
+
+p-xi-8-55
+= Method of mixtures; no heat lost to the surroundings
+@ c_s | specific heat capacity of the solid | J kg⁻¹ K⁻¹
+@ m_w | mass of water | kg
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+@ W_{cal} | heat capacity (water equivalent) of the calorimeter | J K⁻¹
+@ T | final temperature | K
+@ T_1 | starting temperature of the water | K
+@ m_s | mass of the solid | kg
+@ T_2 | starting temperature of the hot solid | K
+
+p-xi-8-56
+= All the electrical energy heats the substance
+@ V | potential difference across the heater | V
+@ I | current | A
+@ t | time | s
+@ m | mass heated | kg
+
+p-xi-8-57
+= All the mechanical energy becomes heat in the body
+@ W | mechanical work (energy) | J
+@ m | mass | kg
+@ h | height fallen | m
+
+p-xi-8-58
+= All the potential energy of the falling water heats it
+@ h | height of the fall | m
+
+p-xi-8-59
+= All the bullet's kinetic energy heats the bullet
+@ v | speed of the bullet | m s⁻¹
+
+p-xi-8-60
+= Q and W in the same unit, both joules or both calories
+
+## Heat Transfer: Conduction and Convection
+p-xi-8-61
+= Heat flowing along x; the minus sign: heat flows down the temperature gradient
+@ t | time | s
+@ A | area of cross-section | m²
+@ x | distance along the direction of flow | m
+
+p-xi-8-62
+= Steady state; slab of thickness L, faces at T₁ and T₂
+@ A | area of cross-section | m²
+@ L | thickness of the slab | m
+
+p-xi-8-63
+= Steady state, uniform conductor
+@ x | distance along the conductor | m
+
+p-xi-8-64
+= Steady state; heat Q flows in time t
+@ A | area of cross-section | m²
+@ t | time | s
+
+p-xi-8-65
+= Steady state
+@ R_{th} | thermal resistance | K W⁻¹
+@ A | area of cross-section | m²
+
+p-xi-8-66
+= Slabs in series carry the same heat current
+@ R_{th} | total thermal resistance | K W⁻¹
+@ R_1 | thermal resistance of the first slab | K W⁻¹
+@ R_2 | thermal resistance of the second slab | K W⁻¹
+
+p-xi-8-67
+= Slabs in series, equal area, steady state
+@ K_{eq} | equivalent thermal conductivity | W m⁻¹ K⁻¹
+@ L_1 | thickness of the first slab | m
+@ L_2 | thickness of the second slab | m
+@ K_1 | conductivity of the first | W m⁻¹ K⁻¹
+@ K_2 | conductivity of the second | W m⁻¹ K⁻¹
+
+p-xi-8-68
+= Slabs side by side, with the same temperature difference
+@ R_{th} | total thermal resistance | K W⁻¹
+@ R_1 | thermal resistance of the first slab | K W⁻¹
+@ R_2 | thermal resistance of the second slab | K W⁻¹
+
+p-xi-8-69
+= Slabs side by side, equal length, steady state
+@ K_{eq} | equivalent thermal conductivity | W m⁻¹ K⁻¹
+@ K_1 | conductivity of the first | W m⁻¹ K⁻¹
+@ K_2 | conductivity of the second | W m⁻¹ K⁻¹
+@ A_1 | area of the first | m²
+@ A_2 | area of the second | m²
+
+p-xi-8-70
+= Two rods of equal cross-section in series, steady state
+@ T | temperature at the junction | K
+@ K_1 | conductivity of the first rod | W m⁻¹ K⁻¹
+@ K_2 | conductivity of the second rod | W m⁻¹ K⁻¹
+@ L_1 | length of the first rod | m
+@ L_2 | length of the second rod | m
+@ T_1 | temperature of the outer end of the first rod | K
+@ T_2 | temperature of the outer end of the second rod | K
+
+p-xi-8-71
+= Uniform rod, insulated sides, steady state
+@ T | temperature at distance x | K
+@ x | distance from the hot end | m
+
+p-xi-8-75
+= Searle's apparatus, steady state; θ₁, θ₂ on the bar, θ₃, θ₄ of the water in and out
+@ m_w | mass of water flowing through in time t | kg
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+@ \theta_4 | temperature of the water leaving | K
+@ \theta_3 | temperature of the water entering | K
+@ t | time | s
+@ L | distance between the two thermometers on the bar | m
+@ A | area of cross-section of the bar | m²
+@ \theta_1 | temperature at the hotter thermometer | K
+@ \theta_2 | temperature at the cooler thermometer | K
+
+p-xi-8-76 !beyond
+= Surface losing heat to a moving fluid
+@ h | convective heat-transfer coefficient | W m⁻² K⁻¹
+@ T_f | temperature of the fluid | K
+@ T_s | temperature of the surface | K
+
+## Heat Transfer: Radiation
+p-xi-8-77
+= Energy radiated per unit area per unit time at a given temperature
+@ E | emissive power | W m⁻²
+
+p-xi-8-78
+= Fraction of the incident radiation absorbed
+@ a | absorptive power (absorptance) | no unit
+
+p-xi-8-79
+= All the radiation falling on a body is reflected, absorbed or transmitted
+@ r | reflectance | no unit
+@ a | absorptance | no unit
+@ t | transmittance | no unit
+
+p-xi-8-80
+= Ideal black body (cavity radiator)
+@ a | absorptance | no unit
+@ r | reflectance | no unit
+@ t | transmittance | no unit
+
+p-xi-8-81
+= At the same temperature
+@ E | emissive power of the body | W m⁻²
+@ E_{bb} | emissive power of a black body | W m⁻²
+
+p-xi-8-82
+= Bodies in thermal equilibrium at the same temperature
+@ E | emissive power of the body | W m⁻²
+@ a | absorptance of the body | no unit
+@ E_{bb} | emissive power of a black body | W m⁻²
+
+p-xi-8-83
+= Ideal (black-body) radiator at absolute temperature T
+@ I | radiant intensity: power radiated per unit area | W m⁻²
+
+p-xi-8-84
+= Ideal radiator of area A at absolute temperature T
+@ P | power radiated | W
+
+p-xi-8-85
+= Real surface of emissivity ε
+@ P | power radiated | W
+
+p-xi-8-86
+= Body at T among surroundings at T_s
+@ P_{net} | net power lost | W
+
+p-xi-8-87
+= Area under the spectral radiancy graph
+@ I | radiant intensity | W m⁻²
+@ R | spectral radiancy at wavelength λ | W m⁻³
+@ \lambda | wavelength | m
+
+p-xi-8-88
+= Black body at absolute temperature T
+@ \lambda_{max} | wavelength of greatest spectral radiancy | m
+@ b | Wien's displacement constant | m K | k:b
+
+p-xi-8-89
+= Black body; the peak moves to shorter wavelengths as T rises
+@ \lambda_{max} | wavelength of greatest spectral radiancy | m
+
+p-xi-8-90
+= Two radiators at their own temperatures
+@ P_1 | power of the first | W
+@ P_2 | power of the second | W
+@ \epsilon_1 | emissivity of the first | no unit
+@ \epsilon_2 | emissivity of the second | no unit
+@ A_1 | area of the first | m²
+@ A_2 | area of the second | m²
+@ T_1 | temperature of the first | K
+@ T_2 | temperature of the second | K
+
+p-xi-8-92
+= Point source radiating equally in all directions, no absorption on the way
+@ I | intensity | W m⁻²
+@ P | power of the source | W
+@ d | distance from the source | m
+
+p-xi-8-93
+= Sun taken as a black body
+@ S_0 | solar constant | W m⁻²
+@ d | distance from the Earth to the Sun | m
+@ T_S | surface temperature of the Sun | K
+@ R_S | radius of the Sun | m
+
+p-xi-8-94 !beyond
+= Body cooling by radiation alone
+@ t | time | s
+@ m | mass of the body | kg
+
+p-xi-8-95
+= Constant temperature T over time t
+@ t | time | s
+
+## Newton’s Law of Cooling
+@ T_s | temperature of the surroundings | K
+@ k | cooling constant | s⁻¹
+@ t | time | s
+p-xi-8-96
+= Small excess of temperature over the surroundings
+@ T | temperature of the body | K
+
+p-xi-8-97
+= Newton's law of cooling; k constant
+@ T | temperature at time t | K
+@ T_0 | temperature at t = 0 | K
+
+p-xi-8-98
+= Newton's law of cooling; the graph of ln(T − T_s) against t is a straight line
+@ T | temperature at time t | K
+@ T_0 | temperature at t = 0 | K
+
+p-xi-8-99
+= Short interval, using the average temperature
+@ T_1 | temperature at the start of the interval | K
+@ T_2 | temperature at the end of the interval | K
+
+p-xi-8-100 !beyond
+= Small temperature difference
+@ h | convective heat-transfer coefficient | W m⁻² K⁻¹
+@ m | mass of the body | kg
+
+p-xi-8-101
+= Small excess of temperature; cooling-curve practical
+
+p-xi-8-102
+= Slope of the tangent to the cooling curve at temperature T
+
+p-xi-8-103
+= Newton's law of cooling
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+
+## Laws & Processes
+p-xi-8-1
+= Physics sign convention: Q added to the system, W done by the system
+
+p-xi-8-3
+= Ideal gas, reversible isothermal change at temperature T
+
+p-xi-8-4
+= Ideal gas, reversible adiabatic change
+
+p-xi-8-5
+= Carnot (reversible) engine between a source at T₁ and a sink at T₂, in kelvin
+@ T_1 | temperature of the source | K
+@ T_2 | temperature of the sink | K
+
+p-xi-8-6
+= Ideal gas (real gases at low pressure and high temperature)
+
+p-xi-8-8
+= Ideal gas, reversible adiabatic change from T₁ to T₂
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+
+p-xi-8-9 !beyond
+= Uses enthalpy H, which the Physics syllabus doesn't name
+@ H | enthalpy | J
+
+p-xi-8-139
+= Any heat engine working in a cycle
+
+p-xi-8-11 !beyond
+= Carnot refrigerator between T₂ (cold) and T₁ (hot)
+@ \beta | coefficient of performance | no unit
+
+p-xi-8-13
+= Ideal gas at constant pressure
+
+p-xi-8-17
+= Ideal gas, molar heat capacities
+
+p-xi-8-18
+= Any gas; 1.67 for a monatomic and 1.40 for a diatomic ideal gas
+
+## Zeroth and First Law of Thermodynamics
+p-xi-8-104
+= Zeroth law: two systems each in equilibrium with a third are in equilibrium with each other
+@ T_A | temperature of system A | K
+@ T_B | temperature of system B | K
+@ T_C | temperature of system C | K
+
+p-xi-8-105
+= A small change; Q and W depend on the path, U does not
+
+p-xi-8-106
+= Physics sign convention
+
+p-xi-8-107
+= Quasi-static change of a gas; the area under the P–V curve
+
+p-xi-8-108
+= Physics sign convention
+
+p-xi-8-109
+= A full cycle returns the gas to its starting state, so ΔU = 0
+
+p-xi-8-110
+= Special cases of the first law
+
+p-xi-8-111
+= Ideal gas; f degrees of freedom per molecule
+@ f | degrees of freedom of a molecule | no unit
+
+p-xi-8-112
+= Ideal gas, any process
+
+p-xi-8-113
+= Molar heat capacity for that particular process
+@ C | molar heat capacity for the process | J mol⁻¹ K⁻¹
+
+p-xi-8-114
+= Ideal gas expanding into a vacuum, insulated
+@ T_f | final temperature | K
+@ T_i | starting temperature | K
+
+p-xi-8-115
+= Constant external pressure
+@ P_{ext} | external pressure | Pa
+
+p-xi-8-116
+= Piston of mass m and area A at rest
+@ P | pressure of the gas | Pa
+@ P_0 | atmospheric pressure | Pa
+@ m | mass of the piston | kg
+@ A | area of the piston | m²
+
+## Thermodynamic Processes
+== Ideal gas, reversible (quasi-static) change
+p-xi-8-117
+= Ideal gas at constant volume (isochoric)
+p-xi-8-118
+= Ideal gas at constant pressure (isobaric)
+p-xi-8-119
+= Ideal gas at constant temperature (isothermal)
+p-xi-8-120
+= Ideal gas, reversible isothermal change at temperature T
+p-xi-8-121
+= Ideal gas, reversible isothermal change; 2.303 converts log₁₀ to ln
+p-xi-8-122
+= Ideal gas, reversible adiabatic change
+p-xi-8-123
+= Ideal gas, reversible adiabatic change
+p-xi-8-124
+= Ideal gas, reversible adiabatic change
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+p-xi-8-125
+= Ideal gas, reversible adiabatic change
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+p-xi-8-126
+= Ideal gas, reversible adiabatic change
+p-xi-8-127
+= Adiabatic: Q = 0, so the work comes from internal energy
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+p-xi-8-128
+= At the same point on a P–V graph: the adiabat is γ times steeper
+p-xi-8-131
+= Isothermal: heat flows with no temperature change; adiabatic: no heat at all
+@ C_{iso} | molar heat capacity in an isothermal change | J mol⁻¹ K⁻¹
+@ C_{ad} | molar heat capacity in an adiabatic change | J mol⁻¹ K⁻¹
+p-xi-8-132
+= Ideal gas
+p-xi-8-133
+= Ideal gas; specific (per kg) heat capacities
+@ c_p | specific heat capacity at constant pressure | J kg⁻¹ K⁻¹
+@ c_v | specific heat capacity at constant volume | J kg⁻¹ K⁻¹
+@ M | molar mass | kg mol⁻¹
+@ r | gas constant per kilogram, R/M | J kg⁻¹ K⁻¹
+p-xi-8-134
+= Ideal gas at constant pressure
+p-xi-8-135
+= Ideal gas at constant pressure
+p-xi-8-136
+= Diatomic ideal gas (γ = 1.4), reversible adiabatic compression
+@ T_1 | starting temperature | K
+@ T_2 | final temperature | K
+p-xi-8-137
+= Same expansion from V₁ to V₂, starting from the same state
+@ W_{iso} | work in the isothermal expansion | J
+@ W_{ad} | work in the adiabatic expansion | J
+
+## Heat Engines, Refrigerators and Entropy
+p-xi-8-138
+= One cycle of a heat engine
+
+p-xi-8-140 !beyond
+= Carnot cycle, isothermal expansion at T₁ (step of the derivation)
+@ T_1 | temperature of the source | K
+
+p-xi-8-141 !beyond
+= Carnot cycle, isothermal compression at T₂ (step of the derivation)
+@ T_2 | temperature of the sink | K
+@ V_3 | volume at the start of the compression | m³
+@ V_4 | volume at the end of the compression | m³
+
+p-xi-8-142 !beyond
+= Carnot cycle: from the two adiabatic steps
+@ V_3 | volume at the start of the isothermal compression | m³
+@ V_4 | volume at its end | m³
+
+p-xi-8-143
+= Carnot (reversible) engine only
+@ T_1 | temperature of the source | K
+@ T_2 | temperature of the sink | K
+
+p-xi-8-144 !beyond
+= Carnot cycle with an ideal gas
+@ T_1 | temperature of the source | K
+@ T_2 | temperature of the sink | K
+
+p-xi-8-145
+= Carnot engine; lowering the sink temperature raises the efficiency
+@ T_1 | temperature of the source | K
+@ T_2 | temperature of the sink | K
+
+p-xi-8-147 !beyond
+= Refrigerator; Q₂ taken from the cold body
+@ \beta | coefficient of performance | no unit
+@ Q_1 | heat given to the hot surroundings | J
+@ Q_2 | heat taken from the cold inside | J
+
+p-xi-8-148 !beyond
+= Refrigerator and the engine run between the same reservoirs
+@ \beta | coefficient of performance | no unit
+
+p-xi-8-150 !beyond
+= One cycle of a refrigerator
+@ Q_1 | heat given to the hot surroundings | J
+@ Q_2 | heat taken from the cold inside | J
+
+p-xi-8-155 !beyond
+= Entropy of an isolated system never decreases
+@ \Delta S_{universe} | change in entropy of the universe | J K⁻¹
+
+p-xi-8-156
+= Kelvin's statement: no engine working in a cycle turns all the heat into work
+
+p-xi-8-157
+= Clausius' statement: a refrigerator needs work to be done on it

@@ -1,0 +1,782 @@
+# Physics XI, 7. Properties of Bulk Matter
+@ F | force | N
+@ A | area of cross-section | m²
+@ L | original length | m
+@ \Delta L | extension (increase in length) | m
+@ Y | Young's modulus | N m⁻²
+@ B | bulk modulus | N m⁻²
+@ V | volume | m³
+@ \Delta V | change in volume | m³
+@ \Delta P | change in pressure | Pa
+@ \rho | density | kg m⁻³
+@ h | height (or depth) of liquid | m
+@ P | pressure | Pa
+@ P_0 | atmospheric pressure | Pa | k:atm
+@ S | surface tension | N m⁻¹
+@ r | radius | m
+@ v | speed of flow | m s⁻¹
+@ Q | volume of liquid flowing per second (volume flow rate) | m³ s⁻¹
+@ k | force constant | N m⁻¹
+@ \gamma | ratio of the specific heats of the gas | no unit
+@ R_e | Reynolds number | no unit
+
+## Elasticity
+@ \eta | modulus of rigidity (shear modulus) | N m⁻²
+@ \sigma | Poisson's ratio | no unit
+@ \theta | angle of shear | rad
+p-xi-7-9
+= Force acting normally and uniformly over the area
+@ F | deforming force | N
+
+p-xi-7-11
+= Within the elastic limit
+
+p-xi-7-16
+= Uniform change in volume under pressure
+
+p-xi-7-18
+= Small shear: tan θ ≈ θ
+@ \Delta x | sideways displacement of the top face | m
+@ h | height (separation) of the faces | m
+
+p-xi-7-19
+= Within the proportional limit
+
+p-xi-7-36
+= Wire of circular cross-section, within the proportional limit
+@ F | load (stretching force) | N
+@ d | diameter of the wire | m
+
+p-xi-7-37
+= Within the proportional limit
+@ F | load | N
+
+p-xi-7-38
+= Within the proportional limit: the wire behaves like a spring
+@ k | force constant of the wire | N m⁻¹
+
+p-xi-7-39
+= Uniform wire stretched by its own weight, within the elastic limit
+@ L | length of the wire | m
+@ M | mass of the wire | kg
+
+p-xi-7-40
+= Uniform wire hanging from a support; the stress is greatest at the top
+@ \sigma_{max} | greatest stress | N m⁻²
+@ L | length of the wire | m
+
+p-xi-7-41
+= Uniform wire hanging under its own weight
+@ L_{max} | greatest length before it breaks | m
+@ \sigma_{break} | breaking stress | N m⁻²
+
+p-xi-7-42
+= Rod held so that it cannot expand when heated
+@ F | force exerted by (on) the rod | N
+@ \alpha | coefficient of linear expansion | K⁻¹
+@ \Delta T | rise in temperature | K
+
+p-xi-7-43
+= Small changes in pressure
+
+p-xi-7-44
+= Small changes; the minus sign: volume falls as pressure rises
+
+p-xi-7-45
+= Liquid of nearly constant density; compression at depth h
+
+p-xi-7-46
+= Ideal gas: isothermal or adiabatic change
+@ B_{isothermal} | isothermal bulk modulus | Pa
+@ B_{adiabatic} | adiabatic bulk modulus | Pa
+
+p-xi-7-47
+= Small shear, within the elastic limit
+@ F | tangential force | N
+@ \Delta x | sideways displacement of the top face | m
+@ h | separation of the faces | m
+
+p-xi-7-48
+= Wire stretched along its length, within the elastic limit
+@ d | diameter | m
+@ \Delta d | decrease in diameter | m
+
+p-xi-7-49
+= Theoretical limits for an isotropic material
+
+p-xi-7-50
+= Small strains
+
+p-xi-7-51 !beyond
+= Isotropic solid
+
+p-xi-7-52 !beyond
+= Isotropic solid
+
+p-xi-7-53 !beyond
+= Isotropic solid
+
+p-xi-7-54
+= Load that just breaks the wire
+@ F_{break} | breaking force | N
+@ \sigma_{break} | breaking stress | N m⁻²
+
+p-xi-7-55
+= Design rule: the working stress is kept well below the breaking stress
+
+p-xi-7-56
+= Ductile metal wire, stretched until it breaks
+
+p-xi-7-57
+= Wires joined end to end, both carrying the same load
+@ \Delta L_{total} | total extension | m
+@ \Delta L_1 | extension of the first wire | m
+@ \Delta L_2 | extension of the second wire | m
+@ k | force constant of the combination | N m⁻¹
+@ k_1 | force constant of the first wire | N m⁻¹
+@ k_2 | force constant of the second wire | N m⁻¹
+
+p-xi-7-58
+= Wires side by side, stretched by the same amount
+@ F | total load | N
+@ F_1 | load on the first wire | N
+@ F_2 | load on the second wire | N
+@ k | force constant of the combination | N m⁻¹
+@ k_1 | force constant of the first wire | N m⁻¹
+@ k_2 | force constant of the second wire | N m⁻¹
+
+p-xi-7-59
+= Two wires of the same length side by side, stretched equally
+@ Y_{eq} | equivalent Young's modulus | N m⁻²
+@ Y_1 | Young's modulus of the first wire | N m⁻²
+@ Y_2 | Young's modulus of the second wire | N m⁻²
+@ A_1 | area of the first wire | m²
+@ A_2 | area of the second wire | m²
+
+p-xi-7-60
+= Searle's method: load M hung on the test wire; within the proportional limit
+@ M | mass of the load | kg
+@ L | original length of the wire | m
+@ r | radius of the wire | m
+@ l | extension for load M | m
+
+p-xi-7-61
+= Searle's method, from the straight-line graph of l against M
+@ L | original length of the wire | m
+@ r | radius of the wire | m
+@ l | extension | m
+@ M | load (mass) | kg
+
+p-xi-7-62
+= Within the proportional limit
+@ u | elastic potential energy per unit volume | J m⁻³
+
+p-xi-7-63
+= Within the elastic limit
+@ u_{shear} | energy per unit volume in shear | J m⁻³
+@ u_{bulk} | energy per unit volume in compression | J m⁻³
+
+p-xi-7-64
+= Within the proportional limit
+@ u | energy stored per unit volume | J m⁻³
+
+p-xi-7-65
+= Area under the load–extension graph
+@ W | work done | J
+
+## Elasticity, Fluids, Surface Tension
+p-xi-7-1
+= Within the proportional limit (Hooke's law)
+
+p-xi-7-2
+= Small changes; minus because volume falls as pressure rises
+
+p-xi-7-3
+= Small shear, within the elastic limit
+@ \eta | modulus of rigidity (shear modulus) | N m⁻²
+@ \theta | angle of shear | rad
+
+p-xi-7-4
+= Within the elastic limit; the minus sign: the force opposes the displacement
+@ x | displacement from the natural length | m
+@ F | restoring force | N
+
+p-xi-7-5
+= Liquid at rest of uniform density, depth h below the surface
+
+p-xi-7-7
+= Body wholly or partly in a fluid at rest
+@ F_b | buoyant force (upthrust) | N
+@ \rho | density of the fluid | kg m⁻³
+@ V | volume of fluid displaced | m³
+
+p-xi-7-8
+= Steady flow of an incompressible fluid
+@ A_1 | area at the first point | m²
+@ A_2 | area at the second point | m²
+@ v_1 | speed at the first point | m s⁻¹
+@ v_2 | speed at the second point | m s⁻¹
+
+p-xi-7-12
+= Force per unit length along a line on the surface
+@ F | force along the surface | N
+@ l | length of the line | m
+
+p-xi-7-13
+= Narrow tube of uniform bore; meniscus a hemisphere
+@ \theta | angle of contact | rad
+@ r | radius of the tube | m
+
+p-xi-7-14
+= Small sphere moving slowly through a viscous fluid (streamline flow)
+@ F | viscous drag | N
+@ \eta | coefficient of viscosity | Pa s
+@ v | speed of the sphere | m s⁻¹
+
+p-xi-7-15
+= Small sphere falling through a viscous liquid, after reaching steady speed
+@ v_t | terminal velocity | m s⁻¹
+@ \rho | density of the sphere | kg m⁻³
+@ \sigma | density of the liquid | kg m⁻³
+@ \eta | coefficient of viscosity | Pa s
+
+p-xi-7-17
+= Ideal fluid (incompressible, non-viscous), steady flow, along a streamline
+
+p-xi-7-20
+= Steady streamline flow through a narrow tube
+@ V | volume flowing out in time t | m³
+@ t | time | s
+@ P | pressure difference between the ends | Pa
+@ \eta | coefficient of viscosity | Pa s
+@ l | length of the tube | m
+
+p-xi-7-21
+= Streamline flow; layers moving parallel
+@ F | viscous force | N
+@ \eta | coefficient of viscosity | Pa s
+@ A | area of the layer | m²
+@ x | distance perpendicular to the flow | m
+
+p-xi-7-22
+= Streamline flow
+@ \eta | coefficient of viscosity | Pa s
+@ A | area of the layer | m²
+@ x | distance perpendicular to the flow | m
+
+p-xi-7-23
+= Flow through a tube; its significance only, as the syllabus asks
+@ d | diameter of the tube | m
+@ \eta | coefficient of viscosity | Pa s
+
+p-xi-7-24
+= Flow through a tube of diameter d
+@ v_c | critical velocity | m s⁻¹
+@ \eta | coefficient of viscosity | Pa s
+@ d | diameter of the tube | m
+
+p-xi-7-25
+= Within the elastic limit
+@ \sigma | Poisson's ratio | no unit
+
+p-xi-7-26
+= Stretched wire within the proportional limit
+@ U | elastic potential energy | J
+
+p-xi-7-27
+= Within the proportional limit
+@ W | work done | J
+
+p-xi-7-28
+= Liquid in a closed vessel; pressure passed on equally
+@ F_1 | force on the small piston | N
+@ A_1 | area of the small piston | m²
+@ F_2 | force on the large piston | N
+@ A_2 | area of the large piston | m²
+
+p-xi-7-29
+= Venturimeter, ideal fluid, horizontal
+@ v_1 | speed at the wide section | m s⁻¹
+@ a_1 | area of the wide section | m²
+@ a_2 | area of the throat | m²
+@ P_1 | pressure at the wide section | Pa
+@ P_2 | pressure at the throat | Pa
+
+p-xi-7-30
+= Drop of liquid, or an air bubble inside a liquid (one surface)
+@ \Delta P | excess pressure inside | Pa
+
+p-xi-7-31
+= Surface energy is the surface tension times the area
+@ E | surface energy | J
+
+p-xi-7-32
+= Soap bubble of radius r blown from zero size; two surfaces
+@ W | work done | J
+
+p-xi-7-33
+= Drop of radius r formed; one surface
+@ W | work done | J
+
+p-xi-7-34 !beyond
+= Isotropic solid
+@ \eta | modulus of rigidity | N m⁻²
+@ \sigma | Poisson's ratio | no unit
+
+p-xi-7-66
+= Small changes in pressure
+@ \kappa | compressibility | Pa⁻¹
+
+p-xi-7-10
+= Hole at depth h below the free surface; the tank is wide
+@ v | speed of efflux | m s⁻¹
+
+p-xi-7-6
+= Soap bubble in air: two surfaces
+@ \Delta P | excess pressure inside | Pa
+
+## Fluid Statics
+p-xi-7-67
+= Force acting normally on the area
+
+p-xi-7-68
+= R.D. has no unit
+@ m | mass | kg
+@ \rho_{water} | density of water at 4 °C | kg m⁻³
+
+p-xi-7-69
+= Liquid at rest of uniform density; pressure above atmospheric (gauge)
+
+p-xi-7-70
+= Absolute pressure is atmospheric plus gauge
+@ P_{abs} | absolute pressure | Pa
+@ P_{atm} | atmospheric pressure | Pa
+@ P_{gauge} | gauge pressure | Pa
+
+p-xi-7-71
+= Flat horizontal base; independent of the vessel's shape (hydrostatic paradox)
+@ A | area of the base | m²
+
+p-xi-7-72
+= Vertical wall of a liquid of depth H; gauge pressure
+@ \bar P | average pressure on the wall | Pa
+@ H | depth of liquid | m
+
+p-xi-7-73
+= Vertical wall, liquid depth H, width w; gauge pressure
+@ H | depth of water | m
+@ w | width of the wall | m
+
+p-xi-7-74
+= Mercury barometer at 0 °C; 76 cm of mercury is one atmosphere
+@ P_{atm} | atmospheric pressure | Pa
+@ \rho_{Hg} | density of mercury | kg m⁻³
+@ h | height of the mercury column | m
+
+p-xi-7-75
+= Open-tube manometer; h is the difference in the liquid levels
+@ P | pressure of the gas | Pa
+@ P_{atm} | atmospheric pressure | Pa
+
+p-xi-7-76
+= Two points at the same level in the same liquid at rest
+@ P_A | pressure at A | Pa
+@ P_B | pressure at B | Pa
+
+p-xi-7-77
+= Vessel accelerating vertically; + upward, − downward
+@ a | acceleration of the vessel | m s⁻²
+
+p-xi-7-80
+= Ideal hydraulic press (no friction)
+@ F_1 | force on the small piston | N
+@ F_2 | force on the large piston | N
+@ A_1 | area of the small piston | m²
+@ A_2 | area of the large piston | m²
+@ d_1 | distance moved by the small piston | m
+@ d_2 | distance moved by the large piston | m
+
+p-xi-7-81
+= Hydraulic brakes, by Pascal's law
+@ F_{brake} | force at the brake | N
+@ F_{pedal} | force on the pedal's piston | N
+@ A_{wheel} | area of the wheel cylinder | m²
+@ A_{master} | area of the master cylinder | m²
+
+p-xi-7-82
+= Equal volumes mixed, no change in total volume
+@ \rho | density of the mixture | kg m⁻³
+@ \rho_1 | density of the first liquid | kg m⁻³
+@ \rho_2 | density of the second liquid | kg m⁻³
+
+p-xi-7-83
+= Equal masses mixed, no change in total volume
+@ \rho | density of the mixture | kg m⁻³
+@ \rho_1 | density of the first liquid | kg m⁻³
+@ \rho_2 | density of the second liquid | kg m⁻³
+
+p-xi-7-84
+= No change in total volume on mixing
+@ \rho | density of the mixture | kg m⁻³
+@ m_1 | mass of the first liquid | kg
+@ m_2 | mass of the second liquid | kg
+@ V_1 | volume of the first liquid | m³
+@ V_2 | volume of the second liquid | m³
+
+p-xi-7-85
+= Body fully immersed in a fluid at rest
+@ W_{app} | apparent weight | N
+@ W | true weight | N
+@ F_B | buoyant force | N
+@ V | volume of the body | m³
+@ \rho | density of the body | kg m⁻³
+@ \sigma | density of the fluid | kg m⁻³
+
+p-xi-7-86
+= Body floats when its weight equals the upthrust
+@ \rho_{body} | density of the body | kg m⁻³
+@ \rho_{fluid} | density of the fluid | kg m⁻³
+@ F_B | buoyant force | N
+
+p-xi-7-87
+= Floating body in equilibrium
+@ V_{sub} | volume under the surface | m³
+@ V | total volume of the body | m³
+@ \rho_{body} | density of the body | kg m⁻³
+@ \rho_{fluid} | density of the fluid | kg m⁻³
+
+p-xi-7-88
+= Solid that sinks in water, weighed in air and fully immersed in water
+@ W_{air} | weight in air | N
+@ W_{water} | weight when fully immersed in water | N
+
+p-xi-7-89
+= Floating ice
+@ V_{above} | volume above the water | m³
+@ V | total volume | m³
+@ \rho_{ice} | density of ice | kg m⁻³
+@ \rho_{water} | density of the water | kg m⁻³
+
+p-xi-7-90
+= Body released inside a fluid at rest
+@ \rho | density of the body | kg m⁻³
+@ \sigma | density of the fluid | kg m⁻³
+
+p-xi-7-91
+= Body released in a liquid; viscous drag neglected
+@ a | acceleration (upward when positive) | m s⁻²
+@ \sigma | density of the liquid | kg m⁻³
+@ \rho | density of the body | kg m⁻³
+
+## Fluid Flow and Bernoulli’s Principle
+p-xi-7-92
+= Steady flow through a cross-section of area A
+@ A | area of cross-section | m²
+@ V | volume flowing in time t | m³
+@ t | time | s
+
+p-xi-7-93
+= Steady flow
+@ \dot m | mass flowing per second | kg s⁻¹
+
+p-xi-7-94
+= Steady flow; density may change along the tube
+@ \rho_1 | density at the first section | kg m⁻³
+@ \rho_2 | density at the second section | kg m⁻³
+@ A_1 | area at the first section | m²
+@ A_2 | area at the second section | m²
+@ v_1 | speed at the first section | m s⁻¹
+@ v_2 | speed at the second section | m s⁻¹
+
+p-xi-7-95
+= Incompressible liquid, steady flow
+@ v_{out} | speed out of the nozzle | m s⁻¹
+@ v_{hose} | speed in the hose | m s⁻¹
+@ A_{hose} | area of the hose | m²
+@ A_{nozzle} | area of the nozzle | m²
+
+p-xi-7-96
+= Ideal fluid, steady flow, along a streamline; each term a height (head)
+
+p-xi-7-97
+= Ideal fluid; horizontal streamline
+@ P_1 | pressure at the first point | Pa
+@ P_2 | pressure at the second point | Pa
+@ v_1 | speed at the first point | m s⁻¹
+@ v_2 | speed at the second point | m s⁻¹
+
+p-xi-7-98
+= Ideal fluid; horizontal flow
+@ P_1 | pressure at the first point | Pa
+@ P_2 | pressure at the second point | Pa
+@ v_1 | speed at the first point | m s⁻¹
+@ v_2 | speed at the second point | m s⁻¹
+
+p-xi-7-99
+= Wide tank with pressure P over the liquid; hole at depth h
+@ v | speed of efflux | m s⁻¹
+@ P | pressure over the liquid | Pa
+
+p-xi-7-100
+= Hole at depth h in a wide tank of liquid depth H, standing on the ground
+@ R | horizontal range of the jet | m
+@ H | depth of liquid in the tank | m
+@ h | depth of the hole below the surface | m
+
+p-xi-7-101
+= Hole at half the depth
+@ R_{max} | greatest range | m
+@ H | depth of liquid in the tank | m
+@ h | depth of the hole | m
+
+p-xi-7-102
+= Jet from a hole at height H − h above the ground
+@ t | time for the jet to reach the ground | s
+@ H | depth of liquid in the tank | m
+@ h | depth of the hole | m
+
+p-xi-7-104
+= Venturimeter with a U-tube manometer
+@ P_1 | pressure at the wide section | Pa
+@ P_2 | pressure at the throat | Pa
+@ \rho_m | density of the manometer liquid | kg m⁻³
+@ \rho | density of the flowing fluid | kg m⁻³
+@ h | difference in manometer levels | m
+
+p-xi-7-105
+= Venturimeter, ideal fluid
+@ a_1 | area of the wide section | m²
+@ a_2 | area of the throat | m²
+@ P_1 | pressure at the wide section | Pa
+@ P_2 | pressure at the throat | Pa
+
+p-xi-7-106
+= Venturimeter, ideal fluid
+@ v_2 | speed at the throat | m s⁻¹
+@ a_1 | area of the wide section | m²
+@ a_2 | area of the throat | m²
+@ P_1 | pressure at the wide section | Pa
+@ P_2 | pressure at the throat | Pa
+
+p-xi-7-108
+= Bernoulli's principle across a wing (heights neglected)
+@ F_{lift} | upward lift | N
+@ \rho | density of air | kg m⁻³
+@ A | area of the wing | m²
+@ v_{top} | speed of air over the top | m s⁻¹
+@ v_{bottom} | speed of air under the wing | m s⁻¹
+
+p-xi-7-109
+= Bernoulli's principle: fast air at the throat has low pressure
+@ P_{throat} | pressure at the throat | Pa
+@ P_{atm} | atmospheric pressure | Pa
+@ v | speed of air at the throat | m s⁻¹
+
+p-xi-7-110
+= The ideal fluid that Bernoulli's theorem assumes
+
+p-xi-7-111
+= Steady flow driven by a pressure difference
+@ P | power | W
+@ \Delta P | pressure difference | Pa
+
+## Viscosity
+@ \eta | coefficient of viscosity | Pa s
+@ \sigma | density of the fluid | kg m⁻³
+@ \rho | density of the sphere | kg m⁻³
+@ v_t | terminal velocity | m s⁻¹
+p-xi-7-112
+= Streamline flow; liquid between plates d apart, one moving at speed v
+@ F | viscous force | N
+@ A | area of the plate | m²
+@ v | speed of the moving plate | m s⁻¹
+@ d | separation of the plates | m
+
+p-xi-7-113
+= Exact conversion: SI unit Pa s
+
+p-xi-7-115
+= Sphere falling through a viscous fluid
+@ m | mass of the sphere | kg
+@ F_B | buoyant force | N
+@ v | speed of the sphere | m s⁻¹
+@ a | acceleration of the sphere | m s⁻²
+
+p-xi-7-116
+= Steady speed reached: the forces balance
+@ m | mass of the sphere | kg
+@ F_B | buoyant force | N
+
+p-xi-7-117
+= Small bubble (or light sphere) rising slowly through a liquid
+@ \rho | density of the bubble | kg m⁻³
+
+p-xi-7-118
+= Spheres of the same material in the same liquid
+@ v_{t1} | terminal velocity of the first sphere | m s⁻¹
+@ v_{t2} | terminal velocity of the second sphere | m s⁻¹
+@ r_1 | radius of the first sphere | m
+@ r_2 | radius of the second sphere | m
+
+p-xi-7-119
+= Small sphere falling at constant speed through a viscous liquid
+
+p-xi-7-121
+= Small drops falling at terminal velocity (Stokes' law holds)
+
+p-xi-7-122
+= Steady streamline flow through a narrow tube
+@ P | pressure difference between the ends | Pa
+@ t | time | s
+@ V | volume collected in time t | m³
+@ l | length of the tube | m
+
+p-xi-7-127
+= Poiseuille's formula, streamline flow
+@ P | pressure difference | Pa
+@ l | length of the tube | m
+
+p-xi-7-128
+= Flow in a tube; limits vary between books
+
+p-xi-7-129
+= Flow through a tube of radius r
+@ v_c | critical velocity | m s⁻¹
+
+p-xi-7-130
+= Flow through a tube of radius r
+@ v_c | critical velocity | m s⁻¹
+
+p-xi-7-131 !beyond
+= ν is the kinematic viscosity, η/ρ
+@ d | diameter of the tube | m
+@ \nu | kinematic viscosity | m² s⁻¹
+
+## Surface Tension
+@ \theta | angle of contact | rad
+p-xi-7-132
+= Work done isothermally per unit increase in area
+@ W | work done | J
+@ \Delta A | increase in area | m²
+@ \Delta E | increase in surface energy | J
+
+p-xi-7-133
+= Dimensional formula and SI unit
+@ M | dimension of mass | -
+@ T | dimension of time | -
+
+p-xi-7-134
+= Wire of length l on a soap film: two surfaces pull on it
+@ l | length of the wire | m
+
+p-xi-7-135
+= Soap film stretched slowly by moving a wire of length l a distance x
+@ W | work done | J
+@ \Delta A | increase in area of one surface | m²
+@ l | length of the wire | m
+@ x | distance moved | m
+
+p-xi-7-136
+= Curved surface with principal radii R₁ and R₂ (one surface)
+@ \Delta P | excess pressure on the concave side | Pa
+@ R_1 | first principal radius of curvature | m
+@ R_2 | second principal radius of curvature | m
+
+p-xi-7-137
+= Drop (one surface) and soap bubble in air (two surfaces)
+@ P_{in} | pressure inside | Pa
+
+p-xi-7-138
+= Air bubble at depth h below the surface of a liquid
+@ P_{in} | pressure inside the bubble | Pa
+
+p-xi-7-139
+= Soap bubble expanded slowly at constant temperature (two surfaces)
+@ W | work done | J
+@ r_1 | starting radius | m
+@ r_2 | final radius | m
+
+p-xi-7-140
+= Two soap bubbles of the same soap in contact, r₂ > r₁
+@ r | radius of curvature of the common film | m
+@ r_1 | radius of the smaller bubble | m
+@ r_2 | radius of the larger bubble | m
+
+p-xi-7-141
+= Two soap bubbles in contact, r₂ > r₁
+@ \Delta P | pressure difference across the common film | Pa
+@ r_1 | radius of the smaller bubble | m
+@ r_2 | radius of the larger bubble | m
+@ r | radius of the common film | m
+
+p-xi-7-142
+= Drop split into n equal droplets; volume conserved
+@ r | radius of each droplet | m
+@ R | radius of the big drop | m
+@ n | number of droplets | no unit
+
+p-xi-7-143
+= Drop split into n equal droplets at constant temperature
+@ W | work done (energy absorbed) | J
+@ R | radius of the big drop | m
+@ n | number of droplets | no unit
+@ r | radius of each droplet | m
+
+p-xi-7-144
+= n equal drops merge into one; volume conserved
+@ R | radius of the big drop | m
+@ n | number of drops | no unit
+@ r | radius of each small drop | m
+
+p-xi-7-145
+= n equal drops merge into one
+@ W | energy released | J
+@ R | radius of the big drop | m
+@ r | radius of each small drop | m
+@ n | number of drops | no unit
+
+p-xi-7-146
+= The released surface energy all heats the drop
+@ \Delta T | rise in temperature | K
+@ \rho | density of the liquid | kg m⁻³
+@ c | specific heat capacity of the liquid | J kg⁻¹ K⁻¹
+@ r | radius of each small drop | m
+@ R | radius of the big drop | m
+
+p-xi-7-147
+= Liquid in contact with a solid in air
+@ S_{SA} | surface tension of the solid–air surface | N m⁻¹
+@ S_{SL} | surface tension of the solid–liquid surface | N m⁻¹
+@ S_{LA} | surface tension of the liquid–air surface | N m⁻¹
+
+p-xi-7-148
+= Liquid in a narrow tube
+
+p-xi-7-149
+= Narrow tube of uniform bore; meniscus weight neglected
+@ r | radius of the tube | m
+@ h | height of the column above the outside level | m
+
+p-xi-7-150
+= Capillary rise method; uniform narrow bore
+@ r | radius of the tube | m
+@ h | rise of the liquid | m
+
+p-xi-7-151
+= Capillary rise, adding the liquid in the meniscus (hemispherical)
+@ r | radius of the tube | m
+@ h | rise to the bottom of the meniscus | m
+
+p-xi-7-152
+= Narrow tube: the meniscus is part of a sphere
+@ R | radius of the meniscus | m
+@ r | radius of the tube | m
+
+p-xi-7-153
+= Same liquid and tube material at the same temperature
+@ r | radius of the tube | m
+
+p-xi-7-156
+= Mercury in glass: θ > 90°, so the level falls
+@ h | depression (negative rise) | m
+@ r | radius of the tube | m

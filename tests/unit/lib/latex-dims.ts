@@ -3,7 +3,7 @@
 // dimension checker compares the sides. A statement it can't read is reported as skipped, never as passed.
 import { symbolSpans } from '../../../src/data/symbols';
 import { checkEquation, formatDim, type Dim, type SymbolInfo } from '../../../src/solver/dims';
-import { parseExpr, type Expr } from '../../../src/solver/expr';
+import { parseExpr, symbolsIn, type Expr } from '../../../src/solver/expr';
 import { dimOfUnit } from '../../../src/solver/units';
 import type { WhereItem } from '../../../src/data/types';
 
@@ -126,18 +126,27 @@ export function toMathjs(tex: string): string {
     if (!m) break;
     const start = m.index;
     let j = start + m[0].length;
-    let arg = '';
-    if (s[j] === '(' || s[j] === '{') {
-      const close = s[j] === '(' ? matchParen(s, j) : groupEnd(s, j);
-      if (close < 0) throw new Error('unbalanced');
-      arg = s.slice(j + 1, close);
-      j = close + 1;
-    } else {
-      const run = /^([0-9.]*[ ]*(?:S\d+|pi|\([^()]*\))(?:[ ]*(?:S\d+|\^\{[^{}]*\}|\^\d))*)/.exec(s.slice(j));
-      if (!run) throw new Error('function argument');
-      arg = run[1];
-      j += run[1].length;
+    // The argument: numbers, placeholders, pi and bracketed groups written next to each other, as in
+    // \sin\omega(t − x/v) or \sin\frac{2\pi}{\lambda}(vt − x). It stops at an operator, a space marker or a function.
+    const from = j;
+    for (;;) {
+      const rest = s.slice(j);
+      const lead = /^[ ]*/.exec(rest)![0].length;
+      const c0 = s[j + lead];
+      if (c0 === '(' || c0 === '{') {
+        const close = c0 === '(' ? matchParen(s, j + lead) : groupEnd(s, j + lead);
+        if (close < 0) throw new Error('unbalanced');
+        j = close + 1;
+      } else {
+        const item = /^(?:[0-9.]+|S\d+|pi)/.exec(s.slice(j + lead));
+        if (!item) break;
+        j += lead + item[0].length;
+      }
+      const pow = /^(?:\^\{[^{}]*\}|\^\d)/.exec(s.slice(j));
+      if (pow) j += pow[0].length;
     }
+    if (j === from) throw new Error('function argument');
+    const arg = s.slice(from, j);
     const power = m[3] ? m[3].replace(/^\^\{?|\}$/g, '') : '';
     const fn = m[1] === 'ln' ? 'log' : m[1] === 'cosec' ? 'csc' : m[1].startsWith('arc') ? `a${m[1].slice(3)}` : m[1];
     const call = `${fn}(${arg})`;
@@ -236,7 +245,13 @@ export function checkFormulaDims(latex: string, where: WhereItem[], chemistry: b
       result.skipped++;
       continue;
     }
+    const bare = (e: Expr): boolean => { try { return symbolsIn(e).size === 0; } catch { return false; } };
     for (let i = 0; i + 1 < exprs.length; i++) {
+      // C_v = 12.5 with the unit written as text: a value statement, not a relation to check.
+      if (bare(exprs[i]) !== bare(exprs[i + 1])) {
+        result.skipped++;
+        continue;
+      }
       let r;
       try {
         r = checkEquation({ lhs: exprs[i], rhs: exprs[i + 1] }, symbols);
