@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { pop } from '../lib/motion';
 import { Calculator, Check, Copy, ListChecks, Star } from 'lucide-react';
 import { isRemovedId } from '../data/aliases';
-import { findFormula, getSubject, splitUnitName, unitTitle } from '../data/book';
+import { findFormula, getSubject, unitTitle } from '../data/book';
 import { copyableExpr, isBodyExpr } from '../data/expr';
 import { useAsync } from '../lib/hooks';
 import { href, openWork } from '../lib/router';
@@ -18,7 +18,7 @@ import { useSolvableIds } from '../solver/index-lite';
 import { startPracticeOn } from '../practice/session-link';
 import { Math } from '../components/Math';
 import { EntryStructures } from '../components/Structures';
-import { toolsForFormula } from '../tools/catalog';
+import { toolsForFormula } from '../tools/formula-tools';
 import { Wrench } from 'lucide-react';
 import { WhereWhen } from '../components/WhereWhen';
 
@@ -62,7 +62,7 @@ export default function FormulaView({ id }: { id: string }) {
   }
   const saved = favourites.includes(f.id);
   const canSolve = solvable.has(f.id);
-  const tools = toolsForFormula({ id: f.id, subject: f.subject, classLevel: f.classLevel, unitNumber: Number(splitUnitName(f.unit).number), subtopic: f.subtopic });
+  const tools = toolsForFormula(f.id);
   return (
     <div className="page" data-subject={f.subject} data-formula={f.id}>
       <div className="page-pad">

@@ -70,4 +70,10 @@ archive.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 fs.writeFileSync(archivePath, `${JSON.stringify(archive, null, 1)}\n`);
 writeJson('manifest.json', manifest);
 writeJson('idAliases.json', aliases);
+
+// The classification follows: an entry that left the book is "out", whatever it was before.
+const classPath = path.join(root, 'archive/classification.json');
+const classification = JSON.parse(fs.readFileSync(classPath, 'utf8'));
+for (const id of Object.keys(REMOVE)) if (classification[id]) classification[id].verdict = 'out';
+fs.writeFileSync(classPath, `${JSON.stringify(classification)}\n`);
 console.log(`v11 audit: ${removed} removed from the book now; ${ids.size} entries.`);
