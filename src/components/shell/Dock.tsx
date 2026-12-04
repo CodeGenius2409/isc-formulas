@@ -19,7 +19,7 @@ export function Dock({ route }: { route: Route }) {
       <button type="button" className="dock-item" onClick={() => openWork('solve')} aria-current={route.work ? 'true' : undefined}>
         <PencilRuler size={21} aria-hidden /> Work
       </button>
-      <a className="dock-item" href={href('tools')} aria-current={section === 'tools' ? 'true' : undefined}>
+      <a className="dock-item" href={href('tools')} aria-current={section === 'tools' || section === 'data' ? 'true' : undefined}>
         <FlaskConical size={21} aria-hidden /> Tools
       </a>
     </nav>

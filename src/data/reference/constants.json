@@ -13,7 +13,7 @@
     { "id": "mu0", "tex": "\\mu_0", "name": "Permeability of free space", "isc": "4π × 10⁻⁷ T m A⁻¹" },
     { "id": "k", "tex": "\\frac{1}{4\\pi\\varepsilon_0}", "name": "Coulomb constant", "isc": "9 × 10⁹ N m² C⁻²" },
     { "id": "kB", "tex": "k_B", "name": "Boltzmann constant", "isc": "1.38 × 10⁻²³ J K⁻¹" },
-    { "id": "NA", "tex": "N_A", "name": "Avogadro constant", "isc": "6.022 × 10²³ mol⁻¹" },
+    { "id": "NA", "tex": "N_A", "name": "Avogadro constant", "isc": "6.023 × 10²³ mol⁻¹" },
     { "id": "R", "tex": "R", "name": "Molar gas constant", "isc": "8.314 J mol⁻¹ K⁻¹" },
     { "id": "sigma", "tex": "\\sigma", "name": "Stefan–Boltzmann constant", "isc": "5.67 × 10⁻⁸ W m⁻² K⁻⁴" },
     { "id": "b", "tex": "b", "name": "Wien's displacement constant", "isc": "2.9 × 10⁻³ m K" },

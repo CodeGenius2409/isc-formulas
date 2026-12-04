@@ -38,9 +38,45 @@ Conditions in When lines are the ones in the NCERT Chemistry textbooks for Class
 - **The length of Mathematics' Paper II.** It is project work, and the syllabus gives marks but no duration, so no length is suggested.
 - **Exam-day rules** (reading time, what may be taken in): not stated in the syllabi, so the exam-day note gives only general advice and makes no claim about the rules.
 
+## Part 5: the Data page
+
+### Primary sources
+
+- **Constants:** CODATA 2022 recommended values, from NIST's complete listing (physics.nist.gov/cuu/Constants/Table/allascii.txt, headed "2022 CODATA adjustment"). Values quoted to the digits shown there, with their uncertainties in brackets: c, G, gₙ, h, ħ, e, mₑ, mₚ, mₙ (also in u), ε₀, μ₀, k_B, N_A, R, σ, Wien's b, R∞, the Bohr radius, R∞hc in eV, u (in kg and MeV), the electronvolt, the standard atmosphere, F, and the molar volume of an ideal gas at 273.15 K and 101.325 kPa and at 100 kPa. The Coulomb constant is not in the listing, so it is worked out as 1/4πε₀ from the CODATA ε₀ (8.987 551 79 × 10⁹ N m² C⁻²).
+- **What ISC prints:** the "useful constants" on the ISC Physics papers and the data line on the ISC Chemistry papers in `papers/` (board 2018–2020 and 2023–2026, specimen 2018, 2019 and 2022–2027, and the 2024 competency-focused questions), read from their text and, for scanned papers, from the OCR text in `data-private/`. Each row names the papers and years.
+  - Physics: h = 6.6 × 10⁻³⁴ J s; c = 3 × 10⁸ m s⁻¹; e = 1.6 × 10⁻¹⁹ C; mₑ = 9.1 × 10⁻³¹ kg; 1 eV = 1.6 × 10⁻¹⁹ J; 1 u = 931.5 MeV and 1.66 × 10⁻²⁷ kg; ε₀ = 8.85 × 10⁻¹² F m⁻¹; 1/4πε₀ = 9 × 10⁹ m F⁻¹; μ₀/4π = 10⁻⁷ H m⁻¹; g = 9.8 m s⁻²; R = 1.097 × 10⁷ m⁻¹; the Bohr radius 5.3 × 10⁻¹¹ m; the ionisation energy of hydrogen 13.6 eV; mₚ = 1.0073 u; mₙ = 1.0087 u; ln 2 = 0.693.
+  - Chemistry: R = 1.987 cal deg⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹ = 0.0821 dm³ atm K⁻¹ mol⁻¹; 1 L atm = 1 dm³ atm = 101.3 J; 1 Faraday = 96500 coulombs; Avogadro's number = 6.023 × 10²³; 2.303RT/F = 0.059 V and log 2 = 0.3010 in the specimen answers.
+- **Atomic masses:** CIAAW abridged standard atomic weights, 2024 (ciaaw.org/abridged-atomic-weights.htm). ISC's values are those printed in the Chemistry papers, with the papers named on each row: H 1, C 12, N 14, O 16, Na 23, Al 27, S 32, Cl 35.5, K 39, Ca 40, Cr 52, Mn 55, Fe 56, Cu 63.5, Zn 65.3 (65 in board 2026), Br 80, Ag 108, Ba 137 and Au 197.
+- **Electrode potentials:** Wikipedia, "Standard electrode potential (data page)", read from its source text. That page cites Vanýsek in the CRC Handbook of Chemistry and Physics (92nd and 93rd editions), Atkins' Physical Chemistry, Bard, Parsons and Jordan (1985), Greenwood and Earnshaw, and others. ISC's values are from the Chemistry papers: Zn −0.76, Ag +0.80 (and 0.799), Cu +0.337, Sn −0.14, Cd −0.40, Cr −0.74, Fe²⁺/Fe −0.44, Al −1.66 and Pb −0.13 V.
+- **Kw:** Wikipedia, "Self-ionization of water", whose table of pKw for liquid water (citing Bandura and Lvov, J. Phys. Chem. Ref. Data 35, 15 (2006)) gives 13.99 at 25 °C and 0.10 MPa.
+- **SI prefixes:** BIPM, The International System of Units (SI Brochure), 9th edition, 2019.
+- **Conversions:**
+  - From CODATA 2022: 1 atm = 101 325 Pa, and 1 eV = 1.602 176 634 × 10⁻¹⁹ J.
+  - From NIST Special Publication 811:
+    - 1 cal (thermochemical) = 4.184 J.
+    - 1 Å = 10⁻¹⁰ m.
+    - 1 bar = 10⁵ Pa.
+    - 1 torr = 101 325/760 Pa.
+    - 1 erg = 10⁻⁷ J.
+    - 1 kWh = 3.6 × 10⁶ J.
+  - From the SI Brochure: 1 L = 1 dm³ = 10⁻³ m³, and 0 °C = 273.15 K.
+- **Worked out from the above, and recomputed by the unit tests:** R in L atm, cal, L bar and erg; 2.303RT/F at 298 K (0.059 13 V) and 298.15 K (0.059 16 V); RT/F; R_H for hydrogen, R∞/(1 + mₑ/mₚ) = 1.096 78 × 10⁷ m⁻¹; the logarithms, π and e.
+- **Maths:** the trigonometric values, the standard limits and the standard derivatives are the standard results of the ISC Mathematics syllabus. Each is checked numerically in `tests/unit/data-page.test.ts`.
+
+### Left out because they could not be checked
+
+- **The speed of sound.** No ISC paper checked gives a value, and it depends on the medium and temperature, so there is no ISC value to show.
+- **Au³⁺/Au (+1.52 V) and Hg²⁺/Hg (+0.85 V).** The data page gives them without a reference, and other tables differ.
+- **ISC values for G, k_B, σ, Wien's b, ħ, V_m and K_w.** No ISC paper checked prints them. Their rows say so and give the precise value rounded, labelled "Use", not "ISC".
+- **Cu in board 2026.** The scan reads "636", which may be 63.5 or 63.6, so that paper is not cited for copper.
+- **The density of water** (10³ kg m⁻³ in the 2019 specimen): no precise value was checked for the temperatures ISC means, so it is not on the page.
+
 ## Worth a hand-check
 
 These are correct to the best of the sources above, but a teacher's eye on them would be welcome:
+
+- Data page: Sn²⁺/Sn, given as −0.14 V by ISC and −0.13 V by the data page. Tables differ in the second decimal place.
+- Data page: Zn, 65.3 in board 2024 and specimen 2027 but 65 in board 2026.
 
 - c-xii-6-162: [Ti(H₂O)₆]³⁺ absorbs near 500 nm and looks violet.
 - c-xii-9-146: the list of essential amino acids (Arg and His counted, as in NCERT).

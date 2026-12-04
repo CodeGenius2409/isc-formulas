@@ -2,6 +2,7 @@
 // can prepare documents without loading MiniSearch, which only the worker needs.
 import { parseBodyExpr } from '../data/expr';
 import type { ClassLevel, Formula, SubjectId } from '../data/types';
+import type { DataRow, DataTable } from '../data/reference/data-page';
 import type { ToolEntry } from '../tools/catalog';
 
 export interface SearchDoc {
@@ -101,6 +102,27 @@ export function toolSearchDoc(t: ToolEntry): SearchDoc {
     classLevel: t.places[0]?.level ?? 'XII',
     alsoSubjects: [...new Set(t.places.map((p) => p.subject))],
     alsoClasses: [...new Set(t.places.map((p) => p.level))],
+    custom: false,
+  };
+}
+
+/** Rows of the Data page are indexed too, so "Planck" or "copper" finds the value as well as the formulas. */
+export const DATA_PREFIX = 'data:';
+
+export function dataSearchDoc(row: DataRow, table: DataTable): SearchDoc {
+  return {
+    id: `${DATA_PREFIX}${row.id}`,
+    name: row.name,
+    aka: (row.aka ?? []).join(' '),
+    topic: `Data ${table.title}`,
+    symbols: row.symbol,
+    latexText: '',
+    note: [row.value, row.precise ?? '', row.note ?? ''].join(' '),
+    meanings: '',
+    subject: table.subject,
+    classLevel: 'XII',
+    alsoSubjects: table.also ?? [],
+    alsoClasses: ['XI'],
     custom: false,
   };
 }

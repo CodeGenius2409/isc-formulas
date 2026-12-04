@@ -86,6 +86,15 @@ function ToolIndex() {
       <div className="page-pad">
         <h1 className="text-step-3">Tools</h1>
         <p className="mt-1 text-ink-2">Simulators and calculators. All of them work offline.</p>
+        <section className="today-section" aria-labelledby="tools-data">
+          <h2 id="tools-data">Reference</h2>
+          <div className="tool-index">
+            <a className="tool-link" href={href('data')} onClick={rememberListScroll}>
+              <b>Data</b>
+              <span>Physical constants, atomic masses, electrode potentials, SI prefixes, conversions and standard values, each with the value ISC uses.</span>
+            </a>
+          </div>
+        </section>
         {manifest.subjects.map((subject) => (
           <section key={subject.id} className="today-section" data-subject={subject.id} aria-labelledby={`tools-${subject.id}`}>
             <h2 id={`tools-${subject.id}`} style={{ color: 'var(--subject)' }}>

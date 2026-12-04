@@ -64,7 +64,7 @@ function FindPage() {
 function Results({ query, onlyMine, scrollRef }: { query: string; onlyMine: boolean; scrollRef: RefObject<HTMLElement | null> }) {
   const state = useAsync(() => search(query, { custom: onlyMine }, 1000), `find-${query}-${onlyMine}`);
   const items = useMemo<ListItem[]>(() => (state.status === 'ready' ? state.value.hits.map(({ formula }) => ({ kind: 'formula', key: formula.id, formula })) : []), [state]);
-  const none = state.status === 'ready' && state.value.total === 0 && state.value.tools.length === 0;
+  const none = state.status === 'ready' && state.value.total === 0 && state.value.tools.length === 0 && state.value.data.length === 0;
 
   return (
     <div className="page">
@@ -98,6 +98,23 @@ function Results({ query, onlyMine, scrollRef }: { query: string; onlyMine: bool
               <a key={t.id} className="tool-link" data-subject={t.subject} href={href(`tools/${t.id}`)}>
                 <b>{t.title}</b>
                 <span>{t.desc}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {state.status === 'ready' && state.value.data.length > 0 && (
+        <section className="page-pad pt-0" aria-labelledby="find-data">
+          <h2 id="find-data" className="text-step-1 font-display font-bold">
+            Data
+          </h2>
+          <div className="tool-index mt-1">
+            {state.value.data.slice(0, 8).map(({ row, table }) => (
+              <a key={row.id} className="tool-link" data-subject={table.subject} href={href('data', { c: row.id })}>
+                <b>{row.name}</b>
+                <span>
+                  {table.title}: {row.value}
+                </span>
               </a>
             ))}
           </div>
