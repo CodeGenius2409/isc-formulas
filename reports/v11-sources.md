@@ -25,6 +25,19 @@ Conditions in When lines are the ones in the NCERT Chemistry textbooks for Class
 - Exact capacity growth of Java's StringBuffer: the line says the rule belongs to the Java library rather than stating it as fixed (cs-xii-4-17).
 - Band edges of the electromagnetic spectrum: given as approximate, with a note that books differ (p-xii-5-30 and its neighbours).
 
+## Part 4: My exams
+
+- **Paper names and lengths**: the ISC 2028 syllabus PDFs in `papers/syllabus` (CISCE, Examination Year 2028), read for both Class XI and Class XII. Physics (861): "Paper I: Theory - 3 hours … 70 marks; Paper II: Practical - 3 hours … 15 marks", plus project work and practical file. Chemistry (862): the same, "Paper II: Practical: 3 hours … 15 marks". Mathematics (860): "Paper I: Theory (3 hours) … 80 marks; Paper II: Project Work … 20 marks", with no length for Paper II. Computer Science (868): "Paper I: Theory … 3 hours … 70 marks; Paper II: Practical … 3 hours … 30 marks". So the form offers Paper I (Theory) and Paper II (Practical), or (Project Work) for Mathematics, at 180 minutes wherever 3 hours is given. (The summary in `src/data/syllabus/*.json` leaves out the practical paper's 3 hours; the PDFs were read for this.)
+- **Class XII by default**: the same syllabi set out Class XI and Class XII separately, each with its own papers on that class's units, so an exam with no chapters chosen is read as all of Class XII, the board examination's class.
+- **The calendar file format**: RFC 5545 (iCalendar). It sets CRLF line ends, folding at 75 octets, the escaping of `\`, `;`, `,` and newlines in text, UTC times ending in Z, `VALUE=DATE` all-day events whose end is the next day, and `VALARM` with `TRIGGER:-P1D`.
+- **Dubai's time zone**: UTC+4 with no daylight saving (IANA time zone database, `Asia/Dubai`). The unit test checks the offset is −240 minutes in January and July.
+
+### Left out because they could not be checked
+
+- **2028 exam dates.** CISCE has not published the 2028 timetable, so no date is filled in or suggested.
+- **The length of Mathematics' Paper II.** It is project work, and the syllabus gives marks but no duration, so no length is suggested.
+- **Exam-day rules** (reading time, what may be taken in): not stated in the syllabi, so the exam-day note gives only general advice and makes no claim about the rules.
+
 ## Worth a hand-check
 
 These are correct to the best of the sources above, but a teacher's eye on them would be welcome:

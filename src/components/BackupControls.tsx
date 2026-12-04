@@ -9,8 +9,12 @@ export function BackupControls() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'good' | 'bad' } | null>(null);
 
-  const onExport = () => {
-    const blob = new Blob([JSON.stringify(exportBackup(), null, 1)], { type: 'application/json' });
+  const onExport = async () => {
+    const backup = exportBackup();
+    // Exams live in IndexedDB, read only when a backup is made.
+    const exams = await import('../exams/store').then((m) => m.loadExams()).catch(() => []);
+    if (exams.length) backup.exams = exams;
+    const blob = new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -30,7 +34,8 @@ export function BackupControls() {
       setMessage({ text: parsed.error, tone: 'bad' });
     } else {
       const added = importBackup(parsed.backup);
-      setMessage({ text: `Backup merged: ${added.items} review items, ${added.mistakes} mistakes and ${added.favourites} saved formulas added. Nothing was removed.`, tone: 'good' });
+      const exams = Array.isArray(parsed.backup.exams) && parsed.backup.exams.length ? await import('../exams/store').then((m) => m.mergeExams(parsed.backup.exams)).catch(() => 0) : 0;
+      setMessage({ text: `Backup merged: ${added.items} review items, ${added.mistakes} mistakes${exams ? `, ${exams} ${exams === 1 ? 'exam' : 'exams'}` : ''} and ${added.favourites} saved formulas added. Nothing was removed.`, tone: 'good' });
     }
     if (fileRef.current) fileRef.current.value = '';
   };
@@ -41,7 +46,7 @@ export function BackupControls() {
       <h2 id="backup-h">Backup</h2>
       <p className="mt-2 text-ink-2">Your progress stays on this device. Save a file to keep it safe or move it to another device. Importing merges with what is here.</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" className="btn btn-line" onClick={onExport}>
+        <button type="button" className="btn btn-line" onClick={() => void onExport()}>
           <Download size={16} aria-hidden /> Save a backup
         </button>
         <button type="button" className="btn btn-line" onClick={() => fileRef.current?.click()}>

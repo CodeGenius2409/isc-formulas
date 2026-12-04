@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { manifest, unitTitle } from '../data/book';
+import { lazyRetry } from '../lib/retry-import';
 import { href } from '../lib/router';
 import { useStore } from '../lib/store';
 import { lastReadStore, recentsStore } from '../state/library';
@@ -6,6 +8,10 @@ import { AnimatedContent } from '../components/AnimatedContent';
 import { OfflineLine } from '../components/OfflineStatus';
 import { RecentFormulas } from '../components/RecentFormulas';
 import { ReviewQueue } from '../components/ReviewQueue';
+
+// Your exams and the formula of the day arrive just after Today draws, so the first load carries none of them.
+const ExamsToday = lazyRetry<object>(() => import('../exams/Today').then((m) => ({ default: m.ExamsToday })));
+const FormulaOfTheDay = lazyRetry<object>(() => import('../exams/Today').then((m) => ({ default: m.FormulaOfTheDay })));
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -26,11 +32,18 @@ export default function Home() {
           </div>
           <OfflineLine />
 
+          <Suspense fallback={null}>
+            <ExamsToday />
+          </Suspense>
+
           <ReviewQueue />
 
-          <p className="mt-3">
+          <p className="mt-3 flex flex-wrap gap-x-4">
             <a className="text-action" href={href('mine')}>
               Your formulas
+            </a>
+            <a className="text-action" href={href('exams')}>
+              My exams
             </a>
           </p>
 
@@ -49,6 +62,10 @@ export default function Home() {
               </a>
             </section>
           )}
+
+          <Suspense fallback={null}>
+            <FormulaOfTheDay />
+          </Suspense>
 
           {recents.length > 0 && <RecentFormulas ids={recents.slice(0, 6)} />}
 
