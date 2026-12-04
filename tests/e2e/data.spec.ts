@@ -95,6 +95,8 @@ for (const theme of ['paper', 'board'] as const) {
     await expect(page.locator('#d-F')).toBeFocused();
     await page.locator('#d-F summary').click();
     await expect(page.locator('#d-F .data-uses li').first()).toBeVisible();
+    // The opened list fades in; measure its colours once nothing is moving.
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
     expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);
     await page.getByRole('searchbox', { name: 'Search the data' }).fill('log');
     expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);

@@ -110,7 +110,7 @@ test.describe('the vernier caliper', () => {
     const r = vernierRead(R, 20);
     const z = vernierZero(setup.zero, 20).value;
     // A wrong sign on the zero error, and the wrong division.
-    await page.getByLabel('Zero error', { exact: true }).fill(setup.zero === 0 ? '0.05' : mmText(-z, places));
+    await page.getByRole('textbox', { name: 'Zero error', exact: true }).fill(setup.zero === 0 ? '0.05' : mmText(-z, places));
     await page.getByLabel('Main scale reading (MSR)').fill(String(r.msr));
     await page.getByLabel('Vernier division that coincides (VSC)').fill(String((r.vsc + 3) % 20));
     await page.getByLabel('Corrected reading').fill(mmText(setup.size, places));
@@ -120,7 +120,7 @@ test.describe('the vernier caliper', () => {
     await expect(page.locator('#pr-div-v')).toContainText(`Line ${r.vsc} is the one`);
     await expect(page.locator('#pr-final-v')).toContainText('right');
     // Now all right.
-    await page.getByLabel('Zero error', { exact: true }).fill(mmText(z, places));
+    await page.getByRole('textbox', { name: 'Zero error', exact: true }).fill(mmText(z, places));
     await page.getByLabel('Vernier division that coincides (VSC)').fill(String(r.vsc));
     await page.getByRole('button', { name: 'Check' }).click();
     await expect(page.locator('.measure-summary')).toContainText('All four right');
@@ -229,8 +229,8 @@ for (const theme of ['paper', 'board'] as const) {
     for (const q of ['', '?mode=practice', '?mode=exam', '?tab=screw', '?tab=screw&mode=practice', '?tab=screw&mode=exam']) {
       await openRoute(page, `tools/vernier${q}`);
       await page.locator('.measure-explain summary').click();
-      // The opened panel fades in; measure its colours once it has.
-      await page.waitForTimeout(600);
+      // The opened panel fades in; measure its colours once nothing is moving.
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
       expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations, q).toEqual([]);
     }
   });
