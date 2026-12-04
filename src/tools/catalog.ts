@@ -17,7 +17,7 @@ export interface ToolPlace {
 
 /** The older simulators, upgraded in v10: they have chapters, search words and a syllabus line too. */
 export type SimToolId =
-  | 'atwood' | 'inclined' | 'collision' | 'projectile' | 'spring' | 'shm' | 'wave' | 'circuits' | 'capacitor' | 'lcr' | 'snell' | 'ydse' | 'bohr' | 'photoelectric' | 'radioactive'
+  | 'vernier' | 'atwood' | 'inclined' | 'collision' | 'projectile' | 'spring' | 'shm' | 'wave' | 'circuits' | 'capacitor' | 'lcr' | 'snell' | 'ydse' | 'bohr' | 'photoelectric' | 'radioactive'
   | 'ph' | 'molality' | 'titration' | 'gaslaw' | 'equilibrium' | 'kinetics' | 'arrhenius' | 'nernst'
   | 'binomial' | 'binomialprob' | 'quadratic' | 'complex' | 'trig' | 'combinatorics' | 'derivative' | 'integral' | 'limits' | 'vectors' | 'plotter'
   | 'logic' | 'adder';

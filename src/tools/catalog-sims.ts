@@ -6,6 +6,17 @@ import type { ToolEntry } from './catalog';
 export const SIM_TOOLS: ToolEntry[] = [
   // Physics
   {
+    id: 'vernier',
+    title: 'Vernier caliper and screw gauge',
+    subject: 'physics',
+    desc: 'Read both instruments, with zero error and its correction.',
+    about: 'Drag the sliding jaw onto a sphere, cylinder, ring or beaker, or turn the thimble onto a wire or sheet, and read the scales through a magnifier. Least count, zero error (positive and negative) and its correction, and backlash, in Learn, Practice and an ISC-style observation table in Exam.',
+    keywords: ['vernier', 'vernier callipers', 'vernier calipers', 'screw gauge', 'micrometer', 'least count', 'zero error', 'zero correction', 'main scale reading', 'vernier scale', 'coinciding division', 'pitch', 'circular scale', 'backlash', 'diameter of a wire', 'diameter of a sphere', 'practical'],
+    covers: 'Class XI Physical World and Measurement: the vernier callipers and the screw gauge (practical experiments 1 and 2)',
+    places: [{ subject: 'physics', level: 'XI', unit: 1, sections: ['Vernier Callipers, Screw Gauge and Spherometer'] }],
+    action: 'Read it on the vernier and screw gauge',
+  },
+  {
     id: 'atwood',
     title: 'Atwood machine',
     subject: 'physics',

@@ -50,7 +50,7 @@ const params = (q: string) => new URLSearchParams(q);
 
 // The simulators' state: the keys of each SPEC's defaults, and each choice's options, read from the source.
 const SIM_FILES: Record<string, string> = {
-  atwood: 'physics/Atwood.tsx', inclined: 'physics/Inclined.tsx', collision: 'physics/Collision.tsx', projectile: 'Projectile.tsx', spring: 'physics/Spring.tsx',
+  vernier: 'physics/Measure.tsx', atwood: 'physics/Atwood.tsx', inclined: 'physics/Inclined.tsx', collision: 'physics/Collision.tsx', projectile: 'Projectile.tsx', spring: 'physics/Spring.tsx',
   shm: 'physics/Shm.tsx', wave: 'physics/Wave.tsx', circuits: 'Circuits.tsx', capacitor: 'physics/Capacitor.tsx', lcr: 'physics/Lcr.tsx', snell: 'physics/Snell.tsx',
   ydse: 'physics/Ydse.tsx', bohr: 'physics/Bohr.tsx', photoelectric: 'physics/Photoelectric.tsx', radioactive: 'physics/Radioactive.tsx', ph: 'chem/Ph.tsx',
   molality: 'chem/Molality.tsx', titration: 'Titration.tsx', gaslaw: 'chem/GasLaw.tsx', equilibrium: 'chem/Equilibrium.tsx', kinetics: 'chem/Kinetics.tsx',
@@ -96,6 +96,7 @@ const TOOL_KEYS: Record<string, string[]> = {
  * id lands on a neighbouring formula, which this catches.
  */
 const ABOUT: Record<string, RegExp> = {
+  vernier: /vernier|screw gauge|least count|zero error|zero correction|pitch|sphere|wire/i,
   atwood: /pulley|atwood|string|tension|connected|table/i,
   inclined: /incline|slope|friction|repose/i,
   collision: /collision|restitution|elastic|momentum|wall|rebound/i,

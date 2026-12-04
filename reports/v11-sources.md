@@ -71,12 +71,42 @@ Conditions in When lines are the ones in the NCERT Chemistry textbooks for Class
 - **Cu in board 2026.** The scan reads "636", which may be 63.5 or 63.6, so that paper is not cited for copper.
 - **The density of water** (10³ kg m⁻³ in the 2019 specimen): no precise value was checked for the temperatures ISC means, so it is not on the page.
 
+## Part 6: the vernier caliper and screw gauge
+
+- **What ISC expects:** the ISC 2028 Physics syllabus (`papers/syllabus/ISC-2028-Physics.pdf`).
+  - Class XI Paper II experiments:
+    - 1: the diameter of a spherical body with vernier callipers, and its volume to appropriate significant figures.
+    - 2: the diameter of a wire with a micrometer screw gauge, and the percentage error in its cross-sectional area.
+    - 3: the radius of curvature of a watch glass with a spherometer.
+  - The Paper II notes:
+    - observations in tabular form, with correct units;
+    - every observation consistent with the least count of the instrument;
+    - calculations rounded to the places or significant figures the paper asks for.
+- **Table wording:** the ISC Physics Paper 2 papers in `papers/` (board 2018–2020, specimen 2018), for example "Tabulate all six sets of values of u, v, y and x with their units" and "Record the value of S, rounded upto three significant figures". None of them has a vernier or screw gauge question: they are Class XII optics and electricity.
+- **Least count and reading:** Wikipedia, "Vernier scale" (read from its source text): "the length of (n − 1) main-scale divisions is equal to n vernier-scale divisions", "(n − 1)S = nV", "Least count (S − V) = S/n", and the correction "actual reading = main scale + vernier scale − (zero error)", with a positive error subtracted and a negative one added.
+- **The screw gauge:** Wikipedia, "Micrometer (device)":
+  - One revolution of an ordinary metric micrometer moves the spindle 0.5 mm, and its 50 thimble graduations are 0.01 mm each.
+  - The reading is the sleeve's millimetre divisions plus the thimble division on the axial line.
+  - The ratchet stop "limits applied pressure by slipping at a calibrated torque".
+- **The zero-error sign conventions:** the book's own formulas.
+  - Vernier: +n × LC with the vernier zero right of the main zero, and −(N − n) × LC with it left (p-xi-1-163, p-xi-1-165).
+  - Screw gauge: +n × LC with the circular zero below the reference line, and −(N − n) × LC with it above (p-xi-1-170).
+  - Wikipedia gives the sign and the correction but not the −(N − n) form. That form follows from the geometry, and the unit tests check it against the drawn scale for every division of every instrument.
+- **Results:** V = πd³/6 for a sphere, and ΔA/A = 2Δd/d for a wire's cross-section (the book's p-xi-1-174 and p-xi-1-150), with Δd the least count.
+
+### Left out, or not checked against an outside source
+
+- **Backlash:** none of the pages read describes it. The tool's one line (the thread's play lets the thimble turn before the spindle moves, so always close onto the object in one direction) is the prompt's own requirement, described in general terms. The 3-division play is a teaching choice, not a measured value.
+- **Real instrument dimensions** (beam length, jaw shapes, a 20-division vernier's actual span on any given make): not modelled. The drawing is schematic and to scale only along the measuring direction.
+- **NCERT's Physics Laboratory Manual:** not read. Its site refused the connection earlier in this version.
+
 ## Worth a hand-check
 
 These are correct to the best of the sources above, but a teacher's eye on them would be welcome:
 
 - Data page: Sn²⁺/Sn, given as −0.14 V by ISC and −0.13 V by the data page. Tables differ in the second decimal place.
 - Data page: Zn, 65.3 in board 2024 and specimen 2027 but 65 in board 2026.
+- Vernier and screw gauge: the screw gauge's sign convention as drawn (circular zero below the reference line = positive), and a few readings in each mode against a real instrument.
 
 - c-xii-6-162: [Ti(H₂O)₆]³⁺ absorbs near 500 nm and looks violet.
 - c-xii-9-146: the list of essential amino acids (Arg and His counted, as in NCERT).

@@ -38,6 +38,23 @@ const SPACE = [
 
 /** Tool id → formula id → the query the tool opens with ('' opens it as it was last left). */
 export const FORMULA_TOOLS: Record<string, Record<string, string>> = {
+  vernier: {
+    'p-xi-1-158': '',
+    'p-xi-1-159': '',
+    'p-xi-1-160': '',
+    'p-xi-1-161': '',
+    'p-xi-1-162': '',
+    'p-xi-1-163': 'vze=positive&vin=0&vg=0',
+    'p-xi-1-164': 'vze=negative&vz=3',
+    'p-xi-1-165': 'vze=negative&vin=0&vg=0',
+    'p-xi-1-166': 'tab=screw',
+    'p-xi-1-167': 'tab=screw',
+    'p-xi-1-168': 'tab=screw',
+    'p-xi-1-169': 'tab=screw&sze=positive',
+    'p-xi-1-170': 'tab=screw&sze=negative&sin=0&st=-1000',
+    'p-xi-1-174': 'mode=exam',
+    'p-xi-1-150': 'tab=screw&mode=exam',
+  },
   atwood: {
     'p-xi-3-95': 'm1=5&m2=3',
     'p-xi-3-96': 'm1=5&m2=3',

@@ -13,3 +13,5 @@ export const Inclined = lazyRetry(() => import('./physics/Inclined'));
 export const Collision = lazyRetry(() => import('./physics/Collision'));
 
 export const Spring = lazyRetry(() => import('./physics/Spring'));
+
+export const Vernier = lazyRetry(() => import('./physics/Measure'));
