@@ -1,0 +1,75 @@
+# Computer Science XI, 3. Propositional logic, Hardware implementation, Arithmetic operations
+
+## Boolean Algebra
+== A, B and C are Boolean variables (0 or 1); + is OR, · is AND
+cs-xi-1-6
+@ `a` | a boolean variable | -
+cs-xi-1-7
+@ `a` | a boolean variable | -
+cs-xi-1-8
+cs-xi-1-9
+@ `!` | logical NOT in Java | -
+@ `a` | a boolean variable | -
+cs-xi-1-10
+cs-xi-1-11
+cs-xi-1-12
+cs-xi-1-13
+@ `!` | logical NOT in Java | -
+@ `a` | a boolean variable | -
+@ `b` | a boolean variable | -
+cs-xi-1-14
+cs-xi-1-15
+@ `!` | logical NOT in Java | -
+@ `a` | a boolean variable | -
+cs-xi-1-16
+cs-xii-1-6
+@ `^` | exclusive OR (XOR) on booleans or bits | -
+@ `y` | the output | -
+cs-xii-1-7
+@ `y` | the output | -
+cs-xi-1-19
+cs-xi-1-20
+= Full adder: A and B are the bits, C_in the carry in
+@ `^` | exclusive OR (XOR) on bits | -
+@ `s` | the sum bit | -
+@ `carry` | the carry in | -
+
+## Propositional Logic
+@ n | the number of propositional variables | -
+== p, q are propositions; P, Q are well-formed formulas
+cs-xi-1-81
+@ `!` | logical NOT in Java | -
+cs-xi-1-82
+cs-xi-1-83
+cs-xi-1-84
+cs-xi-1-85
+= False only when the antecedent is true and the consequent false
+cs-xi-1-86
+cs-xi-1-87
+cs-xi-1-88
+= Each variable is T or F, independently
+cs-xi-1-89
+cs-xi-1-90
+cs-xi-1-91
+cs-xi-1-92
+cs-xi-1-93
+cs-xi-1-94
+= When brackets are left out
+cs-xi-1-95
+= Translating English statements
+cs-xi-1-96
+= Translating English statements
+
+## Logic Gates & Universality
+== A, B, C are inputs (0 or 1); ↑ is NAND, ↓ is NOR
+cs-xi-1-97
+cs-xi-1-98
+cs-xi-1-99
+cs-xi-1-100
+cs-xi-1-101
+cs-xi-1-102
+cs-xi-1-103
+cs-xi-1-104
+cs-xi-1-105
+cs-xi-1-106
+cs-xi-1-107

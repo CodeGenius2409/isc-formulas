@@ -1,0 +1,128 @@
+# Code words explained wherever they appear in a Computer Science formula's code (between backticks).
+# Java first, then Python. Each line: @ `term` | meaning | -
+# Java types and values
+@ `int` | Java whole-number type, 32 bits | -
+@ `long` | Java whole-number type, 64 bits | -
+@ `short` | Java whole-number type, 16 bits | -
+@ `byte` | Java whole-number type, 8 bits | -
+@ `double` | Java decimal type, 64 bits | -
+@ `float` | Java decimal type, 32 bits | -
+@ `char` | Java type for one character (16-bit Unicode) | -
+@ `boolean` | Java type holding true or false | -
+@ `String` | Java class for a sequence of characters | -
+@ `StringBuffer` | Java class for a string that can be changed in place | -
+@ `void` | the method returns nothing | -
+@ `null` | a reference to no object | -
+@ `true` | the boolean value true | -
+@ `false` | the boolean value false | -
+# Java statements and modifiers
+@ `if` | runs the next statement only when the condition is true | -
+@ `else` | runs when the if condition is false | -
+@ `for` | a counting loop: start; condition; update | -
+@ `while` | repeats while the condition is true, testing first | -
+@ `do` | repeats at least once, testing at the end | -
+@ `switch` | chooses a case by the value of an expression | -
+@ `case` | one choice inside a switch | -
+@ `default` | the switch choice when no case matches | -
+@ `break` | leaves the loop or switch at once | -
+@ `continue` | skips to the next round of the loop | -
+@ `return` | ends the method, giving back a value | -
+@ `new` | creates an object (or an array) | -
+@ `class` | declares a class | -
+@ `static` | belongs to the class, not to each object | -
+@ `final` | cannot be changed (a constant), overridden or extended | -
+@ `abstract` | has no body here; a subclass must supply one | -
+@ `public` | can be used from any class | -
+@ `private` | can be used only inside its own class | -
+@ `protected` | can be used in the class, its package and its subclasses | -
+@ `this` | the current object | -
+@ `super` | the parent class's version | -
+@ `extends` | inherits from a class | -
+@ `implements` | promises the methods of an interface | -
+@ `interface` | a set of method headings a class can promise | -
+@ `try` | runs code that may throw an exception | -
+@ `catch` | handles an exception thrown in the try block | -
+@ `finally` | always runs after try and catch | -
+@ `throws` | the method may pass this exception to its caller | -
+@ `instanceof` | tests whether an object is of a class | -
+# Java operators
+@ `%` | remainder after integer division | -
+@ `/` | division (whole-number division when both sides are int) | -
+@ `==` | equal to (compares values, or references for objects) | -
+@ `!=` | not equal to | -
+@ `&&` | logical AND, stops early if the left side is false | -
+@ `||` | logical OR, stops early if the left side is true | -
+@ `<<` | shift bits left (multiply by 2 for each place) | -
+@ `>>` | shift bits right, keeping the sign | -
+@ `>>>` | shift bits right, filling with 0 | -
+@ `++` | add 1 | -
+@ `--` | subtract 1 | -
+@ `+=` | add to the variable | -
+@ `*=` | multiply the variable by | -
+@ `?:` | conditional operator: condition ? value if true : value if false | -
+# Java library
+@ `Math.pow` | Math.pow(a, b): a to the power b, as a double | -
+@ `Math.sqrt` | Math.sqrt(x): square root, as a double | -
+@ `Math.cbrt` | Math.cbrt(x): cube root | -
+@ `Math.abs` | Math.abs(x): absolute value | -
+@ `Math.max` | Math.max(a, b): the larger | -
+@ `Math.min` | Math.min(a, b): the smaller | -
+@ `Math.log` | Math.log(x): natural logarithm | -
+@ `Math.log10` | Math.log10(x): logarithm to base 10 | -
+@ `Math.ceil` | Math.ceil(x): smallest whole number not less than x (a double) | -
+@ `Math.floor` | Math.floor(x): largest whole number not more than x (a double) | -
+@ `Math.round` | Math.round(x): nearest whole number | -
+@ `Math.random` | Math.random(): a random double from 0 up to (not including) 1 | -
+@ `Math.PI` | the value of π | -
+@ `.length()` | number of characters in a String | -
+@ `.length` | number of elements in an array | -
+@ `.charAt` | s.charAt(i): the character at index i (from 0) | -
+@ `.substring` | s.substring(a, b): characters from index a up to b − 1 | -
+@ `.indexOf` | s.indexOf(x): first index of x, or −1 | -
+@ `.equals` | compares the contents of two strings (or objects) | -
+@ `.compareTo` | compares two strings in dictionary order: negative, 0 or positive | -
+@ `.toUpperCase` | the string in capitals | -
+@ `.toLowerCase` | the string in small letters | -
+@ `.trim` | the string without spaces at the ends | -
+@ `.append` | adds to the end (of a StringBuffer, or of a Python list) | -
+@ `.reverse` | reverses a StringBuffer | -
+@ `.insert` | inserts into a StringBuffer at an index | -
+@ `Integer.parseInt` | turns a String into an int | -
+@ `Double.parseDouble` | turns a String into a double | -
+@ `Character.isDigit` | true if the character is a digit | -
+@ `Character.isLetter` | true if the character is a letter | -
+@ `Character.isUpperCase` | true if the character is a capital letter | -
+@ `Character.toUpperCase` | the capital form of a character | -
+@ `System.out.println` | prints and then moves to a new line | -
+@ `System.out.print` | prints without moving to a new line | -
+@ `Scanner` | Java class that reads input | -
+@ `BufferedReader` | Java class that reads text a line at a time | -
+@ `FileReader` | Java class that opens a text file for reading | -
+@ `FileWriter` | Java class that opens a text file for writing | -
+@ `PrintWriter` | Java class that prints text to a file | -
+@ `IOException` | the exception for input or output errors | -
+@ `.readLine` | reads the next line, or null at the end of the file | -
+@ `.close` | closes the file | -
+# Python
+@ `def` | Python: defines a function | -
+@ `print` | Python: writes to the screen | -
+@ `input` | Python: reads a line typed by the user, as a string | -
+@ `range` | Python: range(a, b, step), the numbers from a up to b − 1 | -
+@ `len` | Python: the number of items (or characters) | -
+@ `elif` | Python: else-if | -
+@ `in` | Python: membership test, or each item in turn in a for loop | -
+@ `not` | Python: logical NOT | -
+@ `and` | Python: logical AND | -
+@ `or` | Python: logical OR | -
+@ `None` | Python: the value meaning "nothing" | -
+@ `True` | Python: the boolean value true | -
+@ `False` | Python: the boolean value false | -
+@ `//` | Python: whole-number (floor) division | -
+@ `**` | Python: power | -
+@ `list` | Python: a list, an ordered collection that can change | -
+@ `tuple` | Python: a tuple, an ordered collection that cannot change | -
+@ `dict` | Python: a dictionary of key: value pairs | -
+@ `str` | Python: the string type, or str(x) to turn x into a string | -
+@ `pass` | Python: a statement that does nothing | -
+@ `lambda` | Python: a small unnamed function | -
+@ `import` | Python: loads a module | -

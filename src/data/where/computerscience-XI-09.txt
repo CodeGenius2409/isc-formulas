@@ -1,0 +1,90 @@
+# Computer Science XI, 9. Methods and Constructors
+
+## Methods
+== Java methods
+cs-xi-9-1
+@ `accessSpecifier` | public, private, protected or nothing | -
+@ `returnType` | the type of value returned, or void | -
+@ `name` | the method's name | -
+@ `parameterList` | the formal parameters with their types | -
+cs-xi-9-2
+cs-xi-9-3
+cs-xi-9-4
+cs-xi-9-5
+= Primitive parameters (int, double, char, boolean, …)
+cs-xi-9-6
+= Object and array parameters
+cs-xi-9-7
+= Methods in the same class (or inherited)
+cs-xi-9-8
+cs-xi-9-9
+@ `ClassName` | the class's name | -
+cs-xi-9-10
+@ `count` | a static variable | -
+cs-xi-9-11
+@ `obj` | an object reference | -
+@ `args` | the actual arguments | -
+cs-xi-9-12
+= Inside instance methods and constructors only
+@ `this.x` | the field x of the current object | -
+cs-xi-9-13
+= Inside an instance method whose return type is the class
+cs-xi-9-14
+= No exact match exists, so the compiler widens the argument
+@ `f` | an overloaded method | -
+
+## Constructors
+== Java constructors
+cs-xi-9-15
+@ `ClassName` | the class's name (and the constructor's) | -
+cs-xi-9-16
+= Only when the class defines no constructor
+@ `ClassName` | the class's name | -
+cs-xi-9-17
+@ `Student` | an example class | -
+@ `roll` | a field | -
+@ `name` | a field | -
+cs-xi-9-18
+@ `ClassName` | the class's name | -
+@ `o` | the object being copied | -
+cs-xi-9-19
+cs-xi-9-20
+@ `ClassName` | the class's name | -
+@ `args` | the actual arguments | -
+cs-xi-9-21
+
+## Algorithmic Problem Solving
+== Use double for real-number arithmetic
+cs-xi-9-22
+= Quadratic ax² + bx + c = 0 with a ≠ 0
+@ `d` | the discriminant | -
+@ `a` | coefficient of x² | -
+@ `b` | coefficient of x | -
+@ `c` | constant term | -
+cs-xi-9-23
+= a ≠ 0 and d ≥ 0
+@ `d` | the discriminant | -
+@ `a` | coefficient of x² | -
+@ `b` | coefficient of x | -
+cs-xi-9-24
+= a ≠ 0
+@ `x1` | the first root | -
+@ `x2` | the second root | -
+cs-xi-9-25
+= A good starting guess, and the derivative not zero near the root
+@ `x` | the current estimate | -
+@ `f` | the function | -
+@ `fd` | its derivative | -
+cs-xi-9-26
+= n > 0; start with any positive x
+@ `x` | the current estimate | -
+@ `n` | the number whose root is wanted | -
+cs-xi-9-27
+= f continuous with f(a) and f(b) of opposite signs
+@ `a` | left end of the interval | -
+@ `b` | right end of the interval | -
+@ `c` | the midpoint | -
+cs-xi-9-28 !beyond
+= a1·b2 − a2·b1 ≠ 0 (Cramer's rule is not in the syllabus)
+@ `x` | the first unknown | -
+@ `y` | the second unknown | -

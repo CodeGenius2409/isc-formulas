@@ -1,0 +1,557 @@
+# Chemistry XI, 1. Some Basic Concepts of Chemistry
+@ A_r | relative atomic mass | no unit
+@ M_r | relative molecular mass | no unit
+@ \text{V.D.} | vapour density (relative to hydrogen) | no unit
+@ x_A | mole fraction of A | no unit
+@ x_B | mole fraction of B | no unit
+@ n_A | amount of A | mol
+@ n_B | amount of B | mol
+@ E | equivalent mass | no unit
+@ N | normality | eq L⁻¹
+
+## Laws of Chemical Combination
+c-xi-1-80
+= Any chemical reaction in a closed system (Lavoisier)
+@ m_{\text{reactants}} | mass of each reactant | g
+@ m_{\text{products}} | mass of each product | g
+
+c-xi-1-81
+= A given compound, however it is made (Proust)
+@ m_A | mass of element A in the compound | g
+@ m_B | mass of element B in the compound | g
+
+c-xi-1-82
+= Two elements forming more than one compound (Dalton)
+@ m_{B,1} | mass of B combining with a fixed mass of A in the first compound | g
+@ m_{B,2} | mass of B combining with the same mass of A in the second compound | g
+@ m_A | the fixed mass of A | g
+
+c-xi-1-83
+= Elements A and B each combine with a third element C (Richter)
+@ w_A | mass of A | g
+@ w_B | mass of B | g
+@ w_C | mass of C | g
+@ AB | the compound of A and B | -
+
+c-xi-1-84
+= Reacting gases and gaseous products measured at the same temperature and pressure
+@ V_A | volume of gas A | L
+@ V_B | volume of gas B | L
+@ V_C | volume of gas C | L
+
+c-xi-1-85
+= Gases at the same temperature and pressure
+@ V_1 | volume of the first gas | L
+@ n_1 | amount of the first gas | mol
+@ V_2 | volume of the second gas | L
+@ n_2 | amount of the second gas | mol
+
+c-xi-1-87
+= The parts of Dalton's theory that later discoveries changed
+
+## Measurement, Units & Significant Figures
+c-xi-1-103
+= Repeated readings of one quantity
+@ \bar x | mean of the readings | same unit as x_1
+@ x_1 | first reading | -
+@ x_2 | second reading | -
+@ x_n | last reading | -
+@ n | number of readings | no unit
+
+c-xi-1-104
+= Any measurement; the error has the quantity's unit
+@ \Delta a | absolute error | same unit as a_{\text{measured}}
+@ a_{\text{measured}} | measured value | -
+@ a_{\text{true}} | true (or mean) value | -
+
+c-xi-1-108
+= Counting the significant figures of a measured value
+
+c-xi-1-110
+= Any substance; SI unit kg m⁻³, often g mL⁻¹
+@ d | density | g mL⁻¹
+@ m | mass | g
+@ V | volume | mL
+
+c-xi-1-111
+= The seven SI base units
+- \text{A} | the ampere, written as a unit
+- \text{K} | the kelvin, written as a unit
+
+c-xi-1-112
+= SI prefixes for submultiples
+- \mu | the prefix micro, not a quantity
+
+c-xi-1-113
+= SI prefixes for multiples
+- \text{M} | the prefix mega, not a quantity
+- \text{G} | the prefix giga, not a quantity
+- \text{T} | the prefix tera, not a quantity
+
+c-xi-1-114
+= SI prefixes deci and centi
+
+c-xi-1-117
+= Conversions between pressure units
+
+c-xi-1-118
+= Conversions between energy units
+
+c-xi-1-119
+= Converting temperature readings between scales
+@ T | temperature in kelvin | K
+@ t | temperature in degrees Celsius | °C
+@ t_F | temperature in degrees Fahrenheit | °F
+@ t_C | temperature in degrees Celsius | °C
+
+c-xi-1-121
+= Converting a quantity to another unit, multiplying by a factor equal to 1
+
+## Mole Concept & Stoichiometry
+c-xii-2-6
+= Any solution; changes with temperature, since the volume does
+@ M | molarity | mol L⁻¹
+@ n_2 | amount of solute | mol
+@ V_{\text{solution}} | volume of the solution, in L | L
+@ w_2 | mass of solute | g
+@ M_2 | molar mass of the solute | g mol⁻¹
+@ V | volume of the solution, in mL | mL
+
+c-xii-2-15
+= Any solution; does not change with temperature
+@ m | molality | mol kg⁻¹
+@ n_2 | amount of solute | mol
+@ w_1 | mass of solvent (in kg in the first form, in g in the second) | kg
+@ w_2 | mass of solute | g
+@ M_2 | molar mass of the solute | g mol⁻¹
+
+c-xii-2-18
+= Solution of two components A and B; does not change with temperature
+
+c-xi-1-9
+= Mixture of any number of components; the mole fractions add to 1
+@ x_i | mole fraction of component i | no unit
+@ n_i | amount of component i | mol
+@ n_j | amount of each component j, summed over all of them | mol
+
+c-xi-1-10
+= Very dilute solutions, such as traces of a pollutant
+
+c-xi-1-11
+= A compound of known formula
+
+c-xi-1-12
+= n is a whole number: the molecular mass divided by the empirical formula mass
+@ n | a whole number | no unit
+
+c-xi-1-14
+= Ideal gas at STP, 273.15 K and 1 atm
+@ V_m | molar volume | L mol⁻¹
+
+c-xi-1-7
+= Atomic masses on the carbon-12 scale
+@ A_r | relative atomic mass (a ratio, with no unit) | no unit
+
+c-xi-1-8
+= One mole of atoms or molecules
+
+c-xi-1-15
+= Sum over the atoms in the formula
+
+c-xi-1-16
+= An element with several isotopes
+@ f_i | percentage abundance of isotope i | no unit
+@ A_i | relative mass of isotope i | no unit
+
+c-xi-1-17
+= An element with several isotopes
+@ x_1 | fractional abundance of the first isotope | no unit
+@ A_1 | relative mass of the first isotope | no unit
+@ x_2 | fractional abundance of the second isotope | no unit
+@ A_2 | relative mass of the second isotope | no unit
+@ x_i | fractional abundance of isotope i | no unit
+
+c-xi-1-18
+= The answer comes out in grams
+@ m_{\text{atom}} | mass of one atom | g
+@ m_{\text{molecule}} | mass of one molecule | g
+@ M | relative molecular mass | no unit
+
+c-xi-1-19
+= Count of molecules times atoms per molecule (the atomicity)
+@ N_{\text{atoms}} | number of atoms | no unit
+
+c-xi-1-20
+= Ideal gas at STP (273.15 K, 1 atm)
+@ V_{\text{STP}} | volume of the gas at STP | L
+
+c-xi-1-21
+= IUPAC STP, 273.15 K and 1 bar; ISC problems usually use 22.4 L at 1 atm
+@ V_m | molar volume | L mol⁻¹
+
+c-xi-1-22
+= The last form: an ideal gas at STP
+@ N | number of particles | no unit
+@ V_{\text{STP}} | volume of the gas at STP | L
+
+c-xi-1-23
+= Any ideal gas at STP (273.15 K, 1 atm)
+
+c-xi-1-24
+= Gas densities compared at the same temperature and pressure
+@ M | relative molecular mass | no unit
+
+c-xi-1-25
+= Ideal gas at STP; M in g mol⁻¹ gives d in g L⁻¹
+@ d | density of the gas at STP | g L⁻¹
+@ M | relative molecular mass | no unit
+
+c-xi-1-26
+= Mixture of gases
+@ M_{\text{avg}} | average molar mass of the mixture | g mol⁻¹
+@ x_i | mole fraction of gas i | no unit
+@ M_i | molar mass of gas i | g mol⁻¹
+
+c-xi-1-27
+= A hydrated salt, salt·xH₂O
+@ x | number of water molecules per formula unit | no unit
+@ M_{\text{hydrate}} | molar mass of the hydrated salt | g mol⁻¹
+
+c-xi-1-28
+= Any solution
+@ M | molarity | mol L⁻¹
+@ V_{\text{(L)}} | volume of the solution, in L | L
+@ V_{\text{(mL)}} | volume of the solution, in mL | mL
+
+c-xi-1-29
+= Any solution
+@ m | mass of solute | g
+@ M | molarity | mol L⁻¹
+@ M_B | molar mass of the solute | g mol⁻¹
+@ V_{\text{(L)}} | volume of the solution, in L | L
+
+c-xi-1-30
+= Moles of atoms: moles of the compound times atoms in one formula unit
+@ n_{\text{compound}} | amount of the compound | mol
+
+## Atomic & Molecular Quantities
+c-xi-1-31
+= One mole of electrons carries one faraday of charge
+
+## Empirical & Molecular Formula
+c-xi-1-59
+= Take 100 g of the compound, so each percentage is a mass in grams
+@ n_i | amount of element i in 100 g | mol
+@ i | the element | -
+@ A_i | atomic mass of element i | g mol⁻¹
+
+c-xi-1-60
+= Divide every amount by the smallest; multiply by 2 or 3 to clear ratios like 1.5 or 1.33
+@ n_i | amount of element i | mol
+@ n_{\text{smallest}} | smallest of the amounts | mol
+
+c-xi-1-61
+= Sum over the atoms in the empirical formula
+@ \text{E.F.M.} | empirical formula mass | no unit
+
+c-xi-1-62
+= n comes out a whole number
+@ n | number of empirical formula units in a molecule | no unit
+
+c-xi-1-63
+= Vapour density measured against hydrogen
+@ M | relative molecular mass | no unit
+
+c-xi-1-64
+= A compound of known molecular formula
+@ x | number of atoms of the element in one molecule | no unit
+@ M | relative molecular mass | no unit
+
+c-xi-1-65
+= Ideal gas; 22 400 mL is the molar volume at STP
+@ M | molar mass | g mol⁻¹
+@ m | mass of the gas | g
+@ V_{\text{STP (mL)}} | volume of the gas at STP, in mL | mL
+
+c-xi-1-66
+= Definition, from the mass and the amount
+@ M | molar mass | g mol⁻¹
+
+## Stoichiometry & Limiting Reagent
+== A balanced equation aA + bB → cC
+@ a | coefficient of A in the balanced equation | no unit
+@ b | coefficient of B in the balanced equation | no unit
+c-xi-1-67
+@ n_C | amount of C | mol
+@ c | coefficient of C in the balanced equation | no unit
+
+c-xi-1-68
+= A balanced equation aA → bB: mass of B formed (or needed) from a mass of A
+@ m_B | mass of B | g
+@ m_A | mass of A | g
+@ M_A | molar mass of A | g mol⁻¹
+@ M_B | molar mass of B | g mol⁻¹
+
+c-xi-1-69
+= B is a gas, measured at STP
+@ V_{\text{STP}} | volume of gas B at STP | L
+@ B | the gaseous product | -
+@ m_A | mass of A | g
+@ M_A | molar mass of A | g mol⁻¹
+
+c-xi-1-70
+= Gases at the same temperature and pressure (Gay-Lussac, Avogadro)
+@ V_A | volume of gas A | L
+@ V_B | volume of gas B | L
+
+c-xi-1-71
+= Divide each reactant's amount by its coefficient: the smallest is the limiting reagent
+@ n | amount of each reactant | mol
+
+c-xi-1-72
+= After the limiting reagent is used up
+@ n_{\text{left}} | amount of the excess reagent left | mol
+@ n_{\text{initial}} | amount of the excess reagent at the start | mol
+@ \text{L.R.} | the limiting reagent | -
+@ n_{\text{L.R.}} | amount of the limiting reagent | mol
+
+c-xi-1-73
+= The most product the limiting reagent can give
+@ m_{\text{theo}} | theoretical yield | g
+@ n_{\text{L.R.}} | amount of the limiting reagent | mol
+@ \text{L.R.} | the limiting reagent | -
+@ M_{\text{product}} | molar mass of the product | g mol⁻¹
+
+c-xi-1-74
+= Never more than 100%
+
+c-xii-11-3
+= The pure compound's mass found by titration: molarity × molar mass × volume
+
+c-xi-1-76
+= Impurities taken not to react
+@ n | amount of the pure substance | mol
+@ m_{\text{sample}} | mass of the impure sample | g
+@ M | molar mass of the pure substance | g mol⁻¹
+
+c-xi-1-77
+= Complete combustion; the water is absorbed in anhydrous CaCl₂ and the CO₂ in KOH
+@ x | number of carbon atoms in the hydrocarbon | no unit
+@ y | number of hydrogen atoms in the hydrocarbon | no unit
+
+c-xi-1-78
+= Gaseous hydrocarbon burnt completely, volumes at the same T and P, water condensed to liquid
+@ \Delta V | contraction in volume | L
+@ V | volume of the hydrocarbon | L
+@ y | number of hydrogen atoms in the hydrocarbon | no unit
+
+c-xi-1-79
+= Atoms of each element are conserved in a reaction
+
+## Gas Laws (used in stoichiometry and thermodynamics)
+c-xi-5-9
+= Ideal gas
+@ d | density of the gas | g L⁻¹
+
+c-xi-5-10
+= Ideal gas of mass m
+@ m | mass of the gas | g
+
+c-xi-5-11
+= Use the value whose units match the problem's
+
+c-xi-5-16
+= Molar volume of an ideal gas at each standard
+
+## Concentration Terms
+c-xi-1-34
+= Any solution; does not change with temperature
+
+c-xi-1-35
+= Any solution; g of solute per 100 mL of solution
+
+c-xi-1-36
+= Liquids dissolved in liquids
+
+c-xi-1-37
+= Solution of two components
+
+c-xi-1-38
+= Binary solution
+@ x_2 | mole fraction of the solute | no unit
+@ m | molality | mol kg⁻¹
+@ M_1 | molar mass of the solvent, in g mol⁻¹ | g mol⁻¹
+
+c-xii-2-27
+= d in g mL⁻¹ and the percentage by mass
+@ M | molarity | mol L⁻¹
+@ w | mass percentage of solute (w/w) | no unit
+@ d | density of the solution | g mL⁻¹
+@ M_2 | molar mass of the solute | g mol⁻¹
+
+c-xi-1-40
+= d in g mL⁻¹
+@ m | molality | mol kg⁻¹
+@ M | molarity | mol L⁻¹
+@ d | density of the solution | g mL⁻¹
+@ M_B | molar mass of the solute | g mol⁻¹
+
+c-xi-1-41
+= d in g mL⁻¹
+@ M | molarity | mol L⁻¹
+@ m | molality | mol kg⁻¹
+@ d | density of the solution | g mL⁻¹
+@ M_B | molar mass of the solute | g mol⁻¹
+
+c-xi-1-42
+= d in g mL⁻¹ and V in mL give the mass in g
+@ m_{\text{solution}} | mass of the solution | g
+@ V | volume of the solution | mL
+@ d | density of the solution | g mL⁻¹
+
+c-xi-1-43
+= Any solution
+@ m_{\text{solvent}} | mass of the solvent | g
+@ m_{\text{solution}} | mass of the solution | g
+@ m_{\text{solute}} | mass of the solute | g
+
+c-xi-1-44
+= Strength in g L⁻¹
+@ M | molarity | mol L⁻¹
+@ M_B | molar mass of the solute | g mol⁻¹
+@ E | gram equivalent mass of the solute | g eq⁻¹
+
+c-xi-1-45
+= Strength in g L⁻¹
+@ M | molarity | mol L⁻¹
+
+c-xi-1-46
+= Very dilute solutions
+
+c-xii-2-23
+= Depends on the reaction, through the n-factor
+@ V_{\text{solution}} | volume of the solution, in L | L
+@ w_2 | mass of solute | g
+@ E | gram equivalent mass of the solute | g eq⁻¹
+@ V | volume of the solution, in mL | mL
+
+c-xi-1-48
+= Mass in g; n-factor as for the reaction
+@ E | gram equivalent mass | g eq⁻¹
+@ n | amount of substance | mol
+
+c-xi-1-49
+= n-factor: basicity of an acid, acidity of a base, or electrons gained or lost per formula unit
+@ M | molarity | mol L⁻¹
+@ n | n-factor | no unit
+
+c-xi-1-50
+= Two solutions reacting completely (at the equivalence point of a titration)
+@ N_1 | normality of the first solution | eq L⁻¹
+@ V_1 | volume of the first solution | mL
+@ N_2 | normality of the second solution | eq L⁻¹
+@ V_2 | volume of the second solution | mL
+
+c-xi-1-51
+= Diluting a solution: the amount of solute stays the same
+@ M_1 | molarity before dilution | mol L⁻¹
+@ V_1 | volume before dilution | mL
+@ M_2 | molarity after dilution | mol L⁻¹
+@ V_2 | volume after dilution | mL
+
+c-xi-1-52
+= Titration of a with b by the balanced equation aA + bB → products
+@ M_A | molarity of A | mol L⁻¹
+@ V_A | volume of A | mL
+@ a | coefficient of A | no unit
+@ M_B | molarity of B | mol L⁻¹
+@ V_B | volume of B | mL
+@ b | coefficient of B | no unit
+
+c-xi-1-53
+= Mixing two solutions of the same solute; volumes taken as additive
+@ M | molarity of the mixture | mol L⁻¹
+@ M_1 | molarity of the first solution | mol L⁻¹
+@ V_1 | volume of the first solution | mL
+@ M_2 | molarity of the second solution | mol L⁻¹
+@ V_2 | volume of the second solution | mL
+
+c-xi-1-54
+= Mixing two solutions that react the same way; volumes taken as additive
+@ N_1 | normality of the first solution | eq L⁻¹
+@ V_1 | volume of the first solution | mL
+@ N_2 | normality of the second solution | eq L⁻¹
+@ V_2 | volume of the second solution | mL
+
+c-xi-1-55
+= Diluting by adding water; volumes taken as additive
+@ V_{\text{water}} | volume of water to add | mL
+@ V_1 | volume before dilution | mL
+@ V_2 | volume after dilution | mL
+@ M_1 | molarity before dilution | mol L⁻¹
+@ M_2 | molarity wanted | mol L⁻¹
+
+c-xi-1-56
+= Two-component mixture
+@ w_A | mass fraction of A | no unit
+@ m_A | mass of A | g
+@ m_B | mass of B | g
+
+## Equivalent Weights
+== Equivalent masses as relative numbers (on the scale H = 1.008, O = 8); in grams, the gram equivalent mass
+c-xi-1-88
+= An element of a given valency; one with variable valency has more than one equivalent mass
+
+c-xi-1-89
+= An element of a given valency
+
+c-xi-1-90
+= Basicity: number of replaceable H⁺ ions in one molecule
+@ E_{\text{acid}} | equivalent mass of the acid | no unit
+@ M | relative molecular mass | no unit
+
+c-xi-1-91
+= Acidity: number of replaceable OH⁻ ions in one formula unit
+@ E_{\text{base}} | equivalent mass of the base | no unit
+@ M | relative molecular mass | no unit
+
+c-xi-1-92
+= The total charge on the cations (or anions) in one formula unit
+@ E_{\text{salt}} | equivalent mass of the salt | no unit
+@ M | relative formula mass | no unit
+
+c-xi-1-93
+= Depends on the reaction: KMnO₄ has M/5 in acid, M/3 in neutral and M/1 in strongly alkaline solution
+@ M | relative molecular mass | no unit
+
+c-xi-1-94
+= Oxide method: 8 parts by mass of oxygen
+
+c-xi-1-95
+= Chloride method: 35.5 parts by mass of chlorine
+
+c-xi-1-96
+= Hydrogen displacement: 11 200 mL of H₂ at STP is 1.008 g
+
+c-xi-1-97
+= Two metals displacing (or dissolving in) equal amounts of another substance
+@ w_1 | mass of the first metal | g
+@ w_2 | mass of the second metal | g
+@ E_1 | equivalent mass of the first metal | no unit
+@ E_2 | equivalent mass of the second metal | no unit
+
+c-xi-1-98
+= The standards against which combining capacity is measured
+@ E_{\text{H}} | equivalent mass of hydrogen | no unit
+@ E_{\text{O}} | equivalent mass of oxygen | no unit
+@ E_{\text{Cl}} | equivalent mass of chlorine | no unit
+@ E_{\text{Ag}} | equivalent mass of silver | no unit
+
+c-xi-1-99
+= At the equivalence point, equal numbers of gram equivalents have reacted
+
+c-xi-1-100
+= Acid–base reactions; Na₂CO₃ fully neutralised by HCl (n-factor 2)
+
+c-xi-1-101
+= Oxalic acid, H₂C₂O₄·2H₂O (M = 126): dibasic, and loses 2 electrons as a reductant

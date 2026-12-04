@@ -1,0 +1,379 @@
+# Chemistry XI, 10. Paper II: Practical Work
+@ M_1 | molarity of the solution in the burette | mol L⁻¹
+@ V_1 | volume from the burette (titre) | mL
+@ M_2 | molarity of the solution in the pipette | mol L⁻¹
+@ V_2 | volume pipetted | mL
+@ n_1 | coefficient of the burette solution's substance in the balanced equation | no unit
+@ n_2 | coefficient of the pipette solution's substance in the balanced equation | no unit
+@ \Delta | heat | -
+@ e | an electron | -
+
+## Titration Calculations
+== Acid–base titration at the end point
+c-xi-12-1
+= The molarity equation, using the coefficients of the balanced equation
+@ M_A | molarity of A | mol L⁻¹
+@ V_A | volume of A | mL
+@ n_A | coefficient of A in the balanced equation | no unit
+@ M_B | molarity of B | mol L⁻¹
+@ V_B | volume of B | mL
+@ n_B | coefficient of B in the balanced equation | no unit
+
+c-xi-12-2
+= Methyl orange: both stages of neutralisation, 1 mol Na₂CO₃ to 2 mol HCl
+
+c-xi-12-3
+= 1 mol Na₂CO₃ to 1 mol H₂SO₄
+
+c-xi-12-4
+= Phenolphthalein shows only the first stage (to NaHCO₃), so methyl orange is used
+
+c-xi-12-5
+= 1 : 1 neutralisation
+
+c-xi-12-6
+= 2 mol KOH to 1 mol H₂SO₄
+
+c-xi-12-7
+= Concordant readings agree within 0.1 mL; ISC does not accept an average of discordant ones
+@ V_{\text{final}} | final burette reading | mL
+@ V_{\text{initial}} | initial burette reading | mL
+
+c-xi-12-8
+= a(unknown) + b(standard) → products
+@ a | coefficient of the unknown in the balanced equation | no unit
+@ b | coefficient of the standard in the balanced equation | no unit
+
+c-xi-12-9
+= 1 : 1 reaction; V₂ pipetted, V₁ from the burette
+
+c-xi-12-10
+= Molarity times molar mass; molarity to 4 decimal places
+@ M | molarity | mol L⁻¹
+
+c-xi-12-12
+= Hydrated salt such as Na₂CO₃·xH₂O, from its molar mass found by titration
+@ x | number of water molecules per formula unit | no unit
+@ M_{\text{hydrate}} | relative molecular mass of the hydrated salt | no unit
+@ M_{\text{anhydrous}} | relative molecular mass of the anhydrous salt | no unit
+
+c-xi-12-13
+= From the mass dissolved per litre and the molarity found
+@ M_{\text{hydrate}} | molar mass of the hydrated salt | g mol⁻¹
+
+c-xi-12-14
+= Moles in the volume pipetted
+@ V_{\text{pipette (mL)}} | volume pipetted, in mL | mL
+@ M | molarity | mol L⁻¹
+
+c-xi-12-15
+= Mass to dissolve and make up to the mark in a volumetric flask
+@ M_{\text{solute}} | molar mass of the solute | g mol⁻¹
+@ V_{\text{(L)}} | volume of the flask, in L | L
+@ M | molarity | mol L⁻¹
+
+c-xi-12-16
+= Methyl orange with acid in the burette: yellow to orange-pink at the end point
+@ \text{pH} | pH | no unit
+
+## Qualitative Analysis: Anions
+== Salt analysis: tests for anions
+c-xi-12-17
+= Dilute acid on a carbonate: brisk effervescence
+
+c-xi-12-18
+= CO₂ turns lime water milky; excess CO₂ clears it
+
+c-xi-12-19
+= Dilute acid on a nitrite: brown fumes
+
+c-xi-12-20
+= Reddish-brown NO₂ fumes
+
+c-xi-12-21
+= Iodide in acid: starch turns blue
+
+c-xi-12-22
+= The pink colour of permanganate is discharged
+
+c-xi-12-23
+= Dilute acid on a sulfide: smell of rotten eggs
+
+c-xi-12-24
+= Lead acetate paper turns black
+
+c-xi-12-25
+= Purple colour in alkaline solution
+
+c-xi-12-26
+= Dilute acid on a sulfite: smell of burning sulfur
+
+c-xi-12-27
+= SO₂ turns acidified dichromate paper green
+
+c-xi-12-28
+= SO₂ discharges acidified permanganate
+
+c-xi-12-29
+= White precipitate that dissolves in dilute HCl
+
+c-xi-12-30
+= White precipitate insoluble in concentrated HCl or HNO₃
+
+c-xi-12-31
+= White precipitate, soluble in hot ammonium acetate
+
+c-xi-12-32
+= Reddish-brown fumes and a blue solution
+
+c-xii-11-70
+= Brown ring where FeSO₄ solution meets concentrated H₂SO₄
+@ [\text{Fe(H}_{2}\text{O)}_{6}] | hexaaquairon(II) ion, from FeSO₄ | -
+
+c-xi-12-34
+= Colourless pungent gas that gives white fumes with ammonia
+
+c-xi-12-35
+= Dense white fumes of NH₄Cl
+
+c-xi-12-36
+= White curdy precipitate, soluble in ammonia
+
+c-xi-12-37
+= Reddish-brown bromine vapour
+
+c-xi-12-38
+= Pale yellow precipitate, only slightly soluble in ammonia
+
+c-xi-12-39
+= Orange-brown layer in CCl₄
+
+c-xi-12-40
+= Yellow precipitate, insoluble in ammonia
+
+c-xi-12-41
+= Violet layer in CCl₄
+
+c-xi-12-42
+= Yellow precipitate; dissolves in hot water and comes back as golden spangles on cooling
+
+c-xi-12-43
+= Smell of vinegar
+
+c-xi-12-44
+= Blood-red colour; on boiling, a brown precipitate of basic iron(III) acetate
+
+c-xi-12-45
+= Warming with ethanol and concentrated H₂SO₄: fruity smell of ethyl acetate
+
+c-xi-12-46
+= White precipitate soluble in dilute mineral acid but not in acetic acid
+
+c-xi-12-48
+= Canary-yellow precipitate on warming with concentrated HNO₃
+
+c-xi-12-49
+= White crystalline precipitate
+
+c-xi-12-50
+= Yellow precipitate soluble in dilute HNO₃ and in ammonia
+
+c-xi-12-51
+= Boil the salt with Na₂CO₃ solution; the anion passes into the filtrate
+
+## Qualitative Analysis: Cations
+== Salt analysis: tests for cations
+c-xi-12-52
+= Group reagents, groups 0 to VI
+
+c-xi-12-53
+= Warming with NaOH: ammonia gas, white fumes with HCl
+
+c-xi-12-54
+= Brown precipitate
+
+c-xi-12-55
+= Group I: white precipitate, soluble in hot water
+
+c-xi-12-56
+= Yellow precipitate, soluble in NaOH
+
+c-xi-12-57
+= Yellow precipitate; golden spangles from hot water on cooling
+
+c-xi-12-58
+= White precipitate, soluble in excess NaOH
+
+c-xi-12-59
+= Group II: black precipitate
+
+c-xi-12-60
+= Group II: black precipitate
+
+c-xi-12-61
+= Pale blue precipitate, then a deep blue solution in excess
+
+c-xi-12-62
+= Chocolate-brown precipitate
+
+c-xi-12-64
+= Group III: reddish-brown precipitate (NH₄Cl keeps [OH⁻] low)
+
+c-xi-12-65
+= Prussian blue
+
+c-xi-12-66
+= Blood-red colour
+
+c-xi-12-67
+= The colour fades and sulfur separates
+
+c-xi-12-68
+= Group III: white gelatinous precipitate
+
+c-xi-12-69
+= Amphoteric: the precipitate dissolves in excess NaOH
+
+c-xi-12-70
+= Heated on charcoal with cobalt nitrate: blue mass (Thénard's blue)
+
+c-xi-12-71
+= Group IV: white precipitate
+
+c-xi-12-72
+= White precipitate, soluble in excess NaOH
+
+c-xi-12-73
+= White (bluish-white) precipitate
+
+c-xi-12-74
+= Heated on charcoal with cobalt nitrate: green mass (Rinmann's green)
+
+c-xi-12-75
+= Group IV: buff (flesh-coloured) precipitate
+
+c-xi-12-76
+= White precipitate turning brown in air
+
+c-xi-12-77
+= Boil with PbO₂ and concentrated HNO₃: pink-purple permanganate
+
+c-xi-12-78
+= Group IV: black precipitate
+
+c-xi-12-79
+= Bright red precipitate in ammoniacal solution
+
+c-xi-12-80
+= Apple-green precipitate, dissolving in excess NH₄OH to a blue solution
+
+c-xi-12-81
+= Group IV: black precipitate
+
+c-xi-12-82
+= Blue colour in the amyl alcohol (or acetone) layer
+
+c-xi-12-83
+= Yellow precipitate in acetic acid
+
+c-xi-12-84
+= Group V: white precipitate (also with Sr²⁺ and Ca²⁺)
+
+c-xi-12-85
+= Yellow precipitate, insoluble in acetic acid
+
+c-xi-12-86
+= White precipitate
+
+c-xi-12-87
+= White precipitate with ammonium sulfate or gypsum water
+
+c-xi-12-88
+= White precipitate, soluble in HCl but not in acetic acid
+
+c-xi-12-89
+= Flame test colours
+
+c-xi-12-90
+= Group VI: white precipitate, insoluble in excess
+
+c-xi-12-91
+= White crystalline precipitate in ammoniacal solution
+
+c-xi-12-92
+= Groups are separated by controlling the ion concentrations so that only some ionic products exceed K_sp
+@ [\text{M}^{n+}] | molar concentration of the cation | mol L⁻¹
+@ [\text{A}^{m-}] | molar concentration of the anion | mol L⁻¹
+@ x | number of cations in the formula | no unit
+@ y | number of anions in the formula | no unit
+@ K_{sp} | solubility product | -
+
+## Preparation of Inorganic Compounds
+c-xi-12-93
+= Equimolar FeSO₄ and (NH₄)₂SO₄ crystallised from a little dilute H₂SO₄; pale green, M = 392
+
+c-xi-12-94
+= Iron scrap dissolved in dilute sulfuric acid
+
+c-xi-12-95
+= Green vitriol, M = 278
+
+c-xi-12-96
+= Aluminium scrap dissolved in KOH solution
+
+c-xi-12-97
+= Dilute H₂SO₄ precipitates Al(OH)₃, then excess acid dissolves it
+
+c-xi-12-98
+= Aluminium hydroxide dissolved in excess sulfuric acid
+
+c-xi-12-99
+= Octahedral crystals; M = 474 for KAl(SO₄)₂·12H₂O
+
+c-xi-12-100
+= A double salt; K₂SO₄·Al₂(SO₄)₃·24H₂O is the same written twice over
+
+c-xi-12-101
+= Copper(II) oxide warmed with dilute sulfuric acid
+
+c-xi-12-102
+= Basic copper carbonate with dilute sulfuric acid
+
+c-xi-12-103
+= Blue vitriol, M ≈ 250
+
+c-xi-12-104
+= Actual mass of crystals over the theoretical mass, from the limiting reagent
+
+c-xi-12-105
+= One mole of iron gives one mole of Mohr's salt
+@ m_{\text{Mohr}} | mass of Mohr's salt expected | g
+@ m_{\text{Fe}} | mass of iron used | g
+
+c-xi-12-106
+= One mole of aluminium gives one mole of KAl(SO₄)₂·12H₂O
+@ m_{\text{alum}} | mass of potash alum expected | g
+@ m_{\text{Al}} | mass of aluminium used | g
+
+c-xi-12-107
+= A primary standard for redox titrations
+
+c-xi-12-108
+= Confirmatory tests for K⁺, Al³⁺ and SO₄²⁻
+
+## Paper Chromatography
+== Paper chromatography
+c-xi-12-109
+= Measured to the centre of the spot; always less than 1
+@ R_f | retention factor | no unit
+
+c-xi-12-110
+= Spots are identified by their R_f values (pigments in a leaf extract, inks)
+@ R_f | retention factor | no unit
+
+c-xi-12-111
+= The more soluble a component is in the solvent, the further it moves
+
+c-xi-12-112
+= In a non-polar solvent, less polar pigments travel further
+@ R_f | retention factor | no unit

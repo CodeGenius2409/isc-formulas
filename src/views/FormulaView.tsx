@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { pop } from '../lib/motion';
 import { Calculator, Check, Copy, ListChecks, Star } from 'lucide-react';
 import { isRemovedId } from '../data/aliases';
-import { findFormula, getSubject, splitUnitName, unitTitle } from '../data/book';
+import { findFormula, getSubject, unitTitle } from '../data/book';
 import { copyableExpr, isBodyExpr } from '../data/expr';
 import { useAsync } from '../lib/hooks';
 import { href, openWork } from '../lib/router';
@@ -18,8 +18,9 @@ import { useSolvableIds } from '../solver/index-lite';
 import { startPracticeOn } from '../practice/session-link';
 import { Math } from '../components/Math';
 import { EntryStructures } from '../components/Structures';
-import { toolsForFormula } from '../tools/catalog';
+import { toolsForFormula } from '../tools/formula-tools';
 import { Wrench } from 'lucide-react';
+import { WhereWhen } from '../components/WhereWhen';
 
 export default function FormulaView({ id }: { id: string }) {
   const state = useAsync(() => findFormula(id), id);
@@ -61,7 +62,7 @@ export default function FormulaView({ id }: { id: string }) {
   }
   const saved = favourites.includes(f.id);
   const canSolve = solvable.has(f.id);
-  const tools = toolsForFormula({ id: f.id, subject: f.subject, classLevel: f.classLevel, unitNumber: Number(splitUnitName(f.unit).number), subtopic: f.subtopic });
+  const tools = toolsForFormula(f.id);
   return (
     <div className="page" data-subject={f.subject} data-formula={f.id}>
       <div className="page-pad">
@@ -73,6 +74,7 @@ export default function FormulaView({ id }: { id: string }) {
         <h1 className="mt-1 text-step-3" style={{ color: 'var(--subject)' }}>
           <span className="num mr-2 text-step-0 font-normal text-ink-3">{f.number}</span>
           {f.name}
+          {f.beyond && <span className="beyond-mark">Beyond the syllabus</span>}
         </h1>
         <div className="big-formula mt-3 math-host" tabIndex={0} role="group" aria-label="Formula">
           <div data-morph-hero={`formula:${f.id}`}>
@@ -92,20 +94,8 @@ export default function FormulaView({ id }: { id: string }) {
             <CustomActions formula={f} onDeleted={() => navigate('mine')} />
           </div>
         )}
-        {f.variables && f.variables.length > 0 && (
-          <dl className="readouts mt-2">
-            {f.variables.map((v) => (
-              <div key={v.symbol} className="contents">
-                <dt className="num">{v.symbol}</dt>
-                <dd>
-                  {v.meaning}
-                  {v.unit ? ` (${v.unit})` : ''}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
         {f.note && <p className="mt-3 max-w-(--measure)">{f.note}</p>}
+        <WhereWhen formula={f} />
         {f.aka && f.aka.length > 0 && <p className="mt-2 text-ink-2">Also called {f.aka.join(', ')}.</p>}
         {f.shared && f.shared.placements.length > 1 && (
           <div className="mt-3">

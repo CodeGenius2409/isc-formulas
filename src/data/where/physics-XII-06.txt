@@ -1,0 +1,660 @@
+# Physics XII, 6. Optics
+# The formulas here are written in the New Cartesian sign convention (distances from the pole or
+# optical centre, positive in the direction of the incident light). The 2028 syllabus lets any one
+# convention be used in numericals.
+@ u | object distance | m
+@ v | image distance | m
+@ f | focal length | m
+@ R | radius of curvature | m
+@ m | magnification | no unit
+@ h | height of the object | m
+@ h' | height of the image | m
+@ \lambda | wavelength of the light | m
+@ n | refractive index | no unit
+@ \mu | refractive index | no unit
+@ n_1 | refractive index of the first medium | no unit
+@ n_2 | refractive index of the second medium | no unit
+@ \mu_1 | refractive index of the first medium | no unit
+@ \mu_2 | refractive index of the second medium | no unit
+@ i | angle of incidence | rad
+@ r | angle of refraction | rad
+@ i_c | critical angle | rad
+@ A | angle of the prism | rad
+@ \delta_m | angle of minimum deviation | rad
+@ P | power of the lens | D
+@ R_1 | radius of curvature of the first surface | m
+@ R_2 | radius of curvature of the second surface | m
+@ f_1 | focal length of the first lens | m
+@ f_2 | focal length of the second lens | m
+@ F | focal length of the combination | m
+@ P_1 | power of the first lens | D
+@ P_2 | power of the second lens | D
+@ f_o | focal length of the objective | m
+@ f_e | focal length of the eyepiece | m
+@ I | intensity | W m⁻²
+@ I_0 | intensity of the incident light | W m⁻²
+
+## Ray & Wave Optics
+p-xii-6-1
+= Spherical mirror of small aperture (rays close to the axis)
+= New Cartesian signs: distances from the pole, positive along the incident light
+@ v | image distance from the pole | m
+@ u | object distance from the pole | m
+
+p-xii-6-2
+= Spherical mirror, New Cartesian signs; m < 0: real, inverted image; m > 0: virtual, erect
+
+p-xii-6-3
+= Thin lens, New Cartesian signs: distances from the optical centre, positive along the incident light
+@ v | image distance from the optical centre | m
+@ u | object distance from the optical centre | m
+
+p-xii-6-4
+= Thin lens in air; R₁ is the surface the light meets first, signs by the Cartesian convention
+@ \mu | refractive index of the lens material | no unit
+
+p-xii-6-5
+= f in metres gives P in dioptres; positive for a convex lens, negative for a concave one
+
+p-xii-6-6
+= Single spherical surface between media μ₁ (object side) and μ₂ (image side); paraxial rays, Cartesian signs
+@ \mu_1 | refractive index of the medium the light comes from | no unit
+@ \mu_2 | refractive index of the medium the light enters | no unit
+@ v | image distance from the pole of the surface | m
+@ u | object distance from the pole of the surface | m
+@ R | radius of curvature of the surface | m
+
+p-xii-6-7
+= Light passing from medium 1 into medium 2; angles measured from the normal
+@ \mu_1 | refractive index of the medium the light comes from | no unit
+@ \mu_2 | refractive index of the medium the light enters | no unit
+
+p-xii-6-8
+= Light going from the denser medium μ₁ to the rarer μ₂ (μ₁ > μ₂)
+@ \mu_1 | refractive index of the denser medium | no unit
+@ \mu_2 | refractive index of the rarer medium | no unit
+
+p-xii-6-9
+= Young's double slit, small angles (D much larger than d), monochromatic light
+@ \beta | fringe width | m
+@ D | distance from the slits to the screen | m
+@ d | distance between the two slits | m
+
+p-xii-6-11 !beyond
+= Light reflected from a transparent medium at the polarising angle is completely plane polarised
+@ \mu | refractive index of the reflecting medium | no unit
+@ i_p | polarising (Brewster) angle | rad
+
+p-xii-6-12 !beyond
+= Telescope objective of diameter D; the 2028 syllabus asks only for the compound microscope's resolving power
+@ RP | resolving power | no unit
+@ D | diameter of the objective | m
+
+p-xii-6-13 !beyond
+= Two thin lenses a distance d apart on the same axis; the syllabus takes lenses in contact only
+@ d | distance between the two lenses | m
+
+p-xii-6-14
+= Thin lenses in contact
+
+p-xii-6-15
+= Simple microscope, final image at the least distance of distinct vision D
+@ m | magnifying power | no unit
+@ D | least distance of distinct vision (about 25 cm) | m
+@ f | focal length of the lens | m
+
+p-xii-6-16
+= Compound microscope, final image at the least distance of distinct vision D
+@ m | magnifying power | no unit
+@ v | image distance for the objective | m
+@ u | object distance for the objective | m
+@ D | least distance of distinct vision (about 25 cm) | m
+
+p-xii-6-17
+= Astronomical telescope in normal adjustment (final image at infinity)
+@ m | magnifying power | no unit
+
+p-xii-6-18
+= Two coherent waves meeting in phase: a bright fringe (n = 0, 1, 2, …)
+@ \delta | path difference | m
+@ n | order: a whole number | no unit
+
+p-xii-6-19
+= Two coherent waves meeting out of phase: a dark fringe (n = 1, 2, 3, …)
+@ \delta | path difference | m
+@ n | order: a whole number | no unit
+
+p-xii-6-20 !beyond
+= Plane-polarised light through an analyser
+@ I | intensity let through | W m⁻²
+@ I_0 | intensity of the polarised light falling on the analyser | W m⁻²
+@ \theta | angle between the light's plane of polarisation and the analyser's axis | rad
+
+p-xii-6-23
+= Thin lens, New Cartesian signs; m < 0: real, inverted image; m > 0: virtual, erect
+
+p-xii-6-27
+= Young's double slit; the approximation holds for small angles (D much larger than d)
+@ \delta | path difference between the waves from the two slits | m
+@ d | distance between the two slits | m
+@ \theta | angle of the point from the centre line, at the slits | rad
+@ x | distance of the point from the central maximum | m
+@ D | distance from the slits to the screen | m
+
+## Reflection & Spherical Mirrors
+p-xii-6-10
+= Any reflecting surface; the incident ray, reflected ray and normal lie in one plane
+@ r | angle of reflection | rad
+
+p-xii-6-25
+= Spherical mirror of small aperture
+@ f | focal length of the mirror | m
+@ R | radius of curvature of the mirror | m
+
+p-xii-6-26
+= New Cartesian convention for mirrors: distances from the pole, positive along the incident light
+
+p-xii-6-28
+= Spherical mirror, New Cartesian signs
+
+## Refraction at Plane Surfaces & TIR
+p-xii-6-31
+= Absolute refractive index; light passing from vacuum (or air) into the medium
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ v | speed of light in the medium | m s⁻¹
+
+p-xii-6-32
+= Light passing from medium 1 into medium 2
+@ {}_1n_2 | refractive index of medium 2 relative to medium 1 | no unit
+@ n_1 | refractive index of medium 1 | no unit
+@ n_2 | refractive index of medium 2 | no unit
+@ v_1 | speed of light in medium 1 | m s⁻¹
+@ v_2 | speed of light in medium 2 | m s⁻¹
+@ \lambda_1 | wavelength in medium 1 | m
+@ \lambda_2 | wavelength in medium 2 | m
+
+p-xii-6-33
+= Light passing through media 1, 2 and 3 in turn and back to 1
+@ {}_1n_2,\ {}_2n_1,\ {}_2n_3,\ {}_3n_1 | relative refractive indices: ₁n₂ is that of medium 2 relative to medium 1, and so on | no unit
+
+p-xii-6-34
+= Refraction from vacuum into a medium: the frequency stays the same, the wavelength shortens
+@ \lambda_m | wavelength in the medium | m
+@ \lambda_0 | wavelength in vacuum | m
+@ n | refractive index of the medium | no unit
+@ f_m | frequency in the medium | Hz
+@ f_0 | frequency in vacuum | Hz
+
+p-xii-6-35
+= Object in the denser medium viewed almost normally from air
+@ n | refractive index of the denser medium (relative to air) | no unit
+
+p-xii-6-36
+= Object under a slab or liquid of thickness d, viewed almost normally from air; the image is raised
+@ d | real depth of the object (or thickness of the slab) | m
+@ n | refractive index of the slab or liquid | no unit
+
+p-xii-6-37
+= Layers viewed almost normally from air
+@ t_1 | thickness of the first layer | m
+@ t_2 | thickness of the second layer | m
+@ n_1 | refractive index of the first layer | no unit
+@ n_2 | refractive index of the second layer | no unit
+
+p-xii-6-38
+= Object in air seen almost normally by an observer in water (the denser medium)
+@ h_{\text{apparent}} | height of the object as it appears | m
+@ h_{\text{real}} | real height of the object | m
+@ n | refractive index of the water (relative to air) | no unit
+
+p-xii-6-39 !beyond
+= Glass slab with parallel faces in air; the emergent ray is parallel to the incident ray
+@ d | lateral shift of the ray | m
+@ t | thickness of the slab | m
+
+p-xii-6-40 !beyond
+= Glass slab, small angle of incidence; i in radians
+@ d | lateral shift of the ray | m
+@ t | thickness of the slab | m
+@ n | refractive index of the slab | no unit
+
+p-xii-6-41
+= Light going from the denser medium into air
+@ n | refractive index of the denser medium | no unit
+
+p-xii-6-42
+= Both conditions must hold for total internal reflection
+
+p-xii-6-44
+= 45°–45°–90° prism: total internal reflection at 45° needs i_c < 45°
+@ n | refractive index of the prism | no unit
+
+p-xii-6-45 !beyond
+= Light entering the fibre's end from air; numerical aperture
+@ \theta_a | acceptance angle (half-angle of the cone of light accepted) | rad
+@ n_1 | refractive index of the core | no unit
+@ n_2 | refractive index of the cladding | no unit
+
+## Spherical Surfaces & Lenses
+p-xii-6-48
+= New Cartesian convention for lenses: distances from the optical centre, positive along the incident light
+
+p-xii-6-49
+= Thin lens, New Cartesian signs
+
+p-xii-6-50
+= Thin lens in a medium other than air
+@ n_L | refractive index of the lens material | no unit
+@ n_m | refractive index of the surrounding medium | no unit
+
+p-xii-6-51
+= Same lens in air and in a liquid; if n_l > n_g, a convex lens diverges
+@ f_{\text{liq}} | focal length in the liquid | m
+@ f_{\text{air}} | focal length in air | m
+@ n_g | refractive index of the glass | no unit
+@ n_l | refractive index of the liquid | no unit
+
+p-xii-6-52
+= Thin lenses in air
+@ f_{\text{equiconvex}} | focal length of an equiconvex lens | m
+@ f_{\text{plano-convex}} | focal length of a plano-convex lens | m
+@ R | radius of curvature of each curved surface | m
+@ n | refractive index of the glass | no unit
+
+p-xii-6-53
+= Thin lens in air; f in metres gives P in dioptres
+@ n | refractive index of the lens material | no unit
+
+p-xii-6-54 !beyond
+= Single spherical surface, object in medium 1, image in medium 2; Cartesian signs
+@ n_1 | refractive index of the medium the light comes from | no unit
+@ n_2 | refractive index of the medium the light enters | no unit
+
+p-xii-6-55
+= Plane surface (R → ∞); u and v measured from the surface
+@ n_1 | refractive index of the medium the object is in | no unit
+@ n_2 | refractive index of the medium the light enters | no unit
+
+p-xii-6-56
+= Thin lenses in contact, signs as in the lens formula
+
+p-xii-6-57
+= Lenses on one axis; each lens's image is the object for the next
+@ m_1 | magnification by the first lens | no unit
+@ m_2 | magnification by the second lens | no unit
+@ m | magnification of the combination | no unit
+
+p-xii-6-58 !beyond
+= Two thin lenses a distance d apart; P in dioptres with d in metres
+@ P | power of the combination | D
+@ d | distance between the lenses | m
+
+p-xii-6-138 !beyond
+= Single spherical surface between media n₁ and n₂, Cartesian signs
+@ f_1 | first focal length (object side) | m
+@ f_2 | second focal length (image side) | m
+@ n_1 | refractive index of the medium the light comes from | no unit
+@ n_2 | refractive index of the medium the light enters | no unit
+@ R | radius of curvature of the surface | m
+
+p-xii-6-140
+= The dioptre is the reciprocal metre
+@ P | power of a lens | D
+@ L | dimension of length | -
+
+## Prism & Dispersion
+== A prism in air
+p-xii-6-61
+= Any ray through a prism in air
+@ r_1 | angle of refraction at the first face | rad
+@ r_2 | angle of incidence inside, at the second face | rad
+@ \delta | angle of deviation | rad
+@ e | angle of emergence | rad
+
+p-xii-6-62
+= At minimum deviation the ray passes through the prism parallel to its base
+@ e | angle of emergence | rad
+@ r_1 | angle of refraction at the first face | rad
+@ r_2 | angle of incidence inside, at the second face | rad
+
+p-xii-6-63
+= Prism in air, at minimum deviation
+@ n | refractive index of the prism | no unit
+
+p-xii-6-64
+= Equilateral prism (A = 60°) in air, at minimum deviation
+@ n | refractive index of the prism | no unit
+
+p-xii-6-65
+= Thin prism (small A) and a small angle of incidence; angles in the same unit
+@ \delta | angle of deviation | rad
+@ n | refractive index of the prism | no unit
+
+p-xii-6-66 !beyond
+= Glass prism immersed in a liquid, at minimum deviation
+@ {}_{l}n_{g} | refractive index of the glass relative to the liquid | no unit
+@ n_g | refractive index of the glass | no unit
+@ n_l | refractive index of the liquid | no unit
+
+p-xii-6-67
+= A ray that enters the first face can leave the second only if A ≤ 2i_c
+
+p-xii-6-68
+= Thin prism in white light
+@ \theta | angular dispersion | rad
+@ \delta_v | deviation of violet light | rad
+@ \delta_r | deviation of red light | rad
+@ n_v | refractive index for violet light | no unit
+@ n_r | refractive index for red light | no unit
+
+p-xii-6-69
+= Thin prism; yellow light taken as the mean
+@ \delta_y | deviation of yellow (mean) light | rad
+@ n_y | refractive index for yellow (mean) light | no unit
+@ n_v | refractive index for violet light | no unit
+@ n_r | refractive index for red light | no unit
+
+p-xii-6-70
+= A property of the prism's material, the same for any thin prism of it
+@ \omega | dispersive power | no unit
+@ n_v | refractive index for violet light | no unit
+@ n_r | refractive index for red light | no unit
+@ n_y | refractive index for yellow (mean) light | no unit
+@ \delta_v | deviation of violet light | rad
+@ \delta_r | deviation of red light | rad
+@ \delta_y | deviation of yellow (mean) light | rad
+
+p-xii-6-73
+= Angles between the incoming sunlight and the ray to the eye; ray diagram only, no derivation in the syllabus
+
+## Optical Instruments
+@ D | least distance of distinct vision (about 25 cm) | m
+@ m | magnifying power | no unit
+p-xii-6-74
+= Simple microscope, final image at infinity (object at the focus)
+@ f | focal length of the lens | m
+
+p-xii-6-75
+= Compound microscope, final image at infinity; the second form takes u_o ≈ f_o
+@ v_o | image distance for the objective | m
+@ u_o | object distance for the objective | m
+@ L | tube length (distance between the lenses) | m
+
+p-xii-6-76
+= Compound microscope, final image at D; object close to the objective's focus, L ≈ v_o
+@ L | tube length | m
+
+p-xii-6-77
+= Compound microscope; with the final image at infinity, |u_e| = f_e
+@ L | tube length (distance between objective and eyepiece) | m
+@ v_o | image distance for the objective | m
+@ u_e | object distance for the eyepiece | m
+
+p-xii-6-78
+= Any optical instrument used by the eye; the tangents for angles that are not small
+@ \beta | angle the final image subtends at the eye | rad
+@ \alpha | angle the object subtends at the unaided eye | rad
+
+p-xii-6-79
+= Compound microscope
+@ d_{\min} | smallest distance between two points that can be seen as separate | m
+@ n | refractive index of the medium between the object and the objective | no unit
+@ \beta | half-angle of the cone of light from the object to the objective | rad
+
+p-xii-6-80
+= Compound microscope; a shorter wavelength or wider cone resolves finer detail
+@ d_{\min} | limit of resolution | m
+@ n | refractive index of the medium between the object and the objective | no unit
+@ \beta | half-angle of the cone of light from the object to the objective | rad
+
+p-xii-6-81
+= Astronomical telescope in normal adjustment (final image at infinity)
+@ L | length of the tube (distance between the lenses) | m
+
+p-xii-6-82
+= Astronomical telescope, final image at the least distance of distinct vision D
+@ L | length of the tube | m
+
+p-xii-6-83
+= Reflecting telescope: a concave mirror as objective, final image at infinity
+@ R | radius of curvature of the objective mirror | m
+@ f_o | focal length of the objective mirror | m
+
+p-xii-6-84 !beyond
+= Telescope objective of diameter D; angle in radians
+@ \Delta\theta | smallest angle between two stars that can be seen as separate | rad
+@ D | diameter of the objective | m
+
+p-xii-6-85 !beyond
+= Telescope: the light collected grows with the area of the objective
+@ D | diameter of the objective | m
+
+p-xii-6-139
+= Compound microscope; the eyepiece forms the final image at D (for infinity, m_e = D/f_e)
+@ m_o | magnification by the objective | no unit
+@ m_e | magnification by the eyepiece | no unit
+@ v_o | image distance for the objective | m
+@ u_o | object distance for the objective | m
+
+## Wave Optics: Huygens Principle
+p-xii-6-90
+= A plane wavefront passing from medium 1 into medium 2
+@ v_1 | speed of light in medium 1 | m s⁻¹
+@ v_2 | speed of light in medium 2 | m s⁻¹
+@ \lambda_1 | wavelength in medium 1 | m
+@ \lambda_2 | wavelength in medium 2 | m
+@ n_1 | refractive index of medium 1 | no unit
+@ n_2 | refractive index of medium 2 | no unit
+
+p-xii-6-91
+= A plane wavefront reflected at a plane surface
+@ r | angle of reflection | rad
+
+## Interference & YDSE
+@ D | distance from the slits to the screen | m
+@ d | distance between the two slits | m
+@ \beta | fringe width | m
+@ n | order of the fringe: a whole number | no unit
+@ \phi | phase difference between the two waves | rad
+p-xii-6-96
+= Two coherent sources of different amplitudes
+@ I_{\max} | intensity at a bright fringe | W m⁻²
+@ I_{\min} | intensity at a dark fringe | W m⁻²
+@ A_1 | amplitude of the first wave | V m⁻¹
+@ A_2 | amplitude of the second wave | V m⁻¹
+
+p-xii-6-97
+= Two coherent waves of equal intensity I₀
+@ I | resulting intensity | W m⁻²
+@ I_0 | intensity of each wave alone | W m⁻²
+@ I_{\max} | intensity at a bright fringe | W m⁻²
+@ I_{\min} | intensity at a dark fringe | W m⁻²
+
+p-xii-6-99
+= Two coherent waves; n = 0, 1, 2, …
+@ \Delta x | path difference | m
+
+p-xii-6-100
+= Young's double slit, small angles; n = 0, 1, 2, … from the central maximum
+@ y_n | distance of the nth fringe from the central maximum | m
+
+p-xii-6-101
+= Young's double slit; both fringes bright, or both dark
+@ y_n | distance of the nth fringe from the central maximum | m
+@ y_m | distance of the mth fringe from the central maximum | m
+@ m | order of the other fringe | no unit
+
+p-xii-6-102
+= Young's double slit, small angles
+@ \theta | angular fringe width | rad
+
+p-xii-6-103
+= Whole apparatus immersed in a medium of refractive index n
+@ \beta' | fringe width in the medium | m
+@ \beta | fringe width in air | m
+@ n | refractive index of the medium | no unit
+@ \lambda | wavelength in air | m
+
+p-xii-6-104
+= Young's double slit, small angles
+
+p-xii-6-105
+= Young's double slit with equal slits, small angles
+@ I | intensity at the point | W m⁻²
+@ I_0 | intensity from each slit alone | W m⁻²
+@ y | distance of the point from the central maximum | m
+
+p-xii-6-106
+= Young's double slit, because sin θ cannot exceed 1
+@ n_{\max} | highest order of bright fringe | no unit
+
+p-xii-6-108 !beyond
+= Light travelling a distance x in a medium of refractive index n
+@ \Delta | optical path (the equivalent distance in vacuum) | m
+@ n | refractive index of the medium | no unit
+@ x | distance travelled in the medium | m
+
+p-xii-6-109 !beyond
+= A thin transparent sheet over one slit shifts the whole pattern towards that slit
+@ n | refractive index of the sheet | no unit
+@ t | thickness of the sheet | m
+
+p-xii-6-110 !beyond
+= A thin transparent sheet over one slit
+@ N | number of fringes the pattern shifts by | no unit
+@ n | refractive index of the sheet | no unit
+@ t | thickness of the sheet | m
+
+p-xii-6-111
+= Sustained interference needs coherent sources: a phase difference that does not change with time
+@ \phi_{21} | phase difference between the two sources | rad
+
+## Diffraction
+== Fraunhofer diffraction at a single slit; the 2028 syllabus treats it qualitatively
+@ a | width of the slit | m
+@ D | distance from the slit to the screen | m
+@ n | order: a whole number | no unit
+@ \theta_n | angle of the nth minimum (or maximum) from the centre line | rad
+p-xii-6-112
+= Single slit; n = 1, 2, 3, … (n = 0 is the central maximum, not a minimum)
+
+p-xii-6-113
+= Single slit; approximate positions, n = 1, 2, 3, …
+
+p-xii-6-114
+= Single slit, small angles
+@ \theta | angle from the centre line to the first minimum | rad
+
+p-xii-6-115
+= Single slit, small angles; screen at distance D
+@ \beta_0 | width of the central maximum on the screen | m
+
+p-xii-6-116
+= Single slit, small angles; measured from the centre of the pattern
+@ y_n | distance of the nth minimum from the centre | m
+
+p-xii-6-117
+= Single slit, small angles
+@ \beta | width of a secondary maximum | m
+
+p-xii-6-118 !beyond
+= Single slit, angle θ from the centre line
+@ I | intensity at angle θ | W m⁻²
+@ I_0 | intensity at the centre | W m⁻²
+@ \alpha | half the phase difference between the waves from the slit's two edges | rad
+@ \theta | angle from the centre line | rad
+
+p-xii-6-119 !beyond
+= Single slit
+@ I_1 | intensity of the first secondary maximum | W m⁻²
+@ I_0 | intensity of the central maximum | W m⁻²
+
+p-xii-6-122 !beyond
+= Two objects at distance L seen through a circular aperture
+@ \Delta y | smallest separation of the objects that can be seen as separate | m
+@ L | distance of the objects | m
+@ D | diameter of the aperture | m
+
+p-xii-6-123
+= Small angles; interference fringes are all the same width, diffraction fringes are not
+@ \beta_{\text{YDSE}} | fringe width in Young's double slit | m
+@ \beta_{\text{diffraction, secondary}} | width of a secondary maximum in single-slit diffraction | m
+@ d | distance between the two slits | m
+
+## Polarisation
+p-xii-6-124 !beyond
+= Unpolarised light through an ideal polariser
+@ I | intensity let through | W m⁻²
+@ I_0 | intensity of the unpolarised light | W m⁻²
+
+p-xii-6-125 !beyond
+= Unpolarised light through two ideal polarisers
+@ I | intensity let through both | W m⁻²
+@ I_0 | intensity of the unpolarised light | W m⁻²
+@ \theta | angle between the two polarisers' axes | rad
+
+p-xii-6-126 !beyond
+= Light reflected at the polarising angle from a transparent medium in air
+@ i_p | polarising (Brewster) angle | rad
+@ n | refractive index of the medium | no unit
+
+## Practical: Optics
+p-xii-6-127
+= u–v method, real image (concave mirror or convex lens); u and v as magnitudes
+@ u | object distance (magnitude) | m
+@ v | image distance (magnitude) | m
+
+p-xii-6-128
+= Real image, magnitudes; the m–v graph is a straight line of slope 1/f
+@ v | image distance (magnitude) | m
+
+p-xii-6-129
+= Graph of 100/v against 100/u with u, v in cm: both intercepts equal c
+@ c | intercept on either axis | no unit
+
+p-xii-6-130
+= Displacement method for a convex lens; needs D > 4f
+@ D | distance between the object and the screen | m
+@ d | distance between the two positions of the lens | m
+
+p-xii-6-131
+= Displacement method; two lens positions give sharp images when D > 4f
+@ D | distance between the object and the screen | m
+@ d | distance between the two positions of the lens | m
+
+p-xii-6-132
+= Concave lens in contact with a stronger convex lens; f_concave comes out negative
+@ f_{\text{concave}} | focal length of the concave lens | m
+@ F | focal length of the combination | m
+@ f_{\text{convex}} | focal length of the convex lens | m
+
+p-xii-6-133
+= Concave lens placed in the converging beam of a convex lens; distances as magnitudes
+@ f | focal length of the concave lens | m
+@ u | distance of the virtual object (the convex lens's image) from the concave lens | m
+@ v | distance of the final image from the concave lens | m
+
+p-xii-6-134
+= Convex lens on a little liquid over a plane mirror; f₁ and f₂ found by the no-parallax method
+@ n | refractive index of the liquid | no unit
+@ R | radius of curvature of the lens face in contact with the liquid | m
+@ f_1 | focal length of the convex lens alone | m
+@ f_2 | focal length of the lens and liquid lens together | m
+
+p-xii-6-135
+= Rays strike the convex mirror normally and retrace their path
+@ f_{\text{mirror}} | focal length of the convex mirror | m
+@ R | radius of curvature of the mirror | m
+@ x | distance from the mirror's pole to the point where the rays retrace themselves | m
+
+p-xii-6-136
+= Concave mirror; the object pin coincides with its image (no parallax) at the centre of curvature
+@ f | focal length of the mirror | m
+@ R | radius of curvature of the mirror | m
+@ u | distance of the pin from the mirror at no parallax | m
+
+p-xii-6-137
+= Errors in u and v, each from the least count of the scale
+@ \Delta f | error in f | m
+@ \Delta u | error in u | m
+@ \Delta v | error in v | m

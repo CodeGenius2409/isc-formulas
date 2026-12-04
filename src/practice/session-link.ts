@@ -20,3 +20,12 @@ export function startReviewNow(): void {
     .then((m) => m.startReview())
     .finally(() => practiceBusyStore.set(false));
 }
+
+/** Practises one chapter, as "weakest chapter" on Today offers. */
+export function startUnitNow(subject: import('../data/types').SubjectId, level: import('../data/types').ClassLevel, unitIndex: number): void {
+  practiceBusyStore.set(true);
+  openWork('practice');
+  void import('./session')
+    .then((m) => m.startUnit(subject, level, unitIndex))
+    .finally(() => practiceBusyStore.set(false));
+}

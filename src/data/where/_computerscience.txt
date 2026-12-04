@@ -1,0 +1,20 @@
+# Computer Science: symbols in formulas written as mathematics (Boolean algebra and logic).
+@ A | a Boolean variable, 0 or 1 | -
+@ B | a Boolean variable, 0 or 1 | -
+@ C | a Boolean variable, 0 or 1 | -
+@ D | a Boolean variable, 0 or 1 | -
+@ \bar{A} | NOT A, the complement of A | -
+@ \bar{B} | NOT B, the complement of B | -
+@ \bar{C} | NOT C, the complement of C | -
+@ T | true | -
+@ F | false | -
+@ p | a proposition (true or false) | -
+@ q | a proposition (true or false) | -
+@ r | a proposition (true or false) | -
+@ P | a well-formed formula | -
+@ Q | a well-formed formula | -
+@ \overline{A} | NOT A, the complement of A | -
+@ \overline{B} | NOT B, the complement of B | -
+@ \overline{C} | NOT C, the complement of C | -
+@ \overline{D} | NOT D, the complement of D | -
+@ \bar{D} | NOT D, the complement of D | -

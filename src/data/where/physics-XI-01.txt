@@ -1,0 +1,864 @@
+# Physics XI, 1. Physical World and Measurement
+@ h | Planck constant | J s | k:h
+@ R | molar gas constant | J mol⁻¹ K⁻¹ | k:R
+@ \sigma | Stefan–Boltzmann constant | W m⁻² K⁻⁴ | k:sigma
+@ b | Wien's displacement constant | m K | k:b
+@ m_e | mass of an electron | kg | k:me
+@ m_p | mass of a proton | kg | k:mp
+@ m_n | mass of a neutron | kg | k:mn
+@ \Delta x | absolute error in x | same unit as x
+@ \Delta a | absolute error in a | same unit as a
+@ \Delta b | absolute error in b | same unit as b
+@ \Delta c | absolute error in c | same unit as c
+@ x | the quantity calculated
+@ a | a measured quantity
+@ b | a measured quantity
+@ n | number of readings | no unit
+@ \mathrm{LC} | least count of the instrument (usually given in mm or cm) | m
+@ \mathrm{MSD} | value of one main scale division (usually 1 mm) | m
+@ \mathrm{VSD} | value of one vernier scale division | m
+@ \mathrm{MSR} | main scale reading | m
+@ \mathrm{VSR} | vernier scale reading: the vernier division that coincides with a main scale line | no unit
+@ \mathrm{PSR} | pitch (linear) scale reading | m
+@ \mathrm{CSR} | circular scale reading: the division in line with the reference line | no unit
+
+## SI Base & Supplementary Units
+p-xi-1-12
+= Exact by definition (SI, 2019), with c fixed at 299 792 458 m s⁻¹
+
+p-xi-1-13
+= Exact by definition; in calculations ISC uses c = 3 × 10⁸ m s⁻¹
+
+p-xi-1-14
+= Exact by definition: the caesium-133 transition frequency is fixed
+
+p-xi-1-15
+= Exact by definition since 2019; fixing h defines the kilogram
+
+p-xi-1-16
+= Exact by definition since 2019; fixing e defines the ampere
+
+p-xi-1-17
+= Exact by definition since 2019; fixing k_B defines the kelvin
+
+p-xi-1-18
+= Fixed point of the kelvin scale; 0 °C is 273.15 K
+@ T_{tp} | temperature of the triple point of water | K
+
+p-xi-1-19
+= Exact by definition since 2019: N_A is fixed
+
+p-xi-1-20
+= Exact by definition: radiation of frequency 540 × 10¹² Hz
+@ K_{cd} | luminous efficacy of 540 THz radiation (fixed) | lm W⁻¹
+
+p-xi-1-21
+= The seven SI base quantities and their units
+
+p-xi-1-22
+= θ in radians; s is the arc that subtends θ at the centre
+@ \theta | plane angle | rad
+@ s | length of the arc | m
+@ r | radius of the circle | m
+
+p-xi-1-23
+= Ω in steradians; A is the area on the sphere that subtends it
+@ \Omega | solid angle | sr
+@ A | area of the part of the sphere's surface | m²
+@ r | radius of the sphere | m
+
+p-xi-1-24
+= Exact: a full turn and the whole sphere about a point
+
+p-xi-1-25
+= Base units of each system; SI is the one to use unless stated otherwise
+
+## Derived Units in SI Base Units
+== Exact: each derived unit written in SI base units
+p-xi-1-26
+p-xi-1-27
+p-xi-1-28
+p-xi-1-29
+p-xi-1-30
+p-xi-1-31
+p-xi-1-32
+p-xi-1-33
+p-xi-1-34
+@ \Omega | ohm, the SI unit of resistance | Ω
+p-xi-1-35
+
+p-xi-1-36
+= SI units of the two quantities
+@ v | velocity | m s⁻¹
+@ a | acceleration | m s⁻²
+
+p-xi-1-37
+= SI unit; 1 g cm⁻³ = 10³ kg m⁻³
+@ \rho | density | kg m⁻³
+
+p-xi-1-38
+= SI unit; momentum and impulse share it
+@ p | linear momentum | kg m s⁻¹
+
+p-xi-1-39
+= SI units; torque in N m is never written as J
+@ \tau | torque | N m
+@ I | moment of inertia | kg m²
+
+p-xi-1-40
+= SI unit; the same as the unit of Planck's constant
+@ L | angular momentum | kg m² s⁻¹
+
+p-xi-1-41
+= SI unit of both quantities
+@ S | surface tension | N m⁻¹
+@ k | spring constant (force constant) | N m⁻¹
+
+p-xi-1-42
+= SI unit; 1 poise = 0.1 Pa s
+@ \eta | coefficient of viscosity | Pa s
+
+p-xi-1-43
+= SI unit; a kelvin and a degree Celsius are the same size, so J kg⁻¹ °C⁻¹ is the same
+@ c | specific heat capacity | J kg⁻¹ K⁻¹
+
+p-xi-1-44
+= SI unit of specific latent heat
+@ L | specific latent heat | J kg⁻¹
+
+p-xi-1-45
+= SI unit
+@ K | coefficient of thermal conductivity | W m⁻¹ K⁻¹
+
+p-xi-1-46
+= SI unit
+
+p-xi-1-48
+= SI unit
+
+p-xi-1-49
+= SI unit, written two equivalent ways
+
+p-xi-1-50
+= SI unit of all three; strain, a ratio of lengths, has no unit
+@ Y | Young's modulus | N m⁻²
+@ P | pressure | Pa
+
+## Prefixes and Other Units
+p-xi-1-51
+= Exact SI prefixes
+@ \mu | micro, the prefix for 10⁻⁶ | no unit
+
+p-xi-1-52
+= Exact SI prefixes
+
+p-xi-1-53
+= Exact SI prefixes
+
+p-xi-1-54
+= Exact; the angstrom is outdated but still met in atomic sizes and wavelengths
+
+p-xi-1-55
+= Exact
+@ \mu | micro, the prefix for 10⁻⁶ | no unit
+
+p-xi-1-56
+= Distance light travels in vacuum in one year (365.25 days)
+
+p-xi-1-57
+= Mean distance between the Earth and the Sun
+
+p-xi-1-58
+= Distance at which 1 AU subtends an angle of one arcsecond
+
+p-xii-8-20
+= Defined as one-twelfth of the mass of a carbon-12 atom
+@ m | mass of a carbon-12 atom | kg
+
+p-xi-1-62
+= Rules for writing SI unit names and symbols
+
+## Significant Figures and Rounding
+p-xi-1-133
+= Rules for any measured value written in decimal form
+
+p-xi-1-134
+= Any number, written so its significant figures are clear
+@ N | the number
+@ a | coefficient, from 1 up to (not including) 10
+@ b | power of ten, a whole number | no unit
+
+p-xi-1-135
+= Adding or subtracting measured values
+
+p-xi-1-136
+= Multiplying or dividing measured values
+
+p-xi-1-137
+= Numbers that are defined or counted, not measured
+@ n | a counted number | no unit
+
+p-xi-1-138
+= Rounding off a measured or calculated value
+
+p-xi-1-139
+= The number written as a × 10ᵇ with 1 ≤ a < 10
+@ N | the number
+@ a | coefficient, from 1 up to (not including) 10
+@ b | power of ten, a whole number | no unit
+
+## Errors in Measurement
+p-xi-1-142
+= Readings of the same quantity, taken the same way
+@ a_{mean} | mean of the readings | same unit as a
+@ a_1, a_2, \ldots, a_n | the individual readings | same unit as a
+
+p-xi-1-143
+= For each reading i
+@ \Delta a_i | absolute error of the ith reading | same unit as a
+@ a_{mean} | mean of the readings | same unit as a
+@ a_i | the ith reading | same unit as a
+
+p-xi-1-144
+= Either the largest error, or the mean of the absolute errors
+@ \Delta a | absolute error of the result | same unit as a
+@ \Delta a_i | absolute error of the ith reading | same unit as a
+@ \Delta a_{mean} | mean absolute error | same unit as a
+
+p-xi-1-145
+= The true value lies between a_mean − Δa_mean and a_mean + Δa_mean
+@ a | the result
+@ a_{mean} | mean of the readings | same unit as a
+@ \Delta a_{mean} | mean absolute error | same unit as a
+
+p-xi-1-146
+= Errors small compared with the values; the relative errors always add
+@ x | the quantity calculated
+@ p, q, r | the powers | no unit
+@ c | a measured quantity
+
+p-xi-1-147
+= k is an exact number with no error
+@ k | an exact constant | no unit
+
+p-xi-1-148
+= Small errors; V found from the side a
+@ V | volume of the cube | m³
+@ a | length of a side | m
+@ \Delta V | absolute error in the volume | m³
+@ \Delta a | absolute error in the side | m
+
+p-xi-1-149
+= Small errors; V found from the measured diameter d
+@ V | volume of the sphere | m³
+@ d | diameter | m
+@ \Delta V | absolute error in the volume | m³
+@ \Delta d | absolute error in the diameter | m
+
+p-xi-1-150
+= Small errors; A found from the measured diameter d
+@ A | area of cross-section | m²
+@ d | diameter of the wire | m
+@ \Delta A | absolute error in the area | m²
+@ \Delta d | absolute error in the diameter | m
+
+p-xi-1-151
+= Small errors; simple pendulum with small swings
+@ g | acceleration due to gravity (the value found) | m s⁻²
+@ l | effective length of the pendulum | m
+@ T | time period | s
+@ \Delta g | absolute error in g | m s⁻²
+@ \Delta l | absolute error in the length | m
+@ \Delta T | absolute error in the time period | s
+
+p-xi-1-152
+= n oscillations timed together; the error of the stopwatch is shared among them
+@ T | time period | s
+@ t | time for n oscillations | s
+@ n | number of oscillations timed | no unit
+@ \Delta T | absolute error in the time period | s
+@ \Delta t | absolute error in the timing | s
+
+p-xi-1-153
+= Small errors
+@ \rho | density | kg m⁻³
+@ V | volume | m³
+@ \Delta\rho | absolute error in the density | kg m⁻³
+@ \Delta m | absolute error in the mass | kg
+@ \Delta V | absolute error in the volume | m³
+
+p-xi-1-154
+= Small errors
+@ \Delta K | absolute error in the kinetic energy | J
+@ \Delta m | absolute error in the mass | kg
+@ \Delta v | absolute error in the speed | m s⁻¹
+
+p-xi-1-155
+= Small errors; Searle's method for a wire
+@ Y | Young's modulus | N m⁻²
+@ F | load on the wire | N
+@ L | original length of the wire | m
+@ d | diameter of the wire | m
+@ l | extension | m
+@ \Delta Y | absolute error in Y | N m⁻²
+@ \Delta F | absolute error in the load | N
+@ \Delta L | absolute error in the length | m
+@ \Delta d | absolute error in the diameter | m
+@ \Delta l | absolute error in the extension | m
+
+p-xi-1-156
+= Small errors
+
+p-xi-1-157
+= Any single reading is uncertain by at least the least count
+
+## Physical Constants
+p-xi-1-176
+= Same everywhere; ISC uses 6.67 × 10⁻¹¹ N m² kg⁻²
+
+p-xi-1-177
+= Near the Earth's surface; varies a little with latitude and height
+
+p-xii-8-12
+= In vacuum; exact value 299 792 458 m s⁻¹
+
+p-xi-1-179
+= Same everywhere
+
+p-xii-8-32
+= Same everywhere; k_B = R/N_A
+
+p-xi-1-181
+= Exact by definition since 2019
+
+p-xi-1-182
+= Same for all ideal gases
+
+p-xi-1-183
+= Exact by definition since 2019; every charge is a whole multiple of e
+
+p-xii-8-17
+= Rest mass
+
+p-xii-8-18
+= Rest mass
+
+p-xii-8-19
+= Rest mass
+
+p-xi-1-187
+= One-twelfth of the mass of a carbon-12 atom
+
+p-xi-1-188
+= Energy equivalent by E = mc²
+@ c | speed of light in vacuum | m s⁻¹
+
+p-xi-1-189
+= Energy gained by one electron moved through 1 V
+
+p-xi-1-190
+= Same everywhere
+
+p-xi-1-191
+= Same for every black body
+
+p-xi-1-192
+= Same everywhere
+
+p-xi-1-193
+= Same everywhere
+
+p-xi-1-194
+= In vacuum (or air)
+
+p-xi-1-195
+= Ideal gas at STP: 273.15 K and 1 atm
+@ V_m | volume of one mole | m³ mol⁻¹
+
+p-xi-1-196
+= Standard (sea-level) atmospheric pressure
+@ P_0 | standard atmospheric pressure | Pa | k:atm
+
+p-xi-8-24
+= Exact by definition of the scales
+
+p-xi-1-198
+= Conversion between the calorie and the joule
+
+p-xi-1-199
+= Accepted value; questions give the one to use
+@ M_E | mass of the Earth | kg
+
+p-xi-1-200
+= Mean radius; questions often use 6.4 × 10⁶ m
+@ R_E | radius of the Earth | m
+
+p-xi-1-201
+= Mean over the whole Earth
+@ \rho_E | mean density of the Earth | kg m⁻³
+
+p-xi-1-204
+= Mean distance between the centres
+@ d_{EM} | distance from the Earth to the Moon | m
+
+p-xi-1-205
+= Accepted value
+@ M_S | mass of the Sun | kg
+
+p-xi-1-207
+= Mean distance; this defines 1 AU
+@ d_{ES} | distance from the Earth to the Sun | m
+
+p-xi-1-208
+= Solar radiation at the mean Earth–Sun distance, above the atmosphere
+@ S_0 | solar constant | W m⁻²
+
+p-xi-1-212
+= One turn in a sidereal day (about 23 h 56 min)
+@ \omega_E | angular speed of the Earth's rotation | rad s⁻¹
+
+p-xi-1-213
+= From the Earth's surface, air resistance neglected
+@ v_e | escape speed | m s⁻¹
+
+p-xi-1-214
+= Orbit just above the Earth's surface, air resistance neglected
+@ v_o | orbital speed | m s⁻¹
+
+p-xi-1-217
+= Pure water at 4 °C, where it is densest
+@ \rho_w | density of water | kg m⁻³
+
+p-xi-1-218
+= At about 0 °C
+@ \rho_{Hg} | density of mercury | kg m⁻³
+
+p-xi-1-221
+= Liquid water near room temperature
+@ c_w | specific heat capacity of water | J kg⁻¹ K⁻¹
+
+p-xi-1-222
+= Ice just below 0 °C
+@ c_{ice} | specific heat capacity of ice | J kg⁻¹ K⁻¹
+
+p-xi-1-223
+= Steam at about 100 °C
+@ c_{steam} | specific heat capacity of steam | J kg⁻¹ K⁻¹
+
+p-xi-1-224
+= Ice melting at 0 °C and normal pressure
+@ L_f | specific latent heat of fusion of ice | J kg⁻¹
+
+p-xi-1-225
+= Water boiling at 100 °C and normal pressure
+@ L_v | specific latent heat of vaporisation of water | J kg⁻¹
+
+p-xi-1-226
+= Clean water in contact with air at about 20 °C
+@ S_w | surface tension of water | N m⁻¹
+
+p-xi-1-227
+= Water at 20 °C
+@ \eta_w | coefficient of viscosity of water | Pa s
+
+p-xi-1-229
+= Dry air at 0 °C; rises by about 0.6 m s⁻¹ per °C
+@ v_0 | speed of sound in air at 0 °C | m s⁻¹
+
+p-xi-1-234
+= Ideal gas at constant pressure, expansion measured from 0 °C
+@ \gamma_V | coefficient of volume expansion | K⁻¹
+
+p-xi-1-235
+= Air treated as a diatomic ideal gas at room temperature
+@ \gamma_{air} | ratio of the specific heats, C_p/C_v, of air | no unit
+
+## Standard Unit Conversions
+== Exact conversion
+p-xi-1-236
+p-xi-1-238
+= Exact by definition of the pound
+p-xi-1-239
+= Exact for the hour and the day; a year is about 365.25 days
+p-xi-1-240
+p-xi-1-241
+p-xi-1-242
+p-xi-1-243
+p-xi-1-244
+= 1 kgf takes g = 9.8 m s⁻²
+p-xi-1-245
+p-xi-1-246
+= 1 cal = 4.186 J as used in ISC (the thermochemical calorie is 4.184 J)
+p-xii-8-31
+= Energy gained by one electron moved through 1 V
+p-xi-1-248
+= 1 hp = 746 W (the British horsepower)
+p-xi-1-249
+p-xi-1-250
+p-xi-1-251
+p-xi-1-252
+= π rad = 180°, exactly
+p-xi-1-253
+= N in revolutions per minute
+@ \omega | angular speed | rad s⁻¹
+@ N | speed in revolutions per minute | rpm
+p-xi-1-254
+p-xi-1-255
+= Energy equivalent by E = mc²
+@ c | speed of light in vacuum | m s⁻¹
+
+## Units & Dimensions
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ K | dimension of temperature | -
+@ A | dimension of electric current | -
+@ mol | dimension of amount of substance | -
+p-xi-1-1
+= Dimensional formula of force
+@ F | force | N
+
+p-xi-1-2
+= Dimensional formula of energy and work
+@ E | energy | J
+
+p-xi-1-3
+= Dimensional formula of power
+@ P | power | W
+
+p-xi-1-4
+= Small errors; absolute errors add whether the values are added or subtracted
+@ x | the result
+
+p-xi-1-5
+= Small errors; percentage errors add for a product or a quotient
+@ x | the result, a × b or a/b
+
+p-xi-1-6
+= Small errors; x = aⁿ
+@ x | the result, aⁿ
+@ n | the power | no unit
+
+p-xi-1-7
+= Small errors
+@ \delta x | relative (fractional) error | no unit
+
+p-xi-1-8
+= n readings of the same quantity
+@ \Delta a_{mean} | mean absolute error | same unit as a
+@ \Delta a_1 | absolute error of the first reading | same unit as a
+@ \Delta a_2 | absolute error of the second reading | same unit as a
+
+p-xi-1-9
+= Dimensional formula of pressure
+@ P | pressure | Pa
+
+p-xi-1-10
+= Dimensional formula of the gravitational constant
+
+p-xi-1-11
+= Small errors
+
+## Dimensions of Physical Quantities
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ K | dimension of temperature | -
+@ A | dimension of electric current | -
+@ mol | dimension of amount of substance | -
+== Dimensional formula, from the quantity's defining equation
+p-xi-1-63
+@ A | area | m²
+p-xi-1-64
+@ V | volume | m³
+p-xi-1-65
+@ \rho | density | kg m⁻³
+p-xi-1-66
+@ v | velocity | m s⁻¹
+p-xi-1-67
+@ a | acceleration | m s⁻²
+p-xi-1-68
+@ p | linear momentum | kg m s⁻¹
+p-xi-1-69
+@ J | impulse | N s
+p-xi-1-70
+@ W | work | J
+p-xi-1-71
+= Same dimensions as work, though torque is a different quantity
+@ \tau | torque | N m
+p-xi-1-72
+@ I | moment of inertia | kg m²
+p-xi-1-73
+= An angle has no dimensions
+@ \omega | angular velocity | rad s⁻¹
+p-xi-1-74
+@ \alpha | angular acceleration | rad s⁻²
+p-xi-1-75
+@ L | angular momentum | kg m² s⁻¹
+p-xi-1-76
+@ f | frequency | Hz
+p-xi-1-77
+@ \sigma_s | stress | N m⁻²
+p-xi-1-78
+= The same for all three moduli of elasticity
+@ Y | Young's modulus | N m⁻²
+p-xi-1-79
+@ S | surface tension | N m⁻¹
+p-xi-1-80
+@ \eta | coefficient of viscosity | Pa s
+p-xi-1-81
+@ c | specific heat capacity | J kg⁻¹ K⁻¹
+p-xi-1-82
+= Here L on the left is the latent heat; the L inside the brackets is the dimension of length
+@ L | specific latent heat (left); dimension of length (right) | J kg⁻¹
+p-xi-1-83
+@ C | heat capacity | J K⁻¹
+p-xi-1-84
+@ R | molar gas constant | J mol⁻¹ K⁻¹
+p-xi-1-85
+@ k_B | Boltzmann constant | J K⁻¹
+p-xi-1-86
+= The same dimensions as angular momentum
+@ h | Planck constant | J s
+p-xi-1-87
+@ K | coefficient of thermal conductivity (left); dimension of temperature (right) | W m⁻¹ K⁻¹
+p-xi-1-88
+@ \sigma | Stefan–Boltzmann constant | W m⁻² K⁻⁴
+p-xi-1-89
+= The same for the coefficients of linear, area and volume expansion
+@ \alpha | coefficient of linear expansion | K⁻¹
+p-xi-1-91
+@ k | spring constant | N m⁻¹
+p-xi-1-92
+= The same dimensions as pressure
+@ u | energy density (energy per unit volume) | J m⁻³
+p-xi-1-93
+@ V_g | gravitational potential | J kg⁻¹
+p-xi-1-94
+= The same dimensions as acceleration
+@ E_g | gravitational field intensity | N kg⁻¹
+p-xi-1-95
+= Reciprocal of the bulk modulus
+@ \kappa | compressibility | Pa⁻¹
+p-xi-1-96
+@ v | velocity of a layer of liquid | m s⁻¹
+@ x | distance perpendicular to the flow | m
+p-xi-1-99
+= k = 2π/λ
+@ k | angular wave number | rad m⁻¹
+p-xi-1-100
+@ I | intensity of a wave | W m⁻²
+p-xi-1-102
+@ k_g | radius of gyration | m
+p-xi-1-104
+@ R_{th} | thermal resistance | K W⁻¹
+p-xi-1-105
+@ T | temperature | K
+@ x | distance along the conductor | m
+p-xi-1-106
+@ b | Wien's displacement constant | m K
+p-xi-1-107
+= Current is a base quantity
+@ I | electric current | A
+p-xi-1-108
+@ q | electric charge | C
+p-xi-1-109
+@ \varepsilon_0 | permittivity of free space | C² N⁻¹ m⁻²
+p-xi-1-110
+@ \mu_0 | permeability of free space | T m A⁻¹
+p-xi-1-111
+= Amount of substance is a base quantity
+@ n | amount of substance | mol
+p-xi-1-112
+@ N_A | Avogadro constant | mol⁻¹
+p-xi-1-113
+= Each is a ratio of two like quantities, so it has no unit or dimensions
+@ e | coefficient of restitution | no unit
+@ \mu | coefficient of friction | no unit
+@ R_e | Reynolds number | no unit
+@ \gamma | ratio of the specific heats of a gas | no unit
+p-xi-1-114
+= The base quantities used in ISC: [current] is A, [temperature] K, [amount] mol
+p-xi-1-115
+= Q depends only on mass, length and time
+@ Q | any physical quantity
+@ a, b, c | dimensions of Q in mass, length and time | no unit
+p-xi-1-117
+= An angle is a ratio of two lengths
+@ \theta | angle | rad
+@ s | arc length | m
+@ r | radius | m
+
+## Dimensional Analysis
+p-xi-1-118
+= Every correct physical equation; only like quantities can be added or equated
+@ A | a term in the equation
+@ B | another term added to A | same unit as A
+
+p-xi-1-119
+= Q depends on mass, length and time only, as a product of powers
+@ Q | the quantity
+@ k | dimensionless constant (not found by this method) | no unit
+@ M | mass it depends on | kg
+@ L | length it depends on | m
+@ T | time it depends on | s
+@ a, b, c | the powers | no unit
+
+p-xi-1-120
+= The quantity's dimensional formula is MᵃLᵇTᶜ
+@ n_1 | numerical value in the first system | no unit
+@ n_2 | numerical value in the second system | no unit
+@ M_1 | unit of mass in the first system | kg
+@ M_2 | unit of mass in the second system | kg
+@ L_1 | unit of length in the first system | m
+@ L_2 | unit of length in the second system | m
+@ T_1 | unit of time in the first system | s
+@ T_2 | unit of time in the second system | s
+@ a, b, c | powers of M, L and T in the dimensional formula | no unit
+
+p-xi-1-121
+= Each term of s = ut + ½at² has the dimensions of length
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-122
+= Small swings; assumes T depends only on l, g and m
+@ T | time period of the pendulum | s
+@ l | length of the pendulum | m
+@ a, b, c | the unknown powers | no unit
+@ k | dimensionless constant (2π, from theory) | no unit
+
+p-xi-1-123
+= Assumes E depends only on m and v
+@ E | kinetic energy | J
+@ a, b | the unknown powers | no unit
+@ k | dimensionless constant (½, from theory) | no unit
+
+p-xi-1-124
+= Assumes F depends only on η, r and v (a small sphere moving slowly)
+@ F | viscous drag | N
+@ \eta | coefficient of viscosity | Pa s
+@ r | radius of the sphere | m
+@ v | speed | m s⁻¹
+@ a, b, c | the unknown powers | no unit
+@ k | dimensionless constant (6π, from theory) | no unit
+
+p-xi-1-125
+= Assumes F depends only on m, v and r
+@ F | centripetal force | N
+@ v | speed | m s⁻¹
+@ r | radius of the circle | m
+@ a, b, c | the unknown powers | no unit
+@ k | dimensionless constant (1, from theory) | no unit
+
+p-xi-1-126
+= From Newton's law of gravitation, F = Gm₁m₂/r²
+@ F | gravitational force | N
+@ r | distance between the masses | m
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-127
+= Reynolds number for a liquid flowing in a tube
+@ R_e | Reynolds number | no unit
+@ \rho | density of the liquid | kg m⁻³
+@ v | speed of flow | m s⁻¹
+@ d | diameter of the tube | m
+@ \eta | coefficient of viscosity | Pa s
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-128
+= Quantities that share a dimensional formula
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-129
+= In vacuum
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-130
+= For a photon, E = pc, so E/c is a momentum
+@ E | energy | J
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xi-1-132
+= Limits of the method of dimensions
+
+## Vernier Callipers, Screw Gauge and Spherometer
+p-xi-1-158
+= Any instrument with a main scale and a vernier or circular scale
+
+p-xi-1-159
+= N vernier divisions equal N − 1 main scale divisions
+@ N | number of divisions on the vernier scale | no unit
+
+p-xi-1-160
+= N vernier divisions equal N − 1 main scale divisions
+@ N | number of divisions on the vernier scale | no unit
+
+p-xi-1-161
+= 1 MSD = 1 mm and 10 vernier divisions
+
+p-xi-1-162
+= Vernier callipers; correct for zero error afterwards
+
+p-xi-1-163
+= Jaws closed; + when the vernier zero is to the right of the main scale zero
+
+p-xi-1-164
+= Any instrument with a zero error; the zero error is taken with its sign
+
+p-xi-1-165
+= Jaws closed with the vernier zero to the left of the main scale zero
+@ N | number of divisions on the vernier scale | no unit
+@ n | vernier division that coincides when the jaws are closed | no unit
+
+p-xi-1-166
+= Turn the screw in one direction only, to avoid backlash error
+
+p-xi-1-167
+= Screw gauge (and spherometer)
+
+p-xi-1-168
+= Screw gauge; correct for zero error afterwards
+
+p-xi-1-169
+= Zero error taken with its sign
+
+p-xi-1-170
+= Faces in contact; + when the circular-scale zero is below the reference line
+@ n | circular scale division in line with the reference line | no unit
+@ N | number of divisions on the circular scale | no unit
+
+p-xi-1-171
+= Spherometer; one turn of the disc moves the screw one pitch
+
+p-xi-1-172
+= Spherometer on a spherical surface; l and h in the same unit
+@ R | radius of curvature | m
+@ l | mean distance between the outer legs | m
+@ h | height of the central screw above the plane of the legs (sagitta) | m
+
+p-xi-1-173
+= Spherometer: three outer legs at A, B and C
+@ l | mean distance between the outer legs | m
+@ A, B, C | the tips of the three outer legs | -
+@ h | height of the central screw above the plane of the legs | m
+
+p-xi-1-174
+= Sphere of measured diameter d
+@ V | volume of the sphere | m³
+@ d | diameter | m
+
+p-xi-1-175
+= Wire of circular cross-section
+@ A | area of cross-section | m²
+@ r | radius of the wire | m
+@ d | diameter of the wire | m

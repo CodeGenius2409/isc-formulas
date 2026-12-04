@@ -114,6 +114,8 @@ export interface Paper {
   reviewedOnly?: boolean;
   /** Set when there weren't enough reviewed blueprints, so some unreviewed ones filled the paper. */
   reviewNote?: string;
+  /** The chapters (unit numbers) the paper was limited to, as for an exam; all of them when absent. */
+  units?: number[];
 }
 
 export interface TopicResult {
@@ -136,6 +138,7 @@ export interface PaperResult {
   seed?: number;
   generatedShare?: number;
   reviewedOnly?: boolean;
+  units?: number[];
 }
 
 /** Off by default: unreviewed blueprints stay in use, with their note. */
@@ -179,6 +182,20 @@ export interface GeneratedOption {
   fresh?: Freshness;
   /** Only reviewed blueprints, unless there aren't enough of them. */
   reviewedOnly?: boolean;
+  /** A paper on some chapters only: a section drawn from fixed units none of which is chosen is left out. */
+  units?: number[];
+}
+
+/** The marks a section is worth: its slots, or what the chosen number of questions are worth. */
+const sectionMarks = (s: SectionSpec) => (s.choose ? s.choose * Math.max(...s.slots.map((slot) => slot.marks)) : s.slots.reduce((sum, slot) => sum + slot.marks * slot.count, 0));
+
+/** The paper's structure on some chapters only: a section drawn from fixed units, none of them chosen, is left out, and the total follows. */
+export function specFor(subject: SubjectId, level: ClassLevel, units?: number[]): PaperSpec {
+  const full = paperSpec(subject, level);
+  if (!units?.length) return full;
+  const chosen = new Set(units);
+  const kept = full.sections.filter((s) => !s.units || s.units.some((u) => chosen.has(u)));
+  return kept.length === full.sections.length ? full : { total: kept.reduce((sum, s) => sum + sectionMarks(s), 0), sections: kept };
 }
 
 /** The short note when a choice has run out of unseen facts. Nothing is said when it hasn't. */
@@ -195,8 +212,8 @@ export function reviewNoteFor(count: number): string | undefined {
 }
 
 /** The slots of a paper, with what the bank can supply for each, so a share can be planned and explained. */
-export function paperSlots(subject: SubjectId, level: ClassLevel, bank: LoadedBank): SlotCount[] {
-  const spec = paperSpec(subject, level);
+export function paperSlots(subject: SubjectId, level: ClassLevel, bank: LoadedBank, units?: number[]): SlotCount[] {
+  const spec = specFor(subject, level, units);
   const taken = new Map<number, number>();
   return spec.sections.flatMap((section) =>
     section.slots.map((slot) => {
@@ -211,8 +228,10 @@ export function paperSlots(subject: SubjectId, level: ClassLevel, bank: LoadedBa
 
 /** Builds a paper. Pure apart from reading the bank, so that a test can check its structure. */
 export function assemblePaper(subject: SubjectId, level: ClassLevel, bank: LoadedBank, weights: Map<number, number>, rng: Rng, now: number, generated?: GeneratedOption): Paper {
-  const spec = paperSpec(subject, level);
-  const plan = generated ? planShare(paperSlots(subject, level, bank), generated.share) : null;
+  const spec = specFor(subject, level, generated?.units);
+  // A shorter paper gets the same time per mark.
+  const minutes = Math.round((PAPER_MINUTES * spec.total) / paperSpec(subject, level).total);
+  const plan = generated ? planShare(paperSlots(subject, level, bank, generated.units), generated.share) : null;
   const share = plan?.share ?? 0;
   const composer = createComposer({ subject, level, set: generated?.set, weights, share, rng, fresh: generated?.fresh, reviewedOnly: generated?.reviewedOnly, madeTarget: plan?.generated ?? 0, places: spec.sections.reduce((sum, s) => sum + s.slots.reduce((n, slot) => n + slot.count, 0), 0) });
   // The sections of longest questions fill first: they have the fewest generated questions, so a shortfall there can still be made
@@ -245,22 +264,38 @@ export function assemblePaper(subject: SubjectId, level: ClassLevel, bank: Loade
     return { i, section: { name: section.name, note: section.note, choose: section.choose, questions, ...(Object.keys(alternatives).length ? { alternatives } : {}) } };
   });
   const sections = built.sort((a, b) => a.i - b.i).map((b) => b.section);
-  return { subject, level, total: spec.total, startedAt: now, endsAt: now + PAPER_MINUTES * 60_000, sections, answers: {}, generatedShare: generated ? share : 0, ...(generated?.reviewedOnly ? { reviewedOnly: true, reviewNote: reviewNoteFor(composer.unreviewedFill) } : {}) };
+  return { subject, level, total: spec.total, startedAt: now, endsAt: now + minutes * 60_000, sections, answers: {}, generatedShare: generated ? share : 0, ...(generated?.reviewedOnly ? { reviewedOnly: true, reviewNote: reviewNoteFor(composer.unreviewedFill) } : {}) };
 }
 
-export async function startPaper(subject: SubjectId, level: ClassLevel, options: { share?: number; seed?: number; diagrams?: boolean; reviewedOnly?: boolean } = {}): Promise<Paper> {
+export async function startPaper(subject: SubjectId, level: ClassLevel, options: { share?: number; seed?: number; diagrams?: boolean; reviewedOnly?: boolean; units?: number[] } = {}): Promise<Paper> {
   const share = options.share ?? 0;
-  const [bank, weights, set] = await Promise.all([loadBank(subject, level), unitWeights(subject, level), loadBlueprints(subject, level), ensureFactHistory()]);
+  const [allBank, allWeights, allSet] = await Promise.all([loadBank(subject, level), unitWeights(subject, level), loadBlueprints(subject, level), ensureFactHistory()]);
+  const { bank, weights, set } = limitToUnits(allBank, allWeights, allSet, options.units);
+  const units = options.units?.filter((u) => weights.has(u) && weights.size < allWeights.size);
   const seed = options.seed ?? Math.floor(Math.random() * 2 ** 31);
   // A paper opened from a link has to come out the same, so history has no say in it.
   const fresh = options.seed === undefined ? studentFreshness() : undefined;
-  const built = assemblePaper(subject, level, bank, weights, seededRng(seed), Date.now(), { set, share, fresh, reviewedOnly: options.reviewedOnly });
+  const built = assemblePaper(subject, level, bank, weights, seededRng(seed), Date.now(), { set, share, fresh, reviewedOnly: options.reviewedOnly, units });
   const shown = built.sections.flatMap((s) => [...s.questions, ...Object.values(s.alternatives ?? {})].map(historyKeys));
   const repeats = fresh ? shown.filter((keys) => fresh.resting(keys)).length : 0;
-  const paper = { ...built, seed, diagrams: options.diagrams ?? true, repeatNote: repeatNoteFor(repeats, factGapStore.get()) };
+  const paper = { ...built, seed, diagrams: options.diagrams ?? true, repeatNote: repeatNoteFor(repeats, factGapStore.get()), ...(units?.length ? { units: [...units].sort((a, b) => a - b) } : {}) };
   noteFactsShown(shown.flat());
   paperStore.set(paper);
   return paper;
+}
+
+/**
+ * A paper on some chapters only, as for a school test or one exam's portion: questions, blueprints and marks
+ * come only from those units. Without units, or with none that exist, the whole syllabus.
+ */
+export function limitToUnits<S extends { blueprints: { unit: number }[] }>(bank: LoadedBank, weights: Map<number, number>, set: S, units?: number[]): { bank: LoadedBank; weights: Map<number, number>; set: S } {
+  const keep = new Set((units ?? []).filter((u) => weights.has(u)));
+  if (!keep.size) return { bank, weights, set };
+  return {
+    bank: { ...bank, defs: bank.defs.filter((d) => keep.has(d.unit)) },
+    weights: new Map([...weights].filter(([u]) => keep.has(u))),
+    set: { ...set, blueprints: set.blueprints.filter((b) => keep.has(b.unit)) },
+  };
 }
 
 /** The same, under the name the tests know it by. */
@@ -328,6 +363,7 @@ export function paperResult(paper: Paper): PaperResult {
     seed: paper.seed,
     generatedShare: paper.generatedShare,
     ...(paper.reviewedOnly ? { reviewedOnly: true } : {}),
+    ...(paper.units?.length ? { units: paper.units } : {}),
   };
 }
 

@@ -1,0 +1,416 @@
+# Chemistry XI, 2. Structure of Atom
+@ n | principal quantum number | no unit
+@ l | azimuthal quantum number | no unit
+@ m_l | magnetic quantum number | no unit
+@ m_s | spin quantum number | no unit
+@ Z | atomic number | no unit
+@ \lambda | wavelength | m
+@ \nu | frequency | Hz
+@ \bar\nu | wave number | m⁻¹
+@ E | energy | J
+@ m | mass of the particle | kg
+@ m_e | mass of an electron | kg | k:me
+@ E_n | energy of the electron in the nth orbit | J
+@ r_n | radius of the nth orbit | m
+@ R_H | Rydberg constant | m⁻¹ | k:RH
+@ n_1 | number of the lower level | no unit
+@ n_2 | number of the upper level | no unit
+
+## Quantum & Bohr
+c-xi-2-3
+= Any particle, measured at the same time; ISC numericals use h/4π
+@ \Delta x | uncertainty in position | m
+@ \Delta p | uncertainty in momentum | kg m s⁻¹
+
+c-xi-2-4
+= Hydrogen atom or a one-electron ion (He⁺, Li²⁺), Bohr model
+@ E_n | energy of the electron in the nth orbit | eV
+
+c-xi-2-5
+= Hydrogen atom or a one-electron ion, Bohr model; r_n in Å
+
+c-xi-2-10
+= Allowed values for an electron in an atom
+
+c-xi-2-12
+= Hydrogen; n₂ > n₁. For a one-electron ion multiply by Z²
+
+c-xi-2-14
+= Each shell n holds n² orbitals
+
+## Subatomic Particles & Nuclear Symbols
+c-xi-2-2
+= Symbol for a nucleus or atom of element X
+@ {}^{A}_{Z}\text{X} | element X with mass number A and atomic number Z | -
+
+c-xi-2-6
+= Any atom: protons and neutrons are the nucleons
+@ A | mass number | no unit
+@ N | number of neutrons | no unit
+
+c-xi-2-8
+= An ion: a cation has lost electrons, an anion gained them
+
+c-xi-2-19
+= Alpha particles fired at beryllium (Chadwick, 1932)
+
+c-xi-2-20
+= Orders of magnitude, from Rutherford's scattering
+@ r_{\text{atom}} | radius of an atom | m
+@ r_{\text{nucleus}} | radius of a nucleus | m
+
+c-xi-2-22
+= Thin gold foil bombarded with alpha particles
+@ \alpha | alpha particles | -
+
+c-xi-2-23
+= A helium nucleus: charge +2, mass 4 u
+@ \alpha | an alpha particle | -
+
+## Electromagnetic Radiation & Planck
+c-xi-2-24
+= Electromagnetic radiation in vacuum
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+c-xi-2-25
+= Any wave
+@ T | time period | s
+
+c-xi-2-26
+= Any electromagnetic radiation; often quoted in cm⁻¹
+
+c-xi-2-28
+= Planck: energy is emitted or absorbed in whole quanta
+@ E | energy of n quanta | J
+@ n | number of quanta | no unit
+
+c-xi-2-29
+= One mole of photons of wavelength λ; divide by 1000 for kJ mol⁻¹
+@ E | energy of one mole of photons | J mol⁻¹
+
+c-xi-2-30
+= E in eV with λ in nm, from hc ≈ 1240 eV nm
+@ E | energy of a photon, in eV | eV
+@ \lambda | wavelength, in nm | nm
+
+c-xi-2-31
+= Value of the product of Planck's constant and the speed of light
+
+c-xi-2-32
+= Monochromatic radiation of total energy E
+@ n | number of photons | no unit
+@ E | total energy of the radiation | J
+
+c-xi-2-33
+= Light of frequency ν above the threshold ν₀ falling on a metal
+@ \nu_0 | threshold frequency | Hz
+@ m | mass of an electron | kg | k:me
+@ v_{\max} | greatest speed of the photoelectrons | m s⁻¹
+
+c-xi-2-34
+= Photoemission only if ν ≥ ν₀ (λ ≤ λ₀)
+@ \text{K.E.}_{\max} | greatest kinetic energy of the photoelectrons | J
+@ \nu_0 | threshold frequency | Hz
+@ \lambda_0 | threshold wavelength | m
+
+c-xi-2-36
+= The stopping potential just stops the fastest photoelectrons
+@ V_0 | stopping potential | V
+@ \text{K.E.}_{\max} | greatest kinetic energy of the photoelectrons | J
+
+c-xi-2-37
+= Electromagnetic spectrum in order of increasing wavelength
+@ \gamma | gamma rays | -
+@ \text{UV} | ultraviolet | -
+@ \text{IR} | infrared | -
+
+c-xi-2-38
+= Light the human eye can see, violet to red
+
+c-xi-2-39
+= Planck's explanation of black-body radiation
+
+## Bohr Model
+== Hydrogen atom or a one-electron ion (He⁺, Li²⁺), Bohr model
+c-xi-2-40
+= Bohr's postulate: only orbits with these angular momenta are allowed
+@ v | speed of the electron | m s⁻¹
+@ r | radius of the orbit | m
+
+c-xi-2-41
+= A stationary orbit holds a whole number of de Broglie wavelengths
+@ r | radius of the orbit | m
+
+c-xi-2-42
+= First orbit of hydrogen
+@ a_0 | Bohr radius | m
+
+c-xi-2-43
+
+c-xi-2-44
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+
+c-xi-2-45
+= Energy per atom
+
+c-xi-2-46
+= Energy per mole of atoms
+
+c-xi-2-47
+= Bound electron: the total energy is negative
+@ \text{K.E.} | kinetic energy of the electron | J
+@ \text{P.E.} | potential energy of the electron | J
+
+c-xi-2-48
+= Positive for a jump up (absorption), negative for a fall (emission)
+@ \Delta E | energy difference between the orbits | J
+@ E_{n_2} | energy of level n₂ | J
+@ E_{n_1} | energy of level n₁ | J
+
+c-xi-2-49
+= Bohr's frequency condition: the photon carries the energy difference
+@ \Delta E | energy difference between the levels | J
+@ E_{n_2} | energy of the upper level | J
+@ E_{n_1} | energy of the lower level | J
+
+c-xi-2-52
+= Removing the electron from level n to infinity
+@ \text{I.E.} | ionisation energy | eV
+
+c-xi-2-53
+= Hydrogen atom in its ground state (n = 1 to ∞)
+@ \text{I.E.} | ionisation energy | eV
+@ \text{H} | a hydrogen atom | -
+
+c-xi-2-54
+= Comparing orbits, or species of different Z
+@ r | radius of the orbit | m
+@ v | speed of the electron | m s⁻¹
+@ E | energy of the orbit | J
+
+c-xi-2-55
+= Coulomb attraction to a nucleus of charge Ze
+@ e | charge of an electron (magnitude) | C | k:e
+@ \varepsilon_0 | permittivity of free space | C² N⁻¹ m⁻² | k:eps0
+
+c-xi-2-56
+= Many atoms falling from level n₂ to level n₁ by every route
+@ n_2 | number of the starting (upper) level | no unit
+@ n_1 | number of the final (lower) level | no unit
+
+c-xi-2-58
+= What Bohr's model cannot explain
+
+## Hydrogen Spectrum
+== Hydrogen atom; an electron falling from level n₂ to level n₁ (n₂ > n₁) emits the line
+c-xi-2-60
+= Hydrogen-like species of atomic number Z; Z = 1 for hydrogen
+@ R | Rydberg constant | m⁻¹ | k:RH
+
+c-xi-2-61
+= Equal to the ionisation energy of hydrogen
+
+c-xi-2-67
+= Series limit: n₂ → ∞, the shortest wavelength of the series
+@ \bar\nu_\infty | wave number of the series limit | m⁻¹
+@ n_2 | number of the upper level | no unit
+
+c-xi-2-68
+= The first (longest-wavelength) line: n₂ = n₁ + 1
+@ \bar\nu_{\min} | wave number of the first line | m⁻¹
+
+c-xi-2-69
+= Transition n = 3 → 2
+
+c-xi-2-71
+= Transition n = ∞ → 1
+
+c-xi-2-72
+= Line spectra are characteristic of each element
+
+## Matter Waves & Uncertainty
+== Any particle; noticeable only for tiny ones such as electrons
+c-xi-2-76
+= Position and velocity measured at the same time
+@ \Delta x | uncertainty in position | m
+@ \Delta v | uncertainty in velocity | m s⁻¹
+
+c-xi-2-77
+= Position known to within Δx
+@ \Delta v_{\min} | least uncertainty in velocity | m s⁻¹
+@ \Delta x | uncertainty in position | m
+
+c-xi-2-78
+= Energy measured over a time interval
+@ \Delta E | uncertainty in energy | J
+@ \Delta t | uncertainty in time | s
+
+c-xi-2-79
+= Bodies of the same speed
+
+c-xi-2-80
+= Electron diffraction by a crystal (Davisson and Germer)
+@ p | momentum of the electron | kg m s⁻¹
+
+## Quantum Mechanical Model
+c-xi-2-81
+= An electron in an atom (time-independent)
+@ \hat H | Hamiltonian operator: acting on ψ, it gives the total energy | J
+@ \psi | wave function of the electron | -
+@ E | total energy of the electron | J
+
+c-xi-2-84
+= ψ itself has no physical meaning; |ψ|² is a probability density
+@ \psi | wave function of the electron | -
+@ \tau | volume (dτ: a small volume element) | m³
+
+c-xi-2-87
+= Allowed values for an electron in an atom
+
+c-xi-2-88
+= Hydrogen: energy depends on n alone; many-electron atoms: on n and l
+
+c-xi-2-89
+= Subshell letters for each value of l
+@ s,\ p,\ d,\ f | subshells with l = 0, 1, 2, 3 | -
+
+c-xi-2-90
+= For each value of l there are 2l + 1 values of m_l
+
+c-xi-2-91
+= Two spin states for each electron
+
+c-xi-2-92
+= Shell n has n subshells, l = 0 to n − 1
+
+c-xi-2-93
+= Each value of m_l is one orbital
+
+c-xi-2-94
+= Two electrons, of opposite spin, in each orbital
+
+c-xi-2-95
+= Shell n holds n² orbitals
+
+c-xi-2-96
+= Any orbital
+
+c-xi-2-97
+= Any orbital
+
+c-xi-2-98
+= Radial plus angular nodes
+
+c-xi-2-99
+= Radial nodes from n − l − 1
+
+c-xi-2-100 !beyond
+= Any orbital; zero for s orbitals
+@ L | orbital angular momentum | J s
+
+c-xi-2-104
+= Ions or atoms with n unpaired electrons; spin only, orbital motion ignored
+@ \mu | magnetic moment | BM
+@ n | number of unpaired electrons | no unit
+
+c-xi-2-105 !beyond
+= n unpaired electrons with parallel spins
+@ S | total spin, n/2 | no unit
+@ n | number of unpaired electrons | no unit
+
+c-xi-2-108
+= Spin-only values
+@ n | number of unpaired electrons | no unit
+
+c-xi-2-109
+= Magnetic behaviour from the electron configuration
+
+c-xi-2-110
+= Sum of 2(2l + 1) over the subshells of shell n
+
+c-xi-2-111
+= Shapes of the boundary surfaces
+@ s,\ p,\ d | orbitals with l = 0, 1 and 2 | -
+@ d_{z^2} | the d orbital along the z-axis | -
+
+c-xi-2-112
+= Five d orbitals (l = 2), named by their orientation
+@ d_{xy},\ d_{yz},\ d_{zx},\ d_{x^2-y^2},\ d_{z^2} | the five d orbitals | -
+
+c-xi-2-113
+= Three p orbitals (l = 1), along the x, y and z axes
+@ p_x,\ p_y,\ p_z | the three p orbitals | -
+
+c-xi-2-114
+= Orientation of the four-lobed d orbitals
+@ d_{xy},\ d_{yz},\ d_{zx},\ d_{x^2-y^2} | the four-lobed d orbitals | -
+
+c-xi-2-115
+= Many-electron atoms, within one shell
+@ E_{ns},\ E_{np},\ E_{nd},\ E_{nf} | energies of the s, p, d and f subshells of shell n | J
+
+c-xi-2-116
+= Hydrogen (one electron): orbitals of the same shell have the same energy
+
+## Electronic Configuration
+c-xi-2-117
+= Ground-state filling order (Madelung rule)
+
+c-xi-2-118
+= Order of filling in ground-state atoms
+
+c-xi-2-119
+= Lower n + l fills first; on a tie, lower n first
+
+c-xi-2-120
+= Any atom: at most two electrons in an orbital, with opposite spins
+
+c-xi-2-121
+= Degenerate orbitals (the same subshell)
+
+c-xi-2-122
+= n electrons of parallel spin in one subshell
+@ n | number of electrons with parallel spins | no unit
+
+c-xi-2-123
+= Half-filled and completely filled subshells
+
+c-xi-2-124
+= d-block elements; n is the outermost shell
+
+c-xi-2-125
+= f-block elements; n is the outermost shell
+
+c-xi-2-126
+= Half-filled 3d is more stable than the order of filling predicts
+
+c-xi-2-127
+= Completely filled 3d is more stable than the order of filling predicts
+
+c-xi-2-128
+= Half-filled or filled d subshells again
+
+c-xi-2-129
+= Normal filling by the aufbau principle
+
+c-xi-2-130
+= Transition metals forming cations: the ns electrons leave first
+
+c-xi-2-131
+= Ions with an argon core, [Ar]
+
+c-xi-2-132
+= Shorthand for inner electrons
+
+c-xi-2-133
+= Capacity 2(2l + 1) for a subshell and 2n² for a shell
+@ K,\ L,\ M,\ N | shells with n = 1, 2, 3, 4 | -
+
+c-xi-2-134
+= Filling by the aufbau principle
+
+c-xi-2-135
+= Species with the same number of electrons, 10 here
+
+c-xi-2-136
+= Hund's rule: one electron in each orbital of the subshell

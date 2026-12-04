@@ -1,0 +1,126 @@
+# Computer Science XI, 7. Variables, Expressions
+
+## Core Concepts
+cs-xi-2-1
+= Java (and Python) arithmetic; brackets override the order
+cs-xi-2-2
+= Both operands int (or long); b ≠ 0
+@ `a` | the dividend | -
+@ `b` | the divisor | -
+cs-xi-2-15
+= Standard 7-bit ASCII
+cs-xi-2-16
+= Unicode gives every character in every script its own code
+
+## Variables and Assignment
+== Java
+cs-xi-7-1
+@ `type` | the data type | -
+@ `name` | the variable's name | -
+cs-xi-7-2
+@ `PI` | a named constant | -
+cs-xi-7-3
+@ `variable` | the L-value, which receives the value | -
+@ `expression` | the R-value, worked out first | -
+cs-xi-7-4
+cs-xi-7-5
+= Any two variables of the same type
+@ `t` | a temporary variable | -
+@ `a` | the first variable | -
+@ `b` | the second variable | -
+
+## Operators and Precedence
+== Java operators
+cs-xi-7-6
+cs-xi-7-7
+cs-xi-7-8
+= int a and b, b ≠ 0
+@ `a` | the dividend | -
+@ `b` | the divisor | -
+cs-xi-7-9
+cs-xi-7-10
+@ `x` | the variable incremented | -
+@ `y` | the variable that receives the value | -
+cs-xi-7-11
+@ `x` | the variable incremented | -
+@ `y` | the variable that receives the value | -
+cs-xi-7-12
+cs-xi-7-13
+@ `x` | the variable changed | -
+@ `y` | the other operand | -
+cs-xi-7-14
+cs-xi-7-15
+= Operands are boolean
+@ `!` | logical NOT | -
+cs-xi-7-16
+cs-xi-7-17
+@ `!` | logical NOT | -
+cs-xi-7-18
+= The two expressions must have compatible types
+cs-xi-7-19
+cs-xi-7-20
+= Highest first; brackets override
+cs-xi-7-21
+= Operators of equal precedence
+cs-xi-7-22
+= + with at least one String operand
+cs-xi-7-23
+= Translating formulas into Java
+cs-xi-7-24
+= Converting Celsius to Fahrenheit
+@ `f` | temperature in degrees Fahrenheit | -
+@ `c` | temperature in degrees Celsius | -
+
+## Math Class
+== java.lang.Math; arguments in radians for trigonometric methods
+cs-xi-7-25
+cs-xi-7-26
+cs-xi-7-27
+cs-xi-7-28
+cs-xi-7-29
+cs-xi-7-30
+cs-xi-7-31
+cs-xi-7-32
+= Half-way values round towards positive infinity
+cs-xi-7-33
+cs-xi-7-34
+cs-xi-7-35
+cs-xi-7-36
+= Integers a ≤ b
+@ `a` | the smallest value wanted | -
+@ `b` | the largest value wanted | -
+cs-xi-7-37
+cs-xi-7-38
+cs-xi-7-39
+= x > 0
+cs-xi-7-40
+= x > 0
+cs-xi-7-41
+= x > 0; b > 0, b ≠ 1
+@ `b` | the base | -
+cs-xi-7-42
+cs-xi-7-43
+cs-xi-7-44
+cs-xi-7-45
+cs-xi-7-46
+cs-xi-7-47
+cs-xi-7-48
+= x a double; floating point may still show tiny errors
+@ `x` | the number to round | -
+cs-xi-7-49
+= a ≥ 0, b > 0, int arithmetic
+@ `a` | the dividend | -
+@ `b` | the divisor | -
+cs-xi-7-50
+= n ≥ 0 and not too large (doubles are exact only up to 2⁵³)
+@ `n` | the number tested | -
+
+## Bitwise Operators (supporting)
+== Java int and long values (bitwise operators are not in the syllabus)
+cs-xi-7-51 !beyond
+cs-xi-7-52 !beyond
+cs-xi-7-53 !beyond
+cs-xi-7-54 !beyond
+cs-xi-7-55 !beyond
+cs-xi-7-56 !beyond
+cs-xi-7-57 !beyond

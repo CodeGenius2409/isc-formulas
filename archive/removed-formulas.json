@@ -819,6 +819,32 @@
   "syllabusReference": "XII units 1 to 10"
  },
  {
+  "id": "c-xii-1-2",
+  "name": "Packing efficiency (fcc)",
+  "latex": "\\text{PE}=\\frac{\\pi}{3\\sqrt{2}}\\approx 74\\%",
+  "tier": "supporting",
+  "subject": "chemistry",
+  "classLevel": "XII",
+  "unit": "1. Solutions",
+  "subtopic": "Crystal Lattices",
+  "verdict": "out",
+  "reason": "Packing efficiency is solid-state chemistry, which the 2028 Chemistry syllabus does not include; it was filed under Solutions.",
+  "syllabusReference": "v11 re-audit"
+ },
+ {
+  "id": "c-xii-1-3",
+  "name": "Packing efficiency (bcc)",
+  "latex": "\\text{PE}=\\frac{\\pi\\sqrt{3}}{8}\\approx 68\\%",
+  "tier": "supporting",
+  "subject": "chemistry",
+  "classLevel": "XII",
+  "unit": "1. Solutions",
+  "subtopic": "Crystal Lattices",
+  "verdict": "out",
+  "reason": "Packing efficiency is solid-state chemistry, which the 2028 Chemistry syllabus does not include; it was filed under Solutions.",
+  "syllabusReference": "v11 re-audit"
+ },
+ {
   "id": "c-xii-1-8",
   "name": "Packing efficiency simple cubic",
   "latex": "\\text{PE}=52.4\\%",
@@ -841,6 +867,20 @@
   "verdict": "out",
   "reason": "Solid State is not a unit in the 2028 syllabus.",
   "syllabusReference": "XII units 1 to 10"
+ },
+ {
+  "id": "c-xii-1-11",
+  "name": "Lattice enthalpy",
+  "latex": "\\Delta_{\\text{lattice}}H",
+  "note": "Energy to separate 1 mol ionic crystal",
+  "tier": "supporting",
+  "subject": "chemistry",
+  "classLevel": "XII",
+  "unit": "1. Solutions",
+  "subtopic": "Crystal Lattices",
+  "verdict": "out",
+  "reason": "Lattice enthalpy is Class XI Chemical Bonding (\"Calculation of lattice enthalpy (Born-Haber cycle)\"), where the book already treats it in full; this bare symbol was filed under Class XII Solutions.",
+  "syllabusReference": "v11 re-audit"
  },
  {
   "id": "c-xii-1-12",
@@ -1089,6 +1129,19 @@
   "verdict": "out",
   "reason": "The syllabus says: \"Integrated rate equations and half-life (only for zero and first order reactions)\".",
   "syllabusReference": "XII Unit 3"
+ },
+ {
+  "id": "c-xii-5-1",
+  "name": "Freundlich isotherm",
+  "latex": "\\frac{x}{m}=kp^{1/n}",
+  "tier": "supporting",
+  "subject": "chemistry",
+  "classLevel": "XII",
+  "unit": "1. Solutions",
+  "subtopic": "Adsorption & Colloids",
+  "verdict": "out",
+  "reason": "Adsorption isotherms are surface chemistry, which the 2028 Chemistry syllabus does not include; it was filed under Solutions.",
+  "syllabusReference": "v11 re-audit"
  },
  {
   "id": "c-xii-5-2",

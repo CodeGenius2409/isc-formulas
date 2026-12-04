@@ -1,0 +1,327 @@
+# Mathematics XI, 5. Statistics and Probability
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Statistics
+@ \bar{x} | the mean | -
+@ x_{i} | the ith observation | -
+@ n | the number of observations | -
+@ \sigma | the standard deviation (σ² is the variance) | -
+m-xi-5-1
+= Ungrouped data of n observations
+m-xi-5-2
+= Ungrouped data; the population variance (divide by n)
+m-xi-5-3
+= Ungrouped data
+m-xi-5-4 !beyond
+= x̄ ≠ 0 (the coefficient of variation is not in the syllabus)
+
+## Mean
+@ \bar{x} | the mean | -
+@ \bar{y} | the mean of the new data | -
+@ \bar{x}_{\text{new}} | the new mean | -
+@ x_{i} | the ith observation (or class mark) | -
+@ f_{i} | the frequency of xᵢ | -
+@ N | the total frequency, Σfᵢ | -
+@ n | the number of observations | -
+@ A | the assumed mean | -
+@ d_{i} | the deviation xᵢ − A | -
+@ h | the class width (common factor) | -
+@ u_{i} | the step deviation (xᵢ − A)/h | -
+@ k | a constant | -
+@ a | a constant (or the first term, or the new observation) | -
+@ b | a constant | -
+@ x | the original variable | -
+@ y | the new variable | -
+@ l | the last term | -
+@ x_{\text{correct}} | the corrected observations | -
+@ x_{\text{wrong}} | the observations as wrongly recorded | -
+m-xi-5-9
+= Data with frequencies, or grouped data using class marks
+m-xi-5-10
+= Ungrouped data of n observations
+m-xi-5-11
+= Grouped data
+m-xi-5-12
+= A is any convenient value
+m-xi-5-13
+= A is any convenient value
+m-xi-5-15
+= Classes of equal width h
+m-xi-5-16
+= Deviations measured from the mean itself
+m-xi-5-17
+= The same k added to every observation
+m-xi-5-18
+= Every observation multiplied by the same k
+m-xi-5-19
+= y = ax + b for every observation
+m-xi-5-21
+= The numbers 1, 2, …, n
+m-xi-5-22
+= Terms of an arithmetic progression
+@ a | the first term | -
+m-xi-5-23
+= One observation a added to n observations
+@ a | the new observation | -
+m-xi-5-24
+= Replace the wrong value, then divide again by n
+m-xi-5-25
+= n a positive integer
+
+## Measures of Dispersion
+@ L | the largest observation | -
+@ S | the smallest observation | -
+@ \bar{x} | the mean | -
+@ x_{i} | the ith observation (or class mark) | -
+@ f_{i} | the frequency of xᵢ | -
+@ n | the number of observations | -
+@ \sigma | the standard deviation | -
+m-xi-5-26
+= Ungrouped data
+m-xi-5-28
+= Grouped data
+m-xi-5-29
+= Ungrouped data
+m-xi-5-30
+= Data with frequencies (or class marks)
+m-xi-5-33
+= Any data set
+
+## Variance and Standard Deviation
+@ \sigma | the standard deviation (σ² is the variance) | -
+@ \bar{x} | the mean | -
+@ x_{i} | the ith observation (or class mark) | -
+@ f_{i} | the frequency of xᵢ | -
+@ N | the total frequency, Σfᵢ | -
+@ n | the number of observations | -
+@ A | the assumed mean | -
+@ d_{i} | the deviation xᵢ − A | -
+@ h | the class width | -
+@ u_{i} | the step deviation (xᵢ − A)/h | -
+@ k | a constant | -
+@ a | a constant | -
+@ b | a constant | -
+@ d | the common difference | -
+@ x | the original variable | -
+@ y | the new variable | -
+@ \sigma_{x} | standard deviation of x | -
+@ \sigma_{y} | standard deviation of y | -
+== Variance with divisor n (or N), as in the syllabus
+m-xi-5-34
+m-xi-5-35
+m-xi-5-36
+m-xi-5-37
+m-xi-5-38
+m-xi-5-39
+= A is any convenient value
+m-xi-5-40
+= A is any convenient value
+m-xi-5-41
+= A is any convenient value
+m-xi-5-42
+= Classes of equal width h
+m-xi-5-43
+= Classes of equal width h
+m-xi-5-44
+m-xi-5-45
+= A is any number
+m-xi-5-46
+= The same k added to every observation
+m-xi-5-47
+= Every observation multiplied by the same k
+m-xi-5-48
+= y = ax + b for every observation
+m-xi-5-49
+= The numbers 1, 2, …, n
+m-xi-5-50
+= n terms of an arithmetic progression
+m-xi-5-51
+= Two observations a and b
+@ a | the first observation | -
+@ b | the second observation | -
+m-xi-5-52
+m-xi-5-53
+m-xi-5-54
+= Recompute both sums with the corrected value
+@ x | each observation | -
+
+## Combined Mean and Standard Deviation
+@ \bar{x} | the combined mean | -
+@ \sigma | the combined standard deviation | -
+@ n_{1} | size of the first group | -
+@ n_{2} | size of the second group | -
+@ \bar{x}_{1} | mean of the first group | -
+@ \bar{x}_{2} | mean of the second group | -
+@ \sigma_{1} | standard deviation of the first group | -
+@ \sigma_{2} | standard deviation of the second group | -
+@ d_{1} | x̄₁ − x̄ | -
+@ d_{2} | x̄₂ − x̄ | -
+@ k | the number of groups | -
+@ n_{i} | size of the ith group | -
+@ \bar{x}_{i} | mean of the ith group | -
+@ \sigma_{i} | standard deviation of the ith group | -
+@ d_{i} | x̄ᵢ − x̄ | -
+== Groups combined into one; variances with divisor n
+m-xi-5-55
+m-xi-5-56
+m-xi-5-57
+m-xi-5-58
+m-xi-5-59
+m-xi-5-60
+m-xi-5-61
+= Groups of equal size
+m-xi-5-62
+
+## Coefficient of Variation
+@ x | the original variable | -
+@ y | the new variable | -
+@ k | a positive constant | -
+m-xi-5-64 !beyond
+= Compare data sets by CV = σ/x̄ × 100 (not in the syllabus)
+m-xi-5-65 !beyond
+= CV is a ratio, so units cancel
+m-xi-5-66 !beyond
+= Change of scale by k > 0
+
+## Probability
+@ P | P(X): the probability of event X | -
+@ E | an event | -
+@ S | the sample space | -
+@ n | n(X): the number of outcomes in X | -
+@ A | an event | -
+@ B | an event | -
+@ A' | not A | -
+m-xi-5-5
+= Finite sample space with equally likely outcomes
+m-xi-5-6
+= Any two events
+m-xi-5-14
+= A and B independent
+m-xi-5-7
+= Any event A
+m-xii-6-29
+= P(B) ≠ 0
+
+## Sample Space & Events
+@ S | the sample space | -
+@ n | the number of coins (or dice); n(X) the number of outcomes in X | -
+@ P | P(X): the probability of event X | -
+@ A | an event | -
+@ B | an event | -
+@ A' | not A | -
+@ B' | not B | -
+@ E | an event | -
+@ E_{1} | the first event | -
+@ E_{2} | the second event | -
+@ E_{n} | the nth event | -
+@ E_{i} | the ith event | -
+@ E_{j} | the jth event | -
+@ i | an index | -
+@ j | an index | -
+@ \omega | an outcome | -
+m-xi-5-67
+= Each coin shows H or T
+m-xi-5-68
+= Each die shows 1 to 6
+m-xi-5-69
+= The sure event is S; the impossible event is the empty set
+m-xi-5-70
+= Events are subsets of the sample space
+m-xi-5-71
+= Events are subsets of the sample space
+m-xi-5-72
+= Events are subsets of the sample space
+m-xi-5-73
+= Events are subsets of the sample space
+m-xi-5-74
+= Events are subsets of the sample space
+m-xi-5-75
+= Events in the same sample space
+m-xi-5-76
+= Events in the same sample space
+m-xi-5-77
+= A partition of the sample space
+m-xi-5-78
+= Finite sample space
+m-xi-5-79
+= Finite sample space, all outcomes equally likely
+
+## Probability Laws
+@ P | P(X): the probability of event X | -
+@ E | an event | -
+@ E' | not E | -
+@ S | the sample space | -
+@ \omega | an outcome | -
+@ A | an event | -
+@ B | an event | -
+@ C | an event | -
+@ A' | not A | -
+@ B' | not B | -
+@ A_{i} | the ith event | -
+@ n | the number of events | -
+@ a | the chances for E | -
+@ b | the chances against E | -
+== Events in the same sample space
+m-xi-5-80
+m-xi-5-81
+m-xi-5-82
+m-xi-5-83
+m-xi-5-84
+m-xi-5-85
+m-xi-5-86
+m-xi-5-87
+m-xii-6-25
+m-xi-5-89
+m-xi-5-90
+m-xi-5-91
+m-xi-5-96
+m-xi-5-97 !beyond
+= Odds are not in the syllabus
+m-xi-5-98 !beyond
+= Odds are not in the syllabus
+m-xi-5-99
+= A and B independent
+m-xi-5-100
+= A₁, …, Aₙ independent
+m-xi-5-101
+= P(A), P(B) ≠ 0 for the conditional forms
+
+## Standard Probability Situations
+@ P | the probability | -
+@ n | the number of tosses, throws or items | -
+@ r | the number wanted | -
+@ s | the sum shown | -
+@ k | the number of favourable items (or the divisor) | -
+@ S | the sample space | -
+@ a | number of items of the first kind | -
+@ b | number of items of the second kind | -
+@ p | number of repeats of one letter | -
+@ q | number of repeats of another letter | -
+m-xi-5-102
+= Fair coin, independent tosses
+m-xi-5-103
+= Fair coin, independent tosses
+m-xi-5-104
+= Fair die, independent throws
+m-xi-5-105
+= Two fair dice, 2 ≤ s ≤ 12
+m-xi-5-106
+= Two fair dice
+m-xi-5-107
+= Two fair dice
+m-xi-5-108
+= A standard pack of 52 cards
+m-xi-5-109
+= One card from a well-shuffled pack of 52
+m-xi-5-110
+= All selections of r items equally likely
+m-xi-5-111
+= All selections equally likely
+@ r | number of the first kind chosen | -
+@ s | number of the second kind chosen | -
+m-xi-5-112
+= Each of 1 to n equally likely
+m-xi-5-114
+= Each branch carries its probability given the path so far
+m-xi-5-115
+= All arrangements equally likely

@@ -1,0 +1,1163 @@
+# Mathematics XI, 2. Algebra
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Complex Numbers
+@ z | a complex number | -
+@ \bar{z} | the conjugate of z | -
+@ z_{1} | a complex number | -
+@ z_{2} | a complex number | -
+@ z_{3} | a complex number | -
+@ \bar{z}_{1} | the conjugate of z₁ | -
+@ \bar{z}_{2} | the conjugate of z₂ | -
+@ z_{0} | a fixed complex number (the centre or starting point) | -
+@ z' | the image of z after the rotation | -
+@ i | the imaginary unit, i² = −1 | -
+@ a | the real part of z | -
+@ b | the imaginary part of z | -
+@ c | the real part of the second number | -
+@ d | the imaginary part of the second number | -
+@ r | the modulus |z| | -
+@ r_{1} | modulus of z₁ | -
+@ r_{2} | modulus of z₂ | -
+@ \theta | an argument of z | -
+@ \theta_{1} | an argument of z₁ | -
+@ \theta_{2} | an argument of z₂ | -
+@ \omega | a complex cube root of unity | -
+@ \bar{\omega} | the conjugate of ω | -
+@ n | an integer | -
+@ k | an integer | -
+@ x | a real number | -
+@ y | a real number | -
+@ P | a polynomial (or the point for z) | -
+@ \mathbb{C} | the set of complex numbers | -
+== z = a + ib with a and b real
+m-xi-2-1
+m-xi-2-2
+= z ≠ 0; the quadrant of (a, b) fixes θ
+m-xi-2-3
+m-xi-2-4
+= The three roots of x³ = 1
+m-xi-2-5
+= z ≠ 0; r = |z| and θ = arg z
+m-xi-2-22
+= i is defined by i² = −1
+m-xi-2-23
+= k any integer and r the remainder on dividing the power by 4
+@ r | the remainder, 0, 1, 2 or 3 | -
+m-xi-2-24
+= n any integer
+m-xi-2-25
+= a > 0 (√(−a)·√(−b) ≠ √(ab) for negative numbers)
+@ a | a positive real number | -
+m-xi-2-26
+= a, b, c, d real
+m-xi-2-27
+= a, b, c, d real
+m-xi-2-28
+= a, b, c, d real
+m-xi-2-29
+= a, b, c, d real and c + id ≠ 0
+m-xi-2-30
+m-xi-2-31
+= z ≠ 0
+m-xi-2-32
+= Any complex z
+m-xi-2-33
+= Any complex z
+m-xi-2-34
+= Any complex numbers
+m-xi-2-35
+= Any complex numbers, z₂ ≠ 0 for the quotient
+m-xi-2-36
+= n a positive integer
+m-xi-2-37
+m-xi-2-38
+= Any complex z
+m-xi-2-39
+= Any complex numbers
+m-xi-2-40
+= z₂ ≠ 0
+m-xi-2-41
+= n a positive integer (any integer if z ≠ 0)
+m-xi-2-42
+= Equality when z₁ and z₂ point the same way (one is a non-negative multiple of the other)
+m-xi-2-43
+= Any complex numbers
+m-xi-2-44
+= Any complex numbers
+m-xi-2-45
+= Any complex numbers
+m-xi-2-46
+= Any complex z
+m-xi-2-47
+= z ≠ 0: the principal value of the argument
+m-xi-2-48
+= z ≠ 0, a ≠ 0; θ is the principal argument
+@ \alpha | the acute angle tan⁻¹|b/a| | -
+m-xi-2-49
+= x and y real and not zero
+m-xi-2-50
+= z₁, z₂ ≠ 0; principal values may need ±2π added
+m-xi-2-51
+= z₁, z₂ ≠ 0; principal values may need ±2π added
+m-xi-2-52
+= z ≠ 0 and not a negative real number
+m-xi-2-53
+= z ≠ 0, n an integer
+m-xi-2-54
+= z ≠ 0; choose the sign that keeps the result in (−π, π]
+m-xi-2-55
+m-xi-2-56
+= Polar forms of z₁ and z₂
+m-xi-2-57
+= Polar forms, z₂ ≠ 0
+m-xi-2-58
+= z ≠ 0 in polar form
+m-xi-2-59
+= z ≠ 0
+m-xi-2-60 !beyond
+= Euler's form is not in the syllabus
+m-xi-2-61 !beyond
+= Euler's form is not in the syllabus
+m-xi-2-62 !beyond
+= Euler's form is not in the syllabus
+m-xi-2-64
+= Geometric meaning of multiplying by i in the Argand plane
+m-xi-2-65
+= b ≠ 0 (sgn b is +1 or −1); if b = 0 the root is real or purely imaginary
+m-xi-2-66
+= Solve the three equations for real x and y; the sign of xy is that of b
+@ x | real part of the square root | -
+@ y | imaginary part of the square root | -
+@ a | real part of the given number | -
+@ b | imaginary part of the given number | -
+m-xi-2-67
+m-xi-2-68
+m-xi-2-69
+= Points z₁ and z₂ in the Argand plane
+@ d | distance between the points | -
+m-xi-2-70
+= Points z₁ and z₂ in the Argand plane
+@ z | the midpoint | -
+m-xi-2-71
+= Internal division in the ratio m : n (m, n > 0)
+@ z | the point of division | -
+@ m | ratio part next to z₁ | -
+@ n | ratio part next to z₂ | -
+m-xi-2-72
+= r > 0
+@ z | a variable point | -
+@ r | the radius | -
+m-xi-2-73
+= z₁ ≠ z₂
+@ z | a variable point | -
+m-xi-2-74
+= z₀ itself is left out
+@ z | a variable point | -
+@ \alpha | the angle of the ray | -
+m-xi-2-75 !beyond
+= 2a > |z₁ − z₂| (loci other than circles and lines are not in the syllabus)
+@ z | a variable point | -
+@ a | half the sum of the distances | -
+m-xi-2-76 !beyond
+= Rotation anticlockwise through θ (uses Euler's form)
+@ z | the point before rotation | -
+@ \theta | the angle of rotation | -
+m-xi-2-77
+= z₁ ≠ z₂
+m-xi-2-78
+= The real part along the x-axis, the imaginary part along the y-axis
+@ P | the point (a, b) | -
+m-xi-2-79
+= Any polynomial of degree n ≥ 1 with complex (or real) coefficients
+@ n | the degree of the polynomial | -
+m-xi-2-80
+= P has real coefficients
+@ P | a polynomial with real coefficients | -
+m-xi-2-81
+m-xi-2-82
+m-xi-2-83
+= k any integer
+m-xi-2-84
+= n any integer
+m-xi-2-85
+m-xi-2-86
+m-xi-2-87
+m-xi-2-88
+= n an integer; 3 | n means 3 divides n
+m-xi-2-89
+m-xi-2-90
+= Every complex x
+@ x | a complex number | -
+m-xi-2-91
+= Every complex x
+@ x | a complex number | -
+m-xi-2-92
+= Any complex a and b
+@ a | a number | -
+@ b | a number | -
+m-xi-2-93
+= Any complex a and b
+@ a | a number | -
+@ b | a number | -
+m-xi-2-94
+= Any complex a and b
+@ a | a number | -
+@ b | a number | -
+m-xi-2-95
+= Any complex a, b and c
+@ a | a number | -
+@ b | a number | -
+@ c | a number | -
+m-xi-2-96
+m-xi-2-97
+m-xi-2-98 !beyond
+= z ≠ 0 in polar form (De Moivre's theorem is not in the syllabus)
+@ k | 0, 1 or 2, one for each root | -
+m-xi-2-99
+m-xi-2-100
+
+## Quadratic Equations
+@ a | coefficient of x² (not zero) | -
+@ b | coefficient of x | -
+@ c | constant term | -
+@ x | the unknown | -
+@ y | the new unknown | -
+@ t | the new unknown | -
+@ D | the discriminant, b² − 4ac | -
+@ \alpha | a root of the equation | -
+@ \beta | the other root | -
+@ k | a real number | -
+@ m | a part of the ratio | -
+@ n | a part of the ratio (or a power) | -
+@ p | a rational number | -
+@ q | a positive rational that is not a perfect square | -
+@ a_{1} | coefficient of x² in the first equation | -
+@ b_{1} | coefficient of x in the first equation | -
+@ c_{1} | constant term of the first equation | -
+@ a_{2} | coefficient of x² in the second equation | -
+@ b_{2} | coefficient of x in the second equation | -
+@ c_{2} | constant term of the second equation | -
+@ f | a function | -
+@ g | a function | -
+@ \mathbb{Q} | the set of rational numbers | -
+== ax² + bx + c = 0 with real a, b, c and a ≠ 0, roots α and β
+m-xi-2-7
+m-xi-2-8
+m-xi-2-9
+m-xi-2-101
+= a ≠ 0, else the equation is linear
+m-xi-2-102
+m-xi-2-103
+= D ≥ 0 for real roots
+m-xi-2-104
+m-xi-2-105
+= Real coefficients; rational roots if a, b, c are rational and D is a perfect square
+m-xi-2-106
+m-xi-2-107
+= Real coefficients
+@ i | the imaginary unit, i² = −1 | -
+m-xi-2-108
+= a, b, c rational
+m-xi-2-109
+m-xi-2-110
+= α and β are the roots wanted
+m-xi-2-111
+m-xi-2-112
+m-xi-2-113
+m-xi-2-114
+= Any α and β
+m-xi-2-115
+= Any α and β
+m-xi-2-116
+m-xi-2-117
+= c ≠ 0 (neither root is zero)
+m-xi-2-118
+= c ≠ 0
+m-xi-2-119
+m-xi-2-120
+= c ≠ 0
+m-xi-2-121
+= Any α and β
+m-xi-2-122
+= c ≠ 0
+m-xi-2-123
+m-xi-2-124
+= k ≠ 0
+m-xi-2-125
+m-xi-2-126
+m-xi-2-127
+m-xi-2-128
+= c ≠ 0
+m-xi-2-129
+= c ≠ 0
+m-xi-2-130
+m-xi-2-131
+m-xi-2-132
+m-xi-2-133
+m-xi-2-134
+m-xi-2-135
+= a and c of opposite signs, which also makes D > 0
+m-xi-2-136
+m-xi-2-137
+m-xi-2-138
+= One root is k times the other
+m-xi-2-139
+m-xi-2-140
+= Roots in the ratio m : n
+m-xi-2-141
+m-xi-2-142
+= k is the difference of the roots
+m-xi-2-143
+m-xi-2-144
+m-xi-2-145
+= Two quadratics a₁x² + b₁x + c₁ = 0 and a₂x² + b₂x + c₂ = 0 with exactly one root in common
+m-xi-2-146
+= Exactly one common root; denominators not zero
+m-xi-2-147
+= Both roots common; a₂, b₂, c₂ not zero
+m-xi-2-148
+= Two quadratics with a common root x
+m-xi-2-149
+= x ≠ 0
+m-xi-2-150
+= x ≠ 0
+m-xi-2-151
+= Solve for y, then x from y = xⁿ
+@ n | a positive integer | -
+m-xi-2-152
+= Solve for y = x², keeping only usable values
+m-xi-2-153
+= Reciprocal equation, x ≠ 0
+m-xi-2-154
+= |x| = t must be non-negative
+m-xi-2-155
+= Squaring can bring in extra roots; check each in the original equation
+m-xi-2-156
+= p > 0, p ≠ 1; y = pˣ must be positive
+@ p | the base | -
+
+## Quadratic Functions & Sign
+@ a | coefficient of x² (not zero) | -
+@ b | coefficient of x | -
+@ c | constant term | -
+@ x | the variable | -
+@ y | the value of the quadratic | -
+@ D | the discriminant, b² − 4ac | -
+@ \alpha | the smaller real root | -
+@ \beta | the larger real root | -
+@ f_{\min} | least value of the quadratic | -
+@ f_{\max} | greatest value of the quadratic | -
+@ h | x-coordinate of the vertex | -
+@ k | y-coordinate of the vertex | -
+@ \mathbb{R} | the set of real numbers | -
+== f(x) = ax² + bx + c with real a, b, c and a ≠ 0
+m-xii-3-243
+m-xi-2-158
+m-xi-2-159
+= a > 0
+m-xi-2-160
+= a < 0
+m-xi-2-161
+m-xi-2-162
+m-xi-2-163
+m-xi-2-164
+= D > 0, real roots α < β
+m-xi-2-165
+m-xi-2-166
+m-xi-2-167
+m-xi-2-168
+m-xi-2-169
+m-xi-2-170
+m-xi-2-171
+m-xi-2-172
+m-xi-2-173
+= a ≠ 0
+
+## Inequalities
+@ a | a real number | -
+@ b | a real number | -
+@ c | a real number | -
+@ d | a real number | -
+@ x | the unknown | -
+@ f | a function | -
+@ g | a function | -
+@ \alpha | the smaller root | -
+@ \beta | the larger root | -
+== a, b, c, d are real numbers
+m-xi-2-174
+m-xi-2-175
+m-xi-2-176
+m-xi-2-177
+m-xi-2-178
+m-xi-2-179
+= a and b have the same sign
+m-xi-2-180
+= Both sides non-negative
+m-xi-2-181
+= a ≠ 0; dividing by a negative number reverses the inequality
+m-xi-2-182
+m-xi-2-183
+= α < β
+m-xi-2-184
+= α < β
+m-xi-2-185
+= α ≤ β
+m-xi-2-186
+= a ≠ 0
+m-xi-2-187
+m-xi-2-188
+= Polynomial or rational expression factorised into linear factors
+m-xi-2-189
+= g(x) ≠ 0
+m-xi-2-190
+m-xi-2-191
+= Bring everything to one side; never multiply across by an expression of unknown sign
+m-xi-2-192
+= a ≠ b; x ≠ b
+
+## Modulus & Absolute Value
+@ x | a real number | -
+@ y | a real number | -
+@ a | a real number | -
+@ b | a real number | -
+@ r | a positive real number | -
+@ f | a function | -
+@ g | a function | -
+== x and y real
+m-xi-2-193
+m-xi-2-194
+m-xi-2-195
+= y ≠ 0 for the quotient
+m-xi-2-196
+m-xi-2-197
+= a ≥ 0; no solution if a < 0
+m-xi-2-198
+= a > 0
+m-xi-2-199
+= a ≥ 0
+m-xi-2-200
+= a > 0
+m-xi-2-201
+= a > 0
+m-xi-2-202
+= r > 0
+m-xi-2-203
+= r > 0
+m-xi-2-204
+= Real functions; needs g(x) > 0
+m-xi-2-205
+= Real functions
+m-xi-2-206
+m-xi-2-207
+= Real functions
+m-xi-2-208
+= a and b real; equality for x between a and b
+
+## Algebraic Identities & Special Values
+@ a | a number | -
+@ b | a number | -
+@ c | a number | -
+@ x | a number | -
+@ p | a number | -
+@ q | a number | -
+@ n | an integer | -
+== True for all real (or complex) values of the letters
+m-xi-2-414
+m-xi-2-415
+m-xi-2-416
+m-xi-2-417
+m-xi-2-418
+m-xi-2-419
+m-xi-2-420
+m-xi-2-421
+m-xi-2-422
+m-xi-2-423
+m-xi-2-424
+m-xi-2-428
+m-xi-2-429
+m-xi-2-430
+m-xi-2-431
+m-xi-2-432
+= Whenever a + b + c = 0
+m-xi-2-433
+m-xi-2-434
+m-xi-2-435
+m-xi-2-437
+= x ≠ 0
+m-xi-2-438
+= x ≠ 0
+m-xi-2-439
+= a ≠ 0 and b ≠ 0
+m-xi-2-440
+m-xi-2-441
+m-xi-2-442
+m-xi-2-443
+m-xi-2-445
+m-xi-2-446
+= a, b ≥ 0
+
+## Exponents, Surds & Logarithms
+@ a | the base | -
+@ b | a positive number | -
+@ c | a positive number | -
+@ d | a positive number | -
+@ m | an exponent | -
+@ n | an exponent | -
+@ x | a positive number | -
+@ y | a positive number | -
+@ e | Euler's number, about 2.718 | -
+== a > 0 and a ≠ 1 for a log base; x, y > 0 inside a log
+m-xi-2-447
+= a > 0 for real exponents (any a ≠ 0 for integer exponents)
+m-xi-2-448
+= a ≠ 0
+m-xi-2-449
+= a > 0 for real exponents
+m-xi-2-450
+= a, b > 0 (any a, b for integer n; b ≠ 0 for the quotient)
+m-xi-2-451
+= a ≠ 0
+m-xi-2-452
+= a > 0, n a positive integer
+@ m | an integer | -
+@ n | a positive integer | -
+m-xi-2-453
+m-xi-2-454
+m-xi-2-455
+= a, b ≥ 0 (b > 0 for the quotient)
+m-xi-2-456
+= a, b ≥ 0 and a ≠ b
+m-xi-2-457
+= b ≥ 0 and a² ≠ b
+m-xi-2-461
+m-xi-2-462
+m-xi-2-463
+m-xi-2-464
+m-xi-2-465
+= x > 0, n real
+m-xi-2-466
+m-xi-2-467
+= n ≠ 0, m ≠ 0
+m-xi-2-468
+= b > 0, b ≠ 1
+m-xi-2-469
+= a, b > 0 and neither equal to 1
+m-xi-2-470
+= a, b, c, d > 0 and a, b, c ≠ 1
+m-xi-2-471
+m-xi-2-472
+= a, c > 0; b > 0, b ≠ 1
+m-xi-2-473
+= x > 0
+m-xi-2-474
+= x > 0
+m-xi-2-475
+m-xi-2-476
+m-xi-2-477
+= n any real number
+
+## Constants & Approximations
+m-xi-2-478
+= 22/7 is only an approximation; π is irrational
+m-xi-2-479
+= e is irrational, the base of natural logarithms
+@ e | Euler's number | -
+
+## Permutations & Combinations
+@ n | number of things (a whole number) | -
+@ r | number taken at a time | -
+@ k | number of particular things | -
+@ m | a number of things (or ways) | -
+@ p | number of alike things of one kind | -
+@ q | number of alike things of a second kind | -
+@ P | ⁿPᵣ, the number of permutations | -
+@ C | ⁿCᵣ, the number of combinations | -
+@ x | a whole number | -
+@ y | a whole number | -
+== n and r are whole numbers with 0 ≤ r ≤ n
+m-xi-2-19
+m-xi-2-20
+m-xi-2-21
+= 1 ≤ r ≤ n
+m-xi-2-296
+= n a whole number; 0! = 1 by definition
+m-xi-2-297
+= n a positive integer
+m-xi-2-298
+m-xi-2-299
+= n a positive integer
+m-xi-2-300
+= n a positive integer
+m-xi-2-301
+= n a positive integer
+m-xi-2-302
+= n a whole number
+m-xi-2-303
+= The two jobs are done one after the other, independently
+@ m | ways to do the first job | -
+@ n | ways to do the second job | -
+m-xi-2-304
+= The two jobs cannot both be done (mutually exclusive)
+@ m | ways to do the first job | -
+@ n | ways to do the second job | -
+m-xi-2-305
+m-xi-2-306
+= 1 ≤ r ≤ n
+m-xi-2-332
+m-xi-2-308
+= 1 ≤ r ≤ n
+m-xi-2-309
+= n ≥ 1
+m-xi-2-310
+= Repetition allowed: each of the r places can take any of the n things
+m-xi-2-311
+= n things, p of them alike, the rest different
+m-xi-2-312
+= p alike of one kind, q of another and r of a third
+@ r | number of alike things of a third kind | -
+m-xi-2-313
+= The k things keep a fixed order among themselves
+m-xi-2-314
+= n different things; the k particular ones treated as one block
+m-xi-2-315
+= n different things; the k particular ones are not all together
+m-xi-2-316
+= n different things, n ≥ 2
+m-xi-2-317
+= k ≤ r ≤ n
+m-xi-2-318
+= r ≤ n − k
+m-xi-2-319
+= m ≤ n + 1; the m things go in the gaps between the n others
+@ m | number of things that must not be next to each other | -
+@ n | number of other things | -
+m-xi-2-320
+= All the letters different
+m-xi-2-321
+= n non-zero digits
+m-xi-2-322
+= n digits including 0; the first place cannot be 0
+m-xi-2-323
+= n ≥ 1 digits in base ten, the first not zero
+m-xi-2-324
+= n different non-zero digits, each used once in every number
+m-xi-2-325
+= n different things round a circle; clockwise and anticlockwise orders counted as different
+m-xi-2-326
+= Necklace or garland: clockwise and anticlockwise orders counted as the same (n ≥ 3)
+m-xi-2-327
+= Clockwise and anticlockwise orders counted as different
+m-xi-2-328
+= n people round a table, k particular ones together
+m-xi-2-329
+= n people round a table, n ≥ 2
+m-xi-2-330
+= Seat the men first round the table, then the women in the gaps
+m-xi-2-331
+m-xi-2-333
+= 0 ≤ x, y ≤ n
+m-xi-2-334
+= 1 ≤ r ≤ n
+m-xi-2-335
+= 0 ≤ r ≤ n − 1
+m-xi-2-336
+= 1 ≤ r ≤ n
+m-xi-2-337
+m-xi-2-338
+= n different things, choosing at least one
+m-xi-2-339
+= k ≤ r ≤ n
+m-xi-2-340
+= r ≤ n − k
+m-xi-2-341
+= p alike, q alike of another kind, r different; at least one chosen
+@ r | number of different things | -
+m-xi-2-342
+= n identical things
+m-xi-2-343
+= N written as a product of powers of distinct primes
+@ N | a natural number | -
+@ p | a prime | -
+@ q | a prime | -
+@ r | a prime | -
+@ a | power of p | -
+@ b | power of q | -
+@ c | power of r | -
+m-xi-2-344 !beyond
+= N written as a product of powers of distinct primes
+@ \sigma | σ(N), the sum of the divisors | -
+@ N | a natural number | -
+@ p | a prime | -
+@ q | a prime | -
+@ r | a prime | -
+@ a | power of p | -
+@ b | power of q | -
+@ c | power of r | -
+m-xi-2-345
+= r ≤ m and s ≤ n
+@ m | number of men | -
+@ n | number of women | -
+@ r | number of men chosen | -
+@ s | number of women chosen | -
+m-xi-2-346
+= r ≤ m + n
+@ m | number of men | -
+@ n | number of women | -
+@ r | size of the committee | -
+m-xi-2-347
+= mn different things into m groups of n each; the groups are not labelled
+@ m | number of groups | -
+@ n | size of each group | -
+m-xi-2-348
+= The groups are labelled (distinguishable)
+@ m | number of groups | -
+@ n | size of each group | -
+m-xi-2-349
+= Group sizes p, q, r all different
+@ r | size of the third group | -
+m-xi-2-350
+= 2n different things into two unlabelled groups of n
+m-xi-2-351 !beyond
+= n identical things into r different boxes, boxes may be empty
+@ r | number of boxes | -
+m-xi-2-352 !beyond
+= n identical things into r different boxes, none empty (n ≥ r)
+@ r | number of boxes | -
+m-xi-2-353 !beyond
+= Each xᵢ is a whole number
+@ x_{1} | first unknown | -
+@ x_{2} | second unknown | -
+@ x_{r} | last unknown | -
+@ r | number of unknowns | -
+m-xi-2-354 !beyond
+= Each xᵢ is a positive integer (n ≥ r)
+@ x_{1} | first unknown | -
+@ x_{2} | second unknown | -
+@ x_{r} | last unknown | -
+@ r | number of unknowns | -
+m-xi-2-355
+= n different things into r different boxes, any number in a box
+@ r | number of boxes | -
+m-xi-2-356
+= n points in a plane; m of them on one line
+@ m | number of collinear points | -
+m-xi-2-357
+= n points in a plane; m of them on one line
+@ m | number of collinear points | -
+m-xi-2-358
+= Convex polygon with n ≥ 3 sides
+m-xi-2-359
+= Convex n-gon, no three diagonals meeting at one point
+m-xi-2-360
+= Regular n-gon, n ≥ 6 (vertices chosen from the polygon)
+m-xi-2-361
+= Two families of parallel lines
+@ m | lines in the first family | -
+@ n | lines in the second family | -
+m-xi-2-362
+= Grid of m by n unit squares
+@ m | squares along one side | -
+@ n | squares along the other side | -
+m-xi-2-363
+= Grid of n by n unit squares
+m-xi-2-364
+= Grid of m by n unit squares
+@ m | squares along one side | -
+@ n | squares along the other side | -
+m-xi-2-365
+= Each pair meets once
+m-xi-2-366
+= Each match knocks out one team
+m-xi-2-367
+= n lines (no two parallel, no three through a point) or n circles (each two meeting in two points)
+m-xi-2-368
+= Grid paths of unit steps right and up only
+@ m | steps to the right | -
+@ n | steps up | -
+
+## Binomial Theorem
+@ a | first term of the binomial | -
+@ b | second term of the binomial | -
+@ x | a variable | -
+@ y | a variable | -
+@ n | the index, a positive integer | -
+@ r | a whole number, 0 ≤ r ≤ n | -
+@ k | a whole number | -
+@ T_{r+1} | the (r + 1)th term | -
+@ T_{r} | the rth term | -
+@ T_{n-r+1} | the (n − r + 1)th term | -
+@ T_{\frac{n}{2}+1} | the middle term when n is even | -
+@ T_{\frac{n+1}{2}} | the first middle term when n is odd | -
+@ T_{\frac{n+3}{2}} | the second middle term when n is odd | -
+@ C_{0} | ⁿC₀ | -
+@ C_{1} | ⁿC₁ | -
+@ C_{2} | ⁿC₂ | -
+@ C_{3} | ⁿC₃ | -
+@ C_{4} | ⁿC₄ | -
+@ C_{5} | ⁿC₅ | -
+@ C_{n-1} | ⁿCₙ₋₁ | -
+@ C_{n} | ⁿCₙ | -
+@ c | a constant | -
+@ p | power of x in the first term | -
+@ q | power of x in the denominator of the second term | -
+== n a positive integer
+m-xi-2-16
+m-xi-2-17
+m-xi-2-18
+m-xi-2-18c
+m-xi-2-18d
+= n ≥ 1
+m-xi-2-18e !beyond
+= x ≠ 0; the greatest term is not in the syllabus
+@ m | the integer part of (n + 1)|x| / (1 + |x|) | -
+@ T_{m+1} | the (m + 1)th term | -
+m-xi-2-370
+m-xi-2-371
+m-xi-2-372
+m-xi-2-373
+m-xi-2-374
+m-xi-2-375
+m-xi-2-376
+m-xi-2-377
+m-xi-2-378
+m-xi-2-379
+= n even
+m-xi-2-380
+= n odd
+m-xi-2-381
+= 1 ≤ r ≤ n, a ≠ 0
+m-xi-2-382
+m-xi-2-383
+= Only if this r is a whole number not more than n
+m-xi-2-384
+= Only if this r is a whole number not more than n
+@ k | the power of x wanted | -
+m-xi-2-386
+m-xi-2-387
+m-xi-2-388
+m-xi-2-389
+m-xi-2-390
+m-xi-2-391
+m-xi-2-392
+= n ≥ 2
+m-xi-2-393
+= n ≥ 2
+m-xi-2-394
+m-xi-2-395
+m-xi-2-396
+= Put x = 1 in (ax + b)ⁿ
+m-xi-2-397
+m-xi-2-398
+m-xi-2-399
+m-xi-2-400 !beyond
+= Multinomial expansions are not in the syllabus
+m-xi-2-401
+= Row n gives the coefficients of (a + b)ⁿ
+m-xi-2-402
+= Rows 4, 5 and 6
+m-xi-2-403
+= 1 ≤ r ≤ n − 1
+m-xi-2-404
+m-xi-2-405
+m-xi-2-406
+m-xi-2-407
+m-xi-2-408
+m-xi-2-410
+= |x| small compared with 1, so the later terms can be neglected
+m-xi-2-411
+= |x| small compared with 1
+m-xi-2-412
+= a ≠ b (and a ≠ −b for the sum); a, b integers
+
+## Linear Inequalities & Sequences
+@ a | the first term | -
+@ a_{n} | the nth term | -
+@ n | the number of terms (a positive integer) | -
+@ d | the common difference | -
+@ l | the last term | -
+@ r | the common ratio | -
+@ S_{n} | the sum of the first n terms | -
+@ S | the sum to infinity | -
+@ b | a number | -
+m-xi-2-10
+= Arithmetic progression
+m-xi-2-11
+= Arithmetic progression
+m-xi-2-12
+= Geometric progression
+m-xi-2-13
+= Geometric progression with r ≠ 1
+m-xi-2-14
+= Geometric progression with |r| < 1
+m-xi-2-15
+= a, b ≥ 0; equality only when a = b
+@ a | a non-negative number | -
+@ b | a non-negative number | -
+m-xi-2-15b
+= Java, n ≥ 0; multiply before dividing, as n(n + 1) is always even
+m-xi-2-15c
+= Java, n ≥ 0; multiply before dividing so the division is exact
+m-xi-2-15d
+= Java, n ≥ 0; use long, as the result soon exceeds the int range
+
+## Arithmetic Progression
+@ a | the first term | -
+@ a_{n} | the nth term | -
+@ a_{n-1} | the (n − 1)th term | -
+@ a_{1} | the first term | -
+@ a_{2} | the second term | -
+@ a_{k} | the kth term | -
+@ a_{n-k+1} | the kth term from the end | -
+@ a_{m} | the mth term | -
+@ a_{p} | the pth term | -
+@ a_{q} | the qth term | -
+@ a_{r} | the rth term | -
+@ a_{s} | the sth term | -
+@ a_{m+n} | the (m + n)th term | -
+@ a_{\text{mid}} | the middle term | -
+@ d | the common difference | -
+@ l | the last term | -
+@ n | the number of terms | -
+@ m | a term number | -
+@ k | a term number | -
+@ S_{n} | the sum of the first n terms | -
+@ S_{n-1} | the sum of the first n − 1 terms | -
+@ S_{1} | the first term | -
+@ S_{m} | the sum of the first m terms | -
+@ S_{m+n} | the sum of the first m + n terms | -
+@ S_{2n} | the sum of the first 2n terms | -
+@ S_{3n} | the sum of the first 3n terms | -
+@ A | the arithmetic mean | -
+@ A_{k} | the kth arithmetic mean | -
+@ A_{1} | the first arithmetic mean | -
+@ A_{2} | the second arithmetic mean | -
+@ A_{n} | the last arithmetic mean | -
+@ b | the middle number (or the second end) | -
+@ c | a number | -
+@ x_{1} | the first number | -
+@ x_{2} | the second number | -
+@ x_{n} | the nth number | -
+@ p | a term number (or a coefficient) | -
+@ q | a term number (or a coefficient) | -
+@ r | a term number | -
+@ s | a term number | -
+@ f | a function of n | -
+@ S_{n}' | the sum of n terms of the second AP | -
+@ a_{n}' | the nth term of the second AP | -
+@ N | the upper limit | -
+== An arithmetic progression with first term a and common difference d
+m-xi-2-209
+m-xi-2-210
+= Any sequence with partial sums Sₙ
+m-xi-2-211
+m-xi-2-212
+= d ≠ 0
+m-xi-2-213
+m-xi-2-214
+m-xi-2-215
+m-xi-2-216
+= a, b, c in AP
+@ a | the first number | -
+@ c | the third number | -
+m-xi-2-217
+= Any n numbers
+m-xi-2-218
+= n means inserted between a and b
+@ a | the first number | -
+@ b | the last number | -
+@ k | 1, 2, …, n | -
+m-xi-2-219
+= n means inserted between a and b
+@ a | the first number | -
+@ b | the last number | -
+m-xi-2-220
+= Three terms taken symmetrically about the middle term a
+m-xi-2-221
+= Common difference 2d
+m-xi-2-222
+= Taken symmetrically about the middle term a
+m-xi-2-223
+= m ≠ n
+m-xi-2-224
+m-xi-2-225
+m-xi-2-226
+= n odd
+m-xi-2-227
+= m ≠ n
+m-xi-2-228
+= m ≠ n
+m-xi-2-229
+= Sₙ is a quadratic in n with no constant term
+m-xi-2-230
+= Two arithmetic progressions
+m-xi-2-231
+m-xi-2-232
+= k a non-zero constant
+@ k | the constant added or multiplied | -
+m-xi-2-233
+= n a positive integer
+m-xi-2-234
+= n a positive integer
+m-xi-2-235
+= k and N positive integers
+@ k | the number whose multiples are summed | -
+@ m | the number of multiples not more than N | -
+
+## Geometric Progression
+@ a | the first term | -
+@ a_{n} | the nth term | -
+@ a_{n-1} | the (n − 1)th term | -
+@ a_{1} | the first term | -
+@ a_{2} | the second term | -
+@ a_{k} | the kth term | -
+@ a_{n-k+1} | the kth term from the end | -
+@ a_{p} | the pth term | -
+@ a_{q} | the qth term | -
+@ a_{r} | the rth term | -
+@ a_{s} | the sth term | -
+@ r | the common ratio | -
+@ n | the number of terms | -
+@ l | the last term | -
+@ S_{n} | the sum of the first n terms | -
+@ S_{2n} | the sum of the first 2n terms | -
+@ S_{3n} | the sum of the first 3n terms | -
+@ S | the sum to infinity | -
+@ P_{n} | the product of the first n terms | -
+@ G | the geometric mean | -
+@ G_{k} | the kth geometric mean | -
+@ G_{1} | the first geometric mean | -
+@ G_{2} | the second geometric mean | -
+@ G_{n} | the last geometric mean | -
+@ b | a number | -
+@ c | a number | -
+@ k | a whole number | -
+@ x_{1} | the first number | -
+@ x_{2} | the second number | -
+@ x_{n} | the nth number | -
+@ p | a term number | -
+@ q | a term number | -
+@ s | a term number | -
+@ d_{1} | first digit of the repeating block | -
+@ d_{2} | second digit of the repeating block | -
+@ d_{k} | last digit of the repeating block | -
+== A geometric progression with first term a and common ratio r (a, r ≠ 0)
+m-xi-2-236
+m-xi-2-237
+= r ≠ 1
+m-xi-2-238
+= r = 1
+m-xi-2-239
+= r ≠ 1
+m-xi-2-240
+m-xi-2-241
+m-xi-2-242
+= Terms positive for the form (al)^(n/2)
+m-xi-2-243
+= a, b, c in GP; a and c positive
+@ a | the first number | -
+@ c | the third number | -
+m-xi-2-244
+= Any n positive numbers
+m-xi-2-245
+= a and b positive
+@ a | the first number | -
+@ b | the last number | -
+@ k | 1, 2, …, n | -
+m-xi-2-246
+= a and b positive
+@ a | the first number | -
+@ b | the last number | -
+m-xi-2-247
+m-xi-2-248
+= Common ratio r²
+m-xi-2-249
+m-xi-2-250
+@ r | a term number | -
+m-xi-2-251
+m-xi-2-252
+m-xi-2-253
+= A pure recurring decimal with a block of k digits
+@ k | number of digits in the repeating block | -
+m-xi-2-254
+= r² ≠ 1
+m-xi-2-255
+m-xi-2-256
+m-xi-2-257
+= |r| < 1
+m-xi-2-258
+= Three numbers both in AP and in GP
+
+## AM, GM and Their Relations
+@ a | a positive number | -
+@ b | a positive number | -
+@ x_{1} | a positive number | -
+@ x_{2} | a positive number | -
+@ x_{n} | a positive number | -
+@ x_{i} | each of the numbers | -
+@ n | how many numbers | -
+@ S | the fixed sum | -
+@ P | the fixed product | -
+@ A | the arithmetic mean of a and b | -
+@ G | the geometric mean of a and b | -
+@ x | the unknown | -
+== Positive numbers; equality only when all are equal
+m-xi-2-259
+m-xi-2-263
+m-xi-2-264
+= a, b real with fixed sum S
+m-xi-2-265
+m-xi-2-266
+= a and b positive
+m-xi-2-267
+= x ≠ 0
+@ x | a non-zero real number | -
+
+## Special Sums & Series
+@ n | the number of terms (a positive integer) | -
+@ c | a constant | -
+@ a | a constant | -
+@ b | a constant | -
+@ d | a positive integer | -
+@ k | a positive integer | -
+@ p_{k} | the kth term of the first sequence | -
+@ q_{k} | the kth term of the second sequence | -
+@ f | a function | -
+@ T_{n} | the nth term of the series | -
+@ T_{1} | the first term | -
+@ T_{k} | the kth term | -
+@ T_{k+1} | the (k + 1)th term | -
+@ S_{n} | the sum of the first n terms | -
+@ S_{n-1} | the sum of the first n − 1 terms | -
+== n a positive integer
+m-xi-2-270
+m-xi-2-271
+m-xi-2-272
+m-xi-2-273
+m-xi-2-274
+m-xi-2-275
+m-xi-2-276
+m-xi-2-277
+m-xi-2-278
+m-xi-2-279
+m-xi-2-280
+m-xi-2-281 !beyond
+= n a positive integer (only Σn, Σn², Σn³ are in the syllabus)
+m-xi-2-282
+m-xi-2-283
+m-xi-2-284
+m-xi-2-285
+m-xi-2-286
+= k and k + d not zero
+m-xi-2-287
+m-xi-2-288
+m-xi-2-289
+m-xi-2-290
+m-xi-2-291
+m-xi-2-292
+m-xi-2-293
+= n ≥ 2
+m-xi-2-294
+= n ≥ 2
+m-xi-2-295
+= The sums run from 1 to n

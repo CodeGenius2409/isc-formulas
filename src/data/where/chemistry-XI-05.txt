@@ -1,0 +1,522 @@
+# Chemistry XI, 5. Chemical Thermodynamics
+# Signs follow the IUPAC convention used by ISC: q and w are positive when energy goes into the system.
+@ q | heat absorbed by the system | J
+@ w | work done on the system | J
+@ U | internal energy | J
+@ H | enthalpy | J
+@ S | entropy | J K⁻¹
+@ G | Gibbs energy | J
+@ A | Helmholtz energy | J
+@ \Delta U | change in internal energy | J
+@ \Delta H | enthalpy change | J
+@ \Delta S | entropy change | J K⁻¹
+@ \Delta G | Gibbs energy change | J
+@ \Delta A | Helmholtz energy change | J
+@ \Delta G^\circ | standard Gibbs energy change of the reaction | J mol⁻¹
+@ \Delta n_g | moles of gaseous products minus moles of gaseous reactants | mol
+@ \Delta T | change in temperature | K
+@ \Delta V | change in volume | L
+@ K | equilibrium constant | no unit
+@ Q | reaction quotient | no unit
+@ C_V | molar heat capacity at constant volume | J K⁻¹ mol⁻¹
+@ C_P | molar heat capacity at constant pressure | J K⁻¹ mol⁻¹
+@ q_V | heat absorbed at constant volume | J
+@ q_P | heat absorbed at constant pressure | J
+@ P_{\text{ext}} | external pressure | atm
+@ V_1 | initial volume | L
+@ V_2 | final volume | L
+@ \Delta_fH^\circ | standard enthalpy of formation | kJ mol⁻¹
+@ \Delta_rH^\circ | standard enthalpy of reaction | kJ mol⁻¹
+@ \Delta_cH^\circ | standard enthalpy of combustion | kJ mol⁻¹
+@ \Delta_cH | enthalpy of combustion | kJ mol⁻¹
+@ e | an electron | -
+
+## Enthalpy, Entropy, Gibbs
+c-xi-6-1
+= Any closed system; IUPAC signs (w = −PΔV for expansion against pressure P)
+
+c-xi-6-2
+= Reactions involving gases, at constant temperature and pressure; ideal gases
+
+c-xi-6-3
+= Standard conditions (1 bar, usually 298 K); each Δ_fH° multiplied by its coefficient
+@ \nu_p | coefficient of each product in the balanced equation | no unit
+@ \nu_r | coefficient of each reactant in the balanced equation | no unit
+
+p-xi-8-151
+= dS for a small reversible heat transfer; the second form for a reversible change at constant T
+@ Q_{rev} | heat absorbed reversibly | J
+@ Q | heat absorbed reversibly at temperature T | J
+
+c-xi-6-5
+= Constant temperature and pressure
+
+c-xi-6-6
+= Reaction at temperature T; K in the standard form
+
+c-xi-6-7
+= Constant temperature, any composition
+@ \Delta G | Gibbs energy change of the reaction at that composition | J mol⁻¹
+
+c-xi-6-8
+= Elements in their standard states (1 bar, the stable form)
+
+c-xi-6-9
+= Gaseous reactants and products, using average bond enthalpies
+@ \Delta H | enthalpy of reaction | kJ mol⁻¹
+@ BE_{reactants} | bond enthalpy of each bond broken in the reactants | kJ mol⁻¹
+@ BE_{products} | bond enthalpy of each bond formed in the products | kJ mol⁻¹
+
+c-xi-6-10
+= Constant temperature and pressure
+
+c-xi-6-11
+= Any process: > 0 for a spontaneous (irreversible) change, = 0 for a reversible one
+@ \Delta S_{\text{univ}} | entropy change of the universe | J K⁻¹
+@ \Delta S_{\text{sys}} | entropy change of the system | J K⁻¹
+@ \Delta S_{\text{surr}} | entropy change of the surroundings | J K⁻¹
+
+c-xi-6-12
+= The enthalpy change does not depend on the path taken
+@ \Delta H_{\text{steps}} | enthalpy change of each step | J
+
+## System, Properties & Processes
+c-xi-6-13
+= The system and its surroundings make up the universe
+
+c-xi-6-14
+= Properties that depend on the amount of matter, and add up
+@ m | mass | g
+@ V | volume | L
+@ n | amount of substance | mol
+@ C | heat capacity | J K⁻¹
+
+c-xi-6-15
+= Properties that do not depend on the amount of matter
+@ d | density | g mL⁻¹
+
+c-xi-6-16
+= Properties fixed by the state alone, not by how it was reached
+
+c-xi-6-17
+= Heat and work depend on the path taken
+
+c-xi-6-18
+= Isothermal change of an ideal gas
+
+c-xi-6-19
+= Adiabatic change: no heat exchanged
+
+c-xi-6-20
+= Constant volume: no pressure–volume work
+
+c-xi-6-21
+= Constant pressure
+
+c-xi-6-22
+= Cyclic process: the system returns to its starting state
+
+c-xi-6-23
+= Isolated system: no heat or work exchanged
+
+c-xi-6-24
+= Reversible change: carried out in infinitely many tiny steps, always near equilibrium
+@ P_{\text{gas}} | pressure of the gas | atm
+
+## First Law & Work
+c-xi-6-25
+= Older convention: W is the work done by the system
+@ W | work done by the system | J
+
+c-xi-6-26
+= Isolated system
+@ \Delta U_{\text{system}} | change in internal energy of the system | J
+@ \Delta U_{\text{surroundings}} | change in internal energy of the surroundings | J
+
+c-xi-6-27
+= IUPAC sign convention
+
+c-xi-6-28
+= Expansion or compression against a constant external pressure; w is negative on expansion
+
+c-xi-6-29
+= Expansion into a vacuum (free expansion)
+
+c-xi-6-30
+= Isothermal reversible expansion of an ideal gas
+@ w_{\text{rev}} | work done on the gas | J
+
+c-xi-6-31
+= Isothermal reversible expansion of an ideal gas
+@ w_{\text{rev}} | work done on the gas | J
+@ P_1 | initial pressure | atm
+@ P_2 | final pressure | atm
+
+c-xi-6-32
+= Adiabatic change of an ideal gas (q = 0, so w = ΔU)
+@ T_1 | initial temperature | K
+@ T_2 | final temperature | K
+
+c-xi-6-33
+= The same expansion between the same states, done reversibly or not
+@ w_{\text{rev}} | work in the reversible expansion | J
+@ w_{\text{irrev}} | work in the irreversible expansion | J
+
+c-xi-6-34
+= Area under the P–V curve; P may change along the path
+@ P | pressure of the gas | atm
+
+c-xi-6-35
+= Converting work from L atm to J (when R = 0.0821 L atm K⁻¹ mol⁻¹ is used)
+
+c-xi-6-37
+= Constant volume, only pressure–volume work
+
+c-xi-6-38
+= Definition; a state function
+@ P | pressure | atm
+@ V | volume | L
+
+c-xi-6-39
+= Constant pressure, only pressure–volume work
+
+c-xi-6-40
+= Ideal gas heated at constant pressure
+
+c-xi-6-41
+= Reactions involving gases, at constant temperature; ideal gases
+
+c-xi-6-42
+= Count only gases; solids and liquids are left out
+@ n_{g,\text{products}} | moles of each gaseous product | mol
+@ n_{g,\text{reactants}} | moles of each gaseous reactant | mol
+
+c-xi-6-43
+= Equal moles of gas on both sides (such as H₂ + I₂ → 2HI)
+
+## Heat Capacity & Calorimetry
+c-xi-6-46
+= Any substance
+@ C_m | molar heat capacity | J K⁻¹ mol⁻¹
+@ c | specific heat capacity | J g⁻¹ K⁻¹
+
+c-xi-6-47
+= Heating or cooling without a change of state
+@ c | specific heat capacity | J g⁻¹ K⁻¹
+@ C_m | molar heat capacity | J K⁻¹ mol⁻¹
+
+c-xi-6-48
+= Liquid water near room temperature
+@ c_{\text{water}} | specific heat capacity of water | J g⁻¹ K⁻¹
+
+c-xi-6-49
+= Heating at constant volume
+@ C_V | heat capacity at constant volume | J K⁻¹
+@ V | volume, held constant | L
+
+c-xi-6-50
+= Heating at constant pressure
+@ C_P | heat capacity at constant pressure | J K⁻¹
+@ P | pressure, held constant | atm
+
+c-xi-6-51
+= One mole of an ideal gas
+
+c-xi-6-53
+= Ideal monatomic gas
+@ \gamma | ratio C_P/C_V | no unit
+
+c-xi-6-54
+= Ideal diatomic gas near room temperature
+@ \gamma | ratio C_P/C_V | no unit
+
+c-xi-6-55
+= Insulated calorimeter: no heat lost to the outside
+@ q_{\text{reaction}} | heat absorbed by the reaction | J
+@ q_{\text{solution}} | heat absorbed by the solution | J
+@ q_{\text{calorimeter}} | heat absorbed by the calorimeter | J
+
+c-xi-6-56
+= Reaction in solution in a calorimeter at constant pressure
+@ q | heat released by the reaction | J
+@ m | mass of the solution | g
+@ c | specific heat capacity of the solution | J g⁻¹ K⁻¹
+@ C_{\text{cal}} | heat capacity of the calorimeter | J K⁻¹
+
+c-xi-6-57
+= Bomb calorimeter (constant volume); then ΔH = ΔU + Δn_gRT
+@ \Delta U | molar change in internal energy of the combustion | J mol⁻¹
+@ C_{\text{cal}} | heat capacity of the calorimeter | J K⁻¹
+@ n | amount of substance burnt | mol
+
+c-xi-6-58
+= Coffee-cup calorimeter at constant pressure; dilute aqueous solutions
+@ \Delta_{neut}H | enthalpy of neutralisation | J mol⁻¹
+@ m_{\text{soln}} | mass of the solution | g
+@ c | specific heat capacity of the solution | J g⁻¹ K⁻¹
+@ n_{\text{water formed}} | moles of water formed | mol
+
+c-xi-6-59
+= Melting, boiling or sublimation at the transition temperature
+@ \Delta_{\text{trans}}H | molar enthalpy of the phase change | J mol⁻¹
+
+## Enthalpies of Reaction
+== Thermochemical equations; standard values at 298 K and 1 bar
+c-xi-6-60
+= ΔH < 0: heat given out; ΔH > 0: heat taken in
+
+c-xi-6-61
+= Elements in their most stable form at 1 bar, such as O₂(g), C(graphite), H₂(g)
+
+c-xi-6-62
+= Each Δ_cH° multiplied by the coefficient in the balanced equation
+
+c-xi-6-63
+= Formation of CO₂ from its elements; also the enthalpy of combustion of carbon
+
+c-xi-6-64
+= Formation of liquid water from its elements; also the enthalpy of combustion of H₂
+
+c-xi-6-65
+= Complete combustion of one mole of methane, water as liquid
+
+c-xi-6-66
+= Combustion of one mole of carbon monoxide
+
+c-xi-6-67
+= Breaking every bond in one mole of gaseous molecules into gaseous atoms
+@ \Delta_aH | enthalpy of atomisation | kJ mol⁻¹
+
+c-xi-6-68
+= Breaking one mole of H–H bonds in the gas phase
+@ \Delta_{\text{bond}}H | bond dissociation enthalpy | kJ mol⁻¹
+
+c-xi-6-69
+= Polyatomic molecules with several equivalent bonds (such as C–H in CH₄)
+@ \Delta_{\text{bond}}H_{\text{avg}} | mean bond enthalpy | kJ mol⁻¹
+@ \Delta_aH | enthalpy of atomisation | kJ mol⁻¹
+
+c-xi-6-70
+= Values at the same temperature
+@ \Delta_{sub}H | enthalpy of sublimation | kJ mol⁻¹
+@ \Delta_{fus}H | enthalpy of fusion | kJ mol⁻¹
+@ \Delta_{vap}H | enthalpy of vaporisation | kJ mol⁻¹
+
+c-xi-6-71
+= Water at its boiling point, 373 K
+@ \Delta_{vap}H | enthalpy of vaporisation | kJ mol⁻¹
+
+c-xi-6-72
+= Ice at its melting point, 273 K
+@ \Delta_{fus}H | enthalpy of fusion | kJ mol⁻¹
+
+c-xi-6-73
+= Strong acid and strong base in dilute solution: the same for every pair, since only H⁺ + OH⁻ react
+@ \Delta H | enthalpy of neutralisation | kJ mol⁻¹
+
+c-xi-6-74
+= A weak acid or weak base: some heat goes into ionising it
+@ \Delta_{neut}H | enthalpy of neutralisation | kJ mol⁻¹
+@ \Delta_{ion}H | enthalpy of ionisation of the weak acid or base | kJ mol⁻¹
+
+c-xi-6-75
+= Ionic solid dissolving in water; lattice enthalpy taken positive, hydration enthalpy negative
+@ \Delta_{sol}H | enthalpy of solution | kJ mol⁻¹
+@ \Delta_{\text{lattice}}H | lattice enthalpy | kJ mol⁻¹
+@ \Delta_{hyd}H | hydration enthalpy of the ions | kJ mol⁻¹
+
+c-xi-6-76
+= Adding more solvent to a solution
+@ \Delta_{dil}H | enthalpy of dilution | kJ mol⁻¹
+@ \Delta_{sol}H | enthalpy of solution at each concentration | kJ mol⁻¹
+
+c-xi-6-77
+= Gaseous hydrogen atoms in the ground state
+@ \Delta_iH | ionisation enthalpy | kJ mol⁻¹
+
+c-xi-6-78
+= The reverse change has the same size and the opposite sign
+@ \Delta_{trs}H | enthalpy of the phase transition | kJ mol⁻¹
+
+c-xi-6-79
+= Complete combustion of 1 g of fuel
+@ M | molar mass of the fuel | g mol⁻¹
+
+c-xi-6-80
+= Gaseous reactants and products, using average bond enthalpies
+@ \Delta_rH | enthalpy of reaction | kJ mol⁻¹
+
+c-xi-6-81
+= Complete combustion of a mass m of fuel
+@ q | heat given out | kJ
+@ m | mass of fuel burnt | g
+@ M | molar mass of the fuel | g mol⁻¹
+
+c-xi-6-82
+= Reversing an equation changes the sign of ΔH; multiplying it multiplies ΔH
+@ \Delta H | enthalpy of reaction | kJ mol⁻¹
+
+## Hess's Law & Kirchhoff
+== Hess's law: the enthalpy change is the same by any path
+c-xi-6-83
+@ \Delta H_{\text{reverse}} | enthalpy change of the reverse reaction | kJ mol⁻¹
+@ \Delta H_{\text{forward}} | enthalpy change of the forward reaction | kJ mol⁻¹
+
+c-xi-6-84
+= An equation multiplied by n
+@ \Delta H | enthalpy change of the equation as first written | kJ mol⁻¹
+@ n | the number the equation is multiplied by | no unit
+
+c-xi-6-85
+@ \Delta H_{\text{overall}} | enthalpy change of the overall reaction | kJ mol⁻¹
+@ \Delta H_1 | enthalpy change of the first step | kJ mol⁻¹
+@ \Delta H_2 | enthalpy change of the second step | kJ mol⁻¹
+
+c-xi-6-86
+= Carbon burnt to CO₂ directly, or first to CO and then to CO₂
+@ \Delta H_{\text{C}\to\text{CO}_2} | enthalpy change for C → CO₂ | kJ mol⁻¹
+@ \Delta H_{\text{C}\to\text{CO}} | enthalpy change for C → CO | kJ mol⁻¹
+@ \Delta H_{\text{CO}\to\text{CO}_2} | enthalpy change for CO → CO₂ | kJ mol⁻¹
+
+c-xi-6-89
+= The Born–Haber cycle applies Hess's law to forming an ionic solid
+
+## Second Law & Entropy
+c-xi-6-92
+= Melting at the normal melting point (solid and liquid in equilibrium)
+@ \Delta_{fus}S | entropy of fusion | J K⁻¹ mol⁻¹
+@ \Delta_{fus}H | enthalpy of fusion | J mol⁻¹
+@ T_f | melting point | K
+
+c-xi-6-93
+= Boiling at the normal boiling point (liquid and vapour in equilibrium)
+@ \Delta_{vap}S | entropy of vaporisation | J K⁻¹ mol⁻¹
+@ \Delta_{vap}H | enthalpy of vaporisation | J mol⁻¹
+@ T_b | boiling point | K
+
+c-xi-6-95 !beyond
+= Isothermal expansion of an ideal gas from V₁ to V₂
+
+c-xi-6-99
+= Standard conditions; each S° multiplied by its coefficient
+@ \Delta_rS^\circ | standard entropy change of reaction | J K⁻¹ mol⁻¹
+@ S^\circ | standard molar entropy of each product or reactant | J K⁻¹ mol⁻¹
+
+c-xi-6-100
+= Constant temperature and pressure; the surroundings take the heat the system gives out
+@ \Delta S_{\text{surr}} | entropy change of the surroundings | J K⁻¹
+@ q_{\text{sys}} | heat absorbed by the system | J
+@ \Delta H_{\text{sys}} | enthalpy change of the system | J
+
+c-xi-6-101
+= Constant temperature and pressure; spontaneous if positive
+@ \Delta S_{\text{total}} | total entropy change (system + surroundings) | J K⁻¹
+@ \Delta S_{\text{sys}} | entropy change of the system | J K⁻¹
+@ \Delta H_{\text{sys}} | enthalpy change of the system | J
+
+c-xi-6-102
+= Second law: the entropy of the universe never decreases
+@ \Delta S_{\text{total}} | total entropy change of the system and surroundings | J K⁻¹
+
+c-xi-6-103
+= The same substance at the same temperature
+@ S_{\text{gas}} | entropy as a gas | J K⁻¹ mol⁻¹
+@ S_{\text{liquid}} | entropy as a liquid | J K⁻¹ mol⁻¹
+@ S_{\text{solid}} | entropy as a solid | J K⁻¹ mol⁻¹
+
+c-xi-6-104
+= Reversible change at constant temperature
+@ \Delta S_{\text{universe}} | entropy change of the universe | J K⁻¹
+
+c-xi-6-105
+= Any natural (spontaneous, irreversible) change
+@ \Delta S_{\text{universe}} | entropy change of the universe | J K⁻¹
+
+c-xi-6-106
+= Third law: a perfect crystal at absolute zero; statement only in the syllabus
+
+c-xi-6-107
+= Molar entropy change
+@ \Delta S | molar entropy change | J K⁻¹ mol⁻¹
+
+c-xi-6-108
+= The universe heading for maximum entropy, when no more work can be had
+@ \Delta S_{\text{universe}} | entropy change of the universe | J K⁻¹
+
+## Gibbs & Helmholtz Energy
+c-xi-6-110
+= The criterion for spontaneity at constant temperature and volume
+
+c-xi-6-111
+= Isothermal change involving gases (ideal)
+@ P | pressure | atm
+@ V | volume | L
+
+c-xi-6-112
+= Definition; a state function
+
+c-xi-6-113
+= Constant temperature and pressure
+@ \Delta S_{\text{total}} | total entropy change of the system and surroundings | J K⁻¹
+
+c-xi-6-114
+= Reaction at temperature T; R in J K⁻¹ mol⁻¹ gives ΔG° in J mol⁻¹
+
+c-xi-6-115
+= Reaction at temperature T; ΔG° in J mol⁻¹
+
+c-xi-6-116
+= Constant temperature, any composition
+@ \Delta G | Gibbs energy change of the reaction at that composition | J mol⁻¹
+
+c-xi-6-117
+= Standard conditions at temperature T
+@ \Delta_rG^\circ | standard Gibbs energy of reaction | kJ mol⁻¹
+@ \Delta_rS^\circ | standard entropy of reaction | kJ K⁻¹ mol⁻¹
+
+c-xi-6-118
+= Standard conditions; each value multiplied by its coefficient
+@ \Delta_rG^\circ | standard Gibbs energy of reaction | kJ mol⁻¹
+@ \Delta_fG^\circ | standard Gibbs energy of formation | kJ mol⁻¹
+
+c-xi-6-119
+= At equilibrium, at constant temperature and pressure
+@ \Delta G | Gibbs energy change of the reaction | J mol⁻¹
+
+c-xi-6-120
+= Constant temperature and pressure
+
+c-xi-6-121
+= Constant temperature and pressure
+
+c-xi-6-122
+= Constant temperature and pressure
+
+c-xi-6-123
+= Constant temperature and pressure
+
+c-xi-6-124
+= The temperature at which ΔG changes sign, taking ΔH and ΔS as fixed
+
+c-xi-6-126
+= Constant temperature
+@ w_{\max} | greatest work the system can do | J
+
+c-xi-6-127
+= Reaction in a cell under standard conditions
+@ n | electrons transferred in the reaction as written | no unit
+@ E^\circ_{\text{cell}} | standard cell potential | V
+
+c-xi-6-128
+= Constant temperature and pressure
+
+c-xi-6-129
+= Constant temperature and volume
+
+c-xi-6-130
+= Elements in their standard states at 1 bar
+@ \Delta_fG^\circ | standard Gibbs energy of formation | kJ mol⁻¹
+
+c-xi-6-131
+= Standard state for thermodynamic data
+@ c | concentration | mol L⁻¹

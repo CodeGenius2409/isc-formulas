@@ -7,7 +7,7 @@ import { setTheme, waitForServiceWorker, watchProblems } from './helpers';
 
 async function typeLatex(page: Page, latex: string) {
   await page.getByRole('button', { name: 'LaTeX', exact: true }).click();
-  await page.locator('textarea.field').fill(latex);
+  await page.locator('textarea.field.num').fill(latex);
 }
 
 interface Details {
@@ -190,11 +190,11 @@ test('the live preview looks like the list, and LaTeX errors show in words', asy
   await expect(preview).toContainText('Mass energy');
   await expect(preview).toContainText('Your formula');
   await expect(preview.locator('.row[data-custom]')).toBeVisible();
-  await page.locator('textarea.field').fill('\\frac{1');
+  await page.locator('textarea.field.num').fill('\\frac{1');
   await expect(page.getByTestId('latex-error')).toBeVisible();
   await page.getByRole('button', { name: 'Next: where it goes' }).click();
   await expect(page.getByText('The formula has an error to fix.')).toBeVisible();
-  await page.locator('textarea.field').fill('\\frac{1}{2}');
+  await page.locator('textarea.field.num').fill('\\frac{1}{2}');
   await expect(page.getByTestId('latex-error')).toHaveCount(0);
 });
 
@@ -216,8 +216,8 @@ test('the visual editor and the LaTeX box stay in step, with no errors', async (
   await page.keyboard.type('x+1', { delay: 60 });
   await expect(page.getByTestId('custom-preview').locator('.katex').first()).toContainText('x+1');
   await page.getByRole('button', { name: 'LaTeX', exact: true }).click();
-  await expect(page.locator('textarea.field')).toHaveValue('x+1');
-  await page.locator('textarea.field').fill('y=\\frac{1}{x}');
+  await expect(page.locator('textarea.field.num')).toHaveValue('x+1');
+  await page.locator('textarea.field.num').fill('y=\\frac{1}{x}');
   await page.getByRole('button', { name: 'Visual', exact: true }).click();
   await expect(field).toBeVisible();
   await expect.poll(() => field.evaluate((el) => (el as unknown as { value: string }).value)).toContain('\\frac{1}{x}');
@@ -288,7 +288,7 @@ test('search finds yours, by symbol too, and the filter shows only yours', async
   await page.goto('/#/mine/new?subject=physics&level=XI&unit=2');
   await typeLatex(page, 'q=wh');
   await page.getByLabel('Name', { exact: true }).fill('Zebra relation');
-  await page.getByRole('button', { name: 'Add a variable' }).click();
+  await page.getByRole('button', { name: 'Add a symbol' }).click();
   await page.getByLabel('Symbol 1', { exact: true }).fill('wibble');
   await page.getByLabel('Meaning of symbol 1').fill('Springiness');
   await page.getByRole('button', { name: 'Next: where it goes' }).click();
@@ -321,7 +321,7 @@ test('it can\'t be solved until it has variables, and then it can', async ({ pag
   await expect(page.getByText(/can't be solved numerically yet/)).toBeVisible();
   await page.goto(`/#/mine/edit/${id}`);
   for (const [i, [symbol, meaning, unit]] of [['F', 'Force', 'N'], ['m', 'Mass', 'kg'], ['a', 'Acceleration', 'm/s^2']].entries()) {
-    await page.getByRole('button', { name: 'Add a variable' }).click();
+    await page.getByRole('button', { name: 'Add a symbol' }).click();
     await page.getByLabel(`Symbol ${i + 1}`, { exact: true }).fill(symbol);
     await page.getByLabel(`Meaning of symbol ${i + 1}`).fill(meaning);
     await page.getByLabel(`Unit of symbol ${i + 1}`).fill(unit);
@@ -458,7 +458,7 @@ for (const theme of ['paper', 'board'] as const) {
     await scan();
     await typeLatex(page, 'x=1');
     await page.getByLabel('Name', { exact: true }).fill('Axe one');
-    await page.getByRole('button', { name: 'Add a variable' }).click();
+    await page.getByRole('button', { name: 'Add a symbol' }).click();
     await scan();
     await page.getByRole('button', { name: 'Next: where it goes' }).click();
     await scan();

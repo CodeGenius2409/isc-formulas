@@ -1,0 +1,155 @@
+# Mathematics XII, 7. Probability
+# Maths symbols carry no units; the unit column is left empty (-).
+@ P | P(X): the probability of event X | -
+@ A | an event | -
+@ B | an event | -
+@ C | an event | -
+@ A' | not A | -
+@ B' | not B | -
+@ E | an event | -
+@ E' | not E | -
+@ S | the sample space | -
+@ n | n(X): the number of outcomes in X (or a count) | -
+@ E_{i} | the ith event of a partition | -
+@ E_{j} | the jth event of a partition | -
+@ E_{1} | the first event of the partition | -
+@ E_{2} | the second event of the partition | -
+@ E_{n} | the last event of the partition | -
+@ i | an index | -
+@ j | an index | -
+
+## Conditional & Bayes
+@ \mu | the mean of the random variable | -
+@ x_{i} | a value of the random variable | -
+m-xii-6-2
+= E₁, …, Eₙ partition S, each with P(Eᵢ) > 0
+m-xii-6-3
+= E₁, …, Eₙ partition S, P(A) > 0
+m-xii-6-12
+= Discrete random variable taking values xᵢ
+
+## Basic Probability
+@ m | chances in favour | -
+@ \omega_{i} | an elementary outcome | -
+m-xii-6-5
+= Any event E of the sample space
+m-xii-6-7 !beyond
+= Odds are not in the syllabus
+m-xii-6-8
+= Finite sample space
+m-xii-6-15
+= Fair coins, fair dice, a full pack
+@ n | the number of coins or dice | -
+m-xii-6-16
+= A standard pack of 52 cards
+
+## Addition Theorem
+m-xii-6-19
+= A and B mutually exclusive
+
+## Conditional Probability
+@ r | the number of items of the wanted kind | -
+== Conditioning event with non-zero probability
+m-xii-6-30
+m-xii-6-31
+= Finite sample space with equally likely outcomes, n(B) > 0
+m-xii-6-32
+m-xii-6-33
+m-xii-6-34
+m-xii-6-35
+m-xii-6-36
+m-xii-6-37
+m-xii-6-38
+m-xii-6-39
+m-xii-6-40
+= Drawing two items one after the other without replacement
+@ n | the total number of items | -
+
+## Independent Events
+@ p_{i} | probability of the ith event | -
+@ p_{1} | P(A) | -
+@ p_{2} | P(B) | -
+@ A_{1} | the first event | -
+@ A_{2} | the second event | -
+@ A_{n} | the last event | -
+@ A_{i} | the ith event | -
+== Independent events
+m-xii-6-42
+= P(A), P(B) > 0
+m-xii-6-43
+m-xii-6-44
+m-xii-6-46
+m-xii-6-47
+= P(A), P(B) > 0
+m-xii-6-48
+m-xii-6-49
+m-xii-6-50
+= A₁, …, Aₙ mutually independent
+m-xii-6-51
+= P(B), P(B′) > 0
+
+## Total Probability and Bayes
+== E₁, …, Eₙ mutually exclusive and exhaustive, each with P(Eᵢ) > 0
+m-xii-6-52
+m-xii-6-53
+m-xii-6-54
+= 0 < P(E) < 1
+m-xii-6-55
+m-xii-6-56
+m-xii-6-57
+= P(A) > 0
+m-xii-6-58
+= P(A) > 0
+m-xii-6-59
+= P(A) > 0
+m-xii-6-60
+m-xii-6-61
+= P(A) > 0
+m-xii-6-62
+= P(A) > 0
+
+## Random Variable and Distribution
+@ X | the random variable | -
+@ x_{1} | the first value of X | -
+@ x_{2} | the second value of X | -
+@ x_{n} | the last value of X | -
+@ x_{i} | a value of X | -
+@ p_{1} | P(X = x₁) | -
+@ p_{2} | P(X = x₂) | -
+@ p_{n} | P(X = xₙ) | -
+@ p_{i} | P(X = xᵢ) | -
+@ E | E(·): the expected value | -
+@ g | a function of X | -
+@ a | a constant (or a lower bound) | -
+@ b | a constant (or an upper bound) | -
+@ \sigma | the standard deviation of X | -
+@ r | the number of successes | -
+@ K | the number of successes in the population | -
+@ N | the population size | -
+@ q | probability of failure in one trial | -
+@ \mathbb{R} | the set of real numbers | -
+== Discrete random variable with a finite set of values
+m-xii-6-63
+m-xii-6-64
+m-xii-6-65
+m-xii-6-66
+m-xii-6-67
+m-xii-6-68 !beyond
+= Expectation of functions of X is not in the syllabus
+m-xii-6-69 !beyond
+= Used for the variance, which is not in the syllabus
+m-xii-6-70
+m-xii-6-72 !beyond
+= Variance of a random variable is not in the syllabus
+m-xii-6-74
+= A fair six-sided die
+m-xii-6-76
+= A fair coin tossed n times
+m-xii-6-77 !beyond
+= Drawing n items without replacement (hypergeometric, not in the syllabus)
+m-xii-6-78 !beyond
+= Independent draws with replacement (binomial distribution, not in the syllabus)
+m-xii-6-80
+= n independent trials, each failing with probability q
+m-xii-6-83
+= Each outcome's gain times its probability; a fair game has E = 0

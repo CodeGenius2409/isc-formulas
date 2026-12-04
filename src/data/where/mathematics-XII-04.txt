@@ -1,0 +1,263 @@
+# Mathematics XII, 4. Vector Algebra
+# Maths symbols carry no units; vectors are flagged v.
+@ \vec{a} | a vector (position vector of A) | - | v
+@ \vec{b} | a vector (position vector of B) | - | v
+@ \vec{c} | a vector (position vector of C) | - | v
+@ \vec{d} | a vector (position vector of D) | - | v
+@ \vec{r} | the position vector of a point | - | v
+@ \vec{p} | the position vector of P | - | v
+@ \vec{g} | the position vector of the centroid | - | v
+@ \vec{n} | the normal vector to the plane | - | v
+@ \hat{a} | the unit vector along a | - | v
+@ \hat{b} | the unit vector along b | - | v
+@ \hat{n} | the unit vector perpendicular to a and b (right-hand rule) | - | v
+@ \hat{r} | a unit vector | - | v
+@ \hat{i} | unit vector along the x-axis | - | v
+@ \hat{j} | unit vector along the y-axis | - | v
+@ \hat{k} | unit vector along the z-axis | - | v
+@ \theta | the angle between the vectors (0 ≤ θ ≤ π) | -
+@ \lambda | a scalar | -
+@ \mu | a scalar | -
+@ a_{1} | x-component of a | -
+@ a_{2} | y-component of a | -
+@ a_{3} | z-component of a | -
+@ b_{1} | x-component of b | -
+@ b_{2} | y-component of b | -
+@ b_{3} | z-component of b | -
+@ x | x-coordinate (or x-component) | -
+@ y | y-coordinate (or y-component) | -
+@ z | z-coordinate (or z-component) | -
+@ x_{1} | x-coordinate of A | -
+@ y_{1} | y-coordinate of A | -
+@ z_{1} | z-coordinate of A | -
+@ x_{2} | x-coordinate of B | -
+@ y_{2} | y-coordinate of B | -
+@ z_{2} | z-coordinate of B | -
+@ m | ratio part next to B (or a magnitude) | -
+@ n | ratio part next to A | -
+@ k | a scalar | -
+@ d | the distance | -
+@ \overrightarrow{AB} | the vector from A to B | - | v
+@ \overrightarrow{BC} | the vector from B to C | - | v
+@ \overrightarrow{AC} | the vector from A to C | - | v
+@ \overrightarrow{CA} | the vector from C to A | - | v
+@ \overrightarrow{AD} | the vector from A to D | - | v
+@ \overrightarrow{BD} | the vector from B to D | - | v
+@ \overrightarrow{CD} | the vector from C to D | - | v
+@ \overrightarrow{AP} | the vector from A to P | - | v
+@ \overrightarrow{OA} | position vector of A | - | v
+@ \overrightarrow{OB} | position vector of B | - | v
+@ \overrightarrow{OC} | position vector of C | - | v
+@ \overrightarrow{OP} | position vector of P | - | v
+@ A | a point | -
+@ B | a point | -
+@ C | a point | -
+@ P | a point | -
+@ M | the midpoint | -
+
+## Vectors
+@ l_{1} | direction cosine of the first line along x | -
+@ m_{1} | direction cosine of the first line along y | -
+@ n_{1} | direction cosine of the first line along z | -
+@ l_{2} | direction cosine of the second line along x | -
+@ m_{2} | direction cosine of the second line along y | -
+@ n_{2} | direction cosine of the second line along z | -
+@ \vec{a}_{1} | position vector of a point on the first line | - | v
+@ \vec{a}_{2} | position vector of a point on the second line | - | v
+@ \vec{b}_{1} | direction of the first line | - | v
+@ \vec{b}_{2} | direction of the second line | - | v
+@ d | distance (or the constant in the plane's equation) | -
+m-xii-4-1
+= Any two vectors; θ is the angle between them
+m-xii-4-2
+= Any two vectors; θ is the angle between them
+m-xii-4-80
+= b ≠ 0
+m-xii-4-4c
+= m, n > 0: internal division of AB in the ratio m : n
+m-xii-4-4d
+= b ≠ 0; k a scalar
+m-xii-4-11
+= l, m, n are direction cosines (acute angle)
+m-xii-4-14
+= Skew lines r = a₁ + λb₁ and r = a₂ + μb₂ (b₁ × b₂ ≠ 0)
+m-xii-4-19
+= Line through the point a, parallel to b ≠ 0; λ any real number
+@ \vec{a} | position vector of a point on the line | - | v
+@ \vec{b} | a vector along the line | - | v
+m-xii-4-20
+= n ≠ 0 is normal to the plane
+@ d | a constant (|d|/|n| is the distance from the origin) | -
+
+## Vector Basics
+== Vectors in two or three dimensions
+m-xii-4-10
+m-xii-4-13
+@ \overrightarrow{OP} | position vector of P(x, y, z) | - | v
+m-xii-4-15
+m-xii-4-17
+m-xii-4-18
+m-xii-4-21
+= a ≠ 0
+m-xii-4-22
+= a ≠ 0, m > 0
+@ m | the magnitude wanted | -
+m-xii-4-23
+m-xii-4-24
+m-xii-4-26
+m-xii-4-27
+m-xii-4-28
+m-xii-4-29
+= OACB a parallelogram with OC as diagonal
+m-xii-4-30
+m-xii-4-31
+m-xii-4-32
+m-xii-4-33
+= Equality when a and b point the same way
+m-xii-4-34
+= Non-zero b; ratios read with zero components omitted
+m-xii-4-35
+m-xii-4-36
+= Two dimensions; θ from the positive x-axis
+m-xii-4-37
+= Two dimensions
+
+## Direction Cosines and Ratios of a Vector
+@ l | direction cosine along x | -
+@ m | direction cosine along y | -
+@ n | direction cosine along z | -
+@ a | direction ratio along x | -
+@ b | direction ratio along y | -
+@ c | direction ratio along z | -
+@ r | distance of P from the origin | -
+@ \alpha | angle with the x-axis | -
+@ \beta | angle with the y-axis | -
+@ \gamma | angle with the z-axis | -
+@ d | distance between the two points | -
+== Non-zero vector (or line); l² + m² + n² = 1
+m-xii-4-38
+m-xii-4-39
+m-xii-4-131
+= a, b, c not all zero; the sign gives the two opposite directions
+m-xii-4-41
+m-xii-4-42
+m-xii-4-43
+m-xii-4-44
+= P(x, y, z) other than the origin
+m-xii-4-45
+m-xii-4-46
+m-xii-4-47
+= Two distinct points
+m-xii-4-48
+
+## Position and Section Formulae
+@ a | coefficient of x in the plane | -
+@ b | coefficient of y in the plane | -
+@ c | coefficient of z in the plane | -
+@ d | constant term of the plane | -
+== A and B have position vectors a and b
+m-xii-4-49
+= m ≠ n: external division in the ratio m : n
+m-xii-4-50
+= m, n > 0
+m-xii-4-52
+m-xii-4-53
+= m, n > 0
+m-xii-4-54
+= Triangle with vertices at a, b, c
+m-xii-4-56
+= λ ≠ −1; λ > 0 internal, λ < 0 external
+m-xii-4-57
+= Plane ax + by + cz + d = 0; λ is the ratio in which it divides the join
+m-xii-4-58
+= ABCD a parallelogram
+m-xii-4-59
+= ABCD a parallelogram, vertices in order
+
+## Dot Product
+@ \vec{a}_{\perp} | the part of a perpendicular to b | - | v
+@ W | the work done | -
+@ \vec{F} | the force | - | v
+@ \vec{F}_{1} | a force | - | v
+@ \vec{F}_{2} | a force | - | v
+@ \vec{d} | the displacement | - | v
+== Any vectors a, b, c; θ the angle between a and b
+m-xii-4-60
+m-xii-4-62
+m-xii-4-63
+m-xii-4-64
+m-xii-4-65
+m-xii-4-66
+m-xii-4-68
+= Non-zero vectors
+m-xii-4-71
+m-xii-4-72
+m-xii-4-73
+m-xii-4-74
+= Non-zero vectors
+m-xii-4-75
+m-xii-4-77
+m-xii-4-78
+m-xii-4-79
+= Two dimensions
+m-xii-4-81
+= b ≠ 0
+m-xii-4-82
+= b ≠ 0
+m-xii-4-83
+m-xii-4-84
+= CD ≠ 0
+m-xii-4-85 !beyond
+= Constant force (work is an application not listed in the syllabus)
+m-xii-4-86 !beyond
+= Forces acting together through the same displacement
+m-xii-4-87
+= a and b not parallel
+m-xii-4-88
+
+## Cross Product
+@ \vec{d}_{1} | the first diagonal | - | v
+@ \vec{d}_{2} | the second diagonal | - | v
+@ h | the height | -
+@ \vec{M} | the moment (torque) | - | v
+@ \vec{F} | the force | - | v
+@ \overrightarrow{AP} | from a point A on the line to P | - | v
+== Any vectors a, b, c in three dimensions; θ the angle between a and b
+m-xii-4-89
+m-xii-4-91
+m-xii-4-92
+m-xii-4-93
+m-xii-4-94
+= Non-zero vectors
+m-xii-4-95
+m-xii-4-96
+m-xii-4-98
+m-xii-4-99
+m-xii-4-100
+= Non-zero vectors
+m-xii-4-103
+= a and b not parallel; m the magnitude wanted
+@ m | the magnitude wanted | -
+m-xii-4-104
+m-xii-4-105
+m-xii-4-106
+m-xii-4-107
+= a, b, c position vectors of the vertices
+m-xii-4-108
+m-xii-4-109
+m-xii-4-110
+m-xii-4-111
+= Diagonals AC and BD
+m-xii-4-112
+m-xii-4-113
+m-xii-4-114
+m-xii-4-115
+= Line through A along b ≠ 0; P the point
+@ \vec{b} | a vector along the line | - | v
+m-xii-4-116
+= a ≠ 0 taken as the base
+m-xii-4-117 !beyond
+= Moment about the origin (an application not listed in the syllabus)
+@ \vec{r} | position vector of the point where the force acts | - | v
+m-xii-4-118
+= Vectors in the xy-plane

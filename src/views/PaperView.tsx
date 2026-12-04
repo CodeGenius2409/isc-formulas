@@ -3,7 +3,7 @@ import { Wand2 } from 'lucide-react';
 import { BankInputs, BankPrompt, BankReview, marksLabel } from '../components/bank/BankParts';
 import { GeneratedMark, PaperLegend, ReportProblem } from '../components/bank/GeneratedMark';
 import { ShareSlider } from '../components/bank/ShareSlider';
-import { manifest, getSubject } from '../data/book';
+import { manifest, getClass, getSubject, unitTitle } from '../data/book';
 import type { ClassLevel, SubjectId } from '../data/types';
 import { useAsync } from '../lib/hooks';
 import { CountUp } from '../lib/motion-kit';
@@ -12,7 +12,7 @@ import { useStore } from '../lib/store';
 import { isMarkedGenerated } from '../practice/bank/define';
 import { answerSummary, isAttempted, scoreOf } from '../practice/bank/mark';
 import { loadBank } from '../practice/bank';
-import { abandonPaper, activeQuestions, answerPaper, chooseAlternative, finishMarking, PAPER_MINUTES, paperHistoryStore, paperResult, paperReviewedOnlyStore, paperSlots, paperSpec, paperStore, startPaper, submitPaper, type Paper, type PaperResult } from '../practice/bank/paper';
+import { abandonPaper, activeQuestions, answerPaper, chooseAlternative, finishMarking, PAPER_MINUTES, paperHistoryStore, paperResult, paperReviewedOnlyStore, paperSlots, paperSpec, paperStore, specFor, startPaper, submitPaper, type Paper, type PaperResult } from '../practice/bank/paper';
 import { markFigures, paperDiagramsStore, type FigureMark } from '../practice/gen/figures';
 import { describePlan, paperShareStore, paperUsesGeneratedStore, planShare } from '../practice/gen/mix';
 import { SimPanel } from '../components/bank/SimPanel';
@@ -20,6 +20,12 @@ import type { BankAnswer, BankItem } from '../practice/bank/types';
 import { lastReadStore } from '../state/library';
 
 const DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** "1,3,5" from a link, as unit numbers; nothing usable means every chapter. */
+function unitsOf(raw: string | null): number[] | undefined {
+  const list = [...new Set((raw ?? '').split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0))];
+  return list.length ? list : undefined;
+}
 
 export default function PaperView() {
   const paper = useStore(paperStore);
@@ -50,13 +56,20 @@ function PaperHome() {
   const [level, setLevel] = useState<ClassLevel>((q.get('level') as ClassLevel | null) ?? last?.classLevel ?? 'XII');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
-  const spec = useMemo(() => paperSpec(subject, level), [subject, level]);
+  // A link from an exam limits the paper to its chapters, while the subject and class are the link's.
+  const units = subject === q.get('subject') && level === q.get('level') ? unitsOf(q.get('units')) : undefined;
+  const unitsKey = units?.join() ?? '';
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const spec = useMemo(() => specFor(subject, level, units), [subject, level, unitsKey]);
+  const minutes = Math.round((PAPER_MINUTES * spec.total) / paperSpec(subject, level).total);
+  const unitNames = (units ?? []).map((n) => getClass(subject, level)?.units.find((u) => u.name.startsWith(`${n}. `))?.name).filter((n): n is string => Boolean(n));
   const useGenerated = useStore(paperUsesGeneratedStore);
   const share = useStore(paperShareStore);
   const diagrams = useStore(paperDiagramsStore);
   const reviewedOnly = useStore(paperReviewedOnlyStore);
   const bank = useAsync(() => loadBank(subject, level), `${subject}-${level}`);
-  const plan = bank.status === 'ready' ? planShare(paperSlots(subject, level, bank.value), useGenerated ? share : 0) : null;
+  const limited = bank.status === 'ready' && units ? { ...bank.value, defs: bank.value.defs.filter((d) => units.includes(d.unit)) } : bank.status === 'ready' ? bank.value : null;
+  const plan = limited ? planShare(paperSlots(subject, level, limited, units), useGenerated ? share : 0) : null;
   // Nothing can rule out the bank running short, even with the switch off.
   const needsGenerated = !useGenerated && Boolean(plan?.raised);
 
@@ -64,9 +77,10 @@ function PaperHome() {
     setBusy(true);
     setProblem('');
     try {
-      await startPaper(subject, level, { share: shareOverride ?? (useGenerated ? (plan?.share ?? share) : needsGenerated ? plan!.share : 0), seed, diagrams, reviewedOnly: seed !== undefined ? q.get('reviewed') === '1' : reviewedOnly });
+      await startPaper(subject, level, { share: shareOverride ?? (useGenerated ? (plan?.share ?? share) : needsGenerated ? plan!.share : 0), seed, diagrams, units, reviewedOnly: seed !== undefined ? q.get('reviewed') === '1' : reviewedOnly });
     } catch (e) {
-      setProblem(e instanceof Error ? e.message : 'The paper could not be built.');
+      const message = e instanceof Error ? e.message : 'The paper could not be built.';
+      setProblem(units ? `${message} These chapters alone can’t fill it: choose more chapters for the exam, or use every chapter.` : message);
     }
     setBusy(false);
   };
@@ -81,6 +95,13 @@ function PaperHome() {
             <Wand2 size={15} aria-hidden className="inline" /> Generate questions, for teachers and for worksheets
           </a>
         </p>
+
+        {units && unitNames.length > 0 && (
+          <p className="notice" data-testid="paper-units">
+            Only {unitNames.length === 1 ? 'this chapter' : 'these chapters'}: {unitNames.map(unitTitle).join(', ')}.{' '}
+            <a href={href('paper', { subject, level })}>Use every chapter</a>
+          </p>
+        )}
 
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div>
@@ -107,7 +128,7 @@ function PaperHome() {
         </div>
 
         <section className="today-section" aria-labelledby="paper-shape-h">
-          <h2 id="paper-shape-h">This paper: {spec.total} marks, {PAPER_MINUTES / 60} hours</h2>
+          <h2 id="paper-shape-h">This paper: {spec.total} marks, {minutes % 60 ? `${minutes} minutes` : `${minutes / 60} hours`}</h2>
           <ul className="m-0 mt-2 list-none p-0">
             {spec.sections.map((s) => (
               <li key={s.name} className="border-b border-rule py-2">
@@ -158,7 +179,7 @@ function PaperHome() {
                     </summary>
                     <ResultTables result={r} />
                     {r.seed !== undefined && (
-                      <a className="btn btn-line mt-2" href={href('paper', { subject: r.subject, level: r.level, seed: String(r.seed), share: String(r.generatedShare ?? 0), ...(r.reviewedOnly ? { reviewed: '1' } : {}) })}>
+                      <a className="btn btn-line mt-2" href={href('paper', { subject: r.subject, level: r.level, seed: String(r.seed), share: String(r.generatedShare ?? 0), ...(r.reviewedOnly ? { reviewed: '1' } : {}), ...(r.units?.length ? { units: r.units.join(',') } : {}) })}>
                         Sit this paper again
                       </a>
                     )}

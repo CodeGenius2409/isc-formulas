@@ -1,0 +1,1205 @@
+# Mathematics XII, 3. Calculus
+# Maths symbols carry no units; the unit column is left empty (-).
+# Angles inside trigonometric functions are in radians throughout calculus.
+
+## Continuity, Differentiability, Applications
+@ x | the independent variable | -
+@ a | the point | -
+@ b | the right end of the interval | -
+@ c | a point inside the interval | -
+@ f | the function | -
+@ f' | its first derivative | -
+@ f'' | its second derivative | -
+@ y | the function of x | -
+@ y' | dy/dx | -
+@ u | a positive function of x (the base) | -
+@ v | a function of x (the power) | -
+@ u' | du/dx | -
+@ v' | dv/dx | -
+@ X | x-coordinate of a point on the line | -
+@ Y | y-coordinate of a point on the line | -
+@ x_{0} | x-coordinate of the point of contact | -
+@ y_{0} | y-coordinate of the point of contact | -
+m-xii-3-1
+= f defined at a and on both sides of it
+m-xii-3-2
+= |x| < 1
+m-xii-3-4
+= u > 0 and both functions differentiable
+m-xii-3-5
+= On an interval where f is differentiable
+m-xii-3-6
+= Second derivative test; if f″(c) = 0 the test fails
+m-xii-3-7 !beyond
+= f continuous on [a, b] and differentiable on (a, b) (not in the 2028 syllabus)
+m-xii-3-7b !beyond
+= f continuous on [a, b], differentiable on (a, b), f(a) = f(b) (not in the 2028 syllabus)
+m-xii-3-7c
+= f differentiable at x₀
+m-xii-3-7d
+= f′(x₀) ≠ 0; if f′(x₀) = 0 the normal is X = x₀
+
+## Limits and Continuity
+@ x | the variable | -
+@ a | the point (or the left end) | -
+@ b | the right end | -
+@ f | a function | -
+@ f' | the derivative of f | -
+@ g | a function | -
+@ h | a small change in x | -
+@ k | the unknown constant | -
+@ \lambda | a constant | -
+@ \theta | the angle the tangent makes with the positive x-axis | -
+@ \mathbb{R} | the set of real numbers | -
+== f defined near the point; the limits must exist and be finite
+m-xii-3-20
+m-xii-3-21
+m-xii-3-23
+= Wherever both are continuous; g ≠ 0 for the quotient; for f∘g, f continuous at g(a)
+m-xii-3-25
+m-xii-3-26
+m-xii-3-27
+m-xii-3-28
+= ln x on (0, ∞); tan x where cos x ≠ 0
+m-xii-3-29
+m-xii-3-30
+= Equate the left limit, the right limit and f(a)
+m-xii-3-31
+m-xii-3-32
+m-xii-3-34
+= At x = 0
+m-xii-3-35
+= x ≠ 0
+m-xii-3-36
+m-xii-3-38
+= f differentiable at a
+
+## Standard Limits
+@ x | the variable | -
+@ a | a constant | -
+@ b | a non-zero constant | -
+@ k | a constant | -
+@ e | Euler's number | -
+@ n | the common degree | -
+@ a_{0} | leading coefficient of the numerator | -
+@ b_{0} | leading coefficient of the denominator | -
+@ f | a function | -
+@ g | a function | -
+== x in radians inside trigonometric functions
+m-xii-3-39
+m-xii-3-40
+m-xii-3-41
+m-xii-3-44
+m-xii-3-46
+= a > 0, a ≠ 1
+m-xii-3-47
+m-xii-3-48
+m-xii-3-51
+= Same degree n; b₀ ≠ 0
+m-xii-3-53
+= The limits of f and g exist; lim g ≠ 0 for the quotient
+m-xii-3-55
+= f → 1 and g → ∞ as x → a (the form 1^∞)
+
+## Derivatives Table
+@ x | the variable | -
+@ c | a constant | -
+@ n | a real exponent | -
+@ a | a constant | -
+@ b | a constant | -
+@ f | a differentiable function | -
+@ f' | its derivative | -
+== x in the domain of each function
+m-xii-3-56
+m-xii-3-67
+= |x| < 1
+m-xii-3-68
+= Every real x
+m-xii-3-69
+= Every real x
+m-xii-3-70
+= |x| > 1
+m-xii-3-71
+= |x| > 1
+m-xii-3-72
+m-xii-3-73
+= a > 0
+m-xii-3-75
+= |x| < 1
+
+## Derivatives Rules
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ y' | dy/dx | -
+@ c | a constant | -
+@ u | a differentiable function of x | -
+@ v | a differentiable function of x | -
+@ u' | du/dx | -
+@ v' | dv/dx | -
+@ f_{1} | a factor of y | -
+@ f_{2} | a factor of y | -
+@ f_{1}' | derivative of f₁ | -
+@ f_{2}' | derivative of f₂ | -
+@ g_{1} | an entry of the determinant | -
+@ g_{2} | an entry of the determinant | -
+@ g_{1}' | derivative of g₁ | -
+@ g_{2}' | derivative of g₂ | -
+@ F | F(x, y), the left side of the implicit equation | -
+@ r | the radius | -
+@ a | coefficient of x² | -
+@ b | coefficient of y² | -
+@ h | half the coefficient of xy | -
+@ g | half the coefficient of x (or a function) | -
+@ f | half the coefficient of y (or a function) | -
+@ f' | derivative of f | -
+@ g' | derivative of g | -
+@ t | the parameter | -
+@ \phi | x as a function of t | -
+@ \psi | y as a function of t | -
+== The functions are differentiable at the point
+m-xii-3-77
+m-xii-3-83
+m-xii-3-87
+= u > 0
+m-xii-3-88
+= x > 0
+m-xii-3-89
+= x > 0
+m-xii-3-90
+= a > 0 for aˣ; x > 0 for xᵃ with non-integer a
+m-xii-3-91
+= y ≠ 0; take logarithms of |y|
+m-xii-3-92
+= ∂F/∂y ≠ 0 (taking partial derivatives is a shortcut, not in the syllabus)
+m-xii-3-93
+= y ≠ 0
+m-xii-3-94
+= hx + by + f ≠ 0
+m-xii-3-95
+= dx/dt ≠ 0
+m-xii-3-96
+= g′(x) ≠ 0
+- d | the differential sign
+m-xii-3-97
+m-xii-3-98
+= dx/dt ≠ 0
+m-xii-3-99
+= dy/dx ≠ 0
+m-xii-3-100
+m-xii-3-101
+= Differentiate one row at a time
+
+## Derivatives of Inverse Trig Forms
+@ x | the variable | -
+== x in the stated range (put x = tan θ, sin θ or cos θ)
+m-xii-3-102
+m-xii-3-103
+m-xii-3-104
+m-xii-3-105
+m-xii-3-106
+m-xii-3-107
+m-xii-3-108
+m-xii-3-109
+m-xii-3-110
+= x ≠ 0
+m-xii-3-111
+m-xii-3-112
+= −π/4 < x < 3π/4
+m-xii-3-113
+= Every real x
+
+## Trigonometric Substitutions
+@ a | a positive constant | -
+@ x | the variable | -
+@ y | the variable | -
+@ \theta | the new variable | -
+@ A | the new angle for x | -
+@ B | the new angle for y | -
+== Choose θ in a range where the substitution is one-one
+m-xii-3-114
+m-xii-3-115
+m-xii-3-116
+m-xii-3-117
+m-xii-3-118
+m-xii-3-119
+m-xii-3-120
+
+## Rate of Change
+@ y | the dependent quantity | -
+@ x | the independent quantity | -
+@ x_{0} | the point | -
+@ t | time | -
+@ A | the area | -
+@ V | the volume | -
+@ S | the surface area | -
+@ r | the radius | -
+@ h | the height | -
+@ a | the side of the cube | -
+@ l | the length (ladder) | -
+== Each quantity is a differentiable function of time t
+m-xii-3-121
+= y a differentiable function of x
+m-xii-3-122
+= Differentiate first, then substitute x = x₀
+m-xii-3-124
+= dx/dt ≠ 0
+m-xii-3-126
+m-xii-3-127
+m-xii-3-128
+m-xii-3-129
+m-xii-3-130
+m-xii-3-131
+@ x | the length | -
+@ y | the breadth | -
+m-xii-3-132
+m-xii-3-133
+= Right triangle with sides x and y and hypotenuse l
+
+## Mensuration Formulas
+@ A | the area | -
+@ C | the circumference | -
+@ V | the volume | -
+@ S | the surface area | -
+@ r | the radius | -
+@ h | the height | -
+@ l | the slant height (or the length) | -
+@ a | the side | -
+@ b | the breadth (or a parallel side) | -
+@ \alpha | the semi-vertical angle of the cone | -
+== Standard solids and plane figures
+m-xii-3-134
+m-xii-3-135
+m-xii-3-136
+m-xii-3-137
+m-xii-3-138
+m-xii-3-139
+m-xii-3-140
+= Cone of fixed shape (constant semi-vertical angle α)
+
+## Increasing and Decreasing Functions
+@ f | the function | -
+@ f' | its derivative | -
+@ g | a function | -
+@ x | the variable | -
+@ x_{1} | a point of the interval | -
+@ x_{2} | a later point of the interval | -
+@ c | a point | -
+== f differentiable on an open interval (continuous at the ends)
+m-xii-3-141
+m-xii-3-142
+m-xii-3-143
+m-xii-3-144
+m-xii-3-145
+m-xii-3-146
+m-xii-3-147
+m-xii-3-148
+m-xii-3-149
+
+## Tangents and Normals
+@ x | x-coordinate on the line | -
+@ y | y-coordinate on the line | -
+@ x_{1} | x-coordinate of the point of contact | -
+@ y_{1} | y-coordinate of the point of contact | -
+@ x_{0} | x-coordinate of the external point | -
+@ y_{0} | y-coordinate of the external point | -
+@ m | slope of the tangent | -
+@ m_{n} | slope of the normal | -
+@ m_{T} | slope of the tangent | -
+@ m_{L} | slope of the given line | -
+@ m_{1} | slope of the tangent to the first curve | -
+@ m_{2} | slope of the tangent to the second curve | -
+@ \theta | the angle | -
+@ t | the parameter | -
+@ \phi | x as a function of t | -
+@ \psi | y as a function of t | -
+@ \phi' | dx/dt | -
+@ \psi' | dy/dt | -
+== The curve is differentiable at the point of contact
+m-xii-3-151
+m-xii-3-152
+= dy/dx ≠ 0 at the point
+m-xii-3-153
+= dy/dx ≠ 0 at the point
+m-xii-3-154
+m-xii-3-156
+m-xii-3-157
+m-xii-3-158
+= φ′(t) ≠ 0
+m-xii-3-159
+= m ≠ 0
+m-xii-3-160
+= The point of contact lies on the curve
+m-xii-3-161
+= At a common point of the curves; m₁m₂ ≠ −1
+m-xii-3-162
+m-xii-3-163
+m-xii-3-164
+
+## Maxima and Minima
+@ f | the function | -
+@ f' | its first derivative | -
+@ f'' | its second derivative | -
+@ c | a critical point | -
+@ c_{i} | the critical points inside the interval | -
+@ x | the variable | -
+@ y | the quantity to optimise | -
+@ a | coefficient of x² (or the left end) | -
+@ b | coefficient of x (or the right end) | -
+@ y_{\text{extreme}} | the greatest or least value | -
+== f differentiable near the point
+m-xii-3-165
+m-xii-3-166
+m-xii-3-167
+m-xii-3-168
+m-xii-3-169
+m-xii-3-170
+m-xii-3-171
+m-xii-3-172
+= f continuous on the closed interval [a, b]
+m-xii-3-173
+= a ≠ 0: minimum if a > 0, maximum if a < 0
+@ c | constant term | -
+m-xii-3-174
+= a and b real, not both zero
+@ a | a real number | -
+@ b | a real number | -
+m-xii-3-177
+m-xii-3-178
+
+## Optimisation Results
+@ x | a variable | -
+@ y | a variable | -
+@ s | the fixed sum | -
+@ p | the fixed product | -
+@ r | the radius | -
+@ R | the radius of the sphere (or the cone's base) | -
+@ H | the height of the cone | -
+@ h | the height | -
+@ l | the slant height | -
+@ a | a semi-axis (or the side of the sheet) | -
+@ b | a semi-axis (or the other side of the sheet) | -
+@ V | the volume | -
+@ S | the total surface area | -
+@ V_{\max} | the greatest volume | -
+@ D | distance from the point to the curve | -
+@ x_{0} | x-coordinate of the point | -
+@ y_{0} | y-coordinate of the point | -
+@ f | the curve y = f(x) | -
+@ d_{\min} | the least distance | -
+@ c | constant term of the line | -
+@ \theta | angle of the sector | -
+@ P | the fixed perimeter | -
+== Standard results found by setting the derivative to zero
+m-xii-3-179
+m-xii-3-180
+m-xii-3-181
+= x, y positive for the product bound
+m-xii-3-182
+m-xii-3-183
+m-xii-3-184
+m-xii-3-185
+m-xii-3-186
+m-xii-3-187
+m-xii-3-188
+m-xii-3-189
+m-xii-3-190
+m-xii-3-191
+m-xii-3-192
+m-xii-3-193
+m-xii-3-194
+m-xii-3-195
+@ x | side of the square cut from each corner | -
+m-xii-3-196
+@ x | side of the square cut from each corner | -
+m-xii-3-197
+= Minimise D² instead of D (same point)
+m-xii-3-198
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xii-3-199
+= θ in radians
+
+## Integrals
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ u | a function of x | -
+@ v | a function of x | -
+@ a | a constant (or the lower limit) | -
+@ b | the upper limit | -
+@ f | the integrand | -
+@ A | the area | -
+m-xii-3-9
+= x ≠ 0
+m-xii-3-10
+= Every real x
+m-xii-3-11
+= Every real x
+m-xii-3-12
+= Every real x
+m-xii-3-13
+= u and v differentiable
+m-xii-3-14
+= f continuous on the interval
+m-xii-3-15
+= f(x) ≥ 0 on [a, b]
+m-xii-3-15b
+= cos x ≠ 0
+m-xii-3-15c
+= sin x ≠ 0
+m-xii-3-15d
+= cos x ≠ 0
+m-xii-3-15e
+= a ≠ 0
+m-xii-3-15f
+= a ≠ 0, x ≠ ±a
+m-xii-3-15g
+= a > 0, |x| < a
+m-xii-3-15h
+= Every real x
+m-xii-3-15i
+= f continuous on [0, a]
+
+## Basic Integration Rules
+@ x | the variable of integration | -
+@ t | the new variable | -
+@ C | the constant of integration | -
+@ f | the integrand | -
+@ f' | the derivative of f | -
+@ F | an antiderivative of f | -
+@ F' | the derivative of F | -
+@ g | the inner function | -
+@ g' | its derivative | -
+@ k | a constant | -
+@ a | a non-zero constant | -
+@ b | a constant | -
+@ n | the exponent | -
+== The integrand is continuous on the interval used
+m-xii-3-200
+m-xii-3-201
+m-xii-3-202
+m-xii-3-203
+m-xii-3-204
+m-xii-3-205
+m-xii-3-206
+= a ≠ 0
+m-xii-3-207
+= a ≠ 0, n ≠ −1
+m-xii-3-208
+= a ≠ 0, ax + b ≠ 0
+m-xii-3-209
+= f(x) ≠ 0
+m-xii-3-210
+= n ≠ −1
+m-xii-3-211
+= f(x) > 0
+m-xii-3-212
+m-xii-3-213
+= x > 0, x ≠ 1
+
+## Standard Integrals
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ C' | another constant of integration | -
+@ a | a positive constant | -
+@ b | a constant | -
+@ n | a non-zero constant | -
+== Where the integrand is defined; a > 0
+m-xii-3-214
+= a > 0, a ≠ 1
+m-xii-3-215
+= a ≠ 0
+@ a | a non-zero constant | -
+m-xii-3-216
+m-xii-3-217
+m-xii-3-218
+m-xii-3-219
+m-xii-3-220
+m-xii-3-221
+= a ≠ 0
+@ a | a non-zero constant | -
+m-xii-3-222
+= a ≠ 0
+@ a | a non-zero constant | -
+m-xii-3-223
+= a ≠ 0
+@ a | a non-zero constant | -
+m-xii-3-224
+m-xii-3-225
+m-xii-3-226
+m-xii-3-227
+m-xii-3-228
+m-xii-3-229
+m-xii-3-230
+m-xii-3-231
+m-xii-3-232
+m-xii-3-233
+m-xii-3-234
+m-xii-3-235
+m-xii-3-236
+m-xii-3-237
+m-xii-3-238
+m-xii-3-239
+= x > 0
+m-xii-3-240
+m-xii-3-241
+m-xii-3-242
+= n ≠ 0
+
+## Integrals of Quadratic Expressions
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ a | coefficient of x² (not zero) | -
+@ b | coefficient of x | -
+@ c | constant term | -
+@ p | coefficient of x in the numerator | -
+@ q | constant in the numerator | -
+@ A | the constant found by comparing coefficients | -
+@ B | the constant found by comparing coefficients | -
+@ k | the constant from completing the square | -
+== Complete the square in ax² + bx + c (a ≠ 0)
+m-xii-3-244
+= 4ac > b²
+m-xii-3-245
+= b² > 4ac
+m-xii-3-246
+= a > 0
+m-xii-3-247
+= a < 0
+m-xii-3-248
+m-xii-3-249
+m-xii-3-250
+m-xii-3-251
+m-xii-3-252
+= x ≠ −a
+@ a | a constant | -
+
+## Trigonometric Integrals
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ C' | another constant of integration | -
+@ m | a positive integer | -
+@ n | a positive integer | -
+@ t | the new variable | -
+@ a | a constant | -
+@ b | a constant | -
+@ c | a constant | -
+@ d | a constant | -
+@ A | the constant found by comparing | -
+@ B | the constant found by comparing | -
+@ \phi | the angle with tan φ = b/a | -
+== Where the integrand is defined
+m-xii-3-253
+m-xii-3-254
+m-xii-3-255
+m-xii-3-256
+m-xii-3-257
+m-xii-3-258
+m-xii-3-259
+m-xii-3-260
+m-xii-3-261
+m-xii-3-262
+m-xii-3-263
+m-xii-3-264
+m-xii-3-265
+= m ≠ ±n
+m-xii-3-266
+= m ≠ ±n
+m-xii-3-267
+= m ≠ ±n
+m-xii-3-268
+m-xii-3-269
+m-xii-3-270
+m-xii-3-271
+m-xii-3-272
+m-xii-3-273
+m-xii-3-274
+m-xii-3-275
+m-xii-3-276
+m-xii-3-277 !beyond
+= n ≥ 2 (reduction formulas are not in the syllabus)
+m-xii-3-278 !beyond
+= n ≥ 2 (reduction formulas are not in the syllabus)
+m-xii-3-279 !beyond
+= n ≥ 2 (reduction formulas are not in the syllabus)
+m-xii-3-280 !beyond
+= n ≥ 2 (reduction formulas are not in the syllabus)
+m-xii-3-281
+m-xii-3-282
+= Every x
+m-xii-3-283
+= Every x
+m-xii-3-284
+= a, b not both zero
+m-xii-3-285
+= t = tan(x/2), x not an odd multiple of π
+m-xii-3-286
+= t = tan(x/2), t² ≠ 1
+m-xii-3-287
+= a > b > 0
+m-xii-3-288
+= b > a > 0
+m-xii-3-289
+= t = tan(x/2)
+m-xii-3-290
+= t = tan(x/2)
+m-xii-3-291
+= a, b > 0
+m-xii-3-292
+= c, d not both zero
+m-xii-3-293
+= t = tan(x/2)
+
+## Special Integrals
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ k | a constant | -
+@ t | the new variable | -
+== Divide by x² (or rewrite in sin and cos), then substitute
+m-xii-3-294
+= x ≠ 0
+m-xii-3-295
+= x ≠ 0
+m-xii-3-296
+m-xii-3-297
+= 0 < x < π/2
+m-xii-3-298
+= 0 < x < π/2
+m-xii-3-299
+= 0 < x < π/2
+m-xii-3-300
+= x ≠ 0
+
+## Integration by Parts
+@ x | the variable of integration | -
+@ C | the constant of integration | -
+@ u | the first function (differentiated) | -
+@ v | the second function (integrated) | -
+@ f | a differentiable function | -
+@ f' | its derivative | -
+@ a | a constant | -
+@ b | a constant | -
+@ n | a positive integer | -
+@ I | the integral being found | -
+@ k | a constant other than −1 | -
+== u differentiable and v integrable on the interval
+m-xii-3-301
+m-xii-3-302
+= A guide for choosing u; it can fail
+m-xii-3-303
+m-xii-3-304
+m-xii-3-305
+m-xii-3-306
+m-xii-3-307
+= a, b not both zero
+m-xii-3-308
+= a, b not both zero
+m-xii-3-309
+m-xii-3-310
+m-xii-3-311 !beyond
+= n a positive integer (reduction formulas are not in the syllabus)
+m-xii-3-312
+m-xii-3-313
+m-xii-3-314
+= x > 0
+m-xii-3-315
+= x > 0, n ≠ −1
+m-xii-3-316
+= x > 0
+m-xii-3-317
+= |x| ≤ 1
+m-xii-3-318
+= |x| ≤ 1
+m-xii-3-319
+m-xii-3-320
+m-xii-3-321
+m-xii-3-322
+= cos x ≠ 0
+m-xii-3-323
+= cos x ≠ −1
+m-xii-3-324
+= x ≠ 0
+m-xii-3-325
+= x > 0
+m-xii-3-326
+= cos x ≠ 0
+m-xii-3-327
+= k ≠ −1
+
+## Partial Fractions
+@ x | the variable | -
+@ C | the constant of integration | -
+@ f | the numerator, of lower degree than the denominator | -
+@ g | the denominator | -
+@ h | the rest of the denominator | -
+@ p | coefficient of x in the numerator | -
+@ q | constant in the numerator (or the quotient on division) | -
+@ r | the remainder | -
+@ t | the new variable | -
+@ a | a constant | -
+@ b | a constant | -
+@ c | a constant | -
+@ A | an unknown constant | -
+@ B | an unknown constant | -
+@ D | an unknown constant | -
+== Proper fraction: numerator of lower degree than the denominator; constants distinct
+m-xii-3-328
+m-xii-3-329
+m-xii-3-330
+m-xii-3-331
+@ C | an unknown constant | -
+m-xii-3-332
+= x² + bx + c has no real factors
+@ C | an unknown constant | -
+m-xii-3-333
+@ C | an unknown constant | -
+m-xii-3-334
+= a² ≠ b²
+@ C | an unknown constant | -
+m-xii-3-335
+= Divide first when the numerator's degree is not smaller
+m-xii-3-336
+= (x − a) a simple (non-repeated) factor, h(a) ≠ 0
+m-xii-3-337
+= a ≠ b
+m-xii-3-338
+= a ≠ 0
+m-xii-3-339
+= a² ≠ b²
+m-xii-3-340
+m-xii-3-341
+= a ≠ 0
+m-xii-3-342
+= a ≠ b
+m-xii-3-343
+m-xii-3-344
+m-xii-3-345
+m-xii-3-346
+= x > 0
+
+## Definite Integral Basics
+@ x | the variable of integration | -
+@ t | the variable of integration (a dummy) | -
+@ a | the lower limit | -
+@ b | the upper limit | -
+@ c | a point between the limits | -
+@ f | a continuous function | -
+@ F | an antiderivative of f | -
+@ F' | the derivative of F | -
+@ g | a function | -
+@ g' | the derivative of g | -
+@ u | a differentiable function | -
+@ v' | the derivative of v | -
+@ v | a differentiable function | -
+@ u' | the derivative of u | -
+@ k | a constant | -
+@ l | a constant | -
+@ m | the least value of f on [a, b] | -
+@ M | the greatest value of f on [a, b] | -
+@ n | a natural number | -
+@ \mathbb{N} | the set of natural numbers | -
+== f continuous on the interval of integration
+m-xii-3-347
+m-xii-3-348
+m-xii-3-349
+m-xii-3-350
+= g′ continuous and f continuous on the range of g
+m-xii-3-351
+m-xii-3-352
+m-xii-3-353
+m-xii-3-354
+= f ≥ 0 on [a, c] and f ≤ 0 on [c, b]
+m-xii-3-355
+= a < b
+m-xii-3-356 !beyond
+= a < b (bounds on integrals are not in the syllabus)
+m-xii-3-357
+= n a natural number
+
+## Properties of Definite Integrals
+@ x | the variable of integration | -
+@ t | the variable of integration (a dummy) | -
+@ a | the lower limit (or half the interval) | -
+@ b | the upper limit | -
+@ c | a point between the limits | -
+@ f | a continuous function | -
+@ n | a positive integer (or real) | -
+@ T | the period | -
+@ I_{n} | the integral with power n | -
+@ I_{n-2} | the integral with power n − 2 | -
+== f continuous on the interval of integration
+m-xii-3-358
+m-xii-3-359
+m-xii-3-360
+m-xii-3-361
+m-xii-3-362
+m-xii-3-363
+m-xii-3-364
+m-xii-3-365 !beyond
+= f periodic with period T; n a positive integer (not in the syllabus list)
+m-xii-3-366 !beyond
+= f periodic with period T (not in the syllabus list)
+m-xii-3-367
+m-xii-3-368
+m-xii-3-369
+m-xii-3-370
+m-xii-3-371
+= n real; found with the property f(x) → f(a + b − x)
+m-xii-3-372
+= n real
+m-xii-3-373
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-374
+m-xii-3-375
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-376
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-377
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-378
+= a, b > 0
+@ a | a positive constant | -
+@ b | a positive constant | -
+m-xii-3-379
+= Standard value, found by adding the integrals of ln sin x and ln cos x from 0 to π/2
+m-xii-3-380
+= Standard value, found by adding the integrals of ln sin x and ln cos x from 0 to π/2
+m-xii-3-381
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-382
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-383
+= Found with the property: the integral of f(x) from a to b equals that of f(a + b − x)
+m-xii-3-384 !beyond
+= n a positive integer (Wallis formula is not in the syllabus)
+m-xii-3-385 !beyond
+= n ≥ 2 (reduction formulas are not in the syllabus)
+m-xii-3-386
+= n a positive integer
+m-xii-3-387
+= n a positive integer
+
+## Definite Integral Values
+@ x | the variable of integration | -
+@ n | the exponent | -
+@ a | a positive constant | -
+@ e | Euler's number | -
+== Standard values
+m-xii-3-388
+= n ≠ −1 (n > −1 for the integral to exist)
+m-xii-3-389
+m-xii-3-390
+= a > 0
+m-xii-3-391
+m-xii-3-392
+m-xii-3-393
+m-xii-3-394
+m-xii-3-395
+
+## Area Under Curves
+@ A | the area | -
+@ x | x-coordinate | -
+@ y | y-coordinate | -
+@ a | the left bound (or a constant) | -
+@ b | the right bound (or a constant) | -
+@ c | the crossing point (or a lower bound in y) | -
+@ d | the upper bound in y | -
+@ e | Euler's number | -
+@ f | the upper curve | -
+@ g | the lower curve (or x as a function of y) | -
+@ h | the double ordinate x = h | -
+@ m | slope of the line | -
+@ r | radius of the circle | -
+@ t | the parameter | -
+@ t_{1} | parameter at the start | -
+@ t_{2} | parameter at the end | -
+@ \phi | x as a function of t | -
+@ \psi | y as a function of t | -
+@ x_{R} | the right-hand curve | -
+@ x_{L} | the left-hand curve | -
+@ x_{1} | x-coordinate where they meet first | -
+@ x_{2} | x-coordinate where they meet next | -
+@ y_{\text{curve}} | the curve | -
+@ y_{\text{line}} | the line | -
+== The area is always taken as positive
+m-xii-3-396
+m-xii-3-397
+m-xii-3-398
+m-xii-3-399
+= f(x) ≥ g(x) on [a, b]
+m-xii-3-400
+m-xii-3-401
+m-xii-3-402
+m-xii-3-403
+m-xii-3-404 !beyond
+= Parametric curve (areas by parameter are not in the syllabus)
+m-xii-3-405
+= m > 0, a > 0
+m-xii-3-406
+= a, b, c positive
+m-xii-3-407
+= a > 0
+m-xii-3-408
+m-xii-3-409
+m-xii-3-410
+= a > 0
+m-xii-3-411
+m-xii-3-412
+m-xii-3-413
+m-xii-3-414
+= r > 0
+m-xii-3-415
+= r > 0
+m-xii-3-416
+= a, b > 0
+m-xii-3-417
+= a, b > 0
+m-xii-3-419
+= a > 0, h > 0
+m-xii-3-420
+= a > 0
+m-xii-3-421
+= a > 0, h > 0
+m-xii-3-422
+= a > 0
+m-xii-3-423
+= a, b > 0
+m-xii-3-424
+= a > 0, m > 0
+m-xii-3-425
+= Line y = mx + c cutting the circle x² + y² = r²
+
+## Differential Equations
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ f | a function of x | -
+@ g | a function of y | -
+@ P | a function of x (or a constant) | -
+@ Q | a function of x (or a constant) | -
+@ C | the arbitrary constant | -
+@ v | the new variable y/x | -
+m-xii-3-16
+= The equation must be a polynomial in the derivatives for the degree to be defined
+m-xii-3-17
+= g(y) ≠ 0
+m-xii-3-18
+= P and Q functions of x only (or constants)
+m-xii-3-22
+= dy/dx + Py = Q with I.F. = e^∫P dx
+m-xii-3-24
+= Homogeneous equation dy/dx = F(y/x)
+
+## Differential Equation Basics
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ y' | dy/dx | -
+@ F | a function | -
+@ f | a function of x | -
+@ \phi | the proposed solution | -
+@ k | a constant | -
+@ C | the arbitrary constant | -
+m-xii-3-426
+= Any equation involving derivatives of y
+m-xii-3-427
+= Any differential equation
+m-xii-3-428
+= Defined only when the equation is a polynomial in the derivatives
+m-xii-3-429
+= Order 2, degree 3
+m-xii-3-430
+= Clear the radicals before reading the degree
+m-xii-3-431
+= The general solution has as many arbitrary constants as the order
+m-xii-3-432
+= The given conditions fix every arbitrary constant
+m-xii-3-433
+= φ differentiable as many times as the order
+m-xii-3-444
+= f continuous
+m-xii-3-445
+= k a constant
+
+## Formation of Differential Equations
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ n | the number of arbitrary constants | -
+@ m | an arbitrary constant (slope) | -
+@ c | an arbitrary constant (intercept) | -
+@ a | an arbitrary constant | -
+@ b | an arbitrary constant | -
+@ A | an arbitrary constant | -
+@ B | an arbitrary constant | -
+@ k | a fixed constant | -
+== Differentiate as many times as there are arbitrary constants, then eliminate them
+m-xii-3-434
+m-xii-3-435
+m-xii-3-436
+m-xii-3-437
+m-xii-3-438
+m-xii-3-439
+m-xii-3-440
+m-xii-3-441
+m-xii-3-442
+m-xii-3-443
+
+## Variable Separable
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ f | a function | -
+@ g | a function | -
+@ v | the new variable | -
+@ a | a constant | -
+@ b | a constant | -
+@ c | a constant | -
+@ C | the arbitrary constant | -
+== Divide only by expressions that are not zero
+m-xii-3-446
+m-xii-3-447
+m-xii-3-448
+= b ≠ 0
+m-xii-3-449
+m-xii-3-450
+m-xii-3-451
+= x, y ≠ 0
+m-xii-3-452
+= y ≠ 1
+m-xii-3-453
+m-xii-3-454
+m-xii-3-455
+
+## Useful Differentials
+@ x | a variable | -
+@ y | a variable | -
+== Read backwards to spot an exact differential
+m-xii-3-456
+- d | the differential sign
+m-xii-3-457
+= x ≠ 0
+- d | the differential sign
+m-xii-3-458
+= y ≠ 0
+- d | the differential sign
+m-xii-3-459
+- d | the differential sign
+m-xii-3-460
+= x ≠ 0
+- d | the differential sign
+m-xii-3-461
+= xy > 0
+- d | the differential sign
+
+## Homogeneous Differential Equations
+@ x | the independent variable | -
+@ y | the dependent variable | -
+@ X | x measured from the new origin | -
+@ Y | y measured from the new origin | -
+@ v | the new variable y/x (or x/y) | -
+@ f | a homogeneous function | -
+@ g | a homogeneous function of the same degree | -
+@ F | a function of y/x | -
+@ \lambda | any non-zero number | -
+@ n | the degree | -
+@ a | a constant | -
+@ b | a constant | -
+@ c | a constant | -
+@ a' | a constant | -
+@ b' | a constant | -
+@ c' | a constant | -
+@ h | x-coordinate of the new origin | -
+@ k | y-coordinate of the new origin | -
+@ C | the arbitrary constant | -
+== First order, first degree, homogeneous: dy/dx = F(y/x)
+m-xii-3-462
+m-xii-3-463
+m-xii-3-464
+= F(v) ≠ v
+m-xii-3-465
+m-xii-3-466
+= F(v) ≠ v
+m-xii-3-467 !beyond
+= ab′ ≠ a′b; reduction to homogeneous form is not in the syllabus
+m-xii-3-468
+= x ≠ 0
+m-xii-3-469
+= x, y ≠ 0
+m-xii-3-470
+= x > 0
+
+## Linear Differential Equations
+@ x | the variable | -
+@ y | the variable | -
+@ P | coefficient of y, a function of x only (or a constant) | -
+@ Q | the right side, a function of x only (or a constant) | -
+@ P_{1} | coefficient of x, a function of y only | -
+@ Q_{1} | the right side, a function of y only | -
+@ f | a positive function | -
+@ n | a constant | -
+@ a | a constant | -
+@ v | the new variable | -
+@ C | the arbitrary constant | -
+@ x_{0} | the given x | -
+@ y_{0} | the value of y there | -
+== Linear, first order: the unknown and its derivative appear only to the first power
+m-xii-3-471
+m-xii-3-472
+m-xii-3-473
+m-xii-3-474
+m-xii-3-475
+m-xii-3-476
+m-xii-3-477
+= f(x) > 0
+m-xii-3-478
+= x > 0 (take |x| otherwise)
+m-xii-3-479
+= x > 0
+m-xii-3-480
+= On an interval where the I.F. is positive
+m-xii-3-481
+m-xii-3-482
+m-xii-3-483
+m-xii-3-484
+= x > 1
+m-xii-3-485
+m-xii-3-486
+= |x| < 1
+m-xii-3-487
+m-xii-3-488
+= y > 0
+m-xii-3-489
+= x ≠ 0
+m-xii-3-490
+m-xii-3-491 !beyond
+= n ≠ 0, 1 (Bernoulli's equation is not in the syllabus)
+m-xii-3-492
+m-xii-3-493
+= x ≠ 0
+m-xii-3-494
+m-xii-3-495
+= sin x ≠ 0
+m-xii-3-496
+= cos x ≠ 0
+
+## Differential Equation Applications
+@ y | the quantity | -
+@ y_{0} | its value at t = 0 | -
+@ t | time | -
+@ k | the rate constant | -
+@ t_{1/2} | the half-life | -
+@ \theta | temperature of the body | -
+@ \theta_{0} | temperature of the surroundings | -
+@ \theta_{1} | starting temperature of the body | -
+@ P | the population (or principal) | -
+@ P_{0} | its value at t = 0 | -
+@ r | the rate of interest, per cent per year | -
+@ x | x-coordinate | -
+@ f | the given slope function | -
+== Rate of change proportional to the quantity (or to a difference)
+m-xii-3-497
+m-xii-3-498
+= k > 0 for doubling; k < 0 for the half-life
+m-xii-3-499
+= Small temperature difference; the surroundings stay at θ₀
+m-xii-3-500
+m-xii-3-501
+= The slope is given at every point (x, y)
+m-xii-3-502
+= Interest compounded continuously

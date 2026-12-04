@@ -1,0 +1,354 @@
+# Chemistry XI, 7. Redox Reactions
+@ \text{O.N.} | oxidation number | no unit
+@ e | an electron | -
+@ x | oxidation number of the atom being found | no unit
+@ n | n-factor: electrons gained or lost per formula unit | no unit
+@ E | equivalent mass | no unit
+
+## Oxidation Numbers
+== Rules for oxidation numbers
+c-xi-8-1
+= The oxidation numbers of all the atoms add up to the species' charge
+
+c-xii-2-24
+= n-factor: basicity of an acid, acidity of a base, or electrons gained or lost per formula unit
+
+c-xi-8-3
+= Elements not combined with any other element
+
+c-xi-8-4
+
+c-xi-8-5
+= Hydrogen is −1 only in metal hydrides
+
+c-xi-8-6
+= Oxygen's usual value, and the exceptions
+
+c-xi-8-7
+= Fluorine, the most electronegative element
+
+c-xi-8-8
+= Groups 1 and 2 and aluminium, in all their compounds
+
+c-xi-8-9
+= Halogens other than fluorine
+
+c-xi-8-10
+= A neutral molecule
+
+c-xi-8-11
+= An ion
+
+c-xi-8-12
+= Cr in K₂Cr₂O₇, with K = +1 and O = −2
+
+c-xi-8-13
+= S in S₂O₃²⁻: an average; the two S atoms are really +6 and −2
+
+c-xi-8-14
+= Mn in KMnO₄
+
+c-xi-8-15
+= Fe in Fe₃O₄: a fractional average of Fe(II) and Fe(III)
+
+c-xi-8-16
+= S in Na₂S₄O₆ (tetrathionate): an average
+
+c-xi-8-17
+= S in H₂SO₅, which has one peroxide linkage (two O at −1)
+
+c-xi-8-18
+= Nitrogen ranges from −3 to +5
+
+c-xi-8-19
+= Carbon ranges from −4 to +4
+
+c-xi-8-20
+= Sulfur ranges from −2 to +6
+
+c-xi-8-21
+= Chlorine ranges from −1 to +7
+
+c-xi-8-22
+= Common redox couples of manganese and chromium
+
+c-xi-8-23
+= Oxidation and reduction always happen together
+
+## Redox Concepts & Reaction Types
+c-xi-8-24
+= Classical definitions
+
+c-xi-8-25
+= Electronic definitions
+
+c-xi-8-26
+= The oxidising agent is itself reduced; the reducing agent is itself oxidised
+
+c-xi-8-27
+= Zinc is oxidised; Cu²⁺ is reduced
+
+c-xi-8-28
+= Oxidation half-reaction: electrons are lost
+
+c-xi-8-29
+= Reduction half-reaction: electrons are gained
+
+c-xi-8-30
+= Combination: Mg is oxidised to +2, O reduced to −2
+
+c-xi-8-31
+= Combination: N is reduced, H oxidised
+
+c-xi-8-32
+= Decomposition on heating with MnO₂ as catalyst
+
+c-xi-8-33
+= Displacement: a more reactive halogen displaces a less reactive one
+
+c-xi-8-34
+= Displacement of hydrogen from an acid by a metal above hydrogen
+
+c-xi-8-35
+= Disproportionation: O goes from −1 to −2 and 0
+
+c-xi-8-36
+= Disproportionation in cold dilute NaOH: Cl goes from 0 to −1 and +1
+
+c-xi-8-37
+= Disproportionation in hot concentrated NaOH: Cl goes from 0 to −1 and +5
+
+c-xi-8-38
+= Disproportionation: P goes from 0 to −3 and +1
+
+c-xi-8-39
+= Disproportionation: N goes from +3 to +5 and +2
+
+c-xi-8-40
+= Disproportionation in acid: Mn goes from +6 to +7 and +4
+
+c-xi-8-41
+= Disproportionation of Cu⁺ in water
+
+c-xi-8-42
+= Disproportionation on heating: P goes from +3 to +5 and −3
+
+c-xi-8-43
+= Comproportionation in acid: I from +5 and −1 to 0
+
+c-xi-8-44
+= Comproportionation: S from −2 and +4 to 0
+
+c-xi-8-45
+= Only a species in an intermediate oxidation state can disproportionate
+
+c-xi-8-46
+= Each type involves a change of oxidation number
+
+## Balancing Redox Equations
+== Balancing redox equations
+c-xi-8-47
+= Oxidation number method
+
+c-xi-8-48
+= Oxidation number method
+
+c-xi-8-49
+= Oxidation number method; H⁺ in acidic medium, OH⁻ in basic
+
+c-xi-8-50
+= Ion–electron (half-reaction) method
+
+c-xi-8-51
+= Ion–electron method, acidic medium
+
+c-xi-8-52
+= Ion–electron method
+
+c-xi-8-53
+= Ion–electron method, basic medium
+
+c-xi-8-54
+= Acidic medium: n-factor 5 (E° = 1.51 V)
+
+c-xi-8-55
+= Neutral or weakly alkaline medium: n-factor 3, brown MnO₂ forms
+
+c-xi-8-56
+= Strongly alkaline medium: n-factor 1, green manganate forms
+
+c-xi-8-57
+= Acidic medium: orange to green, n-factor 6
+
+c-xi-8-58
+= H₂O₂ as an oxidising agent in acid
+
+c-xi-8-59
+= H₂O₂ as a reducing agent
+
+c-xi-8-60
+= n-factor 1
+
+c-xi-8-61
+= n-factor 2
+
+c-xi-8-62
+= Iodometry
+
+c-xi-8-63
+= Iodometry: n-factor 1 for each thiosulfate ion
+
+c-xi-8-64
+= Titration acidified with dilute H₂SO₄ (not HCl or HNO₃)
+
+c-xi-8-65
+= Titration in dilute H₂SO₄ at 60–70 °C; permanganate is its own indicator
+
+c-xi-8-66
+= H₂O₂ acts as a reducing agent
+
+c-xi-8-67
+= Acidic medium: the pink colour is discharged
+
+c-xi-8-68
+= Neutral or weakly alkaline medium
+
+c-xi-8-69
+= Basic medium
+
+c-xi-8-70
+= Acidic medium; diphenylamine as indicator
+
+c-xi-8-71
+= Acidic medium; iodometry
+
+c-xi-8-72
+= Basic medium: Cr goes from +3 to +6
+
+c-xi-8-73
+= Dilute nitric acid gives NO
+
+c-xi-8-74
+= Concentrated nitric acid gives NO₂
+
+c-xi-8-75
+= Very dilute nitric acid gives ammonium nitrate
+
+c-xi-8-76
+= Hot concentrated sulfuric acid
+
+c-xi-8-77
+= Hot concentrated sulfuric acid
+
+c-xi-8-78
+= Laboratory preparation of chlorine, on heating
+
+c-xi-8-79
+= Chlorine from permanganate without heating
+
+c-xi-8-80
+= Sn²⁺ is the reducing agent
+
+c-xi-8-81
+= Displacement: copper is above silver in the series
+
+c-xi-8-82
+= S is oxidised from −2 to 0
+
+c-xi-8-83
+= The reaction at the end of an iodometric titration
+
+c-xi-12-63
+= Estimating Cu²⁺ by iodometry; the I₂ freed is titrated with thiosulfate
+
+## Equivalents & Redox Titrations
+c-xi-8-85
+= Change in oxidation number times the number of atoms that change
+
+c-xi-8-86
+= Depends on the medium
+
+c-xi-8-87
+= Acidic medium; M = 294 g mol⁻¹
+
+c-xi-8-88
+= Per formula unit, in their usual redox reactions
+
+c-xi-8-89
+= Mohr's salt, FeSO₄·(NH₄)₂SO₄·6H₂O, M = 392 g mol⁻¹
+@ M | relative molecular mass | no unit
+
+c-xi-8-90
+= Basis of the normality equation N₁V₁ = N₂V₂
+@ n | n-factor | no unit
+
+c-xi-8-91
+= M = 34 g mol⁻¹, n-factor 2
+
+c-xi-8-92
+= Acidic medium: Mn goes from +7 to +2; M = 158 g mol⁻¹
+
+c-xi-8-93
+= At the end point of a redox titration
+@ N_1 | normality of the first solution | eq L⁻¹
+@ V_1 | volume of the first solution | mL
+@ N_2 | normality of the second solution | eq L⁻¹
+@ V_2 | volume of the second solution | mL
+@ M_1 | molarity of the first solution | mol L⁻¹
+@ M_2 | molarity of the second solution | mol L⁻¹
+@ n_1 | coefficient of the first reactant in the balanced equation | no unit
+@ n_2 | coefficient of the second reactant in the balanced equation | no unit
+
+c-xi-8-94
+= Permanganate titrations need no external indicator
+
+c-xi-8-95
+= Iodometric titrations with thiosulfate
+
+c-xi-8-96
+= mL of O₂ at STP given by 1 mL of the H₂O₂ solution
+@ M | molarity of the H₂O₂ solution | mol L⁻¹
+@ N | normality of the H₂O₂ solution | eq L⁻¹
+
+c-xi-8-97
+= 20-volume H₂O₂ is 1.79 mol L⁻¹ (about 6% w/v)
+@ M | molarity of the H₂O₂ solution | mol L⁻¹
+
+c-xi-8-98
+= 68 g of H₂O₂ give 22.4 L of O₂ at STP
+@ \text{L O}_2 | litres of oxygen gas | -
+
+## Electrode Potential (Introduction)
+== Standard conditions, 298 K
+c-xi-8-99
+= Standard reduction potentials of the two electrodes
+@ E^\circ_{\text{cell}} | standard cell potential | V
+@ E^\circ_{\text{cathode}} | standard reduction potential of the cathode | V
+@ E^\circ_{\text{anode}} | standard reduction potential of the anode | V
+
+c-xi-8-100
+= The reference electrode: E° = 0 by definition
+@ E^\circ | standard reduction potential | V
+
+c-xi-8-101
+= Zinc anode, copper cathode
+@ E^\circ_{\text{cell}} | standard cell potential | V
+
+c-xi-8-102
+= A positive cell potential means the cell reaction is spontaneous
+@ E^\circ_{\text{cell}} | standard cell potential | V
+@ \Delta G^\circ | standard Gibbs energy change | J mol⁻¹
+@ n | electrons transferred in the reaction as written | no unit
+@ F | Faraday constant | C mol⁻¹ | k:F
+
+c-xi-8-103
+= Standard reduction potentials at 298 K, in V
+
+c-xi-8-104
+= Metals in order of falling reducing power
+
+c-xi-8-105
+= Each halogen displaces those below it from their halides
+
+c-xi-8-106
+= Acidic medium; E° in V

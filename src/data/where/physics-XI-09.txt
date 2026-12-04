@@ -1,0 +1,351 @@
+# Physics XI, 9. Behaviour of Perfect Gases and Kinetic Theory of Gases
+@ P | pressure of the gas | Pa
+@ V | volume of the gas | m³
+@ T | absolute temperature | K
+@ n | number of moles | mol
+@ R | molar gas constant | J mol⁻¹ K⁻¹ | k:R
+@ k | Boltzmann constant | J K⁻¹ | k:kB
+@ M | molar mass of the gas | kg mol⁻¹
+@ m | mass of one molecule | kg
+@ N | number of molecules | no unit
+@ \rho | density of the gas | kg m⁻³
+@ c | speed of a molecule | m s⁻¹
+@ v | speed of a molecule | m s⁻¹
+@ c_{rms} | root-mean-square speed | m s⁻¹
+@ \bar c | mean (average) speed | m s⁻¹
+@ \lambda | mean free path | m
+@ d | diameter of a molecule | m
+@ \gamma | ratio of the principal specific heats, C_p/C_v | no unit
+@ f | degrees of freedom of a molecule | no unit
+@ C_v | molar heat capacity at constant volume | J mol⁻¹ K⁻¹
+@ C_p | molar heat capacity at constant pressure | J mol⁻¹ K⁻¹
+@ P_1 | first pressure | Pa
+@ P_2 | second pressure | Pa
+@ V_1 | first volume | m³
+@ V_2 | second volume | m³
+@ T_1 | first temperature | K
+@ T_2 | second temperature | K
+@ V_m | molar volume at STP | m³ mol⁻¹ | k:Vm
+@ N_A | Avogadro constant | mol⁻¹ | k:NA
+
+## Molecular Speeds & Pressure
+p-xi-9-1
+= Ideal gas; the bar means the mean of v² over all the molecules
+
+p-xi-9-2
+= Ideal gas at absolute temperature T
+@ v_{rms} | root-mean-square speed | m s⁻¹
+
+p-xi-9-3
+= Ideal gas: the mean translational kinetic energy of a molecule
+
+p-xi-9-4
+= Molecules as hard spheres of diameter d
+@ n | number of molecules per unit volume | m⁻³
+
+p-xi-9-8 !beyond
+= Maxwell distribution of speeds, which the syllabus leaves out
+@ v_{av} | mean speed | m s⁻¹
+
+p-xi-9-43 !beyond
+= Maxwell distribution of speeds, which the syllabus leaves out
+@ c_{mp} | most probable speed | m s⁻¹
+
+## Gas Laws and Equation of State
+p-xi-9-5
+= Fixed mass of an ideal gas at constant temperature
+@ n | amount of gas (held fixed) | mol
+
+p-xi-9-6
+= Fixed mass of gas at constant temperature
+@ \rho_1 | density at pressure P₁ | kg m⁻³
+@ \rho_2 | density at pressure P₂ | kg m⁻³
+
+p-xi-9-7
+= Fixed mass of an ideal gas at constant pressure; T in kelvin
+@ n | amount of gas (held fixed) | mol
+
+p-xi-9-10
+= Fixed mass of an ideal gas at constant volume; T in kelvin
+@ n | amount of gas (held fixed) | mol
+
+p-xi-9-11
+= Fixed mass of an ideal gas; T in kelvin
+
+p-xi-9-12
+= Ideal gases at the same pressure and temperature
+
+p-xi-9-13
+= Ideal gas
+@ m | mass of the gas | kg
+
+p-xi-9-14
+= Ideal gas; in the second form n is the number of molecules per unit volume
+@ n | number of molecules per unit volume | m⁻³
+
+p-xi-9-15
+= Ideal gas
+
+p-xi-9-16
+= V_m only for a gas at STP
+@ m | mass of the substance | kg
+@ N | number of particles | no unit
+@ V | volume of the gas at STP | m³
+
+p-xi-9-17
+= k is R per molecule
+
+p-xi-9-18
+= The same constant in three sets of units
+
+p-xi-9-19
+= Ideal gas at STP: 0 °C (273.15 K) and 1 atm
+
+p-xi-9-20
+= Mass of one molecule
+
+p-xi-9-21
+= Ideal gas
+
+p-xi-9-22
+= Ideal gas at STP
+@ n | number of molecules per unit volume | m⁻³
+
+p-xi-9-23
+= Ideal gas at STP
+
+p-xi-9-24
+= Mixture of gases that don't react
+@ P | total pressure | Pa
+@ P_1, P_2, P_3 | partial pressures of the gases | Pa
+
+p-xi-9-25
+= Ideal gases in a mixture
+@ P_i | partial pressure of gas i | Pa
+@ n_i | moles of gas i | mol
+@ n | total moles | mol
+@ P | total pressure | Pa
+
+p-xi-9-26
+= Mixture of two gases
+@ M_{mix} | mean molar mass of the mixture | kg mol⁻¹
+@ n_1 | moles of the first gas | mol
+@ n_2 | moles of the second gas | mol
+@ M_1 | molar mass of the first gas | kg mol⁻¹
+@ M_2 | molar mass of the second gas | kg mol⁻¹
+
+p-xi-9-29
+= Ideal gas compressed isothermally and reversibly from V₁ to V₂
+@ W_{\text{on gas}} | work done on the gas | J
+
+p-xi-9-30
+= Ideal gas compressed adiabatically and reversibly
+@ W_{\text{on gas}} | work done on the gas | J
+
+p-xi-9-31
+= Boyle's law practical: fixed mass of air at constant temperature
+
+p-xi-9-32
+= Bubble rising at constant temperature
+@ P | pressure at depth h | Pa
+@ P_0 | atmospheric pressure | Pa
+@ \rho | density of the liquid | kg m⁻³
+@ h | depth below the surface | m
+
+p-xi-9-33
+= Fixed molar mass (the same gas)
+
+## Kinetic Theory: Pressure and Temperature
+p-xi-9-34
+= Ideal gas; the bar means the mean square
+@ M | total mass of the gas | kg
+
+p-xi-9-35
+= Ideal gas
+@ E_k | total translational kinetic energy | J
+
+p-xi-9-36
+= N molecules
+@ c_1, c_2, \ldots, c_N | speeds of the individual molecules | m s⁻¹
+
+p-xi-9-37
+= Ideal gas
+
+p-xi-9-38
+= Ideal gas; c_rms doesn't depend on pressure at a fixed temperature
+
+p-xi-9-39
+= Two ideal gases
+@ c_1 | rms speed of the first gas | m s⁻¹
+@ c_2 | rms speed of the second gas | m s⁻¹
+@ M_1 | molar mass of the first gas | kg mol⁻¹
+@ M_2 | molar mass of the second gas | kg mol⁻¹
+@ T_1 | temperature of the first gas | K
+@ T_2 | temperature of the second gas | K
+
+p-xi-9-40
+= Same gas at two temperatures
+@ c_1 | rms speed at T₁ | m s⁻¹
+@ c_2 | rms speed at T₂ | m s⁻¹
+
+p-xi-9-41
+= Approximate values at 0 °C, in km s⁻¹
+@ H_2 | hydrogen | -
+@ N_2 | nitrogen | -
+@ O_2 | oxygen | -
+
+p-xi-9-42 !beyond
+= Maxwell distribution of speeds, which the syllabus leaves out
+
+p-xi-9-44 !beyond
+= Maxwell distribution of speeds
+@ c_{mp} | most probable speed | m s⁻¹
+
+p-xi-9-45 !beyond
+= Maxwell distribution of speeds
+
+p-xi-9-46
+= One mole of an ideal gas: translational kinetic energy
+@ K | translational kinetic energy per mole | J mol⁻¹
+
+p-xi-9-47
+= Ideal gas: temperature measures the mean translational kinetic energy
+
+p-xi-9-48
+= Ideal gas
+@ K | total translational kinetic energy | J
+
+p-xi-9-49
+= Any ideal gas
+@ \bar\varepsilon | mean translational kinetic energy of a molecule | J
+
+p-xi-9-50
+= Ideal gas
+@ K | translational kinetic energy | J
+@ m | mass of the gas | kg
+
+p-xi-9-51
+= Two gases with the same rms speed
+@ M_1 | molar mass of the first gas | kg mol⁻¹
+@ M_2 | molar mass of the second gas | kg mol⁻¹
+@ T_1 | temperature of the first gas | K
+@ T_2 | temperature of the second gas | K
+
+p-xi-9-52
+= Molecules grouped by speed
+@ n_i | number of molecules with speed cᵢ | no unit
+@ c_i | speed of that group | m s⁻¹
+
+p-xi-9-53
+= Ideal gas
+@ v_{sound} | speed of sound in the gas | m s⁻¹
+
+p-xi-9-56
+= Molecules as hard spheres
+
+p-xi-9-57
+= Same gas
+@ n | number of molecules per unit volume | m⁻³
+
+p-xi-9-58 !beyond
+= Molecules as hard spheres
+@ z | number of collisions per second of one molecule | s⁻¹
+@ n | number of molecules per unit volume | m⁻³
+
+p-xi-9-59 !beyond
+= Molecules as hard spheres
+@ \tau | mean time between collisions | s
+
+## Degrees of Freedom and Specific Heats of Gases
+p-xi-9-60
+= N atoms in a molecule, held by k independent constraints
+@ N | number of atoms in a molecule | no unit
+@ k | number of independent constraints (bonds held rigid) | no unit
+
+p-xi-9-61
+= Monatomic gas (He, Ne, Ar)
+
+p-xi-9-62
+= Rigid diatomic molecule at ordinary temperatures
+
+p-xi-9-63
+= Diatomic molecule hot enough to vibrate
+
+p-xi-9-64
+= Non-linear polyatomic molecule
+@ n_v | number of vibrational modes that are active | no unit
+
+p-xi-9-65
+= Linear triatomic molecule, rigid
+
+p-xi-9-66
+= Statement only: each quadratic term in the energy gets ½kT on average, in thermal equilibrium
+
+p-xi-9-67
+= Ideal gas in thermal equilibrium
+@ \varepsilon | mean energy of a molecule | J
+
+p-xi-9-68
+= Ideal gas
+@ U | internal energy | J
+
+p-xi-9-69
+= Ideal gases; rigid diatomic at ordinary temperatures
+@ U_{mono} | internal energy of a monatomic gas | J
+@ U_{di} | internal energy of a diatomic gas | J
+
+p-xi-9-70
+= Ideal gas, from equipartition
+
+p-xi-9-71
+= Ideal gas (C_p − C_v = R)
+
+p-xi-9-72
+= Ideal gas, from equipartition
+
+p-xi-9-73
+= Monatomic ideal gas
+
+p-xi-9-74
+= Rigid diatomic ideal gas
+
+p-xi-9-75
+= Diatomic ideal gas with vibration
+
+p-xi-9-76
+= Rigid non-linear polyatomic ideal gas
+
+p-xi-9-77
+= Per kilogram instead of per mole
+@ c_v | specific heat capacity at constant volume | J kg⁻¹ K⁻¹
+@ c_p | specific heat capacity at constant pressure | J kg⁻¹ K⁻¹
+
+p-xi-9-78
+= Monatomic ideal gas (C_v = 3R/2)
+
+p-xi-9-79
+= Rigid diatomic ideal gas (C_v = 5R/2)
+
+p-xi-9-80
+= Ideal gas, from equipartition
+
+p-xi-9-81
+= Mixture of two ideal gases that don't react
+@ C_v^{mix} | molar heat capacity of the mixture at constant volume | J mol⁻¹ K⁻¹
+@ n_1 | moles of the first gas | mol
+@ n_2 | moles of the second gas | mol
+@ C_{v1} | C_v of the first gas | J mol⁻¹ K⁻¹
+@ C_{v2} | C_v of the second gas | J mol⁻¹ K⁻¹
+
+p-xi-9-82
+= Mixture of two ideal gases that don't react
+@ \gamma_{mix} | ratio of specific heats of the mixture | no unit
+@ n_1 | moles of the first gas | mol
+@ n_2 | moles of the second gas | mol
+@ C_{p1} | C_p of the first gas | J mol⁻¹ K⁻¹
+@ C_{p2} | C_p of the second gas | J mol⁻¹ K⁻¹
+@ C_{v1} | C_v of the first gas | J mol⁻¹ K⁻¹
+@ C_{v2} | C_v of the second gas | J mol⁻¹ K⁻¹
+
+p-xi-9-84
+= Ideal gas

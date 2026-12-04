@@ -1,0 +1,159 @@
+# Computer Science XI, 1. System of Numeration
+# Terms explain the code words; the rest come from _code.txt.
+
+## Number Systems
+cs-xi-1-1
+= Unsigned binary whole numbers, read from the most significant bit
+@ `value` | the number built so far | -
+@ `bit` | the next binary digit, 0 or 1 | -
+cs-xi-1-2
+= Whole numbers: divide by 2 until the quotient is 0
+cs-xi-1-3
+= A fixed number of bits; the sign bit is inverted too
+cs-xi-1-4
+= A fixed number of bits; the carry out of the leftmost bit is dropped
+cs-xi-1-5
+= Base 16
+cs-xi-1-21
+= Any base r ≥ 2, whole numbers read from the leftmost digit
+@ `value` | the number built so far | -
+@ `r` | the base | -
+@ `d` | the next digit, 0 to r − 1 | -
+cs-xi-1-22
+= Any base r ≥ 2; digit number k after the point is worth r to the power −k
+@ `d` | a digit after the point | -
+@ `r` | the base | -
+@ `k` | position after the point, starting at 1 | -
+cs-xi-1-23
+= Any base r ≥ 2
+@ `r` | the base | -
+cs-xi-1-24
+= Whole number n ≥ 0, base r ≥ 2; Java int division drops the remainder
+@ `d` | the next digit (remainder) | -
+@ `n` | the number still to convert | -
+@ `r` | the base | -
+cs-xi-1-25
+= Fraction 0 ≤ f < 1; stop after enough digits, as many fractions never end
+@ `f` | the fraction still to convert | -
+@ `r` | the base | -
+@ `d` | the next digit after the point | -
+cs-xi-1-26
+= 8 = 2³, so three bits make one octal digit
+cs-xi-1-27
+= 16 = 2⁴, so four bits make one hexadecimal digit
+cs-xi-1-28
+= Each octal digit gives exactly 3 bits
+cs-xi-1-29
+= Each hexadecimal digit gives exactly 4 bits
+cs-xi-1-30
+= Whole octal numbers, read from the left
+@ `value` | the number built so far | -
+@ `d` | the next octal digit | -
+cs-xi-1-31
+= Whole hexadecimal numbers, read from the left
+@ `value` | the number built so far | -
+@ `d` | the next hexadecimal digit, 0 to 15 | -
+cs-xi-1-32
+= Go through binary; no arithmetic is needed
+cs-xi-1-33
+= Any two bases, through decimal
+cs-xi-1-34
+= k from 0 to 30 for an int (0 to 62 for a long)
+@ `k` | the power of 2 | -
+cs-xi-1-35
+= One hexadecimal digit is exactly four bits
+cs-xi-1-36
+= n digits in base r
+@ `r` | the base | -
+@ `n` | the number of digits | -
+cs-xi-1-37
+= N ≥ 2 distinct values
+@ `n` | the number of bits | -
+@ `N` | the number of distinct values | -
+cs-xi-1-38
+= N ≥ 1 (rounding in Math.log can be off by one exactly at powers of 2)
+@ `bits` | the number of binary digits | -
+@ `N` | the decimal number | -
+cs-xi-1-39
+= Whole numbers while no bits are shifted out; >> rounds negative numbers down
+@ `x` | a whole number | -
+cs-xi-1-40
+= k from 0 to 30 for an int
+@ `k` | the power of 2 | -
+
+## Binary Arithmetic
+cs-xi-1-41
+= Adding bit by bit from the right, carrying into the next column
+cs-xi-1-42
+= Subtracting bit by bit from the right, borrowing from the next column
+cs-xi-1-43
+= Multiplying bits; shift-and-add for longer numbers
+cs-xi-1-44
+= Any base r; digits added column by column from the right
+@ `s` | the column sum | -
+@ `a` | digit of the first number | -
+@ `b` | digit of the second number | -
+@ `carry` | carry from the previous column, 0 or 1 | -
+@ `digit` | the digit written in this column | -
+@ `r` | the base | -
+cs-xi-1-45
+= Any base r; the first number not smaller than the second
+@ `a` | digit of the first number | -
+@ `b` | digit of the number taken away | -
+@ `borrow` | borrow from the previous column, 0 or 1 | -
+@ `d` | the digit written in this column | -
+@ `r` | the base | -
+cs-xi-1-46
+= Any base r, whole numbers
+cs-xi-1-47
+= N an n-digit number in base r
+@ `r` | the base | -
+@ `n` | the number of digits | -
+@ `N` | the number | -
+cs-xi-1-48
+= N an n-digit number in base r
+@ `r` | the base | -
+@ `n` | the number of digits | -
+@ `N` | the number | -
+cs-xi-1-49
+= N an n-bit number
+@ `n` | the number of bits | -
+@ `N` | the number | -
+cs-xi-1-50
+= N an n-bit number, 0 < N ≤ 2ⁿ⁻¹
+@ `n` | the number of bits | -
+@ `N` | the number | -
+cs-xi-1-51
+= A fixed number of bits
+cs-xi-1-52
+= A fixed number of bits
+cs-xi-1-53
+= Both numbers written with the same number of bits
+cs-xi-1-54
+= Both numbers written with the same number of bits
+cs-xi-1-55
+= Both numbers with the same number of digits
+cs-xi-1-56
+= n-bit unsigned numbers
+@ `n` | the number of bits | -
+cs-xi-1-57
+= n-bit two's complement numbers
+@ `n` | the number of bits | -
+cs-xi-1-58
+= n-bit one's complement or sign-magnitude numbers
+@ `n` | the number of bits | -
+cs-xi-1-59
+= n-bit two's complement; the most significant bit counts as negative
+@ `V` | the value | -
+@ `b` | the bits, b[0] the least significant | -
+@ `n` | the number of bits | -
+@ `i` | the bit position | -
+cs-xi-1-60
+= n-bit sign-magnitude numbers
+@ `MSB` | the most significant (leftmost) bit | -
+@ `n` | the number of bits | -
+cs-xi-1-61
+= Two's complement addition in a fixed number of bits
+cs-xi-1-62
+= Unsigned addition
+@ `n` | the number of bits in each number | -

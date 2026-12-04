@@ -1,0 +1,541 @@
+# Physics XII, 8. Atoms and Nuclei
+# Radioactivity (decay law, half-life, activity, α, β and γ decay) is not in the 2028 syllabus.
+@ n | principal quantum number of the orbit | no unit
+@ Z | atomic number | no unit
+@ A | mass number | no unit
+@ m | mass of the electron | kg | k:me
+@ m_e | mass of an electron | kg | k:me
+@ m_p | mass of a proton | kg | k:mp
+@ m_n | mass of a neutron | kg | k:mn
+@ h | Planck constant | J s | k:h
+@ \hbar | reduced Planck constant, h/2π | J s | k:hbar
+@ \varepsilon_0 | permittivity of free space | C² N⁻¹ m⁻² | k:eps0
+@ \lambda | wavelength | m
+@ \nu | frequency | Hz
+@ R | Rydberg constant | m⁻¹ | k:RH
+
+## Bohr Model & Radioactivity
+p-xii-8-1
+= Hydrogen atom, Bohr model; the number form gives r_n in Å
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-2
+= Hydrogen atom, Bohr model; n = 1 is the ground state
+@ E_n | energy of the electron in the nth orbit | J
+
+p-xii-8-3
+= Hydrogen spectrum: an electron falling from level n₂ to level n₁ (n₂ > n₁)
+@ n_1 | number of the lower level | no unit
+@ n_2 | number of the upper level | no unit
+
+p-xii-8-4 !beyond
+= Radioactive decay (not in the 2028 syllabus)
+@ N | undecayed nuclei at time t | no unit
+@ N_0 | undecayed nuclei at t = 0 | no unit
+@ \lambda | decay constant | s⁻¹
+@ t | time | s
+
+p-xii-8-5 !beyond
+= Radioactive decay (not in the 2028 syllabus)
+@ T_{1/2} | half-life | s
+@ \lambda | decay constant | s⁻¹
+
+p-xii-8-6 !beyond
+= Radioactive decay (not in the 2028 syllabus)
+@ \tau | mean life | s
+@ \lambda | decay constant | s⁻¹
+@ T_{1/2} | half-life | s
+
+p-xii-8-8
+= Nucleus of Z protons and A − Z neutrons; masses in kg give BE in joules
+@ BE | binding energy of the nucleus | J
+@ M | mass of the nucleus | kg
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+## Physical Constants (Class XII)
+p-xii-8-10
+= 1 eV = 1.6 × 10⁻¹⁹ J converts between the two values
+
+p-xii-8-11
+= Bohr's quantum condition gives angular momentum in steps of ħ
+
+p-xii-8-16
+= Electromagnetic waves in vacuum
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ \mu_0 | permeability of free space | T m A⁻¹ | k:mu0
+
+p-xii-8-21
+= Rest energies, from E = mc² with 1 MeV = 1.6 × 10⁻¹³ J
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+c-xi-2-13
+= Measured by Thomson with cathode rays
+@ e | charge of an electron (magnitude) | C | k:e
+
+c-xi-2-59
+= Hydrogen; the value of R in the Rydberg formula
+@ R_H | Rydberg constant | m⁻¹ | k:RH
+
+p-xii-8-24
+= From Bohr's model of hydrogen
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-26
+= Radius of the first Bohr orbit of hydrogen
+@ a_0 | Bohr radius | m
+
+p-xii-8-30
+= Gives a photon's energy from its wavelength, E = hc/λ
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-34
+= One mole of electrons
+@ F | Faraday constant | C mol⁻¹ | k:F
+@ N_A | Avogadro constant | mol⁻¹ | k:NA
+
+p-xii-8-36
+= Use nm, not Å, for wavelengths, as the 2028 syllabus asks
+
+p-xii-8-37
+= From E = mc², with 1 u = 1.66 × 10⁻²⁷ kg
+
+## Rutherford Scattering
+p-xii-8-38
+= Alpha particle aimed head-on at a nucleus; all its kinetic energy becomes potential energy
+@ r_0 | distance of closest approach | m
+@ K | kinetic energy of the alpha particle | J
+
+p-xii-8-39
+= Alpha particle head-on at a nucleus, K in MeV, using e²/4πε₀ = 1.44 MeV fm
+@ r_0 | distance of closest approach, in fm | fm
+@ K | kinetic energy of the alpha particle, in MeV | MeV
+
+p-xii-8-42
+= Alpha particle aimed head-on at a nucleus of charge Ze; it stops at r₀
+@ m | mass of the alpha particle | kg
+@ v | speed of the alpha particle far away | m s⁻¹
+@ r_0 | distance of closest approach | m
+
+c-xi-2-7
+= Nucleus of mass number A and atomic number Z
+@ N | neutron number | no unit
+
+p-xii-8-44
+= Definitions, with examples
+@ N | neutron number | no unit
+
+## Bohr Model of Hydrogen-like Atoms
+== Hydrogen-like atom or ion (one electron), Bohr model; Z = 1 for hydrogen
+p-xii-8-45
+= Bohr's second postulate: only orbits with these angular momenta are allowed
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-46
+= Electron in a circular orbit round a nucleus of charge Ze
+@ v | speed of the electron | m s⁻¹
+@ r | radius of the orbit | m
+
+p-xii-8-47
+= Bohr's third postulate: a photon is emitted when the electron drops from E_i to E_f
+@ E_i | energy of the starting level | J
+@ E_f | energy of the final level | J
+
+p-xii-8-48
+= A stationary orbit holds a whole number of electron wavelengths
+@ r_n | radius of the nth orbit | m
+@ \lambda | de Broglie wavelength of the electron | m
+
+p-xii-8-49
+@ r_n | radius of the nth orbit | m
+@ a_0 | Bohr radius (first orbit of hydrogen) | m
+
+p-xii-8-50
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+
+p-xii-8-51
+@ K_n | kinetic energy of the electron in the nth orbit | J
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-52
+= Potential energy taken as zero with the electron infinitely far away
+@ U_n | potential energy of the electron in the nth orbit | J
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-53
+= Negative: the electron is bound; zero when it is removed to infinity
+@ E_n | total energy of the electron in the nth orbit | J
+
+p-xii-8-54
+@ E_n | total energy in the nth orbit | J
+@ K_n | kinetic energy in the nth orbit | J
+@ U_n | potential energy in the nth orbit | J
+
+p-xii-8-55
+= Hydrogen atom
+@ E_1 | energy of level 1 (ground state) | eV
+@ E_2 | energy of level 2 | eV
+@ E_3 | energy of level 3 | eV
+@ E_4 | energy of level 4 | eV
+@ E_5 | energy of level 5 | eV
+
+p-xii-8-56
+= From the ground state (n = 1)
+@ E_{\text{ion}} | ionisation energy | eV
+
+p-xii-8-57
+@ E_B | energy needed to remove the electron from level n | eV
+
+p-xii-8-58
+= From level n₁ up to level n₂ (n₂ > n₁)
+@ \Delta E | excitation energy | eV
+@ n_1 | number of the lower level | no unit
+@ n_2 | number of the upper level | no unit
+
+p-xii-8-59
+= λ in nm with ΔE in eV, from hc ≈ 1240 eV nm
+@ \lambda | wavelength of the photon, in nm | nm
+@ \Delta E | energy difference of the transition, in eV | eV
+
+p-xii-8-60
+@ f_n | frequency of revolution in the nth orbit | Hz
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-61
+@ T_n | time for one revolution in the nth orbit | s
+@ r_n | radius of the nth orbit | m
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+
+p-xii-8-62 !beyond
+@ I_n | current due to the electron in the nth orbit | A
+@ e | charge of an electron (magnitude) | C | k:e
+@ f_n | frequency of revolution | Hz
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-63 !beyond
+@ B_n | magnetic field at the nucleus | T
+@ \mu_0 | permeability of free space | T m A⁻¹ | k:mu0
+@ I_n | current due to the orbiting electron | A
+@ r_n | radius of the nth orbit | m
+
+p-xii-8-64 !beyond
+@ \mu_n | magnetic moment of the orbiting electron | A m²
+@ v_n | speed of the electron in the nth orbit | m s⁻¹
+@ r_n | radius of the nth orbit | m
+@ \mu_B | Bohr magneton, eh/4πm | A m²
+
+p-xii-8-65
+@ L_n | angular momentum of the electron in the nth orbit | J s
+
+p-xii-8-66
+@ r_n | radius of the nth orbit | m
+@ v_n | speed in the nth orbit | m s⁻¹
+@ E_n | energy of the nth level | J
+@ T_n | period of revolution in the nth orbit | s
+
+p-xii-8-67
+= Many atoms, each falling from level n by every possible route
+@ N | number of different spectral lines | no unit
+@ n | number of the starting level | no unit
+
+p-xii-8-69
+= Hydrogen atom in its ground state struck by an electron
+@ K_e | kinetic energy of the incoming electron | eV
+@ E_2 | energy of level 2 | eV
+@ E_1 | energy of level 1 | eV
+
+## Hydrogen Spectrum
+== Hydrogen atom; an electron falling from a higher level to a lower one emits the line
+@ n_1 | number of the lower level | no unit
+@ n_2 | number of the upper level | no unit
+@ \lambda | wavelength of the line | m
+p-xii-8-70
+= Hydrogen-like atom or ion of atomic number Z; n₂ > n₁
+
+p-xii-8-71
+= Hydrogen; n₂ > n₁
+@ \nu | frequency of the line | Hz
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-72
+= Falls to level 1; ultraviolet
+@ n | number of the upper level | no unit
+
+p-xii-8-73
+= Falls to level 2; the first lines are visible
+@ n | number of the upper level | no unit
+
+p-xii-8-74
+= Falls to level 3; infrared
+@ n | number of the upper level | no unit
+
+p-xii-8-75
+= Falls to level 4; infrared
+@ n | number of the upper level | no unit
+
+p-xii-8-76
+= Falls to level 5; infrared
+@ n | number of the upper level | no unit
+
+p-xii-8-77
+= The series that ends on level n₁: the limit has n₂ → ∞, the longest line n₂ = n₁ + 1
+@ \lambda_{\min} | shortest wavelength (series limit) | m
+@ \lambda_{\max} | longest wavelength of the series | m
+
+p-xii-8-78
+= Series limits (n₂ → ∞), the shortest wavelength in each series
+@ \lambda_{\text{Lyman}},\ \lambda_{\text{Balmer}},\ \lambda_{\text{Paschen}},\ \lambda_{\text{Brackett}},\ \lambda_{\text{Pfund}} | series limit of each series | m
+
+p-xii-8-79
+= Transition n = 2 → 1
+
+p-xii-8-80
+= Transition n = 3 → 2; red
+
+p-xii-8-81
+= Transitions n = 3, 4, 5, 6 → 2
+@ H_\alpha,\ H_\beta,\ H_\gamma,\ H_\delta | Balmer lines from levels 3, 4, 5 and 6 | -
+
+p-xii-8-82
+= Each series named by the level the electron falls to, n₁ = 1 to 5
+
+## Nuclear Size, Composition and Mass
+@ R_0 | a constant, about 1.2 fm | m
+p-xii-8-83
+= Any nucleus; the volume grows in proportion to A
+@ R | radius of the nucleus | m
+
+p-xii-8-84
+= Two nuclei of mass numbers A₁ and A₂
+@ R_1 | radius of the first nucleus | m
+@ R_2 | radius of the second nucleus | m
+@ A_1 | mass number of the first nucleus | no unit
+@ A_2 | mass number of the second nucleus | no unit
+
+p-xii-8-85
+= Each nucleon takes up about the same volume
+@ V | volume of the nucleus | m³
+
+p-xii-8-86
+= The same for every nucleus, since mass and volume both grow with A
+@ \rho | density of nuclear matter | kg m⁻³
+@ m_N | mass of a nucleon (about 1 u) | kg
+
+p-xii-8-87
+= Atomic masses: the electrons' masses cancel
+@ \Delta m | mass defect | kg
+@ m_H | mass of a hydrogen atom | kg
+@ M_{\text{atom}} | mass of the atom | kg
+
+p-xii-8-88
+= Δm in u; 1 u ≡ 931.5 MeV
+@ B | binding energy of the nucleus | MeV
+@ \Delta m | mass defect, in u | u
+
+p-xii-8-89
+= About 8 MeV for most nuclei; greatest, about 8.8 MeV, near A = 56 (iron)
+@ B | binding energy of the nucleus | J
+@ \Delta m | mass defect | kg
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-90
+= Light and heavy nuclei are bound less tightly than those of middle mass number
+@ B | binding energy of the nucleus | MeV
+
+p-xii-8-91
+= Complete conversion of 1 kg of mass into energy
+@ E | energy | J
+@ m | mass converted | kg
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-92
+= A gamma-ray photon near a nucleus makes an electron and a positron
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ \nu | frequency of the photon | Hz
+
+p-xii-8-93
+= An electron and a positron at rest annihilate into two photons moving in opposite directions
+@ e | an electron (e⁻) or a positron (e⁺) | -
+@ \gamma | a gamma-ray photon | -
+@ \nu | frequency of each photon | Hz
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-126
+= Nuclear masses
+@ \Delta m | mass defect | kg
+@ M_{\text{nucleus}} | mass of the nucleus | kg
+
+## Nuclear Reactions: Fission & Fusion
+p-xii-8-94
+= Q > 0: energy released (exothermic); Q < 0: energy absorbed
+@ Q | Q-value: energy released in the reaction | J
+@ m_{\text{reactants}} | mass of each reacting nucleus or particle | kg
+@ m_{\text{products}} | mass of each product | kg
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+
+p-xii-8-95
+= Energy is released when the total binding energy increases
+@ Q | Q-value: energy released in the reaction | J
+@ B_{\text{products}} | binding energy of each product nucleus | J
+@ B_{\text{reactants}} | binding energy of each reacting nucleus | J
+
+p-xii-8-96
+= Every nuclear reaction: charge and the number of nucleons are conserved
+@ Z_{\text{in}} | atomic number of each reacting nucleus or particle | no unit
+@ Z_{\text{out}} | atomic number of each product | no unit
+@ A_{\text{in}} | mass number of each reacting nucleus or particle | no unit
+@ A_{\text{out}} | mass number of each product | no unit
+
+p-xii-8-97
+= A nucleus with A = 240 (BE/A ≈ 7.6 MeV) splitting into two with A = 120 (BE/A ≈ 8.5 MeV)
+@ Q | energy released in one fission | MeV
+
+p-xii-8-98
+= One of several ways uranium-235 splits after absorbing a slow neutron
+
+p-xii-8-99
+= Each fission gives about 200 MeV
+@ N | number of fissions in time t | no unit
+@ t | time | s
+@ P | power produced by the reactor | W
+@ E_f | energy released per fission | J
+
+p-xii-8-100
+= Complete fission of 1 kg of uranium-235 at about 200 MeV each
+@ E | energy released | J
+
+p-xii-8-101 !beyond
+= Chain reaction; the 2028 syllabus leaves out its details
+@ k | multiplication factor | no unit
+
+p-xii-8-102
+= Overall result of fusion in the Sun; needs a very high temperature
+@ e | an electron | -
+@ \nu | a neutrino | -
+
+p-xii-8-103
+= Fusion of deuterium and tritium; needs a very high temperature
+
+p-xii-8-104
+= Fusion of two deuterons; one of two branches
+
+p-xii-8-105
+= First step of the proton–proton chain in stars
+@ e | a positron (e⁺) | -
+@ \nu | a neutrino | -
+
+p-xii-8-106
+= Fusion releases more energy for each nucleon (each unit mass) of fuel
+@ E_{\text{fusion}} | energy released in fusing 4 H into He | MeV
+@ E_{\text{fission}} | energy released in one fission of uranium-235 | MeV
+@ A | number of nucleons taking part | no unit
+
+## Radioactive Decay
+== Radioactive decay (not in the 2028 syllabus)
+@ N | undecayed nuclei at time t | no unit
+@ N_0 | undecayed nuclei at t = 0 | no unit
+@ \lambda | decay constant | s⁻¹
+@ t | time | s
+@ T_{1/2} | half-life | s
+@ \tau | mean life | s
+@ A | activity | Bq
+@ A_0 | activity at t = 0 | Bq
+p-xii-8-107 !beyond
+@ n | number of half-lives gone by | no unit
+
+p-xii-8-108 !beyond
+
+p-xii-8-109 !beyond
+
+p-xii-8-110 !beyond
+
+c-xi-1-2
+= Any substance: counting particles from the amount or the mass
+@ N | number of particles | no unit
+@ n | amount of substance | mol
+@ N_A | Avogadro constant | mol⁻¹ | k:NA
+@ m | mass of the sample | kg
+@ M | molar mass | kg mol⁻¹
+
+p-xii-8-112 !beyond
+@ m | mass still undecayed at time t | kg
+@ m_0 | mass at t = 0 | kg
+
+p-xii-8-113 !beyond
+
+p-xii-8-114 !beyond
+@ e | the number e ≈ 2.718, base of natural logarithms | no unit
+
+p-xii-8-115 !beyond
+= Radioactive dating, such as with carbon-14
+@ t | age of the sample | s
+
+p-xii-8-116 !beyond
+
+p-xii-8-117 !beyond
+= Alpha decay: Z falls by 2 and A by 4
+@ {}^{A}_{Z}\text{X} | parent nucleus | -
+@ {}^{A-4}_{Z-2}\text{Y} | daughter nucleus | -
+
+p-xii-8-118 !beyond
+= Beta-minus decay: a neutron becomes a proton; A stays the same
+@ {}^{A}_{Z}\text{X} | parent nucleus | -
+@ {}^{A}_{Z+1}\text{Y} | daughter nucleus | -
+@ e | an electron (beta particle) | -
+@ \bar\nu | an antineutrino | -
+
+p-xii-8-119 !beyond
+= Beta-plus decay: a proton becomes a neutron; A stays the same
+@ {}^{A}_{Z}\text{X} | parent nucleus | -
+@ {}^{A}_{Z-1}\text{Y} | daughter nucleus | -
+@ e | a positron | -
+@ \nu | a neutrino | -
+
+p-xii-8-120 !beyond
+= Gamma decay: an excited nucleus gives out a photon; Z and A stay the same
+@ {}^{A}_{Z}\text{X}^{*} | nucleus in an excited state | -
+@ {}^{A}_{Z}\text{X} | the same nucleus in its ground state | -
+@ \gamma | a gamma-ray photon | -
+
+p-xii-8-121 !beyond
+= Parent at rest; momentum conservation shares Q between the α particle and the daughter
+@ Q | energy released in the decay | J
+@ m_X | mass of the parent nucleus | kg
+@ m_Y | mass of the daughter nucleus | kg
+@ m_\alpha | mass of an alpha particle | kg
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ K_\alpha | kinetic energy of the alpha particle | J
+@ A | mass number of the parent | no unit
+
+p-xii-8-122 !beyond
+= A chain of α and β⁻ decays from parent (A, Z) to final nucleus (A′, Z′)
+@ n_\alpha | number of alpha particles given out | no unit
+@ n_\beta | number of beta particles given out | no unit
+@ A | mass number of the parent | no unit
+@ A' | mass number of the final nucleus | no unit
+@ Z' | atomic number of the final nucleus | no unit
+
+p-xii-8-123 !beyond
+= Parent far longer-lived than its daughter
+@ \lambda_1 | decay constant of the parent | s⁻¹
+@ \lambda_2 | decay constant of the daughter | s⁻¹
+@ N_1 | number of parent nuclei | no unit
+@ N_2 | number of daughter nuclei | no unit
+@ T_1 | half-life of the parent | s
+@ T_2 | half-life of the daughter | s
+
+p-xii-8-124 !beyond
+= A nucleus that can decay in two ways at once
+@ \lambda | total decay constant | s⁻¹
+@ \lambda_1 | decay constant for the first way | s⁻¹
+@ \lambda_2 | decay constant for the second way | s⁻¹
+@ T_1 | half-life for the first way alone | s
+@ T_2 | half-life for the second way alone | s
+
+p-xii-8-125 !beyond
+@ T | dimension of time | -
+
+p-xii-8-127 !beyond

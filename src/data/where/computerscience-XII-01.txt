@@ -1,0 +1,128 @@
+# Computer Science XII, 1. Boolean Algebra
+@ n | the number of variables | -
+@ k | the power of 2 (number of variables eliminated, or of literals) | -
+@ X | any variable | -
+@ \overline{X} | NOT X | -
+@ F | the Boolean function | -
+@ \overline{F} | the complement of F | -
+@ m | m(…): the minterms listed | -
+@ M | M(…): the maxterms listed | -
+@ m_{i} | the minterm with index i | -
+@ m_{j} | the minterm with index j | -
+@ M_{i} | the maxterm with index i | -
+@ M_{j} | the maxterm with index j | -
+@ \overline{m_{i}} | NOT mᵢ | -
+@ \overline{M_{i}} | NOT Mᵢ | -
+@ m_{i_{1}} | the first minterm in the sum | -
+@ m_{i_{2}} | the second minterm in the sum | -
+@ M_{j_{1}} | the first maxterm in the product | -
+@ M_{j_{2}} | the second maxterm in the product | -
+@ i | an index | -
+@ j | another index | -
+@ S | the set of minterm indices | -
+@ m_{0} | minterm 0 | -
+@ m_{1} | minterm 1 | -
+@ m_{2} | minterm 2 | -
+@ m_{3} | minterm 3 | -
+@ m_{4} | minterm 4 | -
+@ m_{5} | minterm 5 | -
+@ m_{6} | minterm 6 | -
+@ m_{7} | minterm 7 | -
+@ m_{8} | minterm 8 | -
+@ m_{10} | minterm 10 | -
+@ M_{0} | maxterm 0 | -
+@ M_{1} | maxterm 1 | -
+@ M_{2} | maxterm 2 | -
+@ M_{3} | maxterm 3 | -
+@ M_{4} | maxterm 4 | -
+@ M_{5} | maxterm 5 | -
+@ M_{6} | maxterm 6 | -
+@ M_{7} | maxterm 7 | -
+
+## Propositional Logic Laws
+== p, q, r are propositions; T is a tautology, F a contradiction
+cs-xii-1-14
+cs-xii-1-15
+cs-xii-1-16
+cs-xii-1-17
+@ `!` | logical NOT in Java | -
+cs-xii-1-18
+@ `!` | logical NOT in Java | -
+cs-xii-1-19
+cs-xii-1-20
+cs-xii-1-21
+cs-xii-1-22
+cs-xii-1-23
+cs-xii-1-24
+cs-xii-1-25
+cs-xii-1-26
+cs-xii-1-27
+cs-xii-1-28
+cs-xii-1-29
+cs-xii-1-30
+cs-xii-1-31
+cs-xii-1-32
+cs-xii-1-33
+cs-xii-1-34
+cs-xii-1-35
+
+## Boolean Postulates & Theorems
+== Boolean variables take the values 0 and 1; + is OR, · is AND, the bar is NOT
+cs-xii-1-36
+cs-xii-1-37
+cs-xii-1-38
+cs-xii-1-39
+cs-xii-1-40
+cs-xii-1-41
+cs-xii-1-42
+cs-xii-1-43
+cs-xii-1-44
+cs-xii-1-45
+cs-xii-1-46
+cs-xii-1-47
+cs-xii-1-48
+cs-xii-1-49
+cs-xii-1-50
+
+## Canonical Forms (SOP/POS)
+== Index of a minterm or maxterm = the binary value of the row, first variable as the most significant bit
+cs-xii-1-51
+cs-xii-1-52
+cs-xii-1-53
+= Three variables A, B, C
+cs-xii-1-54
+= Three variables A, B, C
+cs-xii-1-55
+@ \overline{m_i} | NOT mᵢ | -
+@ \overline{M_i} | NOT Mᵢ | -
+cs-xii-1-56
+cs-xii-1-57
+cs-xii-1-58
+cs-xii-1-59
+cs-xii-1-60
+cs-xii-1-61
+cs-xii-1-62
+cs-xii-1-63
+cs-xii-1-64
+cs-xii-1-65
+
+## Karnaugh Map
+== K-maps of 2, 3 or 4 variables
+cs-xii-1-66
+cs-xii-1-67
+cs-xii-1-68
+cs-xii-1-69
+cs-xii-1-70
+cs-xii-1-71
+cs-xii-1-72
+cs-xii-1-73
+cs-xii-1-74
+cs-xii-1-75
+= Four variables A, B, C, D
+cs-xii-1-76
+cs-xii-1-111
+= Two variables
+cs-xii-1-112
+= Three variables
+cs-xii-1-113
+= Four variables

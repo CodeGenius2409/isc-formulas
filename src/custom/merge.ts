@@ -58,6 +58,7 @@ function toFormula(f: CustomFormula, unit: ManifestUnit, unitIndex: number, subt
     lewis: f.lewis,
     custom: 1,
     variables: f.variables,
+    when: f.when?.length ? f.when : undefined,
     smiles: f.smiles,
     subject: f.subject,
     classLevel: f.level,

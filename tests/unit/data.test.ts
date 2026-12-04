@@ -185,7 +185,8 @@ describe('the 2028 syllabus', () => {
   });
 
   it('maps every removed id so favourites and progress can migrate', () => {
-    for (const e of archive) expect(aliases[e.id], e.id).toBeNull();
+    // A removed id maps to null ("left the book"), or to the entry that replaced it, which must be in the book.
+    for (const e of archive) expect(aliases[e.id] === null || stored.has(aliases[e.id]!), e.id).toBe(true);
     expect(migrateIds([archive[0].id, 'p-xi-2-1'])).toEqual(['p-xi-2-1']);
     expect(isRemovedId(archive[0].id)).toBe(true);
   });

@@ -6,6 +6,22 @@ export type UnitStatus = 'syllabus' | 'practical';
 /** How much a formula matters, from the syllabus and the papers. Absent means core. */
 export type FormulaTier = 'supporting';
 
+/** One symbol of a formula, explained (v11). For Computer Science it is a term: a piece of code or notation. */
+export interface WhereItem {
+  /** The symbol as the formula writes it, in LaTeX; code in backticks. */
+  s: string;
+  /** What it means, in plain words. */
+  m: string;
+  /** Its SI unit as ISC writes it (kg m s⁻¹), or "no unit". Left out where units don't apply. */
+  u?: string;
+  /** A vector quantity. */
+  v?: 1;
+  /** A constant: its row on the Data page. */
+  k?: string;
+  /** A constant's value as ISC papers use it, with its unit. */
+  c?: string;
+}
+
 /** A stored formula, as it appears in a chunk or in shared.json. */
 export interface FormulaEntry {
   id: string;
@@ -27,6 +43,14 @@ export interface FormulaEntry {
   variables?: { symbol: string; meaning: string; unit: string }[];
   /** A compound or reaction you typed as SMILES. */
   smiles?: string;
+  /** Each symbol, explained: the formula page's "Where" (or "Terms", for code). */
+  where?: WhereItem[];
+  /** The conditions it holds under: "When it applies". */
+  when?: string[];
+  /** Its meaning wasn't certain, so only what is certain is shown. */
+  needsReview?: 1;
+  /** Outside the 2028 syllabus, kept for reference. */
+  beyond?: 1;
 }
 
 /** One piece of a drawn reaction: a structure, words, a plus sign, or an arrow. */

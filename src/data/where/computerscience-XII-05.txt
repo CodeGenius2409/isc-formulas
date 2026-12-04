@@ -1,0 +1,68 @@
+# Computer Science XII, 5. Recursion
+
+## Recursion Basics
+== Java methods that call themselves
+cs-xii-5-3
+cs-xii-5-4
+@ `f` | the recursive method | -
+@ `combine` | stands for the work done with n and the smaller answer | -
+@ `base` | the value of n where the recursion stops | -
+cs-xii-5-5
+cs-xii-5-6
+
+## Recursive Methods
+== Each call works on a smaller input until the base case is reached
+cs-xii-5-7
+= n ≥ 0; long holds up to 20!
+cs-xii-5-8
+= n ≥ 0; very slow for large n
+cs-xii-5-9
+= a, b ≥ 0, not both zero
+cs-xii-5-10
+= n ≥ 0
+cs-xii-5-11
+= n ≥ 0; about log₂ n calls
+@ `h` | the half power | -
+cs-xii-5-12
+= n ≥ 0
+@ `sd` | the method giving the sum of the digits | -
+cs-xii-5-13
+= n ≥ 0
+@ `cnt` | the method counting the digits | -
+cs-xii-5-14
+= n ≥ 0; start with r = 0
+@ `rev` | the reversing method | -
+@ `r` | the reversed number so far | -
+cs-xii-5-15
+= n ≥ 0
+cs-xii-5-16
+= 0 ≤ r ≤ n
+@ `c` | the method giving nCr | -
+cs-xii-5-17
+= n ≥ 2; first call with i = 2
+@ `isPrime` | the method | -
+@ `i` | the divisor being tried | -
+cs-xii-5-18
+= n ≥ 0, 2 ≤ b ≤ 16; conv(0, b) gives "" (handle n = 0 separately)
+@ `conv` | the method | -
+@ `digit` | gives the digit character for a value | -
+@ `b` | the base | -
+cs-xii-5-19
+= The array sorted in ascending order; first call with lo = 0, hi = n − 1
+@ `bs` | the method | -
+@ `k` | the key searched for | -
+@ `lo` | the lowest index still in range | -
+@ `hi` | the highest index still in range | -
+@ `mid` | the middle index | -
+cs-xii-5-20
+@ `rev` | the method | -
+cs-xii-5-21
+@ `pal` | the method | -
+cs-xii-5-22
+= Call with n = a.length
+cs-xii-5-23
+= Only one disk moves at a time and a larger disk never sits on a smaller one
+cs-xii-5-24
+= n ≥ 0
+cs-xii-5-25
+= C(n) counts every call made for f(n)

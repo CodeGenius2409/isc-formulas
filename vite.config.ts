@@ -107,7 +107,7 @@ export default defineConfig({
     // v9's tools share four more first-screen modules (the book loader and its expression helper, mathjs's Fraction and
     // idb). Shared, each would be split into a file of its own, and four more files cost 1.6 KB gzipped, so they go with
     // the stores too.
-    rolldownOptions: { output: { advancedChunks: { groups: [{ name: 'store', test: /src[\\/]lib[\\/](store|motion)\.ts$|preload-helper|src[\\/]data[\\/](book|expr)\.ts$|node_modules[\\/](fraction\.js|idb)[\\/]/ }] } } },
+    rolldownOptions: { output: { advancedChunks: { groups: [{ name: 'store', test: /src[\\/]lib[\\/](store|motion|storage)\.ts$|src[\\/]solver[\\/](unit-label|solve|rearrange)\.ts$|preload-helper|src[\\/]data[\\/](book|expr)\.ts$|node_modules[\\/](fraction\.js|idb)[\\/]/ }] } } },
   },
   test: {
     environment: 'node',

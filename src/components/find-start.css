@@ -1,0 +1,277 @@
+/* The empty Find: recent searches, recently viewed, things to try, tips, and every chapter. No motion. */
+
+.find-start {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem 0.875rem 1.25rem;
+}
+
+.page .find-start {
+  padding: 0;
+}
+
+.find-start h2,
+.find-start h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule-2);
+  margin: 0;
+}
+
+.find-start-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.find-start-head h2,
+.find-start-head h3 {
+  border-bottom: 0;
+}
+
+.find-clear {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  text-decoration: underline;
+  padding: 0.25rem 0;
+}
+
+.find-clear:hover {
+  color: var(--ink);
+}
+
+.find-recent,
+.find-viewed,
+.find-try,
+.find-tips,
+.find-browse ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.find-recent li {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+}
+
+.find-recent-q {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+.find-recent-q:hover {
+  text-decoration: underline;
+}
+
+.find-forget {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  color: var(--ink-3);
+}
+
+.find-forget:hover {
+  color: var(--ink);
+}
+
+.find-viewed li {
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--subject, var(--rule-2));
+}
+
+.find-viewed a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.find-viewed a:hover .find-viewed-name {
+  text-decoration: underline;
+}
+
+.find-viewed-name {
+  display: block;
+  font-weight: 600;
+}
+
+.find-viewed-where {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.find-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+}
+
+.find-try button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: var(--step-0);
+}
+
+.find-try button:hover {
+  background: var(--paper-2);
+}
+
+.find-tips {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.find-tips li {
+  padding-left: 1rem;
+  text-indent: -1rem;
+}
+
+.find-tips li::before {
+  content: '– ';
+  color: var(--ink-3);
+}
+
+.find-tips kbd {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  padding: 0 0.3rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  text-indent: 0;
+}
+
+.find-browse {
+  display: grid;
+  gap: 0;
+}
+
+.find-browse details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.find-browse summary {
+  padding: 0.55rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.find-browse-class {
+  padding: 0 0 0.75rem 1rem;
+}
+
+.find-browse-class p {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  margin: 0 0 0.25rem;
+}
+
+.find-browse ol a {
+  display: inline-block;
+  padding: 0.15rem 0;
+}
+
+@media (pointer: coarse) {
+  .find-tip-keys {
+    display: none;
+  }
+  .find-recent-q,
+  .find-clear,
+  .find-browse summary {
+    min-height: 2.75rem;
+  }
+  .find-clear {
+    min-width: 2.75rem;
+  }
+  .find-forget {
+    width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .find-try button {
+    min-height: 2.75rem;
+  }
+  .find-viewed a,
+  .find-browse ol a {
+    min-height: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* The Find page's search box, and the help when nothing matches. */
+
+.find-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  padding-left: 0.75rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.find-form:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.find-form-icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.find-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--step-1);
+}
+
+.find-form .btn {
+  flex: none;
+  margin: 0.25rem;
+}
+
+.find-none {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+}
+
+.find-none h2 {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  margin: 0;
+}
+
+.find-none h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin: 0.6rem 0 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule-2);
+}

@@ -6,6 +6,17 @@ import type { ToolEntry } from './catalog';
 export const SIM_TOOLS: ToolEntry[] = [
   // Physics
   {
+    id: 'vernier',
+    title: 'Vernier caliper and screw gauge',
+    subject: 'physics',
+    desc: 'Read both instruments, with zero error and its correction.',
+    about: 'Drag the sliding jaw onto a sphere, cylinder, ring or beaker, or turn the thimble onto a wire or sheet, and read the scales through a magnifier. Least count, zero error (positive and negative) and its correction, and backlash, in Learn, Practice and an ISC-style observation table in Exam.',
+    keywords: ['vernier', 'vernier callipers', 'vernier calipers', 'screw gauge', 'micrometer', 'least count', 'zero error', 'zero correction', 'main scale reading', 'vernier scale', 'coinciding division', 'pitch', 'circular scale', 'backlash', 'diameter of a wire', 'diameter of a sphere', 'practical'],
+    covers: 'Class XI Physical World and Measurement: the vernier callipers and the screw gauge (practical experiments 1 and 2)',
+    places: [{ subject: 'physics', level: 'XI', unit: 1, sections: ['Vernier Callipers, Screw Gauge and Spherometer'] }],
+    action: 'Read it on the vernier and screw gauge',
+  },
+  {
     id: 'atwood',
     title: 'Atwood machine',
     subject: 'physics',
@@ -432,44 +443,3 @@ export const SIM_TOOLS: ToolEntry[] = [
     action: 'Try it in the Half and full adder',
   },
 ];
-
-/**
- * Formulas that open an upgraded simulator already set up, by tool and formula id. Filled in as each
- * subject is done.
- */
-/**
- * Formula pages that open a simulator set up for that formula: tool id → formula id → the query.
- * Formulas not listed open the simulator as it was last left.
- */
-export const SIM_PREFILL: Record<string, Record<string, string>> = {
-  atwood: { 'p-xi-3-95': 'm1=5&m2=3', 'p-xi-3-96': 'm1=5&m2=3', 'p-xi-3-99': 'mode=table&m1=4&m2=2', 'p-xi-3-100': 'mode=table&m1=4&m2=2&mu=0.2' },
-  inclined: { 'p-xi-3-8': 'deg=30&mu=0', 'p-xi-3-9': 'deg=30&mu=0.2', 'p-xi-3-10': 'deg=30&mu=0.2&motion=up&u=6', 'p-xi-3-7': 'deg=21.8&mu=0.4', 'p-xi-3-66': 'deg=21.8&mu=0.4', 'p-xi-3-67': 'deg=21.8&mu=0.4', 'p-xi-3-68': 'deg=15&mu=0.4', 'p-xi-3-75': 'deg=30&mu=0.2&F=15' },
-  collision: { 'p-xi-4-91': 'kind=elastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-4-92': 'kind=elastic&m1=2&u1=5&m2=2&u2=0', 'p-xi-4-96': 'kind=inelastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-4-97': 'kind=inelastic&m1=2&u1=5&m2=3&u2=0', 'p-xi-3-31': 'kind=elastic&wall=1' },
-  projectile: { 'p-xi-2-8': 'speed=20&angle=45', 'p-xi-2-9': 'speed=20&angle=45', 'p-xi-2-10': 'speed=20&angle=45', 'p-xi-2-187': 'speed=20&angle=45', 'p-xi-2-188': 'speed=20&angle=30&pair=1', 'p-xi-2-200': 'speed=10&angle=0&height=20', 'p-xi-2-203': 'speed=20&angle=30&height=15', 'p-xi-2-205': 'speed=20&angle=30&height=15' },
-  spring: { 'p-xi-4-23': 'x=0.1', 'p-xi-10-70': 'mode=series', 'p-xi-10-71': 'mode=parallel' },
-  shm: { 'p-xi-10-43': 'mode=spring', 'p-xi-10-44': 'mode=spring&phase=90', 'p-xi-10-36': 'mode=spring', 'p-xi-10-63': 'mode=spring', 'p-xi-10-80': 'mode=pendulum', 'p-xi-10-86': 'mode=pendulum&L=0.993&A=0.05' },
-  wave: { 'p-xi-10-169': 'view=beats&f1=10&f2=12', 'p-xi-10-170': 'view=beats&f1=10&f2=12', 'p-xi-10-171': 'view=beats&f1=10&f2=14', 'p-xi-10-179': 'view=standing&column=string&n=2', 'p-xi-10-180': 'view=standing&column=string&n=3', 'p-xi-10-192': 'view=standing&column=open&n=1', 'p-xi-10-193': 'view=standing&column=closed&n=1', 'p-xi-10-194': 'view=standing&column=closed&n=2', 'p-xi-10-196': 'view=standing&column=open&n=2' },
-  circuits: { 'p-xii-2-7': 'mode=wheatstone', 'p-xii-2-84': 'mode=wheatstone', 'p-xii-2-8': 'mode=metre', 'p-xii-2-85': 'mode=metre', 'p-xii-2-86': 'mode=metre', 'p-xii-2-14': 'mode=pot&pTask=compare', 'p-xii-2-90': 'mode=pot', 'p-xii-2-91': 'mode=pot', 'p-xii-2-93': 'mode=pot', 'p-xii-2-95': 'mode=pot&pTask=internal', 'p-xii-2-9': 'mode=build&c=S(E9r1,R8)', 'p-xii-2-22': 'mode=build&c=S(E9r1,R8)', 'p-xii-2-12': 'mode=build&c=S(E12,R10,R20,R30)', 'p-xii-2-13': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-47': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-50': 'mode=build&c=S(E12,P(S(R6),S(R3)))', 'p-xii-2-68': 'mode=build&c=S(E12r1,E-6r1,R4)' },
-  capacitor: { 'p-xii-1-123': 'mode=plate&x=100&t=1&d=2&K=5', 'p-xii-1-141': 'mode=combo&arr=series&n=2', 'p-xii-1-143': 'mode=combo&arr=series&n=2', 'p-xii-1-144': 'mode=combo&arr=parallel&n=2' },
-  lcr: { 'p-xii-4-88': 'f=159.15', 'p-xii-4-89': 'R=10&f=159.15', 'p-xii-4-90': 'R=10&f=159.15', 'p-xii-4-92': 'f=159.15', 'p-xii-4-84': 'f=60' },
-  snell: { 'p-xii-6-35': 'view=depth&n1=1.33&depth=20', 'p-xii-6-41': 'n1=1.5&n2=1&iDeg=41.8103148957786' },
-  ydse: { 'p-xii-6-100': 'n=2', 'p-xii-6-102': 'nm=600', 'p-xii-6-104': 'nm=600' },
-  bohr: { 'p-xii-8-3': 'n=3&nl=2', 'p-xii-8-80': 'n=3&nl=2', 'p-xii-8-81': 'n=4&nl=2', 'p-xii-8-82': 'n=2&nl=1', 'p-xii-8-78': 'n=6&nl=1' },
-  ph: { 'c-xi-7-106': 'mode=strong-acid&C=0.01', 'c-xi-7-107': 'mode=strong-acid&C=0.02', 'c-xi-7-108': 'mode=strong-base&C=0.01', 'c-xi-7-109': 'mode=strong-acid&C=1e-8', 'c-xi-7-110': 'mode=strong-acid&C=1e-8', 'c-xi-7-111': 'mode=weak-acid&C=0.1&pKa=4.74', 'c-xi-7-113': 'mode=weak-acid&C=0.1&pKa=4.74', 'c-xi-7-112': 'mode=weak-base&C=0.1&pKb=4.74', 'c-xi-7-114': 'mode=weak-base&C=0.1&pKb=4.74', 'c-xi-7-129': 'mode=dilution&C=0.01&V1=10&V2=100', 'c-xi-7-151': 'mode=salt-wa-sb&C=0.1', 'c-xi-7-158': 'mode=salt-wa-sb&C=0.1', 'c-xi-7-152': 'mode=salt-sa-wb&C=0.1', 'c-xi-7-157': 'mode=salt-sa-wb&C=0.1', 'c-xi-7-153': 'mode=salt-wa-wb', 'c-xi-7-160': 'mode=base-buffer', 'c-xi-7-161': 'mode=acid-buffer', 'c-xi-7-162': 'mode=acid-buffer&salt=0.1&acid=0.1', 'c-xi-7-168': 'mode=acid-buffer', 'c-xi-7-169': 'mode=base-buffer' },
-  molality: { 'c-xi-1-9': 'mode=make', 'c-xi-1-50': 'mode=make&solute=oxalic&m=1.575&V=250', 'c-xi-1-51': 'mode=dilute&V2=500', 'c-xi-1-55': 'mode=dilute&V2=500', 'c-xii-2-26': 'mode=dilute&V2=500' },
-  titration: { 'c-xi-7-201': 'kind=strong-acid-strong-base&added=25', 'c-xi-7-202': 'kind=weak-acid-strong-base&added=25', 'c-xi-7-203': 'kind=weak-base-strong-acid&added=25&pK=4.75', 'c-xi-7-206': 'kind=weak-acid-strong-base&added=12.5', 'c-xi-7-207': 'kind=weak-acid-strong-base&added=25' },
-  gaslaw: { 'p-xi-9-5': 'mode=boyle', 'p-xi-9-7': 'mode=charles', 'p-xi-9-10': 'mode=gay', 'p-xi-9-11': 'mode=combined', 'p-xi-9-13': 'mode=ideal', 'c-xi-5-10': 'mode=ideal' },
-  equilibrium: { 'c-xi-7-22': 'rx=nh3&dist=pressure', 'c-xi-7-23': 'rx=nh3&dist=pressure', 'c-xi-7-26': 'rx=nh3&dist=add', 'c-xi-7-27': 'rx=nh3&dist=add', 'c-xi-7-35': 'rx=n2o4&dist=heat&a=0.1&b=0', 'c-xi-7-69': 'rx=nh3&dist=pressure' },
-  kinetics: { 'c-xii-4-2': 'order=1', 'c-xii-4-34': 'order=1', 'c-xii-4-35': 'order=1', 'c-xii-4-36': 'order=1', 'c-xii-4-39': 'order=1&t=6.93', 'c-xii-4-40': 'order=1&t=6.93', 'c-xii-4-43': 'order=1&t=23.03', 'c-xii-4-7': 'order=0&k=0.05', 'c-xii-4-8': 'order=0&k=0.05&t=10', 'c-xii-4-31': 'order=0&k=0.05', 'c-xii-4-32': 'order=0&k=0.05&t=20' },
-  arrhenius: { 'c-xii-4-52': 'cat=0', 'c-xii-4-53': 'cat=0', 'c-xii-4-54': 'cat=0', 'c-xii-4-55': 'cat=0', 'c-xii-4-56': 'T1=298&T2=308', 'c-xii-4-57': 'T1=298&T2=308', 'c-xii-4-58': 'T1=298&T2=308', 'c-xii-4-63': 'cat=1&Ecat=30' },
-  nernst: { 'c-xii-3-38': 'a=Zn&b=Cu&ca=1&cb=1', 'c-xii-3-41': 'a=Zn&b=Cu&ca=1&cb=1', 'c-xii-3-42': 'a=Zn&b=Cu&ca=1&cb=1', 'c-xii-3-55': 'a=Zn&b=Cu&ca=0.001&cb=1', 'c-xii-3-57': 'a=Zn&b=Cu&ca=0.1&cb=1', 'c-xii-3-58': 'a=Cu&b=Ag&ca=0.1&cb=0.1' },
-  binomial: { 'm-xi-2-17': 'n=6&p=1&a=1&q=1&b=0&r=2', 'm-xi-2-18': 'n=7&p=2&a=1&q=-3&b=-2&r=3', 'm-xi-2-377': 'n=6&p=1&a=1&q=-1&b=0&r=2', 'm-xi-2-378': 'n=6&p=1&a=0&q=1&b=1&r=2', 'm-xi-2-379': 'n=8&p=1&a=1&q=1&b=-1&r=4', 'm-xi-2-380': 'n=7&p=2&a=1&q=-3&b=-2&r=3', 'm-xi-2-382': 'n=9&p=1&a=2&q=-1&b=-1&r=3&k=0', 'm-xi-2-383': 'n=10&p=1&a=1&q=1&b=-1&r=5&k=0' },
-  quadratic: { 'm-xi-2-7': 'a=1&b=-3&c=2', 'm-xi-2-9': 'a=1&b=-3&c=2', 'm-xi-2-105': 'a=1&b=-3&c=2', 'm-xi-2-106': 'a=1&b=-4&c=4', 'm-xi-2-107': 'a=1&b=2&c=5', 'm-xi-2-164': 'a=1&b=-3&c=2', 'm-xi-2-165': 'a=1&b=-4&c=4', 'm-xi-2-166': 'a=1&b=2&c=5' },
-  complex: { 'm-xi-2-1': 'zr=3&zi=4', 'm-xi-2-2': 'zr=-1&zi=-1', 'm-xi-2-48': 'zr=-1&zi=-1', 'm-xi-2-3': 'zr=3&zi=4', 'm-xi-2-5': 'zr=1&zi=1', 'm-xi-2-59': 'zr=1&zi=1', 'm-xi-2-39': 'op=mul&zr=3&zi=1&wr=0&wi=1', 'm-xi-2-50': 'op=mul&zr=3&zi=1&wr=0&wi=1', 'm-xi-2-56': 'op=mul&zr=3&zi=1&wr=0&wi=1', 'm-xi-2-40': 'op=div&zr=3&zi=4&wr=1&wi=2', 'm-xi-2-57': 'op=div&zr=3&zi=4&wr=1&wi=2', 'm-xi-2-65': 'op=sqrt&zr=5&zi=12', 'm-xi-2-66': 'op=sqrt&zr=5&zi=12' },
-  trig: { 'm-xi-1-192': 'deg=30', 'm-xi-1-235': 'deg=150' },
-  combinatorics: { 'm-xi-2-306': 'mode=perm&n=5&r=3', 'm-xi-2-332': 'mode=comb&n=5&r=3', 'm-xi-2-333': 'mode=comb&n=5&r=2', 'm-xi-2-311': 'mode=word&word=BANANA', 'm-xi-2-312': 'mode=word&word=BANANA', 'm-xi-2-325': 'mode=circular&n=6', 'm-xi-2-326': 'mode=circular&n=6&flip=1' },
-  derivative: { 'm-xi-4-99': 'fn=x2', 'm-xi-4-100': 'fn=x2', 'm-xi-4-103': 'fn=sin', 'm-xi-4-104': 'fn=cos', 'm-xi-4-106': 'fn=exp', 'm-xi-4-107': 'fn=ln&x=1', 'm-xi-4-113': 'fn=quot', 'm-xi-4-166': 'fn=cubic&x=0', 'm-xii-3-145': 'fn=cubic&x=1.5', 'm-xii-3-147': 'fn=cubic&x=0', 'm-xii-3-165': 'fn=cubic&x=1' },
-  logic: { 'cs-xii-1-1': 'gate=AND', 'cs-xii-1-2': 'gate=OR', 'cs-xii-1-3': 'gate=NOT', 'cs-xii-1-4': 'gate=NAND', 'cs-xii-1-5': 'gate=NOR', 'cs-xii-1-78': 'gate=XOR', 'cs-xii-1-79': 'gate=XOR', 'cs-xii-1-80': 'gate=XNOR', 'cs-xi-1-83': 'gate=AND', 'cs-xi-1-84': 'gate=OR', 'cs-xi-1-82': 'gate=NOT', 'cs-xi-1-106': 'gate=NAND' },
-  adder: { 'cs-xii-1-8': 'mode=half&a=1&b=1', 'cs-xii-1-9': 'mode=full&a=1&b=1&cin=1', 'cs-xii-1-83': 'mode=full&a=1&b=1&cin=0', 'cs-xii-1-84': 'mode=full&a=1&b=0&cin=1' },
-  radioactive: { 'p-xii-8-4': 'N0=1000&half=10&t=10', 'p-xii-8-5': 'N0=1000&half=10&t=10', 'p-xii-8-6': 'N0=1000&half=10&t=14.4' },
-};

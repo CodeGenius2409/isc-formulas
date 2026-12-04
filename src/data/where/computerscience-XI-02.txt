@@ -1,0 +1,43 @@
+# Computer Science XI, 2. Encodings
+
+## Encodings
+cs-xi-1-63
+= A fixed-length code of m bits per character
+@ `m` | bits per character | -
+cs-xi-1-64
+= Extended ASCII; the upper 128 codes depend on the code page
+cs-xi-1-65
+= ASCII and Unicode
+cs-xi-1-66
+= ASCII and Unicode
+cs-xi-1-67
+= ASCII and Unicode
+cs-xi-1-68
+= ASCII and Unicode; Windows text files end lines with \r\n
+cs-xi-1-69
+= ch is a capital letter A to Z; Unicode keeps the ASCII values
+@ `small` | the small letter | -
+@ `capital` | the capital letter | -
+cs-xi-1-70
+= ch is a digit character '0' to '9'
+@ `value` | the digit's numeric value | -
+cs-xi-1-71
+= ch is an English letter
+@ `ch` | the letter | -
+cs-xi-1-72
+= 7-bit ASCII
+cs-xi-1-73
+= ISCII, the Indian standard code
+cs-xi-1-74
+= Unicode
+cs-xi-1-75
+= Unicode encoding forms
+cs-xi-1-76
+= The first 128 Unicode code points
+cs-xi-1-77
+= Java stores char and String in UTF-16
+cs-xi-1-78
+= A fixed number of bits per character
+@ `bits` | the total size in bits | -
+@ `characters` | the number of characters | -
+@ `bitsPerCharacter` | bits used for each character | -

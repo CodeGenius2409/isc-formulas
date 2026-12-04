@@ -1,0 +1,202 @@
+# Chemistry XII, 4. d- and f-Block Elements
+@ e | an electron | -
+@ n | principal quantum number of the outermost shell | no unit
+@ \Delta | heat | -
+
+## d-Block: Configuration & Properties
+c-xii-6-3
+= Transition elements: groups 3 to 12; Zn, Cd and Hg (d¹⁰) are not strictly transition elements
+
+c-xii-6-4
+= Ground-state configurations; Cr takes 3d⁵4s¹ (half-filled d)
+
+c-xii-6-5
+= Ground-state configurations; Cu takes 3d¹⁰4s¹ (filled d)
+
+c-xii-6-6
+= Cations: the 4s electrons are removed before the 3d
+
+c-xii-6-9
+= Hydrated ions in water
+
+c-xii-6-10
+= Colour comes from d–d transitions; d⁰ and d¹⁰ ions are colourless
+
+c-xii-6-11
+= No unpaired d electrons, so no d–d transition
+
+c-xii-6-12
+= 3d series: the most oxidation states near the middle, up to +7 at Mn
+
+c-xii-6-13
+= Transition metals use both ns and (n−1)d electrons
+
+c-xii-6-14
+= Strong metallic bonding: highest near the middle of the series
+@ \Delta_aH^\circ | standard enthalpy of atomisation | kJ mol⁻¹
+
+c-xii-6-15
+= Small atoms (H, C, N, B) in the holes of the metal lattice
+
+c-xii-6-16
+= Variable oxidation states and a surface for adsorption
+
+c-xii-6-17
+= Brass: copper and zinc
+
+c-xii-6-18
+= Bronze: copper and tin
+
+c-xii-6-19
+= Misch metal: mainly lanthanoids with some iron
+
+c-xii-6-20
+= Steel: iron and carbon; stainless steel adds chromium and nickel
+
+c-xii-6-21
+= German silver (Cu, Zn, Ni) and nichrome (Ni, Cr)
+
+c-xii-6-24
+= Higher oxidation states grow more stable down a group of the d-block
+
+c-xii-6-25
+= Ionic radii fall slowly across the series as the nuclear charge rises
+
+## f-Block: Lanthanoids & Actinoids
+c-xii-6-26
+= Lanthanoids, Ce to Lu (Z = 58–71)
+
+c-xii-6-27
+= Actinoids, Th to Lr (Z = 90–103)
+
+c-xii-6-28
+= +3 is common to all lanthanoids; +2 and +4 where they give 4f⁰, 4f⁷ or 4f¹⁴
+
+c-xii-6-29
+= Ce⁴⁺ (4f⁰) is an oxidising agent; Eu²⁺ (4f⁷) a reducing agent
+
+c-xii-6-31
+= Consequences of the lanthanoid contraction
+
+c-xii-6-32
+= Actinoids show more oxidation states: 5f, 6d and 7s are close in energy
+
+c-xii-6-33
+= Comparing the two series
+
+c-xii-6-34
+= Lanthanoids react with water and dilute acids, giving hydrogen
+
+c-xii-6-35
+= Lanthanoids burn in oxygen and combine with nitrogen on heating
+
+c-xii-6-36
+= Lanthanoids with halogens and with carbon on heating
+
+## Potassium Dichromate
+c-xii-6-37
+= Chromite ore fused with sodium hydroxide (or carbonate) in air
+
+c-xii-6-38
+= Chromite ore fused with sodium carbonate in air
+
+c-xii-6-39
+= Sodium chromate acidified with concentrated sulfuric acid
+
+c-xii-6-40
+= Sodium dichromate with KCl: orange crystals of K₂Cr₂O₇
+
+c-xii-6-41
+= Yellow chromate in alkali, orange dichromate in acid: the equilibrium shifts with pH
+
+c-xii-6-42
+= Alkali turns dichromate (orange) into chromate (yellow)
+
+c-xii-6-43
+= Two CrO₄ tetrahedra sharing one oxygen; Cr is +6
+
+c-xii-6-45
+= Acidified dichromate: orange to green
+
+c-xii-6-47
+= Acidified dichromate
+
+c-xii-6-48
+= Acidified dichromate: sulfur separates
+
+c-xii-6-49
+= Acidified dichromate
+
+c-xii-6-51
+= Acidified dichromate
+
+c-xii-6-52
+= Acidified dichromate oxidises ethanol to ethanal (and further to ethanoic acid): the breath analyser
+
+c-xii-6-54
+= Acidic medium: 6 electrons per formula unit (M = 294)
+@ E | equivalent mass | g eq⁻¹
+
+c-xii-6-55
+= Titration of Fe²⁺ with dichromate; diphenylamine indicator
+
+## Potassium Permanganate
+c-xii-6-56
+= Pyrolusite fused with KOH in air: green potassium manganate
+
+c-xii-6-57
+= Pyrolusite fused with KOH and an oxidising agent such as KNO₃
+
+c-xii-6-58
+= Manganate oxidised by chlorine (or ozone) to permanganate
+
+c-xii-6-59
+= Electrolytic oxidation of manganate in alkaline solution: permanganate at the anode
+
+c-xii-6-60
+= Both ions are tetrahedral; Mn uses its d orbitals for the π bonding
+
+c-xii-6-61
+= Heating solid KMnO₄ (about 513 K)
+
+c-xii-6-65
+= Acidic medium; KMnO₄ is its own indicator
+
+c-xii-6-67
+= Acidified with dilute H₂SO₄, warmed to 60–70 °C
+
+c-xii-6-68
+= Acidified with dilute H₂SO₄
+
+c-xii-6-69
+= Acidic medium: iodine is set free
+
+c-xii-6-70
+= Neutral or faintly alkaline medium: iodide becomes iodate
+
+c-xii-6-71
+= Acidic medium: sulfur separates
+
+c-xii-6-72
+= Neutral medium
+
+c-xii-6-75
+= Acidic medium: H₂O₂ is oxidised to oxygen
+
+c-xii-6-76
+= Acidic medium
+
+c-xii-6-77
+= Concentrated HCl is oxidised to chlorine, so HCl is never used to acidify permanganate
+
+c-xii-6-78
+= Hot alkaline KMnO₄, then acid: a side chain becomes –COOH
+
+c-xii-6-79
+= Depends on the medium: M/5 in acid, M/3 in neutral, M/1 in strongly alkaline
+@ E_{\text{acid}} | equivalent mass in acidic medium | g eq⁻¹
+@ E_{\text{neutral}} | equivalent mass in neutral medium | g eq⁻¹
+@ E_{\text{alk.}} | equivalent mass in strongly alkaline medium | g eq⁻¹
+
+c-xii-6-80
+= Primary standards for redox titrations

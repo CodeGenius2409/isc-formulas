@@ -2,6 +2,7 @@
 // can prepare documents without loading MiniSearch, which only the worker needs.
 import { parseBodyExpr } from '../data/expr';
 import type { ClassLevel, Formula, SubjectId } from '../data/types';
+import type { DataRow, DataTable } from '../data/reference/data-page';
 import type { ToolEntry } from '../tools/catalog';
 
 export interface SearchDoc {
@@ -12,6 +13,8 @@ export interface SearchDoc {
   symbols: string;
   latexText: string;
   note: string;
+  /** What the formula's symbols mean (its Where list), so "work function" finds hf = φ + K. */
+  meanings: string;
   subject: SubjectId;
   classLevel: ClassLevel;
   /** Other subjects and classes this entry appears in, so filters still find it. */
@@ -72,7 +75,8 @@ export function toSearchDoc(f: Formula): SearchDoc {
     topic: `${f.unit.replace(/^\d+\.\s*/, '')} ${f.subtopic}`,
     symbols: [body ? codeSymbols(body.text) : symbolWords(f.latex), ...(f.variables ?? []).map((v) => v.symbol)].join(' '),
     latexText: latexWords(body ? body.text.replace(/[`$]/g, ' ') : f.latex),
-    note: [f.note ?? '', ...(f.variables ?? []).map((v) => v.meaning)].join(' ').trim(),
+    note: f.note ?? '',
+    meanings: [...(f.where ?? []).map((w) => w.m), ...(f.variables ?? []).map((v) => v.meaning)].join(' ').trim(),
     subject: f.subject,
     classLevel: f.classLevel,
     alsoSubjects: [...new Set(placements.map((p) => p.subject))],
@@ -93,10 +97,32 @@ export function toolSearchDoc(t: ToolEntry): SearchDoc {
     symbols: '',
     latexText: '',
     note: t.about ? `${t.desc} ${t.about}` : t.desc,
+    meanings: '',
     subject: t.subject,
     classLevel: t.places[0]?.level ?? 'XII',
     alsoSubjects: [...new Set(t.places.map((p) => p.subject))],
     alsoClasses: [...new Set(t.places.map((p) => p.level))],
+    custom: false,
+  };
+}
+
+/** Rows of the Data page are indexed too, so "Planck" or "copper" finds the value as well as the formulas. */
+export const DATA_PREFIX = 'data:';
+
+export function dataSearchDoc(row: DataRow, table: DataTable): SearchDoc {
+  return {
+    id: `${DATA_PREFIX}${row.id}`,
+    name: row.name,
+    aka: (row.aka ?? []).join(' '),
+    topic: `Data ${table.title}`,
+    symbols: row.symbol,
+    latexText: '',
+    note: [row.value, row.precise ?? '', row.note ?? ''].join(' '),
+    meanings: '',
+    subject: table.subject,
+    classLevel: 'XII',
+    alsoSubjects: table.also ?? [],
+    alsoClasses: ['XI'],
     custom: false,
   };
 }

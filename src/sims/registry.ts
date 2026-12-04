@@ -44,6 +44,7 @@ export const SIMS: SimInfo[] = [
   { id: 'python', title: 'Python program tracer', desc: 'Step through real Python, with variables, which names share a list, the call stack and a dry-run table.', subject: 'computerscience', load: from(() => import('./PythonEntry'), 'PythonEntry') },
 
   // Physics
+  { id: 'vernier', title: 'Vernier caliper and screw gauge', desc: '', subject: 'physics', load: from(mech, 'Vernier') },
   { id: 'shm', title: 'Simple harmonic motion', desc: '', subject: 'physics', load: from(mech, 'Shm') },
   { id: 'wave', title: 'Superposition, beats and standing waves', desc: '', subject: 'physics', load: from(mech, 'Wave') },
   { id: 'atwood', title: 'Atwood machine', desc: '', subject: 'physics', load: from(mech, 'Atwood') },

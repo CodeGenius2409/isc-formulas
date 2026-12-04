@@ -1,0 +1,413 @@
+# Chemistry XII, 9. Organic Compounds Containing Nitrogen
+@ \Delta | heat | -
+@ [\text{H}] | hydrogen from the reducing agent | -
+@ \text{Ar} | an aryl group, such as phenyl C₆H₅– | -
+
+## Key Formulas
+c-xii-9-1
+= Hinsberg test with benzenesulfonyl chloride, then alkali
+
+## Amines: General & Basicity
+c-xii-9-2
+= Open-chain saturated amines with n carbon atoms
+@ \text{C}_{n}\text{H}_{2n+3}\text{N} | a saturated amine with n carbon atoms | -
+@ \text{C}_{n}\text{H}_{2n+1}\text{NH}_{2} | a saturated primary amine | -
+
+c-xii-9-3
+= Classified by how many alkyl groups are on the nitrogen; the nitrogen is sp³ and pyramidal
+
+c-xii-9-4
+= Amines are weak bases in water; a larger K_b means a stronger base
+@ \text{RNH}_{3}^{+} | alkylammonium ion | -
+@ K_{b} | base dissociation constant | mol L⁻¹
+@ [\text{RNH}_{3}^{+}] | molar concentration of the alkylammonium ion | mol L⁻¹
+@ [\text{OH}^{-}] | molar concentration of hydroxide ions | mol L⁻¹
+@ [\text{RNH}_{2}] | molar concentration of the amine | mol L⁻¹
+
+c-xii-9-6
+= In water: the +I effect, hydrogen bonding of the ion with water and crowding all count
+
+c-xii-9-7
+= In water, ethyl amines: the balance of effects differs from the methyl amines
+
+c-xii-9-8
+= Gas phase: only the +I effect of the alkyl groups counts
+
+c-xii-9-9
+= In aniline the lone pair on nitrogen is spread into the ring
+
+c-xii-9-10
+= Groups that push electrons into the ring raise the basicity of aniline; groups that pull them lower it
+@ -\text{CH}_{3} | methyl group | -
+@ -\text{OCH}_{3} | methoxy group | -
+@ -\text{NO}_{2} | nitro group | -
+@ -\text{Cl} | chloro group | -
+
+c-xii-9-11
+= Primary and secondary amines form hydrogen bonds; tertiary amines cannot
+
+c-xii-9-12
+= Amines are bases: they form salts that dissolve in water
+@ \text{RNH}_{3}^{+}\text{Cl}^{-} | alkylammonium chloride | -
+
+c-xii-9-13
+= A strong base sets the amine free again
+@ \text{RNH}_{3}^{+}\text{Cl}^{-} | alkylammonium chloride | -
+
+c-xii-9-14 !beyond
+= The amine's lone pair bonds to the copper ion
+@ [\text{Cu(RNH}_{2})_{4}]^{2+} | tetra(alkylamine)copper(II) ion | -
+
+c-xii-9-15 !beyond
+= Amines in water are basic enough to precipitate iron(III) hydroxide
+@ \text{RNH}_{3}^{+}\text{Cl}^{-} | alkylammonium chloride | -
+
+## Preparation of Amines
+c-xii-9-16
+= Reduction of a nitro compound: H₂ with a nickel catalyst, or tin and HCl
+@ \text{R-NH}_{2} | a primary amine | -
+
+c-xii-9-17
+= Tin (or iron) and HCl reduce nitrobenzene to aniline
+
+c-xii-9-18
+= Catalytic hydrogenation
+
+c-xii-9-19
+= Mendius reduction: sodium and ethanol (or LiAlH₄); the amine keeps all the carbons
+@ \text{R-C}\equiv\text{N} | an alkyl cyanide (nitrile) | -
+@ \text{R-CH}_{2}\text{NH}_{2} | a primary amine | -
+
+c-xii-9-20 !beyond
+= LiAlH₄ reduces an amide to an amine with the same number of carbons
+@ \text{RCH}_{2}\text{NH}_{2} | a primary amine | -
+
+c-xii-9-21 !beyond
+= Oximes give primary amines; isocyanides give secondary amines
+@ \text{RCH=NOH} | an aldoxime | -
+@ \text{RCH}_{2}\text{NH}_{2} | a primary amine | -
+@ \text{RNHCH}_{3} | a secondary amine | -
+
+c-xii-9-22
+= Each alkyl halide adds one more alkyl group, ending with a quaternary salt
+@ \text{R}_{4}\text{N}^{+}\text{X}^{-} | quaternary ammonium salt | -
+
+c-xii-9-23
+= Ethanolic ammonia in a sealed tube, then a base frees the amine
+@ \text{RNH}_{3}^{+}\text{X}^{-} | alkylammonium halide | -
+
+c-xii-9-24
+= Gabriel synthesis: gives only primary amines (not aromatic amines)
+
+c-xii-9-25
+= Alkaline hydrolysis of the N-alkylphthalimide
+@ \text{C}_{6}\text{H}_{4}(\text{CO})_{2}\text{N-R} | N-alkylphthalimide | -
+@ \text{C}_{6}\text{H}_{4}(\text{COONa})_{2} | sodium phthalate | -
+
+c-xii-9-26
+= Hofmann bromamide reaction: the amine has one carbon fewer than the amide
+
+c-xii-9-27
+= Acetamide gives methanamine
+
+c-xii-9-28
+= Benzamide gives aniline
+@ \text{C}_{6}\text{H}_{5}\text{CONH}_{2} | benzamide | -
+
+c-xii-9-29
+= Through an N-bromoamide and an isocyanate
+@ \text{RCONHBr} | N-bromoamide | -
+@ \text{R-N=C=O} | alkyl isocyanate | -
+
+c-xii-9-31
+= Alcohol vapour and ammonia over alumina at 633 K
+
+c-xii-9-33
+= Nitrating mixture at about 333 K
+
+## Reactions of Amines
+c-xii-9-34
+= Acetylation: pyridine removes the HCl
+@ \text{RNHCOCH}_{3} | N-alkylethanamide | -
+
+c-xii-9-35
+= Acetylation with acetic anhydride
+@ \text{RNHCOCH}_{3} | N-alkylethanamide | -
+
+c-xii-9-36
+= Secondary amines are acetylated; tertiary amines have no N–H and do not react
+@ \text{R}_{2}\text{NCOCH}_{3} | N,N-dialkylethanamide | -
+
+c-xii-9-37
+= Benzoylation (Schotten–Baumann): benzoyl chloride in aqueous NaOH
+@ \text{RNHCOC}_{6}\text{H}_{5} | N-alkylbenzamide | -
+
+c-xii-9-38
+= Alkylation: the salt is freed by a base
+@ \text{R'X} | an alkyl halide | -
+@ \text{RR'NH}_{2}^{+}\text{X}^{-} | dialkylammonium halide | -
+
+c-xii-9-39
+= Carbylamine test: only primary amines give the foul-smelling isocyanide
+
+c-xii-9-40
+= Aniline gives phenyl isocyanide
+@ \text{C}_{6}\text{H}_{5}\text{NC} | phenyl isocyanide | -
+
+c-xii-9-41
+= Hinsberg's reagent
+
+c-xii-9-42
+= Primary amine: the sulfonamide has an acidic N–H
+@ \text{C}_{6}\text{H}_{5}\text{SO}_{2}\text{NHR} | N-alkylbenzenesulfonamide | -
+
+c-xii-9-43
+= The N–H is acidic, so the primary sulfonamide dissolves in alkali
+@ \text{C}_{6}\text{H}_{5}\text{SO}_{2}\text{NHR} | N-alkylbenzenesulfonamide | -
+@ [\text{C}_{6}\text{H}_{5}\text{SO}_{2}\text{NR}]^{-}\text{K}^{+} | potassium salt of the sulfonamide | -
+
+c-xii-9-44
+= Secondary amine: the sulfonamide has no N–H and does not dissolve in alkali
+@ \text{C}_{6}\text{H}_{5}\text{SO}_{2}\text{NR}_{2} | N,N-dialkylbenzenesulfonamide | -
+
+c-xii-9-45
+= Tertiary amines have no N–H to replace
+
+c-xii-9-46
+= Nitrous acid is unstable, so it is made in the flask at 273–278 K
+
+c-xii-9-47
+= Aliphatic primary amines give nitrogen gas (the diazonium ion breaks down)
+
+c-xii-9-48
+= Ethanamine gives ethanol and nitrogen
+@ \text{C}_{2}\text{H}_{5}\text{NH}_{2} | ethanamine | -
+
+c-xii-9-49
+= Secondary amines give a yellow oily N-nitrosamine
+@ \text{R}_{2}\text{N-N=O} | N-nitrosamine | -
+
+c-xii-9-50
+= Tertiary aliphatic amines just form a soluble salt
+@ [\text{R}_{3}\text{NH}]^{+}\text{NO}_{2}^{-} | trialkylammonium nitrite | -
+
+c-xii-9-51
+= Diazotisation in ice-cold solution, 273–278 K
+
+c-xii-9-52
+= Tertiary aromatic amines are nitrosated at the para position of the ring
+@ \text{C}_{6}\text{H}_{5}\text{N(CH}_{3})_{2} | N,N-dimethylaniline | -
+@ p\text{-ON-C}_{6}\text{H}_{4}\text{N(CH}_{3})_{2} | p-nitroso-N,N-dimethylaniline | -
+
+## Aniline
+c-xii-9-54
+= Colourless oil that darkens in air
+@ M | molar mass | g mol⁻¹
+
+c-xii-9-55
+= Aniline is a weak base: anilinium chloride
+@ \text{C}_{6}\text{H}_{5}\text{NH}_{3}^{+}\text{Cl}^{-} | anilinium chloride | -
+
+c-xii-9-56
+= Anilinium sulfate
+@ (\text{C}_{6}\text{H}_{5}\text{NH}_{3})_{2}\text{SO}_{4} | anilinium sulfate | -
+
+c-xii-9-57
+= Acetylation gives acetanilide
+@ \text{C}_{6}\text{H}_{5}\text{NHCOCH}_{3} | acetanilide | -
+
+c-xii-9-58
+= Acetylation with acetyl chloride; pyridine takes up the HCl
+@ \text{C}_{6}\text{H}_{5}\text{NHCOCH}_{3} | acetanilide | -
+
+c-xii-9-59
+= Benzoylation in aqueous NaOH gives benzanilide
+@ \text{C}_{6}\text{H}_{5}\text{NHCOC}_{6}\text{H}_{5} | benzanilide | -
+
+c-xii-9-60
+= Alkylation with an alkyl halide
+@ \text{C}_{6}\text{H}_{5}\text{NHCH}_{3} | N-methylaniline | -
+
+c-xii-9-61
+= Bromine water: –NH₂ activates the ring so much that all three positions react
+@ 2,4,6\text{-Br}_{3}\text{C}_{6}\text{H}_{2}\text{NH}_{2} | 2,4,6-tribromoaniline | -
+
+c-xii-9-62
+= Acetylation tames the –NH₂ group, so only one bromine enters; hydrolysis then frees the amine
+@ \text{C}_{6}\text{H}_{5}\text{NHCOCH}_{3} | acetanilide | -
+@ p\text{-BrC}_{6}\text{H}_{4}\text{NHCOCH}_{3} | 4-bromoacetanilide | -
+@ p\text{-BrC}_{6}\text{H}_{4}\text{NH}_{2} | 4-bromoaniline | -
+- \text{H}_{2} | part of H₂O/H⁺ (acid hydrolysis)
+
+c-xii-9-63
+= In strong acid much of the aniline is the anilinium ion, which directs meta
+@ p | para isomer (4-nitroaniline) | -
+@ m | meta isomer (3-nitroaniline) | -
+@ o | ortho isomer (2-nitroaniline) | -
+
+c-xii-9-64
+= Acetylation protects the –NH₂ group, so the para product forms; hydrolysis then frees the amine
+@ \text{Ac}_{2}\text{O} | acetic anhydride | -
+@ \text{C}_{6}\text{H}_{5}\text{NHCOCH}_{3} | acetanilide | -
+@ p\text{-O}_{2}\text{NC}_{6}\text{H}_{4}\text{NHCOCH}_{3} | 4-nitroacetanilide | -
+@ p | the para product, 4-nitroaniline | -
+- \text{H}_{2} | part of H₂O/H⁺ (acid hydrolysis)
+
+c-xii-9-65
+= Heating anilinium hydrogensulfate at 453–473 K gives sulfanilic acid
+@ \text{C}_{6}\text{H}_{5}\text{NH}_{3}^{+}\text{HSO}_{4}^{-} | anilinium hydrogensulfate | -
+@ p\text{-H}_{2}\text{NC}_{6}\text{H}_{4}\text{SO}_{3}\text{H} | sulfanilic acid (4-aminobenzenesulfonic acid) | -
+
+c-xii-11-156
+= Diazotise at 273 K, then add alkaline β-naphthol: an orange-red dye
+@ \beta | β-naphthol (naphthalen-2-ol) | -
+
+c-xii-9-67 !beyond
+= Acidified dichromate oxidises aniline to p-benzoquinone
+
+## Cyanides & Isocyanides
+c-xii-9-68
+= Nitriles bond through carbon; isocyanides through nitrogen
+@ \text{R-C}\equiv\text{N} | an alkyl cyanide (nitrile) | -
+@ \text{R-N}^{+}\equiv\text{C}^{-} | an alkyl isocyanide | -
+
+c-xii-9-69
+= Ethanolic KCN: the ionic cyanide attacks through carbon
+
+c-xii-9-70
+= Dehydration of an amide by P₂O₅
+
+c-xii-9-71
+= Acetamide gives ethanenitrile
+@ \text{CH}_{3}\text{CN} | ethanenitrile (acetonitrile) | -
+@ \text{HPO}_{3} | metaphosphoric acid | -
+
+c-xii-9-72
+= Dehydration by thionyl chloride
+
+c-xii-9-73
+= Covalent AgCN attacks through nitrogen: isocyanide
+
+c-xii-9-74
+= Acid hydrolysis of a nitrile gives the carboxylic acid
+
+c-xii-9-75 !beyond
+= Acid hydrolysis of an isocyanide gives a primary amine and formic acid
+@ \text{RNC} | an alkyl isocyanide | -
+
+c-xii-9-76
+= Sodium and ethanol reduce a nitrile to a primary amine
+@ \text{RCH}_{2}\text{NH}_{2} | a primary amine | -
+
+c-xii-9-77 !beyond
+= Sodium and ethanol reduce an isocyanide to a secondary amine
+@ \text{RNC} | an alkyl isocyanide | -
+@ \text{RNHCH}_{3} | a secondary amine | -
+
+c-xii-9-78 !beyond
+= Heating turns an isocyanide into the more stable nitrile
+@ \text{CH}_{3}\text{NC} | methyl isocyanide | -
+@ \text{CH}_{3}\text{CN} | ethanenitrile | -
+
+c-xii-9-79
+= Grignard reagent with a nitrile, then acid: a ketone
+@ \text{R-C(=NMgX)R'} | imine magnesium salt | -
+
+c-xii-9-80 !beyond
+= Alkaline hydrogen peroxide stops the hydrolysis at the amide
+@ \text{CH}_{3}\text{CN} | ethanenitrile | -
+
+## Diazonium Salts
+c-xii-9-81
+= Arenediazonium salts keep only in ice-cold solution; alkyl diazonium salts break down at once
+
+c-xii-9-82
+= Diazotisation: sodium nitrite and acid at 273–278 K
+@ \text{ArNH}_{2} | an aromatic primary amine | -
+@ \text{ArN}_{2}^{+}\text{X}^{-} | arenediazonium salt | -
+@ \text{NaX} | sodium halide | -
+
+c-xii-9-83
+= Sandmeyer reaction: copper(I) chloride in HCl
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArCl} | aryl chloride | -
+
+c-xii-9-84
+= Sandmeyer reaction: copper(I) bromide in HBr
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArBr} | aryl bromide | -
+
+c-xii-9-85
+= Sandmeyer reaction: copper(I) cyanide in KCN
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArCN} | aryl cyanide | -
+
+c-xii-9-86
+= Gattermann reaction: copper powder with HCl
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArCl} | aryl chloride | -
+
+c-xii-9-87
+= Balz–Schiemann reaction: the fluoroborate is heated
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{HBF}_{4} | fluoroboric acid | -
+@ \text{ArN}_{2}^{+}\text{BF}_{4}^{-} | arenediazonium fluoroborate | -
+@ \text{ArF} | aryl fluoride | -
+
+c-xii-9-88 !beyond
+= Warming with KI gives the aryl iodide
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArI} | aryl iodide | -
+
+c-xii-9-89
+= Hypophosphorous acid replaces the diazo group by hydrogen
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{H}_{3}\text{PO}_{2} | hypophosphorous acid | -
+@ \text{ArH} | arene | -
+
+c-xii-9-90
+= Ethanol replaces the diazo group by hydrogen
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArH} | arene | -
+
+c-xii-9-91
+= Warm water gives a phenol
+@ \text{ArN}_{2}^{+}\text{Cl}^{-} | arenediazonium chloride | -
+@ \text{ArOH} | a phenol | -
+
+c-xii-9-92
+= The fluoroborate with sodium nitrite and copper, heated
+@ \text{ArN}_{2}^{+}\text{BF}_{4}^{-} | arenediazonium fluoroborate | -
+@ \text{ArNO}_{2} | nitroarene | -
+@ \text{NaBF}_{4} | sodium fluoroborate | -
+
+c-xii-9-93
+= Coupling with phenol in mildly alkaline solution (pH 9–10): an orange azo dye
+@ \text{ArN}_{2}^{+} | arenediazonium ion | -
+@ p\text{-HOC}_{6}\text{H}_{4}\text{-N=N-Ar} | p-hydroxyazobenzene (an azo dye) | -
+
+c-xii-9-94
+= Coupling with aniline in mildly acidic solution (pH 4–5): a yellow azo dye
+@ \text{ArN}_{2}^{+} | arenediazonium ion | -
+@ p\text{-H}_{2}\text{NC}_{6}\text{H}_{4}\text{-N=N-Ar} | p-aminoazobenzene (an azo dye) | -
+
+c-xii-9-96
+= Diazotised sulfanilic acid coupled with N,N-dimethylaniline
+@ \text{HO}_{3}\text{SC}_{6}\text{H}_{4}\text{N}_{2}^{+} | diazotised sulfanilic acid | -
+@ \text{C}_{6}\text{H}_{5}\text{N(CH}_{3})_{2} | N,N-dimethylaniline | -
+@ \text{HO}_{3}\text{SC}_{6}\text{H}_{4}\text{N=NC}_{6}\text{H}_{4}\text{N(CH}_{3})_{2} | methyl orange (acid form) | -
+
+c-xii-9-97
+= Diazotisation, then Sandmeyer reaction
+
+c-xii-9-98
+= Reduction, diazotisation, then warm water
+@ \text{C}_{6}\text{H}_{5}\text{N}_{2}^{+} | benzenediazonium ion | -
+
+c-xii-9-99
+= Nitration, reduction, diazotisation, Sandmeyer (CuCN), then hydrolysis
+@ \text{C}_{6}\text{H}_{5}\text{N}_{2}^{+} | benzenediazonium ion | -
+@ \text{C}_{6}\text{H}_{5}\text{CN} | benzonitrile | -
+
+c-xii-9-100
+= Hofmann bromamide reaction: one carbon fewer

@@ -1,0 +1,865 @@
+# Physics XI, 2. Kinematics
+@ x | position (coordinate along the line) | m
+@ \Delta x | displacement | m
+@ \Delta t | time interval | s
+@ \Delta v | change in velocity | m s⁻¹
+@ v | velocity | m s⁻¹
+@ u | initial velocity | m s⁻¹
+@ a | acceleration | m s⁻²
+@ s | displacement | m
+@ x_0 | initial position | m
+@ v_1 | velocity of the first body | m s⁻¹
+@ v_2 | velocity of the second body | m s⁻¹
+@ t_1 | starting time | s
+@ t_2 | finishing time | s
+@ \vec A | a vector | - | v
+@ \vec B | a second vector | - | v
+@ \vec C | a third vector | - | v
+@ A | magnitude of A | -
+@ B | magnitude of B | -
+@ A_x | x-component of A | -
+@ A_y | y-component of A | -
+@ A_z | z-component of A | -
+@ B_x | x-component of B | -
+@ B_y | y-component of B | -
+@ B_z | z-component of B | -
+@ \hat i | unit vector along the x-axis | no unit | v
+@ \hat j | unit vector along the y-axis | no unit | v
+@ \hat k | unit vector along the z-axis | no unit | v
+@ \hat n | unit vector perpendicular to both A and B (right-hand rule) | no unit | v
+@ \theta | angle between the vectors | rad
+@ R | magnitude of the resultant | -
+@ \vec R | resultant | - | v
+@ \vec r | position vector | m | v
+
+## Motion in a Straight Line
+p-xi-2-1
+= Any motion along a line; it depends only on the start and end positions
+@ v_{av} | average velocity | m s⁻¹
+
+p-xi-2-2
+= Any motion along a line; the limit gives the velocity at an instant
+@ t | time | s
+
+p-xi-2-3
+= Any motion along a line
+@ a_{av} | average acceleration | m s⁻²
+
+p-xi-2-4
+= Constant acceleration, in a straight line
+@ v | final velocity | m s⁻¹
+
+p-xi-2-5
+= Constant acceleration, in a straight line
+
+p-xi-2-6
+= Constant acceleration, in a straight line
+@ v | final velocity | m s⁻¹
+
+p-xi-2-7
+= Constant acceleration; s_n is the distance in the nth second (u + a/2 (2n − 1) times one second)
+@ s_n | displacement during the nth second | m
+@ n | which second: 1st, 2nd, 3rd … | no unit
+
+## Calculus for Kinematics
+p-xi-2-18
+= Any real power n
+@ x | the variable | -
+@ n | a constant power | no unit
+
+p-xi-2-19
+= x in radians
+@ x | angle, the variable | rad
+
+p-xi-2-21
+= ln x needs x > 0
+@ x | the variable | -
+
+p-xi-2-22
+= c a constant; f differentiable
+@ x | the variable | -
+@ c | a constant | -
+@ f | a function of x | -
+
+p-xi-2-23
+= u, v, f, g differentiable; a dash means the derivative
+@ u | a function of x | -
+@ v | another function of x | -
+@ u' | derivative of u | -
+@ v' | derivative of v | -
+@ x | the variable | -
+@ f | a function | -
+@ g | a function of x, inside f | -
+@ f' | derivative of f | -
+@ g' | derivative of g | -
+
+p-xi-2-24
+= ωt + φ in radians
+@ \omega | angular frequency | rad s⁻¹
+@ \phi | phase constant | rad
+
+p-xi-2-25
+= Any power except n = −1; C is the constant of integration
+@ x | the variable | -
+@ n | a constant power | no unit
+@ C | constant of integration | -
+
+p-xi-2-26
+= n ≠ −1; the limits a and b are values of x
+@ x | the variable | -
+@ a | lower limit | -
+@ b | upper limit | -
+@ n | a constant power | no unit
+
+p-xi-2-27
+= Add a constant of integration to each; ln x needs x > 0
+@ x | the variable | -
+
+p-xi-2-28
+= Motion along a line; x₀ is the position at t = 0
+
+p-xi-2-29
+= Motion along a line
+
+p-xi-2-30
+= Motion along a line, with a given as a function of position
+
+p-xi-2-31
+= Motion along a line; the change in velocity is the area under the a–t graph
+@ v | velocity at time t | m s⁻¹
+@ u | velocity at t = 0 | m s⁻¹
+
+p-xi-2-32
+= Motion along a line; area under the v–t graph between t₁ and t₂
+
+p-xi-2-33
+= Constant acceleration
+@ v | final velocity | m s⁻¹
+
+p-xi-2-34
+= Constant acceleration
+
+p-xi-2-35
+= Constant acceleration
+@ v | final velocity | m s⁻¹
+
+## Speed, Velocity and Frames of Reference
+p-xi-2-36
+= Any motion; never less than the magnitude of the average velocity
+
+p-xi-2-37
+= Instantaneous speed equals the magnitude of the instantaneous velocity
+@ v | velocity | m s⁻¹
+@ s | distance along the path | m
+
+p-xi-2-38
+= Displacement depends only on the start and end points
+@ \Delta\vec r | displacement | m | v
+@ \vec r_1 | initial position vector | m | v
+@ \vec r_2 | final position vector | m | v
+
+p-xi-2-40
+= Two equal distances covered at different speeds
+@ \bar v | average speed | m s⁻¹
+@ v_1 | speed over the first half of the distance | m s⁻¹
+@ v_2 | speed over the second half of the distance | m s⁻¹
+
+p-xi-2-41
+= Two equal time intervals at different speeds
+@ \bar v | average speed | m s⁻¹
+@ v_1 | speed in the first interval | m s⁻¹
+@ v_2 | speed in the second interval | m s⁻¹
+
+p-xi-2-42
+= Three equal distances covered at different speeds
+@ \bar v | average speed | m s⁻¹
+@ v_1 | speed over the first third | m s⁻¹
+@ v_2 | speed over the second third | m s⁻¹
+@ v_3 | speed over the last third | m s⁻¹
+
+p-xi-2-43
+= Uniform (constant) velocity
+@ v | constant velocity | m s⁻¹
+
+p-xi-2-44
+= Any motion; zero over a closed path
+@ \vec v_{av} | average velocity | m s⁻¹ | v
+@ \vec r_1 | position vector at t₁ | m | v
+@ \vec r_2 | position vector at t₂ | m | v
+
+p-xi-2-45
+= Two bodies moving along the same straight line
+@ v_{rel} | speed of one relative to the other | m s⁻¹
+@ v_1 | speed of the first body | m s⁻¹
+@ v_2 | speed of the second body | m s⁻¹
+
+p-xi-2-47
+= Two bodies at constant speeds on the same line; v₁ > v₂ when chasing
+@ t | time to meet | s
+@ d | initial separation | m
+@ v_1 | speed of the first body | m s⁻¹
+@ v_2 | speed of the second body | m s⁻¹
+
+p-xi-2-48
+= Both vehicles brake with constant retardation on the same line
+@ d_{min} | least initial gap to avoid a collision | m
+@ u_{rel} | initial speed of the rear vehicle relative to the front one | m s⁻¹
+@ a_{rel} | relative retardation | m s⁻²
+
+## Uniformly Accelerated Motion
+p-xi-2-49
+= Constant acceleration only
+@ v_{av} | average velocity | m s⁻¹
+@ v | final velocity | m s⁻¹
+
+p-xi-2-50
+= Constant acceleration only
+@ v | final velocity | m s⁻¹
+
+p-xi-2-51
+= Constant acceleration
+@ v | final velocity | m s⁻¹
+
+p-xi-2-52
+= Constant acceleration, starting from rest
+@ s_n | distance covered in the nth second | m
+@ n | which second: 1st, 2nd, 3rd … | no unit
+
+p-xi-2-53
+= Constant acceleration; the difference is a times one second squared
+@ s_{n+1} | distance in the (n + 1)th second | m
+@ s_n | distance in the nth second | m
+
+p-xi-2-54
+= Constant acceleration from rest, in equal successive time intervals
+@ s_1 | distance in the first interval | m
+@ s_2 | distance in the second interval | m
+@ s_3 | distance in the third interval | m
+
+p-xi-2-55
+= Constant acceleration from rest; total distances after 1, 2, 3 equal intervals
+@ x_1 | distance after one interval | m
+@ x_2 | distance after two intervals | m
+@ x_3 | distance after three intervals | m
+@ x | distance covered | m
+@ t | time from the start | s
+
+p-xi-2-56
+= Constant acceleration from rest
+@ v | speed after distance s | m s⁻¹
+@ s | distance covered | m
+
+p-xi-2-57
+= Constant acceleration; the speed halfway along the path
+@ v_{mid} | velocity at the midpoint | m s⁻¹
+@ v | final velocity | m s⁻¹
+
+p-xi-2-58
+= Constant acceleration; the velocity at half the time
+@ v_{t/2} | velocity at half the time | m s⁻¹
+@ v | final velocity | m s⁻¹
+
+p-xi-2-59
+= Constant retardation until the body stops
+@ s | stopping distance | m
+@ u | initial speed | m s⁻¹
+@ a | magnitude of the retardation | m s⁻²
+@ t | stopping time | s
+
+p-xi-2-60
+= Same retardation for both
+@ s_1 | first stopping distance | m
+@ s_2 | second stopping distance | m
+@ u_1 | first initial speed | m s⁻¹
+@ u_2 | second initial speed | m s⁻¹
+
+p-xi-2-61
+= Accelerating, then steady, then slowing
+@ v_{av} | average speed | m s⁻¹
+@ t_1 | time accelerating | s
+@ t_2 | time at steady speed | s
+@ t_3 | time slowing down | s
+
+p-xi-2-62
+= Constant acceleration α, then steady speed, then constant retardation β, from rest to rest
+@ T | total time of the journey | s
+@ x | total distance | m
+@ v_{max} | greatest speed reached | m s⁻¹
+@ \alpha | acceleration | m s⁻²
+@ \beta | retardation | m s⁻²
+
+p-xi-2-63
+= Acceleration growing steadily with time (a = kt), starting at x = 0
+@ k | rate at which the acceleration grows | m s⁻³
+@ v | velocity at time t | m s⁻¹
+
+p-xi-2-64
+= Velocity given as a function of position, v = f(x)
+@ f | the function giving v | m s⁻¹
+@ f' | derivative of f with respect to x | s⁻¹
+
+## Motion Graphs
+p-xi-2-66
+= θ is the angle of the tangent; on a graph tan θ takes the axes' scales
+@ \theta | angle of the tangent to the x–t graph with the time axis | rad
+
+p-xi-2-67
+= θ is the angle of the tangent; on a graph tan θ takes the axes' scales
+@ \theta | angle of the tangent to the v–t graph with the time axis | rad
+
+p-xi-2-68
+= Distance counts every part of the area as positive
+
+p-xi-2-69
+= Area under the acceleration–time graph
+
+p-xi-2-70
+= Constant acceleration (the v–t graph is a straight line)
+@ v | final velocity | m s⁻¹
+
+p-xi-2-72
+= Slope of the chord between two points of the v–t graph
+@ a_{av} | average acceleration | m s⁻²
+@ v_1 | velocity at t₁ | m s⁻¹
+@ v_2 | velocity at t₂ | m s⁻¹
+
+## Motion Under Gravity
+@ h | height fallen | m
+@ v | velocity | m s⁻¹
+== Free fall near the Earth, air resistance neglected
+p-xi-2-73
+= Dropped from rest; downward taken as positive
+p-xi-2-74
+= Dropped from rest; air resistance neglected
+p-xi-2-75
+= Dropped from rest; air resistance neglected
+p-xi-2-76
+= Dropped from rest; the time doesn't depend on the mass
+p-xi-2-77
+= Dropped from rest
+@ h_n | distance fallen in the nth second | m
+@ n | which second | no unit
+p-xi-2-78
+= Dropped from rest; air resistance neglected
+@ h_1 | distance fallen in the first second | m
+@ h_2 | distance fallen in the second second | m
+@ h_3 | distance fallen in the third second | m
+p-xi-2-79
+= Thrown down with speed u; downward positive
+@ u | speed of the throw | m s⁻¹
+p-xi-2-80
+= Thrown up with speed u; upward positive
+@ u | speed of the throw | m s⁻¹
+p-xi-2-81
+= Thrown up; upward positive
+@ y | height above the point of throw | m
+@ u | speed of the throw | m s⁻¹
+p-xi-2-82
+= Thrown up; upward positive
+@ y | height above the point of throw | m
+@ u | speed of the throw | m s⁻¹
+p-xi-2-83
+= Thrown straight up; air resistance neglected
+@ H | greatest height | m
+@ u | speed of the throw | m s⁻¹
+p-xi-2-84
+= Thrown up and caught at the same level
+@ t_{up} | time to the highest point | s
+@ u | speed of the throw | m s⁻¹
+@ T | total time of flight | s
+p-xi-2-85
+= Back at the level of the throw; the minus sign means downward
+@ v_{return} | velocity on returning to the starting level | m s⁻¹
+@ u | speed of the throw | m s⁻¹
+p-xi-2-86
+= Thrown up; the smaller root on the way up, the larger on the way down; needs u² ≥ 2gh
+@ u | speed of the throw | m s⁻¹
+@ h | height above the point of throw | m
+p-xi-2-87
+= Thrown up with u² > 2gh
+@ \Delta t | time spent above height h | s
+@ u | speed of the throw | m s⁻¹
+@ h | height above the point of throw | m
+p-xi-2-88
+= Thrown up from a height H; upward positive, so the ground is at −H
+@ H | height of the point of throw above the ground | m
+@ u | speed of the throw | m s⁻¹
+@ v_{ground} | speed on reaching the ground | m s⁻¹
+p-xi-2-90
+= Stone dropped from rest; sound travels up at constant speed
+@ t | time from release until the splash is heard | s
+@ h | depth of the water surface | m
+@ v_s | speed of sound in air | m s⁻¹
+p-xi-2-91
+= One dropped from height H, one thrown up from the ground at the same instant
+@ t | time until they meet | s
+@ H | height from which the first is dropped | m
+@ u | speed of the second, thrown up | m s⁻¹
+@ h_{meet} | height at which they meet | m
+p-xi-2-92
+= Two balls dropped from rest, Δt apart
+@ \Delta s | gap between the balls | m
+@ t | time since the first ball was released | s
+@ \Delta t | interval between the releases | s
+p-xi-2-93
+= Same speed of throw on different planets
+@ H | greatest height | m
+
+## Motion in a Plane / Projectile
+@ u | speed of projection | m s⁻¹
+@ \theta | angle of projection above the horizontal | rad
+@ T | time of flight | s
+@ H | greatest height | m
+@ R | horizontal range | m
+@ x | horizontal distance from the point of projection | m
+@ y | height above the point of projection | m
+== Projectile on level ground; air resistance neglected; g constant
+p-xi-2-8
+p-xi-2-9
+p-xi-2-10
+= Projectile on level ground; greatest at θ = 45°
+p-xi-2-11
+= Projectile from the origin; air resistance neglected
+p-xi-2-12
+= Uniform circular motion; directed towards the centre
+@ a_c | centripetal acceleration | m s⁻²
+@ v | speed | m s⁻¹
+@ r | radius of the circle | m
+@ \omega | angular speed | rad s⁻¹
+p-xi-2-13
+= The last two forms for uniform circular motion
+@ \omega | angular velocity | rad s⁻¹
+@ \theta | angular displacement | rad
+@ T | time period of one revolution | s
+@ f | frequency (revolutions per second) | Hz
+p-xi-2-14
+= Two bodies moving along the same line
+@ v_{12} | velocity of body 1 relative to body 2 | m s⁻¹
+@ v_1 | velocity of body 1 | m s⁻¹
+@ v_2 | velocity of body 2 | m s⁻¹
+p-xi-2-16
+= Uniform circular motion
+@ T | time period of one revolution | s
+@ r | radius of the circle | m
+@ v | speed | m s⁻¹
+p-xi-2-17
+= Circular motion; a_t is the tangential acceleration
+@ \alpha | angular acceleration | rad s⁻²
+@ \omega | angular velocity | rad s⁻¹
+@ a_t | tangential acceleration | m s⁻²
+@ r | radius of the circle | m
+p-xi-2-20
+= Constant acceleration along a line
+@ x | position at time t | m
+@ v_0 | velocity at t = 0 | m s⁻¹
+
+## Scalars, Vectors and Unit Vectors
+p-xi-2-94
+= Any vector, in Cartesian components
+
+p-xi-2-95
+= Any vector; in a plane A_z = 0
+
+p-xi-2-96
+= Vector in the xy-plane; θ from the x-axis
+@ \theta | angle of the vector with the x-axis | rad
+
+p-xi-2-97
+= Any non-zero vector; α, β, γ are its angles with the x, y and z axes
+@ \alpha | angle with the x-axis | rad
+@ \beta | angle with the y-axis | rad
+@ \gamma | angle with the z-axis | rad
+@ l, m, n | direction cosines: cos α, cos β, cos γ | no unit
+
+p-xi-2-98
+= Any non-zero vector
+@ \hat A | unit vector along A | no unit | v
+
+p-xi-2-99
+= i, j, k are perpendicular unit vectors
+
+p-xi-2-100
+= Right-handed axes x, y, z
+
+p-xi-2-101
+= Any vector crossed with itself gives the null vector
+
+p-xi-2-102
+= Point (x, y, z) measured from the origin
+@ x | x-coordinate | m
+@ y | y-coordinate | m
+@ z | z-coordinate | m
+
+p-xi-2-103
+= From point (x₁, y₁, z₁) to point (x₂, y₂, z₂)
+@ \Delta\vec r | displacement vector | m | v
+@ x_1, y_1, z_1 | coordinates of the starting point | m
+@ x_2, y_2, z_2 | coordinates of the end point | m
+
+p-xi-2-104
+= k any real number; a negative k reverses the direction
+@ k | a scalar (real number) | -
+
+p-xi-2-105
+= The null vector has zero magnitude and no definite direction
+
+p-xi-2-106
+= Two vectors are equal when every component is equal
+
+p-xi-2-107
+= Vector in the xy-plane, θ from the x-axis
+@ \theta | angle of the vector with the x-axis | rad
+
+p-xi-2-108
+= Weight resolved on an incline at θ to the horizontal
+@ F_{\parallel} | component along the incline | N
+@ F | the force (the weight) | N
+@ \theta | angle of the incline with the horizontal | rad
+@ F_{\perp} | component perpendicular to the incline | N
+
+p-xi-2-109
+= Components add separately
+@ \vec C | sum of A and B | - | v
+@ C_x | x-component of C | -
+@ C_y | y-component of C | -
+
+p-xi-2-110 !beyond
+= Three non-zero vectors; uses the scalar triple product, which the syllabus leaves out
+
+## Vector Addition and Subtraction
+p-xi-2-111
+= Tail of B placed at the head of A
+
+p-xi-2-112
+= Any vectors of the same kind
+
+p-xi-2-113
+= Any two vectors; θ is the angle between them, tail to tail
+
+p-xi-2-114
+= θ is the angle between A and B
+@ \alpha | angle of the resultant with A | rad
+
+p-xi-2-115
+= α + β = θ
+@ \beta | angle of the resultant with B | rad
+
+p-xi-2-116
+= Subtracting is adding the reversed vector
+@ \vec D | difference A − B | - | v
+
+p-xi-2-117
+= θ is the angle between A and B
+@ D | magnitude of A − B | -
+
+p-xi-2-118
+= θ is the angle between A and B
+@ \phi | angle of A − B with A | rad
+
+p-xi-2-119
+= Greatest when the vectors are parallel, least when opposite
+@ R_{max} | greatest resultant | -
+@ R_{min} | least resultant | -
+
+p-xi-2-120
+= Any two vectors
+
+p-xi-2-121
+= A and B perpendicular
+@ \alpha | angle of the resultant with A | rad
+
+p-xi-2-122
+= Two vectors of equal magnitude A at angle θ
+@ \alpha | angle of the resultant with either vector | rad
+
+p-xi-2-123
+= Two vectors of equal magnitude at 120°
+
+p-xi-2-124
+= Any two vectors (the diagonals of a parallelogram)
+
+p-xi-2-125
+= Non-zero vectors
+
+p-xi-2-126
+= Three vectors adding to zero lie in one plane and form a closed triangle
+
+p-xi-2-127
+= Any number of vectors in a plane
+@ R_x | x-component of the resultant | -
+@ R_y | y-component of the resultant | -
+@ A_{ix} | x-component of the ith vector | -
+@ A_{iy} | y-component of the ith vector | -
+@ \phi | angle of the resultant with the x-axis | rad
+
+p-xi-2-128
+= Components add (or subtract) separately
+
+p-xi-2-129
+= Triangle of A, B and their resultant R; each angle is opposite its side
+@ \alpha | angle opposite B | rad
+@ \beta | angle opposite A | rad
+
+p-xi-2-130
+= Two vectors of equal magnitude A
+
+## Scalar (Dot) Product
+p-xi-2-131
+= θ between the vectors, from 0 to π
+
+p-xi-2-132
+= Cartesian components
+
+p-xi-2-133
+= Any vectors
+
+p-xi-2-134
+= Parallel, perpendicular and opposite vectors
+
+p-xi-2-135
+= Any vector
+
+m-xii-4-61
+= Non-zero vectors; θ from 0 to π
+@ \vec a | first vector | - | v
+@ \vec b | second vector | - | v
+@ a_1, a_2, a_3 | components of a | -
+@ b_1, b_2, b_3 | components of b | -
+
+p-xi-2-137
+= B non-zero; the projection of A on B
+@ A_{\parallel B} | component of A along B | -
+@ \hat B | unit vector along B | no unit | v
+
+m-xii-4-67
+= Non-zero vectors
+@ \vec a | first vector | - | v
+@ \vec b | second vector | - | v
+
+m-xii-4-70
+= Any two vectors
+@ \vec a | first vector | - | v
+@ \vec b | second vector | - | v
+
+p-xi-2-140
+= Any two vectors
+
+p-xi-2-141
+= Constant force; F, s and v at the same instant
+@ W | work done | J
+@ \vec s | displacement | m | v
+@ P | power | W
+
+## Vector (Cross) Product
+p-xi-2-142
+= θ between the vectors, from 0 to π; n by the right-hand rule
+
+p-xi-2-143
+= θ between the vectors, from 0 to π
+
+p-xi-2-144
+= The order matters: reversing it reverses the direction
+
+p-xi-2-145
+= Right-handed Cartesian components
+
+p-xi-2-146
+= Right-handed Cartesian components
+
+p-xi-2-147
+= Parallel vectors give zero, perpendicular ones the greatest magnitude
+
+p-xi-2-148
+= Parallelogram (or triangle) with A and B as adjacent sides
+
+p-xi-2-149
+= Any vectors
+
+p-xi-2-150
+= A and B non-zero and not parallel
+
+p-xi-2-153
+= θ between 0 and π; sin θ alone can't tell θ from π − θ
+
+p-xi-2-154
+= Any two vectors
+
+p-xi-2-155
+= Vector products; r is measured from the axis or point taken as origin
+@ \vec\tau | torque | N m | v
+@ \vec r | position vector of the point of application | m | v
+@ \vec F | force | N | v
+@ \vec L | angular momentum | kg m² s⁻¹ | v
+@ \vec p | linear momentum | kg m s⁻¹ | v
+@ \vec v | velocity of the point | m s⁻¹ | v
+@ \vec\omega | angular velocity | rad s⁻¹ | v
+
+## Projectile Motion
+@ u | speed of projection | m s⁻¹
+@ \theta | angle of projection above the horizontal | rad
+@ T | time of flight | s
+@ H | greatest height | m
+@ R | horizontal range | m
+@ x | horizontal distance from the point of projection | m
+@ y | height above the point of projection | m
+@ h | height of the point of projection above the ground | m
+@ v | speed | m s⁻¹
+== Projectile with air resistance neglected and g constant
+p-xi-2-175
+@ u_x | horizontal component of the initial velocity | m s⁻¹
+@ u_y | vertical component of the initial velocity | m s⁻¹
+p-xi-2-176
+= No horizontal force, so the horizontal velocity stays the same
+@ v_x | horizontal velocity | m s⁻¹
+p-xi-2-177
+= Upward positive; air resistance neglected
+@ v_y | vertical velocity | m s⁻¹
+p-xi-2-178
+= Projectile from the origin; air resistance neglected
+@ \vec v | velocity at time t | m s⁻¹ | v
+p-xi-2-179
+@ v | speed at time t | m s⁻¹
+p-xi-2-180
+@ \phi | angle of the velocity with the horizontal | rad
+@ v_x | horizontal velocity | m s⁻¹
+@ v_y | vertical velocity | m s⁻¹
+p-xi-2-181
+= Energy conserved; air resistance neglected
+@ v | speed at height y | m s⁻¹
+p-xi-2-182
+= At the highest point the velocity is horizontal
+@ v_{top} | speed at the highest point | m s⁻¹
+p-xi-2-183
+= Level ground
+@ t_H | time to reach the greatest height | s
+p-xi-2-184
+= Two times when y < H: going up and coming down
+@ t | time to reach height y | s
+p-xi-2-185
+= Level ground
+p-xi-2-186
+= Level ground
+@ u_x | horizontal component of the initial velocity | m s⁻¹
+@ u_y | vertical component of the initial velocity | m s⁻¹
+p-xi-2-187
+= Level ground; greatest at θ = 45°
+@ R_{max} | greatest range | m
+p-xi-2-188
+= Level ground, same speed of projection
+p-xi-2-189
+= Level ground
+p-xi-2-190
+= Level ground
+p-xi-2-192
+= Level ground
+p-xi-2-195
+= Level ground, from the origin
+p-xi-2-196
+= The velocity is perpendicular to the initial velocity at this instant
+@ t | time | s
+p-xi-2-197
+= At the highest point only the horizontal velocity remains
+@ K_{top} | kinetic energy at the highest point | J
+p-xi-2-198
+= Level ground; gravity's impulse over the whole flight
+@ \Delta\vec p | change in momentum | kg m s⁻¹ | v
+p-xi-2-199
+= Projected horizontally from height h
+@ t | time to reach the ground | s
+@ u_y | vertical component of the initial velocity | m s⁻¹
+p-xi-2-200
+= Projected horizontally with speed u from height h
+@ R | horizontal distance to where it lands | m
+p-xi-2-201
+= Projected horizontally; y measured downward from the point of projection
+@ y | vertical drop below the point of projection | m
+p-xi-2-202
+= Projected horizontally from height h
+@ v | speed on landing | m s⁻¹
+@ \phi | angle of the velocity below the horizontal on landing | rad
+p-xi-2-203
+= Projected upward at θ from height h
+p-xi-2-204
+= Projected at θ from a height
+@ T_{flight} | time of flight, from the previous formula | s
+p-xi-2-205
+= Projected upward at θ from height h
+@ H_{max} | greatest height above the ground | m
+p-xi-2-206
+= Projected at any angle from height h; energy conserved
+@ v | speed on landing | m s⁻¹
+p-xi-2-207
+= Projected at θ below the horizontal from height h
+p-xi-2-208
+= Projectile from the origin; air resistance neglected
+p-xi-2-210
+= A steady horizontal acceleration (a wind) as well as gravity
+@ a_x | horizontal acceleration | m s⁻²
+p-xi-2-212 !beyond
+= Radius of curvature at the highest point, where g is the whole normal acceleration
+@ r | radius of curvature | m
+p-xi-2-213 !beyond
+= Radius of curvature at the point of projection
+@ r | radius of curvature | m
+
+## Circular Motion (Kinematics)
+p-xi-2-214
+= θ in radians
+@ \theta | angular displacement | rad
+@ s | arc length | m
+@ r | radius | m
+
+p-xi-2-215
+= Rotation about a fixed axis; r from a point on the axis
+@ \omega | angular speed | rad s⁻¹
+@ r | radius of the circle | m
+@ \vec\omega | angular velocity | rad s⁻¹ | v
+
+p-xi-2-216
+= Uniform circular motion; directed towards the centre
+@ a_c | centripetal acceleration | m s⁻²
+@ r | radius of the circle | m
+@ T | time period | s
+@ f | frequency | Hz
+
+p-xi-2-217
+= Circular motion with changing speed
+@ a | total (resultant) acceleration | m s⁻²
+@ a_c | centripetal acceleration | m s⁻²
+@ a_t | tangential acceleration | m s⁻²
+@ \phi | angle of the resultant acceleration with the radius | rad
+
+p-xi-2-218
+= Uniform circular motion; small angles, so sin(Δθ/2) ≈ Δθ/2
+@ \Delta\vec v | change in velocity | m s⁻¹ | v
+@ \Delta\theta | angle turned in time Δt | rad
+@ a | centripetal acceleration | m s⁻²
+@ r | radius | m
+
+p-xi-2-219
+= Uniform circular motion, after turning through θ
+@ \Delta\vec v | change in velocity | m s⁻¹ | v
+@ \theta | angle turned | rad
+
+p-xi-2-220
+= Uniform speed v round half a circle
+@ v_{av} | magnitude of the average velocity | m s⁻¹
+
+p-xi-2-223
+= A point on the Earth's surface at latitude λ
+@ v | speed of the point | m s⁻¹
+@ \omega_E | angular speed of the Earth | rad s⁻¹
+@ R | radius of the Earth | m
+@ \lambda | latitude | rad
+
+p-xi-2-224
+= Two bodies turning about the same centre; − in the same sense, + in opposite senses
+@ \omega_{rel} | relative angular velocity | rad s⁻¹
+@ \omega_1 | angular velocity of the first | rad s⁻¹
+@ \omega_2 | angular velocity of the second | rad s⁻¹
+
+p-xi-2-225
+= θ in radians; constant frequency f
+@ N | number of revolutions | no unit
+@ \theta | angle turned | rad
+@ f | frequency | Hz

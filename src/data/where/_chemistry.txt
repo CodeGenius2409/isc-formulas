@@ -1,0 +1,15 @@
+# Chemistry: symbols that mean the same thing in every chapter unless a chapter or formula says otherwise.
+# Format: see scripts/where/lib.mjs. Units as ISC writes them (g, L and atm are the units ISC papers use).
+@ R | molar gas constant | J K⁻¹ mol⁻¹ | k:R
+@ T | absolute temperature | K
+@ N_A | Avogadro constant | mol⁻¹ | k:NA
+@ F | Faraday constant | C mol⁻¹ | k:F
+@ h | Planck constant | J s | k:h
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ e | charge of an electron (magnitude) | C | k:e
+@ n | amount of substance (number of moles) | mol
+@ m | mass | g
+@ M | molar mass | g mol⁻¹
+@ V | volume | L
+@ P | pressure | atm
+@ t | time | s

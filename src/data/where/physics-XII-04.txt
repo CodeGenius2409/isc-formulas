@@ -1,0 +1,499 @@
+# Physics XII, 4. Electromagnetic Induction and Alternating Currents
+@ \mathcal{E} | induced emf | V
+@ \Phi_B | magnetic flux linked with each turn | Wb
+@ \Phi | magnetic flux | Wb
+@ N | number of turns | no unit
+@ t | time | s
+@ B | magnetic field | T
+@ \vec B | magnetic field | T | v
+@ A | area of the coil (or loop) | m²
+@ \vec A | area vector | m² | v
+@ R | resistance | Ω
+@ I | current | A
+@ L | self-inductance | H
+@ M | mutual inductance | H
+@ C | capacitance | F
+@ \omega | angular frequency | rad s⁻¹
+@ f | frequency | Hz
+@ \phi | phase difference between voltage and current | rad
+@ V_0 | peak voltage | V
+@ I_0 | peak current | A
+@ V_{rms} | rms voltage | V
+@ I_{rms} | rms current | A
+@ X_L | inductive reactance | Ω
+@ X_C | capacitive reactance | Ω
+@ Z | impedance | Ω
+@ Q | quality factor | no unit
+@ \omega_0 | resonant angular frequency | rad s⁻¹
+@ l | length | m
+@ v | speed | m s⁻¹
+@ \theta | angle | rad
+@ \mu_0 | permeability of free space | T m A⁻¹ | k:mu0
+@ i | instantaneous current | A
+@ \bar P | average power | W
+@ V_p | voltage across the primary | V
+@ V_s | voltage across the secondary | V
+@ I_p | current in the primary | A
+@ I_s | current in the secondary | A
+@ N_p | turns in the primary | no unit
+@ N_s | turns in the secondary | no unit
+
+## Faraday, Lenz & Induced EMF
+p-xii-4-15
+= Uniform field over a flat area: BA cos θ, θ between B and the normal
+
+p-xii-4-16
+= Coil of N turns, the same flux through each; the minus sign is Lenz's law
+
+p-xii-4-17
+= Average over the time interval Δt
+@ \Delta\Phi_B | change in flux through each turn | Wb
+@ \Delta t | time taken | s
+
+p-xii-4-19
+= Closed circuit of total resistance R
+
+p-xii-4-22
+= Closed circuit of resistance R; it doesn't depend on how fast the flux changes
+@ q | charge that flows | C
+@ \Delta\Phi_B | change in flux through each turn | Wb
+
+p-xii-4-29
+= Fixed loop of area A, uniform B normal to it
+
+p-xii-4-30
+= Uniform B normal to a loop whose area changes
+
+p-xii-4-31 !beyond
+= Integral form of Faraday's law: the induced electric field is not conservative
+@ \vec E | induced electric field | V m⁻¹ | v
+@ \vec l | displacement round the loop (d\vec l: a small step) | m | v
+
+p-xii-4-32
+= Straight rod of length l moving at v; l perpendicular to v and to B
+@ l | length of the rod | m
+@ \theta | angle between v and B | rad
+
+p-xii-4-33
+= Straight rod moving in a uniform field
+@ \vec l | the rod, as a vector along its length | m | v
+@ \vec v | velocity of the rod | m s⁻¹ | v
+
+p-xii-4-34
+= Rod sliding on rails in a uniform field, the circuit's total resistance R
+@ l | length of the rod between the rails | m
+
+p-xii-4-35
+= The induced current's force opposes the motion (Lenz's law)
+@ F | magnetic force on the rod | N
+@ l | length of the rod between the rails | m
+
+p-xii-4-36
+= Rod moved at constant speed: the mechanical power becomes heat
+@ P | power dissipated | W
+@ F | force needed to keep the rod moving | N
+@ l | length of the rod between the rails | m
+
+p-xii-4-37
+= Rod falling on smooth vertical rails until the magnetic force balances its weight
+@ v_t | terminal velocity | m s⁻¹
+@ m | mass of the rod | kg
+@ g | acceleration due to gravity | m s⁻² | k:g
+@ l | length of the rod between the rails | m
+
+p-xii-4-38 !beyond
+= Rod sliding freely on rails, slowed only by the magnetic force
+@ v | speed at time t | m s⁻¹
+@ v_0 | starting speed | m s⁻¹
+@ m | mass of the rod | kg
+@ l | length of the rod between the rails | m
+
+p-xii-4-39
+= Rod rotating about one end in a plane perpendicular to B (or a disc of radius l)
+@ l | length of the rod | m
+@ f | frequency of rotation | Hz
+
+## Inductance
+p-xii-4-40
+= Exact unit relations; L and M share the henry
+@ L | inductance | H
+@ M | dimension of mass | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+
+p-xii-4-41
+= Long solenoid, air core; end effects neglected
+@ l | length of the solenoid | m
+
+p-xii-4-42
+= Long solenoid filled with a core of relative permeability μ_r
+@ \mu_r | relative permeability of the core | no unit
+@ n | turns per unit length | m⁻¹
+@ l | length of the solenoid | m
+
+p-xii-4-43 !beyond
+= Toroid of mean radius r
+@ r | mean radius of the toroid | m
+
+p-xii-4-44
+= In vacuum (or air); with a core, μ₀ becomes μ
+@ u_B | energy per unit volume in the magnetic field | J m⁻³
+@ H | magnetic intensity | A m⁻¹
+
+p-xii-4-45
+= Long solenoid: energy density times the volume
+@ U | energy stored | J
+@ l | length of the solenoid | m
+
+p-xii-4-46
+= Coils far enough apart that they don't link each other's flux
+@ L_s | in series | H
+@ L_p | in parallel | H
+@ L_1 | first inductance | H
+@ L_2 | second inductance | H
+
+p-xii-4-47 !beyond
+= Two coils in series that link each other's flux; + when the fluxes aid
+@ L_1 | first inductance | H
+@ L_2 | second inductance | H
+
+p-xii-4-48 !beyond
+= Two coupled coils
+@ k | coupling coefficient | no unit
+@ L_1 | self-inductance of the first coil | H
+@ L_2 | self-inductance of the second coil | H
+
+p-xii-4-49
+= Mutual inductance: flux in coil 2 per unit current in coil 1
+@ \Phi_2 | total flux linked with coil 2 | Wb
+@ I_1 | current in coil 1 | A
+@ \mathcal{E}_2 | emf induced in coil 2 | V
+
+p-xii-4-50
+= Long coaxial solenoids; the outer coil wound over the inner
+@ N_1 | turns of the inner solenoid | no unit
+@ N_2 | turns of the outer coil | no unit
+@ n_1 | turns per unit length of the inner solenoid | m⁻¹
+@ A | area of cross-section of the inner solenoid | m²
+@ l | length of the inner solenoid | m
+
+p-xii-4-51
+= Small loop at the centre of a large coplanar loop (field taken as uniform over it)
+@ r | radius of the small loop | m
+@ R | radius of the large loop | m
+
+## Units & Dimensions (EMI and AC)
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+== Dimensional formula and SI unit
+p-xii-4-112
+= L and M have the same dimensions
+@ L | inductance (left); the dimension of length (right) | H
+@ M | mutual inductance (left); the dimension of mass (right) | H
+p-xii-4-113
+
+## Faraday, Lenz, AC Circuits
+p-xii-4-1
+= Faraday's law for one turn; the minus sign is Lenz's law
+
+p-xii-4-2
+= Straight rod moving perpendicular to itself and to a uniform field
+@ \ell | length of the rod | m
+
+p-xii-4-3
+= Coil whose own current changes; ℰ opposes the change
+@ \Phi | total flux linked with the coil | Wb
+
+p-xii-4-4
+= Energy stored in the inductor's magnetic field
+@ U | energy stored | J
+
+p-xii-4-5
+= Sinusoidal alternating voltage
+@ V | instantaneous voltage | V
+
+p-xii-4-6
+= Sinusoidal voltage only
+
+p-xii-4-7
+= Series LCR circuit with sinusoidal ac
+
+p-xii-4-8
+= Series LCR circuit: X_L = X_C at resonance
+
+p-xii-4-9
+= Sinusoidal ac; cos φ is the power factor
+@ P | average power | W
+
+p-xii-4-10
+= Series LCR circuit at resonance
+
+p-xii-4-11
+= Two coils; the changing current in coil 1 induces an emf in coil 2
+@ \mathcal{E}_2 | emf induced in coil 2 | V
+@ I_1 | current in coil 1 | A
+
+p-xii-4-12
+= Ideal transformer (no losses, all the flux linked with both coils)
+
+p-xii-4-13
+= Sinusoidal current only
+
+p-xii-4-14
+= Sinusoidal ac
+@ P_{av} | average power | W
+
+p-xii-4-18
+= Series circuit with sinusoidal ac
+
+p-xii-4-20
+= Series LCR circuit at resonance
+@ f_0 | resonant frequency | Hz
+
+p-xii-4-21
+= Long solenoid, air core
+@ n | turns per unit length | m⁻¹
+@ l | length of the solenoid | m
+
+p-xii-4-27
+= Pure inductor in a sinusoidal ac circuit
+
+p-xii-4-28
+= Pure capacitor in a sinusoidal ac circuit
+
+## LR, RC & LC Transients
+p-xii-4-63 !beyond
+= Ideal LC circuit, capacitor charged to q₀ at t = 0 (the syllabus treats LC oscillations qualitatively)
+@ q | charge on the capacitor | C
+@ q_0 | starting charge | C
+
+p-xii-4-64 !beyond
+= Ideal LC circuit (no resistance)
+@ q | charge on the capacitor | C
+
+p-xii-4-65 !beyond
+= Ideal LC circuit
+@ q | charge on the capacitor | C
+@ q_0 | starting charge | C
+
+p-xii-4-66 !beyond
+= Ideal LC circuit: energy passes between the capacitor and the inductor
+@ U_E | energy in the capacitor | J
+@ U_B | energy in the inductor | J
+@ q | charge on the capacitor | C
+@ q_0 | starting charge | C
+
+p-xii-4-67
+= Ideal LC circuit
+@ T | period of the oscillation | s
+
+## AC Voltage & Current
+p-xii-4-68
+= Sinusoidal ac; Indian mains is 50 Hz
+@ T | period | s
+
+p-xii-4-69
+= Sinusoidal ac
+@ I | instantaneous current | A
+
+p-xii-4-70
+= Sinusoidal ac, averaged over half a cycle (zero over a full cycle)
+@ I_{av} | mean current over half a cycle | A
+
+p-xii-4-71
+= Any periodic current: the steady current that would heat a resistor equally
+@ T | period | s
+
+p-xii-4-72
+= Sinusoidal current, averaged over a cycle
+
+p-xii-4-73
+= Sinusoidal voltage
+
+p-xii-4-74
+= Sinusoidal ac
+@ I_{av} | mean current over half a cycle | A
+
+p-xii-4-75
+= Pure resistor: current and voltage in phase
+
+p-xii-4-76
+= Pure inductor: current lags voltage by π/2
+
+p-xii-4-77
+= Pure capacitor: current leads voltage by π/2
+
+p-xii-4-78
+= Steady current (f = 0) and very high frequency
+
+p-xii-4-79
+= Same unit as resistance, the ohm
+@ \Omega | ohm | -
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+@ A | dimension of electric current | -
+
+## LCR Series Circuit & Resonance
+p-xii-4-80
+= Series LCR circuit: peak voltages add as phasors
+@ V_{R0} | peak voltage across R | V
+@ V_{L0} | peak voltage across L | V
+@ V_{C0} | peak voltage across C | V
+
+p-xii-4-81
+= Series circuit: the same current through every element
+
+p-xii-4-82
+= Series LCR circuit; φ > 0 when inductive
+
+p-xii-4-83
+= Series LCR circuit with V = V₀ sin ωt
+
+p-xii-4-84
+= Series LCR circuit; least at resonance
+
+p-xii-4-85
+= Series LR circuit: voltage leads current
+
+p-xii-4-86
+= Series RC circuit: current leads voltage
+
+p-xii-4-87
+= Ideal series LC circuit (no resistance): no power used
+
+p-xii-4-88
+= Series LCR circuit at resonance
+@ Z_{\min} | least impedance | Ω
+@ I_{\max} | greatest current | A
+@ V | applied voltage | V
+
+p-xii-4-89
+= Series LCR circuit at resonance
+@ V_L | voltage across L | V
+@ V_C | voltage across C | V
+@ V | applied voltage | V
+
+p-xii-4-90
+= Series LCR circuit (no derivation)
+@ \Delta\omega | bandwidth in angular frequency | rad s⁻¹
+@ f_0 | resonant frequency | Hz
+@ \Delta f | bandwidth | Hz
+
+p-xii-4-91
+= Series LCR circuit with a sharp resonance (large Q)
+@ \omega_{1,2} | the two half-power angular frequencies | rad s⁻¹
+@ \Delta\omega | bandwidth in angular frequency | rad s⁻¹
+@ \Delta f | bandwidth | Hz
+
+p-xii-4-92
+= Series LCR circuit at resonance
+@ P_{\max} | greatest average power | W
+
+p-xii-4-115
+= Series LCR circuit with current i = I₀ sin(ωt − φ)
+@ v_R | voltage across R | V
+@ v_L | voltage across L | V
+@ v_C | voltage across C | V
+@ V_{R0} | peak voltage across R | V
+@ V_{L0} | peak voltage across L | V
+@ V_{C0} | peak voltage across C | V
+
+## Power in AC Circuits
+p-xii-4-93
+= Only the resistance uses power; L and C store and return it
+
+p-xii-4-94
+= Sinusoidal ac; between 0 and 1
+
+p-xii-4-95 !beyond
+= Sinusoidal ac
+@ S | apparent power | V A
+
+p-xii-4-96 !beyond
+= Sinusoidal ac
+@ Q_r | reactive power | var
+
+p-xii-4-97
+= Current split into a part in phase with the voltage and a part 90° out of phase
+@ I_{\text{wattless}} | wattless component | A
+@ I_{\text{watt}} | power (watt) component | A
+
+p-xii-4-98
+= Pure inductor or pure capacitor
+
+p-xii-4-99
+= Pure resistor
+
+p-xii-4-100
+= Choke coil with ωL ≫ R
+@ L | inductance of the choke | H
+@ R | resistance of the choke | Ω
+
+p-xii-4-116
+= Series LR circuit
+
+## AC Generator & Transformer
+p-xii-4-101
+= Coil rotating at steady ω in a uniform field; t = 0 when the coil's plane is perpendicular to B
+@ e | instantaneous emf | V
+@ e_0 | peak emf | V
+
+p-xii-4-102
+= Coil rotating at steady ω in a uniform field
+@ e_0 | peak emf | V
+
+p-xii-4-103
+= Coil rotating at steady ω; flux greatest when its plane is perpendicular to B
+
+p-xii-4-104
+= The same flux links both windings
+@ \mathcal{E}_p | emf in the primary | V
+@ \mathcal{E}_s | emf in the secondary | V
+@ \Phi | flux in the core | Wb
+
+p-xii-4-105
+= Ideal transformer: no energy lost
+
+p-xii-4-106
+= Ideal transformer
+@ k | turns ratio | no unit
+
+p-xii-4-107
+= Real transformer
+@ \eta | efficiency | no unit
+@ P_{out} | output power | W
+@ P_{in} | input power | W
+
+p-xii-4-108
+= Real transformer: copper, iron (eddy current and hysteresis) and flux-leakage losses
+@ P_{in} | input power | W
+@ P_{out} | output power | W
+@ P_{\text{copper}} | loss in the windings' resistance | W
+@ P_{\text{iron}} | loss in the core | W
+@ P_{\text{flux leakage}} | loss from flux not linking both coils | W
+
+p-xii-4-109
+= Power P sent at voltage V along a line of resistance R_line
+@ P_{loss} | power lost as heat | W
+@ I | current in the line | A
+@ R_{line} | resistance of the line | Ω
+@ P | power transmitted | W
+@ V | transmission voltage | V
+
+p-xii-4-110
+= Same power sent at different voltages
+@ P_{loss} | power lost as heat | W
+@ P | power transmitted | W
+@ R_{line} | resistance of the line | Ω
+@ V | transmission voltage | V
+
+p-xii-4-111
+= Power P sent at voltage V
+@ \Delta V | voltage drop along the line | V
+@ I | current in the line | A
+@ R_{line} | resistance of the line | Ω
+@ P | power transmitted | W
+@ V | transmission voltage | V

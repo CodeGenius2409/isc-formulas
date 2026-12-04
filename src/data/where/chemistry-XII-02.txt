@@ -1,0 +1,417 @@
+# Chemistry XII, 2. Electrochemistry
+# Electrode potentials are standard reduction potentials; cells are written anode | ... || ... | cathode.
+@ e | an electron | -
+@ E^\circ | standard reduction potential | V
+@ E | electrode potential | V
+@ E_{\text{cell}} | cell potential (emf) | V
+@ E^\circ_{\text{cell}} | standard cell potential | V
+@ n | electrons transferred in the reaction as written | no unit
+@ F | Faraday constant | C mol⁻¹ | k:F
+@ Q | reaction quotient | -
+@ K | equilibrium constant | -
+@ K_c | equilibrium constant | -
+@ \Delta G | Gibbs energy change of the cell reaction | J mol⁻¹
+@ \kappa | conductivity (specific conductance) | S cm⁻¹
+@ \Lambda_m | molar conductivity | S cm² mol⁻¹
+@ \Lambda_m^\circ | limiting molar conductivity (at infinite dilution) | S cm² mol⁻¹
+@ \Lambda^\circ_m | limiting molar conductivity (at infinite dilution) | S cm² mol⁻¹
+@ G^{*} | cell constant | cm⁻¹
+@ G | conductance | S
+@ I | current | A
+@ t | time | s
+@ m | mass deposited (or liberated) | g
+@ Z | electrochemical equivalent | g C⁻¹
+@ M | molar mass of the substance deposited | g mol⁻¹
+@ \alpha | degree of dissociation | no unit
+
+## Electrode Potential & EMF
+== Standard conditions: 298 K, 1 M solutions, gases at 1 bar
+c-xii-3-36
+= The reference electrode: E° = 0 at every temperature by definition
+@ E^\circ | standard electrode potential | V
+
+c-xii-3-37
+= Standard hydrogen electrode
+
+c-xii-3-38
+= Cell notation: anode on the left, cathode on the right, ‖ for the salt bridge
+
+c-xii-3-39
+= Daniell cell: oxidation at the zinc anode
+
+c-xii-3-40
+= Daniell cell: reduction at the copper cathode
+
+c-xii-3-41
+= Daniell cell: E°(Cu²⁺/Cu) = +0.34 V, E°(Zn²⁺/Zn) = −0.76 V
+
+c-xii-3-42
+= Both values are reduction potentials; right = cathode, left = anode
+@ E^\circ_{\text{right}} | standard reduction potential of the right (cathode) electrode | V
+@ E^\circ_{\text{left}} | standard reduction potential of the left (anode) electrode | V
+
+c-xii-3-43
+= A positive emf means the cell reaction is spontaneous
+
+c-xii-3-44
+
+c-xii-3-45
+
+c-xii-3-46
+
+c-xii-3-47
+
+c-xii-3-48
+= The most negative potentials: the strongest reducing agents
+
+c-xii-3-49
+= Oxidising power falls from F₂ to I₂
+
+c-xii-3-50
+= Acidic medium
+
+c-xii-3-51
+= Electrochemical series
+
+c-xii-3-52
+= The reaction goes if the oxidant's reduction potential is higher than the reductant's
+@ E^\circ_{\text{oxidant}} | standard reduction potential of the oxidising agent's couple | V
+@ E^\circ_{\text{reductant}} | standard reduction potential of the reducing agent's couple | V
+
+c-xii-3-53
+= E° is intensive; ΔG° scales with the equation
+
+c-xii-3-54
+= Depends on the electrode, the concentration of ions and the temperature
+@ f | a function of | -
+
+## Nernst Equation & Thermodynamics of Cells
+== At 298 K: 2.303RT/F = 0.0591 V
+c-xii-3-55
+= Any cell at 298 K; pure solids and liquids are left out of Q
+
+c-xii-3-56
+= Metal electrode M in a solution of its ions at 298 K; the solid metal has activity 1
+@ E_{M^{n+}/M} | electrode potential of the M^{n+}/M electrode | V
+@ E^\circ_{M^{n+}/M} | its standard electrode potential | V
+@ R | molar gas constant | J K⁻¹ mol⁻¹ | k:R
+@ n | charge on the metal ion | no unit
+@ [M^{n+}] | molar concentration of the metal ions | mol L⁻¹
+
+c-xii-3-57
+= Daniell cell at 298 K (n = 2)
+
+c-xii-3-58
+= Products over reactants, each raised to its coefficient; pure solids and liquids left out
+@ \nu | coefficient in the balanced equation | no unit
+
+c-xii-3-59
+= At equilibrium the cell gives no current (E_cell = 0); 298 K
+
+c-xii-3-60
+= 298 K
+
+c-xii-3-61
+= Any reaction at temperature T
+@ \Delta_rG^\circ | standard Gibbs energy of reaction | J mol⁻¹
+@ R | molar gas constant | J K⁻¹ mol⁻¹ | k:R
+
+c-xii-3-62
+= Standard conditions
+@ \Delta_rG^\circ | standard Gibbs energy of reaction | J mol⁻¹
+
+c-xii-3-63
+= The most electrical work a cell can do
+@ W_{\max} | maximum electrical work | J mol⁻¹
+
+c-xii-3-64
+= Concentration cell: the same electrode in two solutions; E° = 0, 298 K
+@ c_2 | concentration at the cathode (the more concentrated) | mol L⁻¹
+@ c_1 | concentration at the anode | mol L⁻¹
+
+c-xii-3-65
+= Concentration cell: c₂ > c₁
+@ c_1 | concentration at the anode | mol L⁻¹
+@ c_2 | concentration at the cathode | mol L⁻¹
+
+c-xii-3-66 !beyond
+= Constant pressure
+@ \Delta H | enthalpy change of the cell reaction | J mol⁻¹
+@ \Delta S | entropy change of the cell reaction | J K⁻¹ mol⁻¹
+
+c-xii-3-67
+= Half-reactions added together: add the ΔG values (nE°), not the potentials
+@ n_1 | electrons in the first half-reaction | no unit
+@ E^\circ_1 | its standard potential | V
+@ n_2 | electrons in the second half-reaction | no unit
+@ E^\circ_2 | its standard potential | V
+@ n_3 | electrons in the combined half-reaction | no unit
+@ E^\circ_3 | its standard potential | V
+
+## Cells & Conductance
+c-xii-3-1
+= Any cell; the second form at 25 °C
+@ R | molar gas constant | J K⁻¹ mol⁻¹ | k:R
+
+c-xii-3-3
+= Standard conditions
+@ \Delta G^\circ | standard Gibbs energy change | J mol⁻¹
+
+c-xii-3-4
+= 25 °C
+
+c-xii-3-5
+= Kohlrausch's law: at infinite dilution each ion conducts independently
+@ \nu_+ | cations per formula unit | no unit
+@ \lambda_+^\circ | limiting molar conductivity of the cation | S cm² mol⁻¹
+@ \nu_- | anions per formula unit | no unit
+@ \lambda_-^\circ | limiting molar conductivity of the anion | S cm² mol⁻¹
+
+c-xii-3-6
+= SI units: κ in S m⁻¹ and c in mol m⁻³
+@ c | molar concentration | mol m⁻³
+
+c-xii-3-7
+= Faraday's first law
+@ n | electrons needed per ion discharged | no unit
+
+c-xii-3-8
+= Conductivity is the reciprocal of resistivity
+@ \rho | resistivity | Ω cm
+
+c-xii-3-9
+= Conductivity cell
+@ l | distance between the electrodes | cm
+@ A | area of each electrode | cm²
+
+c-xii-3-10
+= Faraday's second law: the same charge through different electrolytes
+@ m_1 | mass of the first substance | g
+@ m_2 | mass of the second substance | g
+@ E_1 | equivalent mass of the first substance | no unit
+@ E_2 | equivalent mass of the second substance | no unit
+
+c-xii-3-11
+= A cell whose reaction cannot be reversed by passing current (dry cell, mercury cell)
+
+c-xii-3-12
+= A cell that can be recharged by passing current the other way (lead storage battery)
+
+c-xii-3-14
+= Faraday's first law; 96 500 C deposits one gram equivalent
+@ E | equivalent mass of the substance | g mol⁻¹
+
+c-xii-3-15
+= κ in S cm⁻¹ and C in mol L⁻¹ give Λ_m in S cm² mol⁻¹
+@ C | molar concentration | mol L⁻¹
+
+c-xii-3-17
+= Any cell reaction
+
+c-xii-3-13
+= Unit siemens (S = Ω⁻¹)
+@ R | resistance | Ω
+
+c-xii-3-18
+= Conductivity cell
+@ l | distance between the electrodes | cm
+@ A | area of each electrode | cm²
+
+c-xii-3-19
+= The cell is calibrated with KCl solution of known conductivity (such as 0.1 M)
+@ \kappa_{\text{KCl}} | conductivity of the KCl solution | S cm⁻¹
+@ R_{\text{KCl}} | resistance measured with the KCl solution | Ω
+
+c-xii-3-20
+= Conductivity cell of known cell constant
+@ R | resistance measured | Ω
+
+c-xii-3-21
+= SI units
+@ \kappa | conductivity | S m⁻¹
+@ \Lambda_m | molar conductivity | S m² mol⁻¹
+@ c | molar concentration | mol m⁻³
+
+c-xii-3-22
+= Converting between SI and cgs units
+
+c-xii-3-23
+= N is the normality
+@ \Lambda_{eq} | equivalent conductivity | S cm² eq⁻¹
+@ N | normality | eq L⁻¹
+
+c-xii-3-24
+@ \Lambda_{eq} | equivalent conductivity | S cm² eq⁻¹
+@ n | n-factor | no unit
+= n-factor: the charge carried per formula unit
+
+c-xii-3-26
+= Weak electrolyte (Arrhenius)
+
+c-xii-3-27
+= Weak electrolyte (Ostwald's dilution law)
+@ K_a | dissociation constant | mol L⁻¹
+@ c | molar concentration | mol L⁻¹
+@ \Lambda_m | molar conductivity at concentration c | S cm² mol⁻¹
+
+c-xii-3-28
+= Kohlrausch's law: Λ°_m of a weak electrolyte from those of strong ones
+
+c-xii-3-29
+= Kohlrausch's law: Λ°_m of a weak base from those of strong electrolytes
+
+c-xii-3-30
+= Uses of Kohlrausch's law
+@ K_a | dissociation constant | mol L⁻¹
+
+c-xii-3-31
+= Sparingly soluble salt; Λ_m taken as Λ°_m
+@ S | solubility | mol L⁻¹
+@ \kappa | conductivity of the salt alone | S cm⁻¹
+
+c-xii-3-32
+= The water's own conductivity is subtracted
+@ \kappa_{\text{salt}} | conductivity due to the salt | S cm⁻¹
+@ \kappa_{\text{solution}} | conductivity of the solution | S cm⁻¹
+@ \kappa_{\text{water}} | conductivity of the water used | S cm⁻¹
+
+c-xii-3-33
+= On dilution: fewer ions per unit volume, but each ion moves more freely
+
+c-xii-3-34
+= Metals conduct by electrons, electrolytes by ions
+@ T | temperature | K
+
+c-xii-3-35 !beyond
+= Each ion at infinite dilution
+@ \lambda^\circ | limiting molar ionic conductivity | S m² mol⁻¹
+@ u^\circ | ionic mobility at infinite dilution | m² s⁻¹ V⁻¹
+
+## Electrolysis & Faraday's Laws
+c-xii-3-69
+= Steady current I for time t
+@ Q | charge passed | C
+
+c-xii-3-70
+= Mass deposited by one coulomb
+@ n | electrons per ion discharged | no unit
+@ E | equivalent mass (grams per mole of electrons) | g mol⁻¹
+
+c-xii-3-71
+= Faraday's first law
+@ Q | charge passed | C
+@ n | electrons per ion discharged | no unit
+
+c-xii-3-72
+= One faraday is the charge on one mole of electrons
+@ n_e | moles of electrons passed | mol
+
+c-xii-3-73
+= Faraday's second law: the same charge through electrolytes in series
+@ m_1 | mass of the first substance | g
+@ E_1 | its equivalent mass | g mol⁻¹
+@ m_2 | mass of the second substance | g
+@ E_2 | its equivalent mass | g mol⁻¹
+@ Q | charge passed | C
+
+c-xii-3-74
+= Gas at STP; n electrons per molecule of gas (2 for H₂, 4 for O₂)
+@ V_{\text{STP}} | volume of gas at STP | L
+@ n | electrons needed per molecule of gas | no unit
+
+c-xii-3-75
+= Actual over theoretical mass
+
+c-xii-3-76
+= One faraday (96 500 C) deposits one gram equivalent
+
+c-xii-3-77
+= n faradays reduce one mole of Mⁿ⁺ (3 F for 1 mol of Al³⁺)
+@ Q | charge needed per mole of ions | C mol⁻¹
+@ n | charge on the ion | no unit
+
+c-xii-3-78
+= Molten sodium chloride: sodium at the cathode, chlorine at the anode
+
+c-xii-3-79
+= Aqueous NaCl (brine): water is reduced instead of Na⁺, so NaOH forms
+
+c-xii-3-80
+= Platinum electrodes: water is oxidised at the anode
+
+c-xii-3-81
+= Copper electrodes: the anode dissolves (electrorefining, electroplating)
+
+c-xii-3-82
+= Hydrogen and oxygen form in the ratio 2 : 1 by volume
+
+c-xii-3-83
+= Platinum electrodes
+
+c-xii-3-84
+= Cathode: the ion with the higher reduction potential is discharged first
+
+c-xii-3-85
+= Anode: the species most easily oxidised is discharged first; Cl⁻ or OH⁻ depending on concentration
+
+## Batteries & Fuel Cells
+c-xii-3-87
+= Dry (Leclanché) cell: the zinc container is the anode
+
+c-xii-3-88
+= Dry cell: graphite rod in a paste of MnO₂, NH₄Cl and carbon
+
+c-xii-3-89
+= Dry cell: a primary cell, not rechargeable
+@ E_{\text{cell}} | voltage of the cell | V
+
+c-xii-3-90
+= Mercury cell: zinc–mercury amalgam anode
+
+c-xii-3-91
+= Mercury cell: KOH–ZnO paste electrolyte
+
+c-xii-3-92
+= Mercury cell: constant voltage throughout its life
+@ E | voltage of the cell | V
+
+c-xii-3-93
+= Lead storage battery discharging
+
+c-xii-3-94
+= Lead storage battery discharging
+
+c-xii-3-95
+= Discharging uses up sulfuric acid, so its density falls; about 2 V per cell
+
+c-xii-3-96
+= Charging reverses the discharge reaction
+
+c-xii-3-97
+= Nickel–cadmium cell: rechargeable, about 1.4 V
+
+c-xii-3-98
+= Hydrogen–oxygen fuel cell with KOH electrolyte
+
+c-xii-3-99
+= Hydrogen–oxygen fuel cell with KOH electrolyte
+
+c-xii-3-100
+= Fuel cells convert about 70% of the energy to electricity
+
+## Corrosion
+c-xii-3-101
+= Rusting: iron is oxidised where it is exposed (anodic area)
+
+c-xii-3-102
+= Rusting: oxygen is reduced at the cathodic area, in acidic moisture
+
+c-xii-3-103
+= Overall reaction of the corrosion cell
+
+c-xii-3-104
+= The Fe²⁺ is oxidised further to hydrated iron(III) oxide (rust)
+@ x | water molecules per formula unit of rust | no unit
+
+c-xii-3-105
+= Ways to protect iron

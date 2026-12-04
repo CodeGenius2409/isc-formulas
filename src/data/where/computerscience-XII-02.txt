@@ -1,0 +1,138 @@
+# Computer Science XII, 2. Computer Hardware
+@ Y | the output | -
+@ S | the sum bit (or the select line) | -
+@ C | the carry out (or a third input) | -
+@ C_{in} | the carry in | -
+@ C_{out} | the carry out | -
+@ D | the difference bit | -
+@ B_{in} | the borrow in | -
+@ B_{out} | the borrow out | -
+@ M | the majority output | -
+@ m | m(…): the minterms listed | -
+@ m_{i} | the minterm with index i | -
+@ n | the number of inputs (or select lines) | -
+@ X | a don't-care entry | -
+@ i | an index | -
+@ j | another index | -
+@ F | the function realised | -
+@ E | the enable input | -
+@ V | the valid output | -
+@ S_{i} | sum bit i | -
+@ A_{i} | bit i of A | -
+@ B_{i} | bit i of B | -
+@ C_{i} | carry into bit i | -
+@ C_{i+1} | carry out of bit i | -
+@ \overline{S} | NOT S | -
+@ S_{0} | select line 0 | -
+@ S_{1} | select line 1 | -
+@ \overline{S_{0}} | NOT S₀ | -
+@ \overline{S_{1}} | NOT S₁ | -
+@ I_{0} | data input 0 | -
+@ I_{1} | data input 1 | -
+@ I_{2} | data input 2 | -
+@ I_{3} | data input 3 | -
+@ I_{i} | data input i | -
+@ D_{0} | output (or input) line 0 | -
+@ D_{1} | output (or input) line 1 | -
+@ D_{2} | output (or input) line 2 | -
+@ D_{3} | output (or input) line 3 | -
+@ D_{4} | input line 4 | -
+@ D_{5} | input line 5 | -
+@ D_{6} | input line 6 | -
+@ D_{7} | input line 7 | -
+@ D_{i} | line i | -
+@ D_{j} | line j | -
+@ \overline{D_{2}} | NOT D₂ | -
+@ Y_{0} | output bit 0 | -
+@ Y_{1} | output bit 1 | -
+@ Y_{2} | output bit 2 | -
+
+## Gates & Circuits
+== Inputs are 0 or 1 (false or true)
+cs-xii-1-1
+@ `a` | an input | -
+@ `b` | an input | -
+@ `y` | the output | -
+cs-xii-1-2
+@ `a` | an input | -
+@ `b` | an input | -
+@ `y` | the output | -
+cs-xii-1-3
+@ `!` | logical NOT in Java | -
+@ `y` | the output | -
+cs-xii-1-4
+@ `!` | logical NOT in Java | -
+@ `y` | the output | -
+cs-xii-1-5
+@ `!` | logical NOT in Java | -
+@ `y` | the output | -
+cs-xii-1-8
+@ `^` | exclusive OR (XOR) | -
+@ `s` | the sum bit | -
+@ `c` | the carry bit | -
+cs-xii-1-9
+= A, B the bits; C_in the carry from the previous column
+cs-xii-1-10
+cs-xii-1-11
+cs-xii-1-12
+cs-xii-1-13 !beyond
+= Input combinations that never occur (don't cares are not in the syllabus)
+cs-xii-1-77
+cs-xii-1-78
+@ `^` | exclusive OR (XOR) | -
+@ `!` | logical NOT in Java | -
+cs-xii-1-79
+cs-xii-1-80
+cs-xii-1-81
+cs-xii-1-82
+
+## Adders & Subtractors
+== One-bit inputs A, B (and a carry or borrow in)
+cs-xii-1-83
+cs-xii-1-84
+= Inputs in the order A, B, C_in
+cs-xii-1-85
+cs-xii-1-86
+= Five NAND gates
+cs-xii-1-87
+cs-xii-1-88
+cs-xii-1-89
+cs-xii-1-90
+= Inputs in the order A, B, B_in
+cs-xii-1-91 !beyond
+= n full adders in a chain (ripple-carry adders are not in the syllabus)
+cs-xii-1-92
+= Two's complement subtraction with an adder
+
+## Multiplexers
+== One output; the select lines choose which data input reaches it
+cs-xii-1-93
+cs-xii-1-94
+cs-xii-1-95
+@ \overline{S_1} | NOT S₁ | -
+@ \overline{S_0} | NOT S₀ | -
+cs-xii-1-96
+cs-xii-1-97
+
+## Decoders & Encoders
+== Each code selects exactly one line
+cs-xii-1-99
+cs-xii-1-100
+cs-xii-1-101
+cs-xii-1-102
+cs-xii-1-103
+cs-xii-1-104
+= Exactly one input active at a time
+cs-xii-1-105
+= Exactly one input active at a time
+cs-xii-1-106
+= Exactly one input active at a time
+cs-xii-1-107 !beyond
+@ \overline{D_2} | NOT D₂ | -
+= Several inputs may be active; the highest-numbered one wins (not in the syllabus)
+
+## NAND/NOR Implementation
+== Two-level circuits
+cs-xii-1-108
+cs-xii-1-109
+cs-xii-1-110

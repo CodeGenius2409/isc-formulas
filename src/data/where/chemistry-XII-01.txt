@@ -1,0 +1,364 @@
+# Chemistry XII, 1. Solutions
+@ \pi | osmotic pressure | atm
+@ C | molar concentration of the solute | mol L⁻¹
+@ R | gas constant, 0.0821 L atm K⁻¹ mol⁻¹ | L atm K⁻¹ mol⁻¹ | k:R
+@ m | molality of the solution | mol kg⁻¹
+@ K_b | molal elevation (ebullioscopic) constant of the solvent | K kg mol⁻¹
+@ K_f | molal depression (cryoscopic) constant of the solvent | K kg mol⁻¹
+@ \Delta T_b | elevation of boiling point | K
+@ \Delta T_f | depression of freezing point | K
+@ i | van't Hoff factor | no unit
+@ w_1 | mass of solvent | g
+@ w_2 | mass of solute | g
+@ M_1 | molar mass of the solvent | g mol⁻¹
+@ M_2 | molar mass of the solute | g mol⁻¹
+@ n_1 | moles of solvent | mol
+@ n_2 | moles of solute | mol
+@ x_1 | mole fraction of the solvent | no unit
+@ x_2 | mole fraction of the solute | no unit
+@ V | volume of the solution | L
+@ \alpha | degree of dissociation (or association) | no unit
+@ p^\circ | vapour pressure of the pure solvent | mm Hg
+@ p | vapour pressure of the solution | mm Hg
+
+## Colligative Properties
+== Dilute solutions of a non-volatile solute; colligative properties depend on the number of solute particles
+c-xii-2-1
+= Ideal solution: each component's vapour pressure is its mole fraction times that of the pure liquid
+@ P_A | partial vapour pressure of A over the solution | mm Hg
+@ x_A | mole fraction of A in the solution | no unit
+@ P_A^\circ | vapour pressure of pure A | mm Hg
+
+c-xii-2-2
+= Non-volatile solute (Raoult's law)
+@ P^\circ | vapour pressure of the pure solvent | mm Hg
+@ P | vapour pressure of the solution | mm Hg
+@ x_{\text{solute}} | mole fraction of the solute | no unit
+
+c-xii-2-3
+= Dilute solution of a non-volatile non-electrolyte
+
+c-xii-2-4
+= Dilute solution of a non-electrolyte; the solid that separates is pure solvent
+
+c-xii-2-5
+= Dilute solution of a non-electrolyte (van't Hoff equation)
+
+c-xii-2-7
+= Dilute solution of a non-electrolyte; V in litres
+
+c-xii-2-8
+= Solute that dissociates or associates in the solution
+@ M_{\text{obs}} | molar mass found from the colligative property | g mol⁻¹
+@ M_{\text{normal}} | molar mass from the formula | g mol⁻¹
+
+c-xii-2-9
+= A gas dissolving in a liquid at constant temperature (Henry's law)
+@ p | partial pressure of the gas above the solution | atm
+@ K_H | Henry's law constant | atm
+@ x | mole fraction of the gas in the solution | no unit
+
+c-xii-2-10
+= M₁ in g mol⁻¹; exact, for any concentration
+
+c-xii-2-11
+= Electrolytes and associating solutes
+
+c-xii-2-12
+= Electrolyte or associating solute
+
+c-xii-2-13
+= Electrolyte or associating solute
+
+c-xii-2-14
+= Electrolyte or associating solute
+
+c-xii-2-88
+= Electrolyte giving n ions per formula unit
+@ n | ions formed from one formula unit | no unit
+
+c-xii-2-89
+= n molecules joining into one
+@ n | molecules that associate into one | no unit
+
+c-xii-2-55
+= All four depend on the number of solute particles, not on what they are
+@ \Delta p | lowering of vapour pressure | mm Hg
+@ n_{\text{solute particles}} | number of solute particles | mol
+
+c-xii-2-56
+= Dilute solution of a non-electrolyte; masses in grams
+
+c-xii-2-57
+= Dilute solution of a non-electrolyte; masses in grams
+
+c-xii-2-58
+= Boiling point of the solution minus that of the pure solvent
+@ T_b | boiling point of the solution | K
+@ T_b^\circ | boiling point of the pure solvent | K
+
+c-xii-2-59
+= Freezing point of the pure solvent minus that of the solution
+@ T_f^\circ | freezing point of the pure solvent | K
+@ T_f | freezing point of the solution | K
+
+c-xii-2-60
+= Dilute solution of a non-electrolyte; masses in grams
+
+c-xii-2-61
+= Dilute solution of a non-electrolyte; masses in grams
+
+c-xii-2-62
+= Derived from thermodynamics; M₁ in g mol⁻¹
+@ T_b | boiling point of the pure solvent | K
+@ \Delta_{\text{vap}}H | molar enthalpy of vaporisation of the solvent | J mol⁻¹
+
+c-xii-2-63
+= Derived from thermodynamics; M₁ in g mol⁻¹
+@ T_f | freezing point of the pure solvent | K
+@ \Delta_{\text{fus}}H | molar enthalpy of fusion of the solvent | J mol⁻¹
+
+c-xii-2-64
+= K_b and K_f are the elevation and depression for a 1 molal solution
+
+c-xii-2-69
+= V in litres with R = 0.0821 L atm K⁻¹ mol⁻¹ gives π in atm
+
+c-xii-2-70
+= Used to find molar masses, especially of polymers and proteins
+
+c-xii-2-71
+= van't Hoff–Boyle's law: at constant temperature
+
+c-xii-2-72
+= van't Hoff–Charles' law: at constant concentration
+
+c-xii-2-73
+= van't Hoff–Avogadro's law
+
+c-xii-2-74
+= Isotonic solutions: no net flow of solvent between them
+@ \pi_1 | osmotic pressure of the first solution | atm
+@ \pi_2 | osmotic pressure of the second solution | atm
+@ C_1 | molar concentration of the first solution | mol L⁻¹
+@ C_2 | molar concentration of the second solution | mol L⁻¹
+
+c-xii-2-75
+= Compared with the cell fluid: a cell shrinks in a hypertonic solution and swells in a hypotonic one
+@ \pi_{\text{hyper}} | osmotic pressure of a hypertonic solution | atm
+@ \pi_{\text{cell}} | osmotic pressure of the cell fluid | atm
+@ \pi_{\text{hypo}} | osmotic pressure of a hypotonic solution | atm
+
+c-xii-2-76
+= Saline drip
+@ w/V | mass of solute per 100 mL of solution | -
+
+c-xii-2-77
+= A pressure larger than the osmotic pressure pushes solvent out of the solution (desalination)
+@ p_{\text{applied}} | pressure applied to the solution | atm
+
+c-xii-2-78
+= A dilute solution behaves like an ideal gas
+@ n | moles of solute | mol
+@ P | pressure of a gas | atm
+
+c-xii-2-79
+= Use the value whose units match π and V
+
+c-xii-2-80
+= Non-electrolytes
+@ \Delta p | lowering of vapour pressure | mm Hg
+
+c-xii-2-81
+= Measured at room temperature, and large even for very dilute solutions
+
+## Concentration Terms
+c-xii-2-26
+= Diluting a solution: the amount of solute stays the same
+@ M_1 | molarity before dilution | mol L⁻¹
+@ V_1 | volume before dilution | mL
+@ M_2 | molarity after dilution | mol L⁻¹
+@ V_2 | volume after dilution | mL
+@ N_1 | normality before dilution | eq L⁻¹
+@ N_2 | normality after dilution | eq L⁻¹
+
+c-xii-2-30
+= Aqueous solution: 1000 g of water is 55.5 mol
+@ x_{\text{solute}} | mole fraction of the solute | no unit
+
+c-xii-2-31
+= Mixing solutions of the same solute; volumes taken as additive
+@ M_{\text{final}} | molarity of the mixture | mol L⁻¹
+@ M_1 | molarity of the first solution | mol L⁻¹
+@ V_1 | volume of the first solution | mL
+@ M_2 | molarity of the second solution | mol L⁻¹
+@ V_2 | volume of the second solution | mL
+
+## Solubility of Gases
+== A gas dissolving in a liquid at constant temperature (Henry's law)
+c-xii-2-33
+@ S | solubility of the gas | mol L⁻¹
+@ p | partial pressure of the gas | atm
+@ k | a constant for that gas and liquid | mol L⁻¹ atm⁻¹
+
+c-xii-2-34
+= A larger K_H means a less soluble gas
+@ p_{\text{gas}} | partial pressure of the gas | atm
+@ K_H | Henry's law constant | atm
+@ x_{\text{gas}} | mole fraction of the gas in the solution | no unit
+
+c-xii-2-35
+@ x_{\text{gas}} | mole fraction of the gas in the solution | no unit
+@ p_{\text{gas}} | partial pressure of the gas | atm
+@ K_H | Henry's law constant | atm
+
+c-xii-2-36
+= Dissolving a gas gives out heat, so a gas is less soluble when hot
+
+c-xii-2-38
+= Everyday consequences of Henry's law
+@ p | partial pressure | atm
+
+## Vapour Pressure & Raoult's Law
+== Solutions at constant temperature; p° is the vapour pressure of a pure liquid
+c-xii-2-39
+= Ideal solution of two volatile liquids A and B
+@ p_A | partial vapour pressure of A | mm Hg
+@ x_A | mole fraction of A in the liquid | no unit
+@ p_A^\circ | vapour pressure of pure A | mm Hg
+@ p_B | partial vapour pressure of B | mm Hg
+@ x_B | mole fraction of B in the liquid | no unit
+@ p_B^\circ | vapour pressure of pure B | mm Hg
+
+c-xii-2-40
+= Ideal solution of two volatile liquids: a straight line against x_B
+@ p_{\text{total}} | total vapour pressure | mm Hg
+@ p_A | partial vapour pressure of A | mm Hg
+@ p_B | partial vapour pressure of B | mm Hg
+@ p_A^\circ | vapour pressure of pure A | mm Hg
+@ p_B^\circ | vapour pressure of pure B | mm Hg
+@ x_B | mole fraction of B in the liquid | no unit
+
+c-xii-2-41
+= Vapour in equilibrium with an ideal solution (Dalton's law of partial pressures)
+@ y_A | mole fraction of A in the vapour | no unit
+@ y_B | mole fraction of B in the vapour | no unit
+@ p_A | partial vapour pressure of A | mm Hg
+@ p_B | partial vapour pressure of B | mm Hg
+@ p_{\text{total}} | total vapour pressure | mm Hg
+
+c-xii-2-42
+= Non-volatile solute: only the solvent contributes to the vapour pressure
+@ p_1 | vapour pressure of the solution (the solvent's) | mm Hg
+@ p_1^\circ | vapour pressure of the pure solvent | mm Hg
+
+c-xii-2-43
+= Non-volatile solute
+@ \Delta p | lowering of vapour pressure | mm Hg
+@ p_1^\circ | vapour pressure of the pure solvent | mm Hg
+@ p_1 | vapour pressure of the solution | mm Hg
+
+c-xii-2-44
+= Non-volatile non-electrolyte; the approximation holds for dilute solutions
+
+c-xii-2-45
+= Dilute solution of a non-volatile non-electrolyte (Ostwald–Walker form)
+
+c-xii-2-46
+= Dilute solution of a non-volatile non-electrolyte
+
+c-xii-2-47
+= Non-volatile electrolyte
+
+c-xii-2-48
+= Ideal solution: no heat change and no volume change on mixing
+@ \Delta_{\text{mix}}H | enthalpy change on mixing | J mol⁻¹
+@ \Delta_{\text{mix}}V | volume change on mixing | mL
+
+c-xii-2-49
+= Ideal solution: the forces between unlike molecules equal those between like ones (n-hexane + n-heptane)
+@ A | molecules of component A | -
+@ B | molecules of component B | -
+
+c-xii-2-50
+= A–B attractions weaker than A–A and B–B (ethanol + acetone)
+@ p_A | partial vapour pressure of A | mm Hg
+@ x_A | mole fraction of A | no unit
+@ p_A^\circ | vapour pressure of pure A | mm Hg
+@ \Delta_{\text{mix}}H | enthalpy change on mixing | J mol⁻¹
+@ \Delta_{\text{mix}}V | volume change on mixing | mL
+
+c-xii-2-51
+= A–B attractions stronger than A–A and B–B (chloroform + acetone)
+@ p_A | partial vapour pressure of A | mm Hg
+@ x_A | mole fraction of A | no unit
+@ p_A^\circ | vapour pressure of pure A | mm Hg
+@ \Delta_{\text{mix}}H | enthalpy change on mixing | J mol⁻¹
+@ \Delta_{\text{mix}}V | volume change on mixing | mL
+
+c-xii-2-52
+= Solutions with a positive deviation
+
+c-xii-2-53
+= Solutions with a negative deviation
+
+c-xii-2-54
+= Boils at a constant temperature without change in composition
+
+## Abnormal Molar Mass & van't Hoff Factor
+== Solutes that dissociate (electrolytes) or associate in solution
+c-xii-2-82
+
+c-xii-2-83
+@ M_{\text{calculated}} | molar mass from the formula | g mol⁻¹
+@ M_{\text{observed}} | molar mass found from the colligative property | g mol⁻¹
+
+c-xii-2-84
+
+c-xii-2-85
+= Gives the formula molar mass when i is known; masses in grams
+
+c-xii-2-86
+= Gives the formula molar mass when i is known; masses in grams
+
+c-xii-2-87
+
+c-xii-2-90
+= Two molecules associate into one (dimerisation), as ethanoic acid does in benzene
+@ n | molecules that associate into one | no unit
+
+c-xii-2-91
+= Salts giving two ions per formula unit
+
+c-xii-2-92
+= Complete dissociation in dilute solution
+
+c-xii-2-93
+
+c-xii-2-94
+= Association: fewer particles, so the colligative property is smaller
+@ M_{\text{obs}} | molar mass found from the colligative property | g mol⁻¹
+@ M_{\text{normal}} | molar mass from the formula | g mol⁻¹
+
+c-xii-2-95
+= Dissociation: more particles, so the colligative property is larger
+@ M_{\text{obs}} | molar mass found from the colligative property | g mol⁻¹
+@ M_{\text{normal}} | molar mass from the formula | g mol⁻¹
+
+c-xii-2-96
+@ T_f | freezing point of the solution | K
+@ T_f^\circ | freezing point of the pure solvent | K
+
+c-xii-2-97
+@ T_b | boiling point of the solution | K
+@ T_b^\circ | boiling point of the pure solvent | K
+
+## Types of Solutions
+c-xii-2-100
+= Solid solutions (alloys)
+
+c-xii-2-101
+= Gas dissolved in a liquid; Henry's law applies
+
+c-xii-2-103
+= Solid dissolved in a liquid

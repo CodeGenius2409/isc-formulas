@@ -1,0 +1,1078 @@
+# Mathematics XI, 1. Sets and Functions
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Sets
+@ A | a set | -
+@ B | a set | -
+@ C | a set | -
+@ A' | complement of A (elements of U not in A) | -
+@ B' | complement of B | -
+@ C' | complement of C | -
+@ U | the universal set | -
+@ n | n(X): the number of elements in a finite set X | -
+@ \mathcal{P} | 𝒫(A): the power set of A, the set of all its subsets | -
+== A, B and C are subsets of the same universal set U
+m-xi-1-1
+= A and B finite; the common part is counted twice, so it is taken away once
+
+m-xi-1-2
+
+m-xi-1-3
+= A finite
+
+## Laws of Sets
+@ A | a set | -
+@ B | a set | -
+@ C | a set | -
+@ A' | complement of A (elements of U not in A) | -
+@ B' | complement of B | -
+@ C' | complement of C | -
+@ U | the universal set | -
+@ U' | complement of U | -
+@ n | n(X): the number of elements in a finite set X | -
+@ x | an element | -
+@ p | p(x): a statement about x | -
+== Any sets A, B and C inside the universal set U
+m-xi-1-24
+m-xi-1-25
+m-xi-1-26
+m-xi-1-27
+m-xi-1-28
+m-xi-1-29
+m-xi-1-30
+m-xi-1-31
+m-xi-1-32
+m-xi-1-33
+m-xi-1-34
+m-xi-1-35
+m-xi-1-36
+m-xi-1-37
+m-xi-1-38
+m-xi-1-39
+m-xi-1-40
+m-xi-1-41
+m-xi-1-42
+m-xi-1-43
+m-xi-1-44
+m-xi-1-45
+= Any sets A and B; the three parts have no element in common
+m-xi-1-46
+= Any sets A and B; the two parts have no element in common
+m-xi-1-47
+m-xi-1-48
+m-xi-1-49
+m-xi-1-50
+= A and B finite and disjoint (no common element)
+m-xi-1-51
+m-xi-1-52
+= p(x) is a property that each x either has or does not have
+m-xi-1-53
+m-xi-1-54
+= Any two sets A and B in U; the four regions do not overlap
+
+## Subsets & Power Set
+@ A | a set | -
+@ B | a set | -
+@ \mathcal{P} | 𝒫(A): the power set of A | -
+@ n | the number of elements of A (also n(X) for any finite set X) | -
+@ r | number of elements in each subset | -
+@ k | number of chosen elements that every subset must contain | -
+== A is a finite set with n elements
+m-xi-1-55
+= Any set A
+m-xi-1-56
+m-xi-1-57
+= A has n ≥ 1 elements
+m-xi-1-58
+= 0 ≤ r ≤ n
+m-xi-1-59
+= 0 ≤ k ≤ n
+m-xi-1-60
+= The empty set has exactly one subset, itself
+m-xi-1-61
+m-xi-1-62
+= A and B finite
+m-xi-1-63
+= A and B finite; equality when they are disjoint
+
+## Number of Elements in Sets
+@ A | a set | -
+@ B | a set | -
+@ C | a set | -
+@ A' | complement of A | -
+@ B' | complement of B | -
+@ C' | complement of C | -
+@ U | the universal set | -
+@ n | n(X): the number of elements in a finite set X | -
+== Finite sets A, B (and C) in a finite universal set U
+m-xi-1-64
+m-xi-1-65
+m-xi-1-66
+m-xi-1-67
+m-xi-1-68
+m-xi-1-69
+m-xi-1-70
+m-xi-1-71
+m-xi-1-72
+m-xi-1-73
+= A is a subset of B, both finite
+m-xi-1-74
+= Inclusion–exclusion for three finite sets
+m-xi-1-75
+m-xi-1-76
+m-xi-1-77
+m-xi-1-78
+m-xi-1-79
+
+## Intervals
+@ a | left end of the interval | -
+@ b | right end of the interval | -
+@ x | a real number | -
+@ \mathbb{R} | the set of real numbers | -
+@ \mathbb{N} | the set of natural numbers | -
+@ \mathbb{W} | the set of whole numbers | -
+@ \mathbb{Z} | the set of integers | -
+@ \mathbb{Q} | the set of rational numbers | -
+@ \mathbb{Q}' | the set of irrational numbers | -
+@ \mathbb{C} | the set of complex numbers | -
+== a and b are real numbers with a < b
+m-xi-1-82
+m-xi-1-83
+m-xi-1-84
+m-xi-1-85
+= a and b are real numbers; ∞ is not a number, so it is never included
+m-xi-1-86
+= Bounded interval with ends a < b, whether or not the ends are included
+m-xi-1-87
+= ∞ is not a real number, so the ends are always open
+m-xi-1-88
+= Each set is contained in the next
+m-xi-1-89
+= a and b are integers with a < b
+m-xi-1-90
+= Real numbers that are not rational
+
+## Relations & Functions
+@ A | the first set | -
+@ B | the second set | -
+@ p | number of elements of A | -
+@ q | number of elements of B | -
+@ n | n(X): the number of elements in a finite set X | -
+@ f | a function | -
+@ g | a function | -
+@ x | an element of the domain | -
+m-xi-1-4
+= A and B finite: every subset of A × B is a relation
+m-xi-1-5
+= A and B finite: each of the p elements has q choices
+m-xi-1-6
+= g(x) must lie in the domain of f
+
+## Cartesian Product
+@ A | a set | -
+@ B | a set | -
+@ C | a set | -
+@ D | a set | -
+@ a | an element (first entry of an ordered pair) | -
+@ b | an element (second entry of an ordered pair) | -
+@ c | an element | -
+@ d | an element | -
+@ n | n(X): the number of elements in a finite set X | -
+@ p | number of elements of A | -
+@ q | number of elements of B | -
+@ \mathbb{R} | the set of real numbers | -
+== Any sets A, B, C and D
+m-xi-1-91
+= Order matters in an ordered pair
+m-xi-1-92
+m-xi-1-93
+= A and B finite
+m-xi-1-94
+= A finite
+m-xi-1-95
+= A, B and C finite
+m-xi-1-96
+m-xi-1-97
+m-xi-1-98
+m-xi-1-99
+m-xi-1-100
+m-xi-1-101
+m-xi-1-102
+m-xi-1-103
+m-xi-1-104
+m-xi-1-105
+= Points of the plane are pairs of reals; points of space are triples
+m-xi-1-106
+= A and B finite: every subset of A × B counts
+
+## Relations
+@ R | a relation from A to B (a subset of A × B) | -
+@ A | the first set | -
+@ B | the second set | -
+@ a | an element of A | -
+@ b | an element of B | -
+@ n | n(R): the number of ordered pairs in R | -
+@ p | number of elements of A | -
+@ q | number of elements of B | -
+@ k | number of given ordered pairs | -
+== R is a relation from A to B
+m-xi-1-107
+m-xi-1-108
+m-xi-1-109
+m-xi-1-110
+m-xi-1-111
+= A and B finite; the empty relation is left out
+m-xi-1-112
+= A finite with p elements: relations on A are subsets of A × A
+m-xi-1-113
+= A and B finite; the k given pairs are always included
+m-xi-1-114
+m-xi-1-115
+m-xi-1-116
+= A and B finite
+
+## Functions
+@ f | a function | -
+@ g | a function | -
+@ h | a function | -
+@ A | the domain of f | -
+@ B | the co-domain of f | -
+@ x | an element of the domain | -
+@ y | the image of x | -
+@ D_{f} | the domain of f | -
+@ D_{g} | the domain of g | -
+@ D_{g\circ f} | the domain of g∘f | -
+@ I | the identity function | -
+@ p | number of elements of the domain A | -
+@ q | number of elements of the co-domain B | -
+@ n | the number of elements in each set | -
+m-xi-1-117
+= Every element of A has exactly one image in B
+m-xi-1-118
+= Any function f: A → B; the range may be smaller than B
+m-xi-1-119
+= Same domain and the same value at every point
+m-xi-1-120
+= A and B finite with p ≤ q; no one-one function exists if p > q
+m-xi-1-121
+= A and B finite, A not empty
+m-xii-1-35
+= A and B finite with the same number of elements n
+m-xi-1-123
+= A finite with p ≥ 2 elements, B has 2 elements
+m-xi-1-124
+= Real functions: the expression must be defined
+m-xi-1-125
+= The domain is symmetric about 0 (−x is in it whenever x is)
+m-xi-1-126
+= The domain is symmetric about 0 (−x is in it whenever x is)
+m-xi-1-127
+= f: A → B, g: B → C, h: C → D
+m-xi-1-128
+= Both compositions must exist; even then they usually differ
+m-xi-1-129
+= Real functions f and g
+m-xi-1-130
+= I is the identity function on the domain of f (or its range)
+
+## Algebra of Functions
+@ f | a real function | -
+@ g | a real function | -
+@ x | a real number in the common domain | -
+@ c | a real constant | -
+@ D_{f} | the domain of f | -
+@ D_{g} | the domain of g | -
+@ D_{f\pm g} | the domain of f ± g | -
+@ D_{fg} | the domain of fg | -
+@ D_{f/g} | the domain of f/g | -
+== x is in both D_f and D_g
+m-xi-1-131
+m-xi-1-132
+m-xi-1-133
+m-xi-1-134
+= x is in both D_f and D_g, and g(x) ≠ 0
+m-xi-1-135
+= x is in D_f; c is any real constant
+m-xi-1-136
+= Real functions f and g
+
+## Standard Real Functions
+@ f | the function | -
+@ x | a real number in the domain | -
+@ y | the output, y = f(x) | -
+@ c | a real constant | -
+@ \mathbb{R} | the set of real numbers | -
+@ \mathbb{Z} | the set of integers | -
+@ n | an integer | -
+@ a | the base | -
+@ a_{0} | constant term | -
+@ a_{1} | coefficient of x | -
+@ a_{2} | coefficient of x² | -
+@ a_{n} | coefficient of xⁿ (not zero) | -
+@ p | the numerator, a polynomial | -
+@ q | the denominator, a polynomial | -
+@ e | Euler's number, about 2.718 | -
+@ k | the shift | -
+@ h | the shift | -
+m-xi-1-137
+= c is a fixed real number
+m-xi-1-138
+= Every real x
+m-xi-1-139
+= n is a whole number and the coefficients are real
+@ n | the degree, a whole number | -
+m-xi-1-140
+= p and q are polynomials; x must not make q(x) zero
+m-xi-1-141
+= Every real x
+m-xi-1-142
+= Every real x
+m-xi-1-143
+= x ≥ 0; the root is taken as the non-negative one
+m-xi-1-144
+= x ≠ 0
+m-xi-1-145
+= Every real x
+m-xi-1-146
+= Every real x; the square root is the non-negative one
+m-xi-1-147
+= Every real x
+m-xi-1-148
+= Every real x; [x] is the greatest integer not more than x
+m-xi-1-149
+= Every real x
+m-xi-1-150
+= Every real x and every integer n
+m-xi-1-151
+= Every real x
+m-xi-1-152
+= Every real x
+m-xi-1-153 !beyond
+= Every real x (the fractional part is not in the syllabus list)
+m-xi-1-154
+= a > 0 and a ≠ 1
+m-xi-1-155
+= a > 0, a ≠ 1
+m-xi-1-156
+= Every real x
+m-xi-1-157
+= a > 0, a ≠ 1, and x > 0
+m-xi-1-158
+= a > 0, a ≠ 1, x > 0
+m-xi-1-159
+= a > 0, a ≠ 1
+m-xi-1-160
+= Any real function f; k is a real number
+m-xi-1-161
+= Any real function f; h is a real number
+m-xi-1-162
+= Any real function f
+m-xi-1-163
+= Any real function f; a is a non-zero real number
+@ a | the scale factor | -
+m-xi-1-164
+= Any real function f
+
+## Trigonometric Functions
+@ \theta | an angle | -
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+@ D | an angle | -
+@ x | an angle (a real number, in radians) | -
+@ T | the period | -
+@ k | an integer | -
+@ \mathbb{R} | the set of real numbers | -
+== Any angle for which every ratio in it is defined
+m-xi-1-7
+= Every angle θ
+m-xi-1-8
+= θ is not an odd multiple of π/2
+m-xi-1-9
+= θ is not a multiple of π
+m-xi-1-7b
+= cos θ ≠ 0
+m-xi-1-7c
+= sin θ ≠ 0
+m-xi-1-7d
+= cos θ ≠ 0
+m-xi-1-7e
+= sin θ ≠ 0
+m-xi-1-7f
+= tan θ defined and not zero
+m-xi-1-7g
+= Every angle θ (co-function identity)
+m-xi-1-7h
+= Every angle θ
+m-xi-1-7i
+m-xi-1-7j
+= Every angle θ: sine is an odd function
+m-xi-1-7k
+= Every angle θ: cosine is an even function
+m-xi-1-7l
+m-xi-1-7m
+= Every angle θ
+m-xi-1-7n
+= Every angle θ
+m-xi-1-7o
+m-xi-1-7p
+= Every angle θ
+m-xi-1-7q
+= Every angle θ
+m-xi-1-7r
+= Every angle θ
+m-xi-1-7s
+= Every angle θ
+m-xi-1-10
+= Any angles A and B
+m-xi-1-11
+= Any angles A and B
+m-xi-1-12
+= tan A, tan B and tan(A ± B) all defined
+m-xi-1-12b
+= Any angles A, B and C
+m-xi-1-12c
+= Any angles A, B and C
+m-xi-1-12d
+= All the tangents defined
+m-xi-1-13
+= Any angle A
+m-xi-1-14
+= Any angle A
+m-xi-1-15
+= tan A and tan 2A defined
+m-xi-1-15b
+= tan A defined
+m-xi-1-358
+= tan A defined
+m-xi-1-15d
+= Any angle A
+m-xi-1-15e
+= Any angle A
+m-xi-1-15f
+= tan A and tan 3A defined
+m-xi-1-16
+= The sign is that of sin(A/2), set by the quadrant of A/2
+m-xi-1-16b
+= The sign is that of cos(A/2), set by the quadrant of A/2
+m-xi-1-16c
+= sin A ≠ 0 (and 1 + cos A ≠ 0)
+m-xi-1-16d
+= Any angle A
+m-xi-1-16e
+= Any angle A
+m-xi-1-17
+= Any angles C and D
+m-xi-1-17b
+= Any angles C and D
+m-xi-1-17c
+= Any angles C and D
+m-xi-1-17d
+= Any angles C and D
+m-xi-1-18
+= Any angles A and B
+m-xi-1-18b
+= Any angles A and B
+m-xi-1-18c
+= Any angles A and B
+m-xi-1-18d
+= Any angles A and B
+m-xi-1-18e
+= Any angles A and B
+m-xi-1-19
+= θ in radians
+@ s | arc length | -
+@ r | radius | -
+m-xi-1-20
+= A + B + C = π (the angles of a triangle)
+m-xi-1-21
+= Any angles A and B
+m-xi-1-22
+= Any angles A and B
+m-xi-1-19b
+= Sector of a circle, θ in radians
+@ A | area of the sector | -
+@ r | radius | -
+m-xi-1-23
+= Conversion between the two measures
+m-xi-1-20b
+= The smallest positive period
+m-xi-1-20c
+= The smallest positive period
+m-xi-1-20d
+= Sine and cosine of real numbers
+m-xi-1-20e
+= tan x is undefined where cos x = 0
+m-xi-1-20f
+= Any angle θ
+m-xi-1-20g
+= Any angle θ
+m-xi-1-20h
+= cos 2θ ≠ −1
+m-xi-1-20i
+= Any angle θ
+m-xi-1-20j !beyond
+= Any triangle ABC (properties of triangles are not in the ISC syllabus)
+@ a | side opposite A | -
+@ b | side opposite B | -
+@ c | side opposite C | -
+@ A | angle of the triangle | -
+@ B | angle of the triangle | -
+@ C | angle of the triangle | -
+@ R | radius of the circumcircle | -
+m-xi-1-20k !beyond
+= Any triangle ABC
+@ a | side opposite A | -
+@ b | side opposite B | -
+@ c | side opposite C | -
+@ C | the angle between sides a and b | -
+m-xi-1-20l !beyond
+= Any triangle ABC
+@ a | side opposite A | -
+@ b | side opposite B | -
+@ A | angle of the triangle | -
+@ B | angle of the triangle | -
+m-xi-1-20m !beyond
+= Any triangle; C is the angle between sides a and b
+@ \Delta | area of the triangle | -
+@ a | a side | -
+@ b | a side | -
+@ C | the angle between a and b | -
+m-xi-1-20n !beyond
+= Any triangle with sides a, b and c
+@ \Delta | area of the triangle | -
+@ s | semi-perimeter | -
+@ a | a side | -
+@ b | a side | -
+@ c | a side | -
+m-xi-1-20o !beyond
+= Any triangle ABC
+@ a | side opposite A | -
+@ b | side opposite B | -
+@ c | side opposite C | -
+@ B | angle of the triangle | -
+@ C | angle of the triangle | -
+
+## Angle Measure & Arcs
+@ \theta | the angle at the centre, in radians | -
+@ \theta^{\circ} | the angle in degrees | -
+@ l | arc length | -
+@ r | radius | -
+@ A | area of the sector | -
+@ P | perimeter of the sector | -
+@ x | the x-axis | -
+@ n | an integer | -
+@ \mathbb{Z} | the set of integers | -
+m-xi-1-168
+= π radians = 180°
+m-xi-1-169
+= π radians = 180°
+m-xi-1-170
+= Circle of radius r; θ comes out in radians
+m-xi-1-171 !beyond
+= Grades are not in the syllabus
+@ D | the angle in degrees | -
+@ G | the angle in grades | -
+@ R | the angle in radians | -
+m-xi-1-172
+= Standard angles
+m-xi-1-173
+= Standard angles
+m-xi-1-174
+= Standard angles
+m-xi-1-175
+= Angle given in degrees
+m-xi-1-176
+= θ in radians
+m-xi-1-177
+= Sector of a circle
+m-xi-1-178
+= Angle given in degrees
+m-xi-1-179
+= θ in radians
+m-xi-1-181
+= θ is the angle the chord makes at the centre
+m-xi-1-185
+= Angles measured from the positive x-axis
+m-xi-1-186
+= n is any integer
+m-xi-1-189
+= θ between 0 and 2π, not on an axis
+
+## Trigonometric Ratios & Unit Circle
+@ \theta | an angle | -
+@ P | a point on the unit circle | -
+@ x | x-coordinate of the point | -
+@ y | y-coordinate of the point | -
+@ r | distance of the point from the origin | -
+== Any angle for which every ratio in it is defined
+m-xi-1-190
+= θ is an acute angle of a right-angled triangle
+m-xi-1-191
+= θ is an acute angle of a right-angled triangle
+m-xi-1-192
+= The unit circle x² + y² = 1, θ measured from the positive x-axis
+m-xi-1-193
+= r is the distance of (x, y) from the origin, θ measured from the positive x-axis
+m-xi-1-194
+= (x, y) a point other than the origin on the terminal side of θ
+m-xi-1-195
+m-xi-1-196
+m-xi-1-197
+
+## Fundamental Identities
+@ \theta | an angle | -
+@ a | a real number | -
+@ b | a real number | -
+@ x | x-coordinate | -
+@ y | y-coordinate | -
+== Any angle θ for which every ratio in it is defined
+m-xi-1-198
+m-xi-1-199
+m-xi-1-200
+m-xi-1-201
+m-xi-1-202
+m-xi-1-203
+m-xi-1-204
+m-xi-1-205
+m-xi-1-206
+m-xi-1-207
+m-xi-1-208
+m-xi-1-209
+m-xi-1-210
+m-xi-1-211
+m-xi-1-212
+m-xi-1-213
+m-xi-1-214
+m-xi-1-215
+m-xi-1-216
+m-xi-1-217
+m-xi-1-218
+m-xi-1-219
+m-xi-1-220
+m-xi-1-221
+m-xi-1-222
+m-xi-1-223
+m-xi-1-224
+m-xi-1-225
+= Any angle θ and any real a and b
+m-xi-1-226
+m-xi-1-227
+m-xi-1-228
+= The sign of each root is chosen by the quadrant of θ
+m-xi-1-229
+= The sign of each root is chosen by the quadrant of θ
+m-xi-1-230
+= The sign of each root is chosen by the quadrant of θ
+m-xi-1-231
+= θ eliminated between the two equations; a > 0
+@ a | radius of the circle | -
+m-xi-1-232
+= θ eliminated between the two equations; a, b > 0
+@ a | semi-axis along x | -
+@ b | semi-axis along y | -
+m-xi-1-233
+= θ eliminated between the two equations; a, b > 0
+@ a | semi-transverse axis | -
+@ b | semi-conjugate axis | -
+m-xi-1-234
+= θ acute; a and b positive (the two shorter sides of a right triangle)
+@ a | side opposite θ | -
+@ b | side next to θ | -
+
+## Signs & Quadrants
+@ \theta | an angle | -
+== θ is not on an axis; the quadrant is that of its terminal side
+m-xi-1-235
+m-xi-1-236
+m-xi-1-237
+m-xi-1-238
+m-xi-1-239
+= θ going from 0 to 2π
+m-xi-1-240
+= θ going from 0 to 2π
+m-xi-1-241
+= θ going from 0 to 2π; tan is undefined at π/2 and 3π/2
+m-xi-1-242
+= Reduce the angle to an acute reference angle, then fix the sign from the quadrant
+
+## Domain, Range & Periodicity
+@ \theta | an angle | -
+@ x | a real number (an angle in radians) | -
+@ k | an integer | -
+@ n | an integer | -
+@ T | the period | -
+@ T_{1} | period of f₁ | -
+@ T_{2} | period of f₂ | -
+@ f | a periodic function | -
+@ f_{1} | a periodic function | -
+@ f_{2} | a periodic function | -
+@ a | coefficient of x (not zero) | -
+@ b | a real constant | -
+@ \mathbb{R} | the set of real numbers | -
+== n and k are integers
+m-xi-1-243
+m-xi-1-244
+m-xi-1-245
+m-xi-1-246
+= Every angle θ
+m-xi-1-247
+= Wherever sec θ and csc θ are defined
+m-xi-1-248
+= The smallest positive period
+m-xi-1-249
+= a ≠ 0
+m-xi-1-250
+= a ≠ 0
+m-xi-1-251
+= The smallest positive period
+m-xi-1-252
+= T₁ and T₂ have a rational ratio; the LCM may not be the smallest period
+m-xi-1-253
+= T is the smallest positive number that works
+m-xi-1-254
+m-xi-1-255
+m-xi-1-256
+m-xi-1-257
+m-xi-1-258
+= Each function on its whole domain
+m-xi-1-259
+m-xi-1-260
+m-xi-1-261
+m-xi-1-262
+= Every real x
+
+## Graphs of Trigonometric Functions
+@ x | the angle, in radians | -
+@ y | the value of the function | -
+@ n | an integer | -
+@ T | the period | -
+@ A | the amplitude factor | -
+@ B | coefficient of x (not zero) | -
+@ C | the phase constant | -
+@ D | the vertical shift | -
+== n is any integer; x in radians
+m-xi-1-263
+m-xi-1-264
+m-xi-1-265
+m-xi-1-266
+m-xi-1-267
+m-xi-1-268
+m-xi-1-269
+= A, B, C, D real with A ≠ 0 and B ≠ 0
+m-xi-1-270
+m-xi-1-271
+m-xi-1-272
+m-xi-1-273
+m-xi-1-274
+m-xi-1-275
+m-xi-1-276
+
+## Values at Standard Angles
+@ \theta | the angle | -
+== Exact values; "undefined" where the ratio has a zero denominator
+m-xi-1-277
+m-xi-1-278
+m-xi-1-279
+m-xi-1-280
+m-xi-1-281
+m-xi-1-282
+m-xi-1-283
+m-xi-1-284
+m-xi-1-285
+m-xi-1-286
+m-xi-1-287
+m-xi-1-288
+m-xi-1-289
+m-xi-1-290
+m-xi-1-291
+m-xi-1-292
+m-xi-1-293
+m-xi-1-294
+= A memory aid: √0/2, √1/2, … √4/2 for 0°, 30°, 45°, 60°, 90°
+m-xi-1-295
+= The sine values in reverse order
+m-xi-1-296
+m-xi-1-297
+= Found from sin(45° − 30°) and cos(45° − 30°)
+m-xi-1-298
+= Found from 45° + 30°
+m-xi-1-299
+= Found from 60° + 45°
+m-xi-1-300
+= Found from 180° − 15°
+m-xi-1-301
+= Half of 45°
+m-xi-1-302
+= Half of 135° (or 90° − 22.5°)
+m-xi-1-303
+= From sin 2θ = cos 3θ with θ = 18°
+m-xi-1-304
+= From cos 36° = 1 − 2 sin² 18°
+m-xi-1-305
+= 54° = 90° − 36°
+m-xi-1-306
+= 72° = 90° − 18°
+m-xi-1-307 !beyond
+= From 9° = 45° − 36° (rarely needed)
+
+## Reduction Formulas (Allied Angles)
+@ \theta | an angle | -
+@ n | an integer | -
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+== Any angle θ for which both sides are defined
+m-xi-1-308
+m-xi-1-309
+m-xi-1-310
+m-xi-1-311
+m-xi-1-312
+m-xi-1-313
+m-xi-1-314
+m-xi-1-315
+m-xi-1-316
+m-xi-1-317
+m-xi-1-318
+= n an integer: for odd n the function changes to its co-function; the sign is that of the original ratio in the quadrant
+m-xi-1-319
+m-xi-1-320
+m-xi-1-321
+m-xi-1-322
+m-xi-1-323
+m-xi-1-324
+m-xi-1-325
+= Complementary angles
+m-xi-1-326
+= Supplementary angles
+m-xi-1-327
+= A, B, C are the angles of a triangle (A + B + C = π)
+m-xi-1-328
+= A, B, C are the angles of a triangle (A + B + C = π)
+
+## Compound Angle Formulas
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+@ n | an integer | -
+== Any angles for which every ratio in the formula is defined
+m-xi-1-329
+m-xi-1-330
+m-xi-1-331
+m-xi-1-332
+m-xi-1-333
+= Any angles A and B
+m-xi-1-334
+= Any angles A and B
+m-xi-1-335
+= Any angles A and B
+m-xi-1-336
+m-xi-1-337
+m-xi-1-338
+m-xi-1-339
+m-xi-1-340
+m-xi-1-341
+m-xi-1-342
+m-xi-1-343
+m-xi-1-344
+m-xi-1-345
+= tan A and tan B both defined; n is an integer
+m-xi-1-346
+= Any angle A
+m-xi-1-347
+= Any angle A
+m-xi-1-348
+= A + B = π/4 (or 225°), with tan A and tan B defined
+m-xi-1-349
+= A + B = 3π/4, with tan A and tan B defined
+m-xi-1-350
+= A + B = π/4, with cot A and cot B defined
+m-xi-1-351
+= A + B + C = π/2, with all the tangents defined
+
+## Double Angle Formulas
+@ A | an angle | -
+== Any angle A for which every ratio in the formula is defined
+m-xi-1-352
+m-xi-1-353
+m-xi-1-354
+m-xi-1-355
+m-xi-1-356
+m-xi-1-357
+m-xi-1-359
+m-xi-1-360
+m-xi-1-361
+m-xi-1-362
+m-xi-1-363
+m-xi-1-364
+m-xi-1-365
+m-xi-1-366
+m-xi-1-367
+m-xi-1-368
+m-xi-1-369
+m-xi-1-370
+m-xi-1-371 !beyond
+= Multiple angles beyond 3A are not in the syllabus list
+m-xi-1-372
+m-xi-1-373
+m-xi-1-374
+m-xi-1-375
+m-xi-1-376
+
+## Triple Angle Formulas
+@ A | an angle | -
+== Any angle A for which every ratio in the formula is defined
+m-xi-1-377
+m-xi-1-378
+m-xi-1-379
+m-xi-1-380
+m-xi-1-381
+m-xi-1-382
+m-xi-1-383
+m-xi-1-384
+m-xi-1-385
+m-xi-1-386
+= sin A ≠ 0
+m-xi-1-387
+= cos A ≠ 0
+m-xi-1-388
+= One-third angle form
+m-xi-1-389
+= One-third angle form
+m-xi-1-390
+= One-third angle form; the tangents defined
+m-xi-1-391 !beyond
+= Multiple angles beyond 3A are not in the syllabus list
+m-xi-1-392 !beyond
+= Multiple angles beyond 3A are not in the syllabus list
+
+## Half-Angle Formulas
+@ A | an angle | -
+@ \theta | an angle | -
+@ t | tan(A/2) | -
+== Any angle for which every ratio in the formula is defined
+m-xi-1-393
+= The sign is that of tan(A/2), set by the quadrant of A/2
+m-xi-1-394
+m-xi-1-395
+m-xi-1-396
+m-xi-1-397
+= The sign is that of cot(A/2), set by the quadrant of A/2
+m-xi-1-398
+m-xi-1-399
+m-xi-1-400
+m-xi-1-401
+m-xi-1-402
+= The signs depend on the quadrant of A/2
+m-xi-1-403
+= A is not an odd multiple of π
+m-xi-1-404
+= A is not an odd multiple of π
+m-xi-1-405
+= tan(A/2) ≠ ±1 and A is not an odd multiple of π
+m-xi-1-406
+= 0 ≤ A ≤ 2π, so that sin(A/2) is not negative
+m-xi-1-407
+m-xi-1-408
+m-xi-1-409
+m-xi-1-410
+
+## Sum-to-Product Identities
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+@ D | an angle | -
+== Any angles for which both sides are defined
+m-xi-1-411
+m-xi-1-412
+m-xi-1-413
+m-xi-1-414
+m-xi-1-415
+m-xi-1-416
+m-xi-1-417
+m-xi-1-418
+m-xi-1-419
+m-xi-1-420
+m-xi-1-421
+m-xi-1-422
+m-xi-1-423
+m-xi-1-424
+m-xi-1-425
+m-xi-1-426
+m-xi-1-427
+m-xi-1-428
+
+## Product-to-Sum Identities
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+== Any angles for which both sides are defined
+m-xi-1-429
+m-xi-1-430
+m-xi-1-431
+m-xi-1-432
+m-xi-1-433
+m-xi-1-434
+
+## Conditional Identities
+@ A | an angle | -
+@ B | an angle | -
+@ C | an angle | -
+== A + B + C = π (for example, the angles of a triangle), with every ratio defined
+m-xi-1-435
+m-xi-1-436
+m-xi-1-437
+m-xi-1-438
+m-xi-1-439
+m-xi-1-440
+= A + B + C = π, none of the angles an odd multiple of π/2
+m-xi-1-441
+m-xi-1-442
+m-xi-1-443
+m-xi-1-444
+m-xi-1-445
+m-xi-1-446
+m-xi-1-447
+m-xi-1-448
+m-xi-1-449
+= A + B + C = π/2
+m-xi-1-450
+= A + B + C = π/2
+m-xi-1-451
+= A + B + C = π/2, with all the cotangents defined
+m-xi-1-452
+= A + B + C = π/2, with all the tangents defined
+m-xi-1-453
+= Any angles A, B and C
+m-xi-1-454
+= Any angles A, B and C
+
+## Special Angle Results
+m-xi-1-473
+= A product of cosines of angles in geometric progression
+m-xi-1-474
+= A product of cosines of angles in geometric progression
+m-xi-1-475
+= Follows from the previous result, since cos(4π/7) = −cos(3π/7)
+
+## Maximum and Minimum Values
+@ \theta | an angle | -
+@ a | a real number | -
+@ b | a real number | -
+@ R | √(a² + b²), the amplitude | -
+@ \varphi | the angle with cos φ = a/R and sin φ = b/R | -
+@ \alpha | the angle with cos α = b/R and sin α = a/R | -
+== Every angle θ; a and b real, not both zero
+m-xi-1-493
+m-xi-1-494
+m-xi-1-495
+m-xi-1-496
+= Every angle θ
+m-xi-1-497
+= Every angle θ
+m-xi-1-498
+= Every angle θ
+m-xi-1-499
+= Every angle θ
+m-xi-1-500
+= Every angle θ; a and b real

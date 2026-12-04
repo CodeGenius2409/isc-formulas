@@ -1,0 +1,28 @@
+# Computer Science XI, 4. Introduction to Object Oriented Programming using Java
+
+## Class and Program Structure
+== Java
+cs-xi-4-1
+@ `ClassName` | the name of the class | -
+cs-xi-4-2
+= The method the JVM calls to start a Java program
+@ `main` | the method where the program starts | -
+@ `args` | the command-line arguments | -
+cs-xi-4-3
+@ `ClassName` | the name of the class | -
+@ `obj` | the reference to the new object | -
+cs-xi-4-4
+= From the command line, with the JDK installed
+@ `javac` | the Java compiler | -
+cs-xi-4-5
+cs-xi-4-6
+= Members of a class; default means no word is written
+cs-xi-4-7
+= Object-oriented programming in general
+cs-xi-4-8
+cs-xi-4-9
+= Names of variables, methods and classes
+cs-xi-4-10
+= Ignored by the compiler; /** */ comments feed javadoc
+cs-xi-4-11
+= Inside char and String literals, after a backslash

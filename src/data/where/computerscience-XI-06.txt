@@ -1,0 +1,84 @@
+# Computer Science XI, 6. Primitive values, Wrapper classes, Types and casting
+
+## Primitive Data Types
+== Java primitive types; the sizes are the same on every machine
+cs-xi-6-1
+cs-xi-6-2
+cs-xi-6-3
+cs-xi-6-4
+cs-xi-6-5
+cs-xi-6-6
+cs-xi-6-7
+cs-xi-6-8
+cs-xi-6-9
+= Java signed integer types with n bits
+@ `n` | the number of bits | -
+cs-xi-6-10
+= Fields (instance and class variables), not local variables
+cs-xi-6-11
+cs-xi-6-12
+= int arithmetic wraps; Math.addExact would throw instead
+cs-xi-6-13
+= double and float arithmetic
+cs-xi-6-14
+= Binary floating point cannot store 0.1 exactly
+
+## Wrapper Classes
+== Java wrapper classes in java.lang
+cs-xi-6-15
+cs-xi-6-16
+= Java 5 and later
+cs-xi-6-17
+= s holds a valid number, or NumberFormatException is thrown
+@ `s` | the string to read | -
+cs-xi-6-18
+@ `s` | the string to read | -
+@ `x` | the value to convert | -
+cs-xi-6-19
+@ `x` | a wrapper object | -
+cs-xi-6-20
+@ `n` | the number | -
+cs-xi-6-21
+@ `n` | the int to convert | -
+cs-xi-6-22
+= radix from 2 to 36
+@ `n` | the int to convert | -
+@ `s` | the string to read | -
+@ `radix` | the base | -
+cs-xi-6-23
+cs-xi-6-24
+cs-xi-6-25
+= a and b are wrapper objects
+@ `a` | a wrapper object | -
+@ `b` | a wrapper object | -
+cs-xi-6-26
+= a and b are wrapper objects of the same type
+@ `a` | a wrapper object | -
+@ `b` | a wrapper object | -
+cs-xi-6-27
+@ `c` | a char | -
+cs-xi-6-28
+@ `c` | a char | -
+cs-xi-6-29
+cs-xi-6-30
+@ `s` | the string to read | -
+
+## Type Conversion and Casting
+== Java primitive types
+cs-xi-6-31
+= Assigning or combining with a wider type
+cs-xi-6-32
+cs-xi-6-33
+cs-xi-6-34
+= Narrowing between integer types keeps only the low bits
+cs-xi-6-35
+cs-xi-6-36
+= Binary arithmetic operators
+cs-xi-6-37
+cs-xi-6-38
+cs-xi-6-39
+cs-xi-6-40
+cs-xi-6-41
+= Compound assignment operators (+=, -=, *=, …)
+@ `x` | the variable assigned to | -
+@ `y` | the value added | -

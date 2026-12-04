@@ -1,0 +1,28 @@
+{
+  "constants": [
+    { "id": "g", "tex": "g", "name": "Acceleration due to gravity (standard)", "isc": "9.8 m s⁻²" },
+    { "id": "c", "tex": "c", "name": "Speed of light in vacuum", "isc": "3 × 10⁸ m s⁻¹" },
+    { "id": "G", "tex": "G", "name": "Universal gravitational constant", "isc": "6.67 × 10⁻¹¹ N m² kg⁻²" },
+    { "id": "h", "tex": "h", "name": "Planck constant", "isc": "6.6 × 10⁻³⁴ J s" },
+    { "id": "hbar", "tex": "\\hbar", "name": "Reduced Planck constant", "isc": "1.05 × 10⁻³⁴ J s" },
+    { "id": "e", "tex": "e", "name": "Elementary charge", "isc": "1.6 × 10⁻¹⁹ C" },
+    { "id": "me", "tex": "m_e", "name": "Mass of an electron", "isc": "9.1 × 10⁻³¹ kg" },
+    { "id": "mp", "tex": "m_p", "name": "Mass of a proton", "isc": "1.67 × 10⁻²⁷ kg" },
+    { "id": "mn", "tex": "m_n", "name": "Mass of a neutron", "isc": "1.675 × 10⁻²⁷ kg" },
+    { "id": "eps0", "tex": "\\varepsilon_0", "name": "Permittivity of free space", "isc": "8.85 × 10⁻¹² C² N⁻¹ m⁻²" },
+    { "id": "mu0", "tex": "\\mu_0", "name": "Permeability of free space", "isc": "4π × 10⁻⁷ T m A⁻¹" },
+    { "id": "k", "tex": "\\frac{1}{4\\pi\\varepsilon_0}", "name": "Coulomb constant", "isc": "9 × 10⁹ N m² C⁻²" },
+    { "id": "kB", "tex": "k_B", "name": "Boltzmann constant", "isc": "1.38 × 10⁻²³ J K⁻¹" },
+    { "id": "NA", "tex": "N_A", "name": "Avogadro constant", "isc": "6.023 × 10²³ mol⁻¹" },
+    { "id": "R", "tex": "R", "name": "Molar gas constant", "isc": "8.314 J mol⁻¹ K⁻¹" },
+    { "id": "sigma", "tex": "\\sigma", "name": "Stefan–Boltzmann constant", "isc": "5.67 × 10⁻⁸ W m⁻² K⁻⁴" },
+    { "id": "b", "tex": "b", "name": "Wien's displacement constant", "isc": "2.9 × 10⁻³ m K" },
+    { "id": "RH", "tex": "R", "name": "Rydberg constant", "isc": "1.097 × 10⁷ m⁻¹" },
+    { "id": "u", "tex": "u", "name": "Unified atomic mass unit", "isc": "1.66 × 10⁻²⁷ kg (931.5 MeV)" },
+    { "id": "eV", "tex": "\\text{eV}", "name": "Electronvolt", "isc": "1.6 × 10⁻¹⁹ J" },
+    { "id": "atm", "tex": "\\text{atm}", "name": "Standard atmosphere", "isc": "1.013 × 10⁵ Pa" },
+    { "id": "F", "tex": "F", "name": "Faraday constant", "isc": "96500 C mol⁻¹" },
+    { "id": "Vm", "tex": "V_m", "name": "Molar volume of an ideal gas at STP (273.15 K, 1 atm)", "isc": "22.4 L mol⁻¹" },
+    { "id": "Kw", "tex": "K_w", "name": "Ionic product of water at 298 K", "isc": "1.0 × 10⁻¹⁴ mol² L⁻²" }
+  ]
+}

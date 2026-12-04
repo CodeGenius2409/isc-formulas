@@ -1,0 +1,58 @@
+# Computer Science XII, 8. Data structures - Binary trees
+
+## Binary Trees
+@ `n` | the number of nodes | -
+@ `Node` | the class for one node, with fields left and right | -
+== Binary trees; level and depth counted from 0 at the root, height in edges
+cs-xii-2-4
+cs-xii-2-5
+cs-xii-2-6
+cs-xii-2-7
+@ `level` | the level of a node | -
+cs-xii-2-8
+@ `depth` | the depth of a node | -
+@ `level` | the level of a node | -
+cs-xii-2-9
+@ `height` | the height of a node | -
+cs-xii-2-10
+= An empty tree has height −1
+@ `h` | the height method | -
+@ `v` | a node, or null | -
+cs-xii-2-11
+@ `size` | the method counting nodes | -
+@ `t` | a node, or null | -
+cs-xii-2-12
+cs-xii-2-13
+= A tree with n ≥ 1 nodes
+@ `edges` | the number of edges | -
+cs-xii-2-14
+= l ≥ 0, with the root at level 0
+@ `l` | the level | -
+cs-xii-2-15
+= Height h in edges
+@ `h` | the height | -
+cs-xii-2-16
+= n ≥ 1 nodes
+cs-xii-2-17
+= Any non-empty binary tree
+@ `n0` | number of leaves | -
+@ `n2` | number of nodes with two children | -
+cs-xii-2-18
+= Any binary tree
+@ `n0` | nodes with no child | -
+@ `n1` | nodes with one child | -
+@ `n2` | nodes with two children | -
+cs-xii-2-19
+@ `n0` | number of leaves | -
+cs-xii-2-20
+= Height h in edges
+@ `h` | the height | -
+cs-xii-2-21
+= n ≥ 1 nodes, height in edges
+cs-xii-2-23
+cs-xii-2-24
+cs-xii-2-25
+cs-xii-2-26
+cs-xii-2-27
+cs-xii-2-28
+= Node values all different; inorder with preorder (or postorder) fixes the tree

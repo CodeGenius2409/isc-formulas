@@ -1,0 +1,467 @@
+# Chemistry XI, 9. Hydrocarbons
+@ R | an alkyl group | -
+@ R' | a second alkyl group | -
+@ X | a halogen atom | -
+@ n | number of carbon atoms | no unit
+@ e | an electron | -
+@ \Delta | heat | -
+
+## Alkanes: Preparation
+c-xi-11-1
+= Heating the sodium salt with soda lime (NaOH + CaO); the alkane has one carbon fewer
+
+c-xi-11-2
+= Decarboxylation with soda lime: one carbon fewer
+
+c-xi-11-3
+= Electrolysis of aqueous sodium (or potassium) acetate: ethane at the anode
+
+c-xi-11-4
+= Anode reaction; at the cathode water gives H₂ and OH⁻
+
+c-xi-11-5
+= Kolbe's electrolysis gives alkanes with an even number of carbons; not methane
+
+c-xi-11-6
+= Alkyl halide with sodium in dry ether; the chain doubles
+
+c-xi-11-7
+= Two different halides give a mixture of three alkanes
+
+c-xi-11-8
+= Corey–House: an alkyl lithium with copper(I) iodide gives a lithium dialkylcuprate (Gilman reagent)
+
+c-xi-11-9
+= Corey–House: the Gilman reagent with an alkyl halide; good for unsymmetrical alkanes
+
+c-xi-11-10
+= Hydrogen over finely divided nickel at about 523–573 K (Sabatier–Senderens); Pt or Pd at room temperature
+
+c-xi-11-11
+= Hydrogen over Ni, Pt or Pd
+
+c-xi-11-12
+= Nascent hydrogen (such as Zn and dilute HCl)
+
+c-xi-11-13
+= Heating with hydriodic acid and red phosphorus
+
+c-xi-11-14
+= Zinc amalgam and concentrated HCl (Clemmensen reduction)
+
+c-xi-11-15
+= Hydrazine, then KOH in ethylene glycol on heating (Wolff–Kishner reduction)
+
+c-xi-11-16
+= Alkyl halide with magnesium in dry ether
+
+c-xi-11-17
+= Water (or any compound with an active hydrogen) decomposes the Grignard reagent
+
+c-xi-11-18
+= Hydrolysis of methylmagnesium bromide
+
+c-xi-11-19
+= Water on aluminium carbide
+
+c-xi-11-20 !beyond
+= CO and hydrogen over nickel on heating (methanation)
+
+c-xi-11-21
+= Laboratory preparation: sodium acetate heated with soda lime
+
+## Alkanes: Properties & Reactions
+c-xi-11-22
+= At room temperature: C₁–C₄ gases, C₅–C₁₇ liquids, higher ones solids
+
+c-xi-11-23
+= Isomers of pentane: more branching, lower boiling point
+
+c-xi-11-24
+= Alkanes are lighter than water, and insoluble in it
+@ d | density | g mL⁻¹
+
+c-xi-11-25
+= Chlorine and methane in diffused sunlight (or UV light): free-radical substitution
+@ \nu | (in hν) light: photons of frequency ν | -
+
+c-xi-11-26
+= Excess chlorine replaces the hydrogens one after another
+
+c-xi-11-27
+= Light or heat splits the chlorine molecule into atoms (homolytic fission)
+@ \nu | (in hν) light: photons of frequency ν | -
+
+c-xi-11-28
+= Chain propagation: each step makes a new radical
+
+c-xi-11-29
+= Chain termination: radicals combine
+
+c-xi-11-30
+= Ease of replacing a hydrogen: tertiary > secondary > primary
+
+c-xi-11-31
+= Reversible; an oxidising agent such as HIO₃ removes the HI
+
+c-xi-11-32
+= Burning in excess air
+@ \Delta H | enthalpy of combustion | kJ mol⁻¹
+
+c-xi-11-33
+= Complete combustion of an alkane CₙH₂ₙ₊₂
+
+c-xi-11-34
+= Burning in limited air: carbon black
+
+c-xi-11-35
+= Complete combustion of propane (in LPG)
+
+c-xi-11-36
+= Complete combustion of butane (in LPG)
+
+c-xi-11-37
+= Methane with oxygen under pressure over a copper catalyst at about 523 K
+
+c-xi-11-38
+= Methane with oxygen over Mo₂O₃ on heating
+
+c-xi-11-39
+= Ethane with oxygen over manganese acetate on heating
+
+c-xi-11-40
+= Tertiary C–H is oxidised by KMnO₄
+
+c-xi-11-41 !beyond
+= Methane and steam over nickel at about 1273 K
+
+c-xi-11-42 !beyond
+= Vapour-phase nitration at about 673 K
+
+c-xi-11-43
+= Heating in the absence of air
+
+c-xi-11-44
+= Cracking of higher alkanes
+
+c-xi-11-45
+= Heating with anhydrous AlCl₃ and HCl
+
+c-xi-11-46
+= Heating with Cr₂O₃, V₂O₅ or Mo₂O₃ on alumina at about 773 K under pressure
+
+c-xi-11-47
+= Heating with Cr₂O₃, V₂O₅ or Mo₂O₃ on alumina at about 773 K under pressure
+
+c-xi-11-48
+= Rotation about the C–C single bond; staggered is the most stable, eclipsed the least
+
+c-xi-11-49
+= Rotation about the C–C bond
+
+## Alkenes: Preparation
+c-xi-11-51
+= Ethanol heated with excess concentrated H₂SO₄ at 443 K (or over Al₂O₃ at 623 K)
+
+c-xi-11-52
+= Excess ethanol with concentrated H₂SO₄ at 413 K
+
+c-xi-11-53
+= Through the carbocation: tertiary alcohols lose water most easily
+
+c-xi-11-54
+= Heating with alcoholic KOH
+
+c-xi-11-55
+= The more substituted alkene is the major product
+
+c-xi-11-56
+= Zinc dust in alcohol on a vicinal dihalide
+
+c-xi-11-57
+= Electrolysis of aqueous potassium succinate: ethene at the anode
+
+c-xi-11-58
+= Lindlar's catalyst (Pd on BaSO₄ or CaCO₃, poisoned with quinoline): cis-alkene
+
+c-xi-11-59
+= Sodium in liquid ammonia: trans-alkene
+
+c-xi-11-60
+= Partial hydrogenation over Lindlar's catalyst: syn addition
+
+## Alkenes: Reactions
+c-xi-11-61
+= Energy released when one mole of the alkene takes up hydrogen
+@ \Delta H | enthalpy of hydrogenation | kJ mol⁻¹
+
+c-xi-11-62
+= Hydrogen over nickel, platinum or palladium
+
+c-xi-11-63
+= Bromine in CCl₄ (or bromine water) is decolourised: test for unsaturation
+
+c-xi-11-64
+= Chlorine adds across the double bond
+
+c-xi-11-65
+= Electrophilic addition
+
+c-xi-11-66
+= Unsymmetrical alkene: H goes to the carbon that already has more hydrogens
+
+c-xi-11-67
+= The proton adds to give the more stable carbocation
+@ \text{HCH}_3 | (with CH₃ and the C⁺ written over it) the isopropyl carbocation, CH₃C⁺HCH₃ | -
+
+c-xi-11-68
+= The bromide ion attacks the carbocation
+@ \text{HCH}_3 | (with CH₃ and the C⁺ written over it) the isopropyl carbocation, CH₃C⁺HCH₃ | -
+
+c-xi-11-69
+= HBr with a peroxide present: anti-Markovnikov product (only HBr)
+
+c-xi-11-70
+= Peroxide effect: the peroxide gives radicals, which give Br•
+
+c-xi-11-71
+= Peroxide effect: Br• adds to give the more stable radical
+@ \dot{\text{C}} | the carbon carrying the odd electron | -
+@ \text{HCH}_2\text{Br} | (with CH₃ and Ċ) the free radical CH₃ĊHCH₂Br | -
+
+c-xi-11-72
+= Steam with phosphoric acid catalyst, or via concentrated H₂SO₄ then water
+
+c-xi-11-73
+= Acid-catalysed hydration follows Markovnikov's rule
+
+c-xi-11-74
+= Cold concentrated sulfuric acid
+
+c-xi-11-75
+= Chlorine water (HOCl)
+
+c-xi-11-76
+= Ozone, then zinc and water
+
+c-xi-11-77
+= Ozonolysis locates the double bond
+
+c-xi-11-78
+= Ozone, then reductive work-up with zinc and water
+
+c-xi-11-79
+= Cold, dilute alkaline KMnO₄ (Baeyer's reagent): the pink colour goes
+
+c-xi-11-80
+= Baeyer's reagent: a brown precipitate of MnO₂
+
+c-xi-11-81
+= Hot acidified KMnO₄ breaks the double bond
+
+c-xi-11-82
+= Hot KMnO₄: the terminal =CH₂ becomes CO₂
+
+c-xi-11-83
+= Burning in excess air: a luminous flame
+
+c-xi-11-84 !beyond
+= Ethene and oxygen over silver at about 523 K
+
+c-xi-11-85
+= Addition polymerisation at high pressure and temperature with a trace of oxygen (or Ziegler–Natta catalyst)
+
+c-xi-11-86
+= Addition polymerisation
+@ [\text{-CH(CH}_3)\text{-CH}_2\text{-}]_n | polypropene: n repeating units | -
+
+c-xi-11-87
+= Addition polymerisation
+@ [\text{-CH}_2\text{-CHCl-}]_n | PVC (polyvinyl chloride): n repeating units | -
+
+c-xi-11-88
+= Addition polymerisation
+
+c-xi-11-89
+= Alkenes decolourise bromine water and Baeyer's reagent
+
+## Alkynes
+c-xi-11-90
+= Water dripped onto calcium carbide
+
+c-xi-11-91
+= Quicklime heated with coke in an electric furnace
+
+c-xi-11-92
+= Partial combustion of methane at high temperature
+
+c-xi-11-93
+= Heating with alcoholic KOH, then sodamide (two dehydrohalogenations)
+
+c-xi-11-94
+= Sodamide, a stronger base
+
+c-xi-11-95
+= Electrolysis of potassium maleate (or fumarate): ethyne at the anode
+
+c-xi-11-96 !beyond
+= Iodoform heated with silver powder
+
+c-xi-11-97
+= Sodium acetylide with an alkyl halide lengthens the chain
+
+c-xi-11-98
+= Hydrogen over nickel, in two steps
+
+c-xi-11-99
+= Bromine adds in two steps; the bromine colour goes
+
+c-xi-11-100
+= Markovnikov addition in two steps: both halogens on one carbon
+
+c-xi-11-101
+= Markovnikov addition in two steps
+
+c-xi-11-102
+= Dilute H₂SO₄ with HgSO₄ at about 333 K; the enol changes to acetaldehyde
+@ [\text{CH}_2\text{=CHOH}] | vinyl alcohol, the unstable enol (in brackets) | -
+
+c-xii-8-13
+= Dilute H₂SO₄ with HgSO₄: propyne gives acetone
+
+c-xi-11-104
+= Terminal alkynes: the sp C–H is acidic (pKₐ about 25)
+
+c-xi-11-105
+= Sodamide removes the acidic hydrogen of a terminal alkyne
+
+c-xi-11-106
+= Ammoniacal silver nitrate: white precipitate; test for a terminal alkyne
+
+c-xi-11-107
+= Ammoniacal copper(I) chloride: red precipitate
+
+c-xi-11-108
+= Dilute acid gives back ethyne
+
+c-xi-11-109
+= The oxy-acetylene flame reaches about 3000 °C
+
+c-xi-11-110
+= Oxidation with KMnO₄ gives oxalic acid
+
+c-xi-11-111
+= Ozone, then water
+
+c-xi-11-112
+= Ethyne through a red-hot iron tube at about 873 K
+
+c-xi-11-113
+= Ethyne with Cu₂Cl₂ and NH₄Cl
+
+c-xi-11-114 !beyond
+= With a Ba(CN)₂ catalyst
+
+c-xi-11-115 !beyond
+= With a mercury salt catalyst
+
+c-xi-11-116
+= Bromine water, Baeyer's reagent and ammoniacal AgNO₃ tell them apart
+
+## Aromatic Hydrocarbons
+c-xi-11-117
+= Heating sodium benzoate with soda lime
+
+c-xi-11-118
+= Distilling phenol with zinc dust
+
+c-xi-11-119
+= Heating with steam (or dilute acid)
+
+c-xi-11-120
+= Ethyne through a red-hot iron tube at about 873 K
+
+c-xi-11-121
+= Heating with Cr₂O₃ or Mo₂O₃ on alumina at about 773 K under pressure
+
+c-xi-11-122
+= Planar, cyclic, fully conjugated rings with (4n + 2) π electrons
+@ n | 0, 1, 2, … | no unit
+@ \pi | pi (π) electrons | -
+
+c-xi-11-123
+= Planar, cyclic, conjugated rings: 4n π electrons make the ring anti-aromatic
+
+c-xi-11-124
+= Benzene is a resonance hybrid of the two Kekulé structures
+@ \sigma | σ bonds | -
+
+c-xi-11-125
+= Electrophilic substitution through an arenium ion (σ complex)
+@ \text{E}^{+} | the electrophile | -
+
+c-xi-11-126
+= Halogen with a Lewis acid (FeCl₃, FeBr₃ or AlCl₃), in the dark
+
+c-xi-11-127
+= The Lewis acid makes the electrophile Cl⁺
+
+c-xi-11-128
+= Concentrated HNO₃ and H₂SO₄ (nitrating mixture) below 333 K
+
+c-xi-11-129
+= Sulfuric acid makes the nitronium ion from nitric acid
+
+c-xi-11-130
+= Fuming nitric and sulfuric acids at higher temperature; NO₂ directs meta
+
+c-xi-11-131
+= Fuming sulfuric acid (oleum); the electrophile is SO₃
+
+c-xi-11-132
+= Alkyl halide with anhydrous AlCl₃
+
+c-xi-11-133
+= AlCl₃ makes a carbocation, which may rearrange
+
+c-xi-11-134
+= The primary carbocation rearranges to the secondary one
+
+c-xi-11-135
+= Acid chloride (or anhydride) with anhydrous AlCl₃
+
+c-xi-11-136
+= AlCl₃ makes the acylium ion
+
+c-xi-11-137
+= Electron-releasing groups activate the ring and direct to ortho and para; halogens direct o/p but deactivate
+
+c-xi-11-138
+= Electron-withdrawing groups deactivate the ring and direct to meta
+
+c-xi-11-139
+= Nitrating mixture: CH₃ directs ortho and para
+
+c-xi-11-140
+= Hydrogen over nickel at about 473–500 K
+
+c-xi-11-141
+= Chlorine in UV light (no catalyst)
+
+c-xi-11-142
+= Burns with a sooty, luminous flame
+
+c-xi-11-143
+= Air over V₂O₅ at about 773 K
+
+c-xi-11-144
+= Ozone, then zinc and water: three molecules of glyoxal
+
+c-xi-11-145
+= Benzene vapour through a red-hot iron tube
+
+c-xi-11-146
+= Hot alkaline (or acidified) KMnO₄: any side chain becomes –COOH
+
+c-xi-11-147
+= An aryl halide and an alkyl halide with sodium in dry ether

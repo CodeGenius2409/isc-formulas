@@ -1,0 +1,365 @@
+# Chemistry XII, 7. Alcohols, Phenols and Ethers
+@ \Delta | heat | -
+@ [\text{O}] | oxygen from the oxidising agent | -
+@ [\text{H}] | hydrogen from the reducing agent | -
+
+## Alcohols: General & Classification
+c-xii-7-100
+= Saturated monohydric alcohols (one –OH group)
+@ \text{C}_{n}\text{H}_{2n+1}\text{OH} | an alcohol with n carbon atoms | -
+
+c-xii-7-102
+= Classified by the carbon that carries the –OH: bonded to one, two or three other carbons
+
+c-xii-7-103
+= Dihydric (two –OH) and trihydric (three –OH) alcohols
+@ \text{Ethylene glycol: (CH}_{2}\text{OH)}_{2} | ethylene glycol (ethane-1,2-diol) | -
+@ \text{Glycerol: CH}_{2}\text{OH-CHOH-CH}_{2}\text{OH} | glycerol (propane-1,2,3-triol) | -
+
+c-xii-7-104
+= Alkyl groups push electrons (+I) onto oxygen, so more of them make the alcohol less acidic
+
+c-xii-7-105
+= Phenoxide ion is stabilised by resonance; alkoxide is not
+
+c-xii-7-106
+= The C–O–H angle is a little below the tetrahedral angle; C–O–C in ethers is larger because the alkyl groups repel
+
+c-xii-7-107
+= Alcohols are hydrogen bonded; for isomers, more branching lowers the boiling point
+
+## Preparation of Alcohols
+c-xii-7-109
+= Indirect hydration: cold concentrated H₂SO₄ adds, then the ethyl hydrogen sulfate is boiled with water
+
+c-xii-7-110
+= Hydroboration–oxidation: the –OH ends up on the less substituted carbon (anti-Markovnikov)
+@ \text{RCH=CH}_{2} | an alkene with a terminal double bond | -
+@ (\text{RCH}_{2}\text{CH}_{2})_{3}\text{B} | trialkylborane | -
+@ \text{RCH}_{2}\text{CH}_{2}\text{OH} | primary alcohol | -
+@ \text{Na}_{3}\text{BO}_{3} | sodium borate | -
+
+c-xii-7-111
+= Aqueous KOH: nucleophilic substitution
+@ \text{KX} | potassium halide | -
+
+c-xii-7-112
+= Catalytic hydrogenation of an aldehyde gives a primary alcohol
+
+c-xii-7-113
+= Catalytic hydrogenation of a ketone gives a secondary alcohol
+
+c-xii-7-114
+= Sodium borohydride reduces aldehydes and ketones but not acids or esters
+
+c-xii-7-115
+= Lithium aluminium hydride in dry ether, then water
+@ (\text{RCH}_{2}\text{O})_{4}\text{AlLi} | lithium tetra-alkoxyaluminate | -
+
+c-xii-7-116
+= Acids need LiAlH₄ (or diborane); NaBH₄ does not reduce them
+
+c-xii-7-117
+= LiAlH₄, or sodium in ethanol, reduces an ester to two alcohols
+
+c-xii-7-118
+= Grignard reagent with methanal, then water: primary alcohol
+@ \text{RCH}_{2}\text{OMgX} | addition product (magnesium alkoxide) | -
+
+c-xii-7-119
+= Grignard reagent with any other aldehyde, then water: secondary alcohol
+@ \text{RR'CHOMgX} | addition product (magnesium alkoxide) | -
+@ \text{RR'CHOH} | secondary alcohol | -
+
+c-xii-7-120
+= Grignard reagent with a ketone, then water: tertiary alcohol
+@ \text{R'COR''} | a ketone | -
+@ \text{RR'R''COMgX} | addition product (magnesium alkoxide) | -
+@ \text{RR'R''COH} | tertiary alcohol | -
+
+c-xii-7-121
+= Grignard reagent with epoxyethane: the chain grows by two carbons
+@ \text{C}_{2}\text{H}_{4}\text{O} | epoxyethane (ethylene oxide) | -
+@ \text{RCH}_{2}\text{CH}_{2}\text{OMgX} | addition product (magnesium alkoxide) | -
+@ \text{RCH}_{2}\text{CH}_{2}\text{OH} | primary alcohol | -
+
+c-xii-7-122
+= Two moles of Grignard reagent per ester: tertiary alcohol
+@ \text{R''MgX} | Grignard reagent | -
+@ \text{RR''}_{2}\text{COH} | tertiary alcohol | -
+
+c-xii-7-123
+= Nitrous acid made in the flask from NaNO₂ and HCl, near 273 K
+
+c-xii-7-124
+= Bosch process: water gas enriched with hydrogen over ZnO–Cr₂O₃ at 573–673 K and 200–300 atm
+@ \text{ZnO-Cr}_{2}\text{O}_{3} | zinc oxide–chromium(III) oxide catalyst | -
+
+c-xii-7-125
+= Steam passed over red-hot coke gives water gas
+@ \text{C} | coke (carbon) | -
+
+c-xii-7-126
+= The enzyme invertase in yeast splits sucrose into glucose and fructose
+
+c-xii-7-127
+= The enzyme zymase in yeast, at 298–303 K, without air
+
+c-xii-7-128
+= The enzyme diastase in malt turns starch into maltose
+@ n | number of glucose units in the starch chain | no unit
+
+c-xii-7-129
+= The enzyme maltase in yeast turns maltose into glucose
+
+## Reactions of Alcohols
+c-xii-7-130
+= Active metals give hydrogen and an alkoxide: alcohols are weak acids
+
+c-xii-7-131
+= Sodium with ethanol gives sodium ethoxide
+
+c-xii-7-132
+= Heated with aluminium (traces of HgCl₂ as catalyst): aluminium alkoxide
+@ \text{Al(OR)}_{3} | aluminium alkoxide | -
+
+c-xii-7-133
+= Fischer esterification: reversible; concentrated H₂SO₄ is catalyst and takes up the water
+
+c-xii-7-134
+= Pyridine takes up the HCl, pushing the reaction forward
+
+c-xii-7-135
+= Acid catalyst
+
+c-xii-7-136
+= Ethanol with acetyl chloride gives ethyl ethanoate
+
+c-xii-7-137
+= Reactivity: 3° > 2° > 1° alcohols, and HI > HBr > HCl
+
+c-xii-7-138
+= Lucas test: tertiary alcohols turn cloudy at once
+
+c-xii-7-139
+= Lucas test: secondary alcohols turn cloudy in about five minutes
+
+c-xii-7-140
+= Lucas test: primary alcohols stay clear at room temperature
+
+c-xii-7-141 !beyond
+= Victor Meyer test (the syllabus uses the Lucas test)
+
+c-xii-7-142
+= Steamy fumes of HCl show an –OH group
+
+c-xii-7-145
+= Heated over alumina at 513 K: an ether by intermolecular dehydration
+
+c-xii-7-146
+= Step 1: the alcohol takes a proton (fast and reversible); CH₃CH₂O⁺H₂ is the protonated alcohol
+- \text{CH}_{3}\text{CH}_{2} | part of the protonated alcohol CH₃CH₂O⁺H₂
+- \text{O} | part of the protonated alcohol CH₃CH₂O⁺H₂
+- \text{H}_{2} | part of the protonated alcohol CH₃CH₂O⁺H₂
+
+c-xii-7-147
+= Step 2 (slow): water leaves, giving the ethyl carbocation CH₃C⁺H₂
+- \text{CH}_{3}\text{CH}_{2} | part of the protonated alcohol CH₃CH₂O⁺H₂
+- \text{O} | part of the protonated alcohol CH₃CH₂O⁺H₂
+- \text{H}_{2} | part of the ion
+- \text{CH}_{3} | part of the carbocation CH₃C⁺H₂
+- \text{C} | part of the carbocation CH₃C⁺H₂
+
+c-xii-7-148
+= Step 3: the carbocation loses a proton, giving ethene
+- \text{CH}_{3} | part of the carbocation CH₃C⁺H₂
+- \text{C} | part of the carbocation CH₃C⁺H₂
+- \text{H}_{2} | part of the carbocation CH₃C⁺H₂
+
+c-xii-7-149
+= Pyridinium chlorochromate is mild: the oxidation stops at the aldehyde
+@ \text{PCC} | pyridinium chlorochromate | -
+
+c-xii-7-150
+= Strong oxidising agents take a primary alcohol through to the acid
+
+c-xii-7-151
+= Each step adds oxygen or removes hydrogen
+
+c-xii-7-152
+= A secondary alcohol gives a ketone
+@ \text{R}_{2}\text{C=O} | a ketone | -
+
+c-xii-7-153
+= Tertiary alcohols resist oxidation; strong oxidising agents break the carbon chain
+
+c-xii-7-154
+= Hot copper at 573 K: 1° alcohol gives an aldehyde, 2° a ketone, 3° an alkene
+@ \text{R}_{2}\text{CO} | a ketone | -
+
+c-xii-7-155
+= Tertiary alcohols lose water over hot copper instead
+
+c-xii-7-156
+= Burns with a blue flame
+
+c-xii-7-157
+= Complete combustion
+
+c-xii-7-158
+= Dehydrogenation over hot copper at 573 K
+
+c-xii-7-159
+= Step up by one carbon through the nitrile
+
+c-xii-7-160
+= Step down by one carbon through the amide (Hoffmann bromamide reaction)
+
+c-xii-7-161
+= Dehydration, then Markovnikov hydration
+
+c-xii-7-162
+= Ethanol made unfit to drink by adding methanol, pyridine and a dye
+
+c-xii-7-163
+= Methanol is oxidised in the body to methanal and methanoic acid, which can cause blindness
+
+c-xii-7-164 !beyond
+= Nitration of glycerol with nitric and sulfuric acids: nitroglycerine
+
+c-xii-7-165 !beyond
+= Saponification: a fat boiled with NaOH gives soap and glycerol
+@ \text{(RCOO)}_{3}\text{C}_{3}\text{H}_{5} | a fat or oil (a glyceryl ester of fatty acids) | -
+@ \text{RCOONa} | soap (sodium salt of a fatty acid) | -
+
+## Phenols: Preparation
+c-xii-7-166
+= In water at 298 K; phenol is a weak acid, much weaker than carboxylic acids
+@ K_{a} | acid dissociation constant of phenol | mol L⁻¹
+
+c-xii-7-167
+= Fused with NaOH at a high temperature, then acidified
+@ \text{C}_{6}\text{H}_{5}\text{SO}_{3}\text{Na} | sodium benzenesulfonate | -
+
+c-xii-7-168
+= Warm aqueous diazonium salt
+
+c-xii-7-169
+= Cumene process, step 1: Friedel–Crafts alkylation of benzene with propene
+
+c-xii-7-170
+= Step 2: cumene oxidised by air to its hydroperoxide
+
+c-xii-7-171
+= Step 3: dilute acid splits the hydroperoxide into phenol and acetone
+
+## Phenols: Reactions
+c-xii-7-172
+= Phenol is acidic: it gives hydrogen with sodium
+
+c-xii-7-173
+= Phenol dissolves in NaOH but does not react with NaHCO₃ (it is weaker than carbonic acid)
+
+c-xii-7-175
+= Acetylation gives phenyl ethanoate
+
+c-xii-7-176
+= Acetylation with acetic anhydride
+
+c-xii-7-178
+= Low yield of chlorobenzene
+
+c-xii-7-179
+= Bromine water: white precipitate of 2,4,6-tribromophenol
+
+c-xii-7-180
+= In CS₂ (non-polar) at 273 K: only one bromine enters; para is the main product
+
+c-xii-7-181
+= Dilute nitric acid at 298 K: the ortho isomer is separated by steam distillation
+
+c-xii-7-182
+= Concentrated nitric acid: picric acid (2,4,6-trinitrophenol)
+
+c-xii-7-183
+= Ortho product near 288 K, para product at 373 K
+
+c-xii-7-184
+= Kolbe reaction: sodium phenoxide with CO₂ at 400 K and 4–7 atm, then acid: salicylic acid
+
+c-xii-7-185
+= Reimer–Tiemann reaction: chloroform and aqueous NaOH at 343 K, then acid: salicylaldehyde
+
+c-xii-7-186
+= Neutral FeCl₃ solution: violet colour shows a phenol
+
+c-xii-7-187
+= Azo dye test: an orange dye in alkaline solution near 273 K
+
+c-xii-7-189 !beyond
+= Oxidation of phenol by chromic acid to p-benzoquinone
+
+c-xii-7-190
+= Williamson synthesis of anisole from sodium phenoxide
+
+c-xii-7-191
+= Electron-withdrawing groups (−NO₂) make phenol more acidic; electron-donating groups (−CH₃) less
+
+## Ethers
+c-xii-7-193
+= Williamson synthesis: SN2, so the alkyl halide should be primary
+@ \text{R-ONa} | sodium alkoxide | -
+@ \text{R'-X} | alkyl halide | -
+
+c-xii-7-194
+= Sodium ethoxide with bromoethane gives ethoxyethane
+
+c-xii-7-195
+= A tertiary halide undergoes elimination instead, giving an alkene
+
+c-xii-7-196
+= Use the tertiary alkoxide with the primary halide
+
+c-xii-7-197
+= Anisole from sodium phenoxide and a methyl halide
+
+c-xii-7-198
+= Excess HI on heating: both groups become alkyl iodides
+
+c-xii-7-199
+= One mole of cold HI: the smaller alkyl group becomes the iodide (SN2)
+
+c-xii-7-200
+= The O–aryl bond does not break, so phenol and methyl iodide form
+
+c-xii-7-201
+= With a tertiary group the cleavage is SN1, so the tertiary iodide forms
+
+c-xii-7-202
+= Heated with PCl₅: two moles of chloroethane
+
+c-xii-7-203
+= Chlorine in the dark replaces α-hydrogens; light and excess chlorine give perchlorodiethyl ether
+
+c-xii-7-204
+= Ethers kept in air and light form explosive peroxides
+
+c-xii-7-205 !beyond
+= Boiling with dilute acid under pressure splits the ether into alcohols
+@ p | pressure | atm
+
+c-xii-7-206
+= Methoxy group directs to ortho and para; para is the main product
+@ o | ortho (the o-isomer is 2-bromoanisole) | -
+
+c-xii-7-207
+= Friedel–Crafts alkylation: ortho and para products
+
+c-xii-7-208
+= Friedel–Crafts acylation: mainly para (4-methoxyacetophenone)
+
+c-xii-7-209
+= Nitration: ortho and para nitroanisole
+
+c-xii-7-210
+= Used as a solvent and as an anaesthetic

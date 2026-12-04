@@ -1,0 +1,482 @@
+/* My exams, on Today and on its own page. The book's parts: a display-face number, the subject colour down the
+   side, ruled lists. No motion except the countdown's first count, which reduced motion and the keyboard skip. */
+
+.exam-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.exam-head h2 {
+  font-size: var(--step-1);
+}
+
+.exam-next {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--subject, var(--rule-2));
+}
+
+.exam-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  min-width: 4.5rem;
+}
+
+.exam-count-n {
+  font-family: var(--font-display);
+  font-size: calc(var(--step-4) * 1.2);
+  font-weight: 700;
+  color: var(--subject, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-count-unit {
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.exam-count-word {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  color: var(--subject, var(--ink));
+}
+
+.exam-next-name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.exam-next-paper {
+  display: block;
+  font-family: var(--font-body, inherit);
+  font-size: var(--step-0, 1rem);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.exam-next-when {
+  margin-top: 0.25rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.exam-plan,
+.exam-calm,
+.exam-plan-loading {
+  grid-column: 1 / -1;
+}
+
+.exam-calm {
+  padding: 0.875rem 1rem;
+  background: var(--paper-2);
+  border-radius: 3px;
+}
+
+.exam-calm-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  margin-bottom: 0.25rem;
+}
+
+.exam-ready p {
+  margin: 0;
+}
+
+.exam-meter {
+  height: 6px;
+  margin: 0.5rem 0 0.35rem;
+  background: var(--paper-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.exam-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--subject, var(--ink));
+  transform-origin: left;
+}
+
+.exam-ready-note {
+  font-size: var(--step--1);
+}
+
+.exam-actions {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.exam-actions li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.exam-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.25rem;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+}
+
+.exam-action > svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--subject, var(--ink-2));
+}
+
+.exam-action-title {
+  display: block;
+  font-weight: 600;
+}
+
+.exam-action-why {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .exam-action:hover {
+    background: var(--paper-2);
+  }
+  .exam-action:hover .exam-action-title {
+    text-decoration: underline;
+  }
+}
+
+.exam-then {
+  margin-top: 0.875rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.exam-done {
+  margin-top: 1.25rem;
+}
+
+.exam-done h3 {
+  font-size: var(--step-0, 1rem);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.exam-done ul {
+  list-style: none;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+}
+
+.exam-done li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  padding: 0.4rem 0 0.4rem 0.625rem;
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid var(--subject, var(--rule-2));
+  color: var(--ink-2);
+}
+
+.exam-done-when {
+  font-size: var(--step--1);
+}
+
+/* Formula of the day */
+
+.fotd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0 0.25rem 0.625rem;
+  border-left: 3px solid var(--subject);
+  text-decoration: none;
+  color: inherit;
+  min-height: 2.75rem;
+  align-content: center;
+}
+
+.fotd-name {
+  font-weight: 600;
+  color: var(--subject);
+}
+
+.fotd-where {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .fotd:hover .fotd-name {
+    text-decoration: underline;
+  }
+}
+
+.fotd-math {
+  padding: 0.5rem 0 0 0.625rem;
+  overflow-x: auto;
+}
+
+/* The page */
+
+.exams-page {
+  max-width: 44rem;
+}
+
+.exam-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exam-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem 0 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--subject, var(--rule-2));
+  margin-top: 0.5rem;
+}
+
+.exam-list-done .exam-row {
+  border-left-width: 2px;
+}
+
+.exam-list-done .exam-row-name {
+  color: var(--ink-2);
+}
+
+.exam-row-name {
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.exam-row-when {
+  margin-top: 0.15rem;
+}
+
+.exam-row-meta {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.exam-row-count {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.exam-row-notes {
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.exam-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-left: -0.5rem;
+}
+
+.exam-row-ask {
+  font-weight: 600;
+  padding: 0 0.5rem;
+}
+
+/* The form */
+
+.exam-form {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.exam-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.exam-field > label,
+.exam-chapters > legend {
+  font-weight: 600;
+}
+
+.exam-hint {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.exam-problem {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.exam-field[data-problem] .field {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.exam-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+}
+
+@media (min-width: 30rem) {
+  .exam-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.exam-notes {
+  min-height: 5rem;
+  padding: 0.5rem 0.625rem;
+  resize: vertical;
+}
+
+.exam-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+
+.exam-chip {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  font-size: var(--step--1);
+}
+
+.exam-chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) {
+  .exam-chip:hover:not([aria-pressed='true']) {
+    background: var(--paper-3);
+  }
+}
+
+.exam-chapters {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.exam-chapters > .exam-hint {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.exam-chapters details {
+  border-top: 1px solid var(--rule);
+}
+
+.exam-chapters details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+
+.exam-chapters summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exam-chapters-count {
+  margin-left: 0.35em;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.exam-chapters ul {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.exam-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.exam-check input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  accent-color: var(--ink);
+}
+
+.exam-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (pointer: coarse) {
+  .exam-chip,
+  .exam-check {
+    min-height: 2.75rem;
+  }
+  .exam-check {
+    align-items: center;
+  }
+  .exam-check input {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 25rem) {
+  .exam-next {
+    column-gap: 0.75rem;
+    padding-left: 0.625rem;
+  }
+  .exam-count {
+    min-width: 3.5rem;
+  }
+  .exam-form-actions .btn {
+    flex: 1 1 auto;
+  }
+}

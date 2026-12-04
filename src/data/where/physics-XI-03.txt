@@ -1,0 +1,755 @@
+# Physics XI, 3. Laws of Motion
+@ N | normal reaction | N
+@ T | tension in the string | N
+@ \mu | coefficient of friction | no unit
+@ \mu_s | coefficient of static friction | no unit
+@ \mu_k | coefficient of kinetic friction | no unit
+@ f | force of friction | N
+@ f_s | force of static friction | N
+@ f_k | force of kinetic (sliding) friction | N
+@ f_{max} | limiting (maximum static) friction | N
+@ M | mass of the second body | kg
+@ \vec J | impulse | N s | v
+@ J | impulse | N s
+@ \Delta\vec p | change in momentum | kg m s⁻¹ | v
+@ \Delta p | change in momentum | kg m s⁻¹
+@ \Delta t | time interval | s
+@ \lambda | angle of friction | rad
+@ \alpha | angle of repose | rad
+@ l | length | m
+@ h | height | m
+
+## Momentum and Newton’s Laws
+p-xi-3-13
+= Classical mechanics: mass constant and speed much less than c (v ≪ c)
+= p is along v
+
+p-xi-3-14
+= In an inertial frame of reference
+= ΣF is the vector sum of all external forces on the body
+
+p-xi-3-15
+= Inertial frame; mass constant
+= x, y, z are any three perpendicular directions
+@ F_x | component of the net force along x | N
+@ F_y | component of the net force along y | N
+@ F_z | component of the net force along z | N
+@ a_x | component of the acceleration along x | m s⁻²
+@ a_y | component of the acceleration along y | m s⁻²
+@ a_z | component of the acceleration along z | m s⁻²
+
+p-xi-3-16
+= Inertial frame
+= k = 1 when F is in newtons, p in kg m s⁻¹ and t in seconds
+@ k | constant of proportionality | no unit
+
+p-xi-3-18
+= Speeds comparable with c; reduces to m = m₀ when v ≪ c
+@ m | relativistic mass at speed v | kg
+@ m_0 | rest mass | kg
+@ v | speed of the body | m s⁻¹
+
+p-xi-3-20
+= Any two bodies interacting, in contact or at a distance
+= The two forces act on different bodies, so they never cancel
+@ \vec F_{AB} | force on A due to B | N | v
+@ \vec F_{BA} | force on B due to A | N | v
+
+p-xi-3-21
+= Isolated system of two bodies (no external force)
+@ \vec p_A | momentum of body A | kg m s⁻¹ | v
+@ \vec p_B | momentum of body B | kg m s⁻¹ | v
+@ \vec F_{AB} | force on A due to B | N | v
+@ \vec F_{BA} | force on B due to A | N | v
+
+p-xi-3-22
+= Near the Earth's surface, where g is taken as constant
+= Weight acts vertically downward, towards the centre of the Earth
+@ W | weight | N
+
+p-xi-3-23
+= Conversions between units of force; 1 kgf uses g = 9.8 m s⁻²
+
+p-xi-3-24
+= Inertial frame; mass constant
+@ F_{net} | net (resultant) force on the body | N
+
+p-xi-3-25
+= Constant force acting for time t
+@ v | final velocity | m s⁻¹
+
+p-xi-3-26
+= Constant stopping force; the body comes to rest
+@ v | initial speed of the body | m s⁻¹
+@ t | time taken to stop | s
+@ s | stopping distance | m
+@ F | magnitude of the stopping force | N
+
+p-xi-3-27
+= a is measured upward as positive
+= String light (massless) and inextensible
+@ m | mass hanging from the rope | kg
+@ a | upward acceleration of the mass | m s⁻²
+
+p-xi-3-28
+= Uniform rope pulled by F on a smooth surface
+= x measured from the pulled end
+@ T | tension at distance x from the pulled end | N
+@ x | distance from the pulled end | m
+@ F | force pulling the rope | N
+@ L | length of the rope | m
+
+## Impulse and Conservation of Momentum
+p-xi-3-29
+= Force that varies with time; area taken between the graph and the time axis
+@ F | force | N
+
+p-xi-3-30
+= Average force over the time of impact
+@ F_{av} | average force | N
+@ v | final velocity | m s⁻¹
+
+p-xi-3-31
+= Elastic collision at normal incidence: the body rebounds with the same speed
+= Take the direction of rebound as positive
+@ v | speed after rebound | m s⁻¹
+@ u | speed before impact | m s⁻¹
+
+p-xi-3-32
+= Each particle is stopped by the target and does not bounce back
+@ F | average force on the target | N
+@ n | number of particles (bullets) in time t | no unit
+@ m | mass of each particle | kg
+@ v | speed of each particle | m s⁻¹
+@ m_{rate} | mass striking per second | kg s⁻¹
+
+p-xi-3-33
+= The jet is stopped by the wall (does not rebound); force doubles if it rebounds with the same speed
+@ F | force of the jet on the wall | N
+@ \rho | density of the liquid | kg m⁻³
+@ A | area of cross-section of the jet | m²
+@ v | speed of the jet | m s⁻¹
+
+p-xi-3-34
+= No net external force on the system
+@ \vec p_i | total initial momentum (summed over the bodies) | kg m s⁻¹ | v
+@ \vec p_f | total final momentum (summed over the bodies) | kg m s⁻¹ | v
+@ \vec F_{ext} | net external force on the system | N | v
+
+p-xi-3-35
+= No net external force on the two bodies (collision or explosion)
+@ \vec u_1 | velocity of the first body before | m s⁻¹ | v
+@ \vec u_2 | velocity of the second body before | m s⁻¹ | v
+@ \vec v_1 | velocity of the first body after | m s⁻¹ | v
+@ \vec v_2 | velocity of the second body after | m s⁻¹ | v
+
+p-xi-3-36
+= Gun and bullet initially at rest; no external horizontal force
+@ \vec v_{gun} | recoil velocity of the gun | m s⁻¹ | v
+@ m | mass of the bullet | kg
+@ M | mass of the gun | kg
+@ \vec v_{bullet} | velocity of the bullet | m s⁻¹ | v
+
+p-xi-3-37
+= Gun and bullet initially at rest, so their momenta are equal and opposite
+@ K_{gun} | kinetic energy of the gun | J
+@ K_{bullet} | kinetic energy of the bullet | J
+@ m | mass of the bullet | kg
+@ M | mass of the gun | kg
+
+p-xi-3-38
+= Body at rest explodes into two parts; no external force
+@ m_1 | mass of the first part | kg
+@ m_2 | mass of the second part | kg
+@ v_1 | speed of the first part | m s⁻¹
+@ v_2 | speed of the second part | m s⁻¹
+@ K_1 | kinetic energy of the first part | J
+@ K_2 | kinetic energy of the second part | J
+
+p-xi-3-39
+= Block initially at rest; the bullet stays in the block (perfectly inelastic)
+= No external horizontal force during the impact
+@ v | common velocity just after impact | m s⁻¹
+@ m | mass of the bullet | kg
+@ u | velocity of the bullet before impact | m s⁻¹
+@ M | mass of the block | kg
+
+p-xi-3-40
+= Boat initially at rest; water resistance neglected
+@ v_{boat} | speed of the boat | m s⁻¹
+@ m | mass of the person | kg
+@ M | mass of the boat | kg
+@ v_{person} | speed of the person (relative to the ground) | m s⁻¹
+
+p-xi-3-41
+= No external horizontal force; boat and man start at rest
+= Displacements measured relative to the ground, except the man's relative to the boat
+@ \Delta x_{boat} | displacement of the boat | m
+@ m | mass of the man | kg
+@ M | mass of the boat | kg
+@ \Delta x_{man/boat} | displacement of the man relative to the boat | m
+
+p-xi-3-42
+= No external force along the motion
+@ M | mass of the remaining body | kg
+@ m | mass ejected | kg
+@ u | velocity of the whole body before | m s⁻¹
+@ v | velocity of the remaining body after | m s⁻¹
+@ v_{rel} | velocity of the ejected mass relative to the remaining body | m s⁻¹
+
+## Connected Bodies and Pulleys
+== Light inextensible strings and light frictionless pulleys, unless stated otherwise
+p-xi-3-92
+= Smooth horizontal surface; force applied to the first block
+@ F | force applied | N
+
+p-xi-3-93
+= Smooth surface; F pushes block m₁, which pushes m₂
+@ N | contact force between the blocks | N
+@ F | force applied on the first block | N
+
+p-xi-3-94
+= Smooth surface; F pulls the first block, the second trails behind
+@ T | tension in the string between the blocks | N
+@ F | force pulling the first block | N
+
+p-xi-3-95
+= Light inextensible string over a light frictionless pulley; m₁ > m₂
+@ a | acceleration of each mass | m s⁻²
+
+p-xi-3-96
+= Light inextensible string over a light frictionless pulley
+
+p-xi-3-97
+= Light frictionless pulley; both strings vertical
+@ F | force on the pulley's support | N
+
+p-xi-3-98
+= Atwood machine with a light frictionless pulley
+@ a_{cm} | acceleration of the centre of mass | m s⁻²
+
+p-xi-3-99
+= m₁ on a smooth horizontal table, m₂ hanging; light string and pulley
+@ m_1 | mass on the table | kg
+@ m_2 | hanging mass | kg
+@ a | acceleration of the system | m s⁻²
+
+p-xi-3-100
+= m₁ on a rough table (coefficient μ), m₂ hanging; the system moves (m₂ > μm₁)
+@ m_1 | mass on the table | kg
+@ m_2 | hanging mass | kg
+@ a | acceleration of the system | m s⁻²
+
+p-xi-3-101
+= m₁ on a smooth incline, m₂ hanging; light string and pulley at the top
+@ m_1 | mass on the incline | kg
+@ m_2 | hanging mass | kg
+@ \theta | angle of the incline with the horizontal | rad
+@ a | acceleration of the system | m s⁻²
+
+p-xi-3-102
+= m₁ on a rough incline and moving up it; m₂ hanging
+@ m_1 | mass on the incline | kg
+@ m_2 | hanging mass | kg
+@ \theta | angle of the incline with the horizontal | rad
+@ a | acceleration of the system | m s⁻²
+
+p-xi-3-103
+= Smooth inclines; light string over a pulley at the common top
+@ m_1 | mass on the first incline | kg
+@ m_2 | mass on the second incline | kg
+@ \theta_1 | angle of the first incline | rad
+@ \theta_2 | angle of the second incline | rad
+@ a | acceleration of the system | m s⁻²
+
+p-xi-3-104
+= Smooth surface; light strings; F pulls the first block
+@ a | acceleration of the blocks | m s⁻²
+@ F | force pulling the first block | N
+@ m_3 | mass of the third block | kg
+@ T_{12} | tension in the string between the first and second blocks | N
+
+p-xi-3-105
+= Lift accelerating upward (or moving down and slowing)
+@ N | normal reaction of the floor (apparent weight) | N
+@ m | mass of the person | kg
+@ a | acceleration of the lift | m s⁻²
+
+p-xi-3-106
+= Lift accelerating downward, with a ≤ g
+@ N | normal reaction of the floor (apparent weight) | N
+@ m | mass of the person | kg
+@ a | acceleration of the lift | m s⁻²
+
+p-xi-3-107
+= First: lift at rest or at constant velocity; second: free fall
+@ N | normal reaction of the floor (apparent weight) | N
+@ m | mass of the person | kg
+@ a | acceleration of the lift | m s⁻²
+
+p-xi-3-108
+= + when the lift accelerates upward, − when it accelerates downward
+@ T | tension in the cable | N
+@ M | mass of the lift | kg
+@ m | mass of the load in the lift | kg
+@ a | acceleration of the lift | m s⁻²
+
+p-xi-3-109
+= + when the lift accelerates upward, − when downward
+@ R | reading of the spring balance | N
+@ m | mass hanging from the balance | kg
+@ a | acceleration of the lift | m s⁻²
+
+## Newton’s Laws & Friction
+p-xi-3-1
+= Inertial frame; F = ma needs the mass to be constant
+@ \vec F | net external force | N | v
+
+p-xi-3-2
+= Any force over a time interval; for a constant force J = FΔt
+@ \vec F | force acting | N | v
+@ \Delta\vec p | change in momentum | kg m s⁻¹ | v
+
+p-xi-3-3
+= Body at rest on a surface; equality holds only when about to slide (limiting friction)
+
+p-xi-3-4
+= Body sliding over the surface; nearly independent of speed and area
+
+p-xi-3-5
+= Uniform circular motion; the force points towards the centre
+@ F_c | centripetal force | N
+@ v | speed of the body | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-7
+= Block on the point of sliding
+@ \theta | angle of friction | rad
+
+p-xi-3-8
+= Smooth incline; acceleration down the slope
+@ \theta | angle of the incline with the horizontal | rad
+@ a | acceleration down the incline | m s⁻²
+
+p-xi-3-9
+= Rough incline, block sliding down (tan θ > μ)
+@ \theta | angle of the incline with the horizontal | rad
+@ a | acceleration down the incline | m s⁻²
+
+p-xi-3-10
+= Rough incline, block moving up (retardation)
+@ \theta | angle of the incline with the horizontal | rad
+@ a | retardation of the block | m s⁻²
+
+p-xi-3-11
+= Rough horizontal floor; pull at θ above the horizontal; block just starts to move
+@ F | pull needed | N
+@ \theta | angle of the pull above the horizontal | rad
+
+p-xi-3-6
+= No friction needed at this speed; θ is the angle of banking
+@ v | optimum speed on the banked road | m s⁻¹
+@ r | radius of the curve | m
+@ \theta | angle of banking | rad
+
+## Equilibrium of Concurrent Forces
+p-xi-3-47
+= Particle in equilibrium: all forces pass through one point
+@ F_x | components of the forces along x | N
+@ F_y | components of the forces along y | N
+
+p-xi-3-48
+= Three concurrent coplanar forces in equilibrium
+= Each angle is the angle between the other two forces
+@ F_1 | first force | N
+@ F_2 | second force | N
+@ F_3 | third force | N
+@ \alpha | angle between F₂ and F₃ | rad
+@ \beta | angle between F₃ and F₁ | rad
+@ \gamma | angle between F₁ and F₂ | rad
+
+p-xi-3-49
+= Three concurrent forces in equilibrium: they form a closed triangle
+@ \vec F_1 | first force | N | v
+@ \vec F_2 | second force | N | v
+@ \vec F_3 | third force | N | v
+
+p-xi-3-50
+= Weight hung at the midpoint of a light string; both halves at θ to the horizontal
+@ T | tension in each half of the string | N
+@ \theta | angle of each half with the horizontal | rad
+
+p-xi-3-51
+= Smooth vertical wall; string at θ to the vertical
+@ T | tension in the string | N
+@ \theta | angle of the string with the vertical | rad
+@ N | normal reaction of the wall | N
+
+p-xi-3-52
+= Weight W in equilibrium under two strings; angles measured from the horizontal
+@ T_1 | tension in the first string | N
+@ T_2 | tension in the second string | N
+@ \alpha | angle of the first string with the horizontal | rad
+@ \beta | angle of the second string with the horizontal | rad
+@ W | weight supported | N
+
+p-xi-3-53
+= Parallelogram law apparatus: two forces at angle θ balance a weight W
+@ R | resultant of the two forces | N
+@ F_1 | first force | N
+@ F_2 | second force | N
+@ \theta | angle between the two forces | rad
+@ W | weight hung | N
+
+p-xi-3-54
+= Smooth incline; F acts up along the plane
+@ F | force along the incline that holds the block | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-55
+= Roller on a smooth incline; F along the plane
+@ F | force along the incline | N
+@ W | weight of the roller | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-56
+= Smooth incline; F horizontal
+@ F | horizontal force holding the block | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-57
+= Uniform ladder against a smooth wall on a rough floor, about to slip
+@ N_G | normal reaction of the ground | N
+@ W | weight of the ladder | N
+@ f | friction at the foot | N
+@ N_W | normal reaction of the wall | N
+@ \theta | angle of the ladder with the ground | rad
+
+p-xi-3-58
+= Uniform ladder, smooth wall, rough floor
+@ \mu_{min} | least coefficient of friction at the floor | no unit
+@ \theta | angle of the ladder with the ground | rad
+
+p-xi-3-59
+= Uniform ladder against a smooth wall; torques taken about the foot
+@ N_W | normal reaction of the wall | N
+@ W | weight of the ladder | N
+@ \theta | angle of the ladder with the ground | rad
+@ L | length of the ladder | m
+@ w | weight of the person | N
+@ x | distance of the person along the ladder from the foot | m
+@ f | friction at the foot | N
+@ N_G | normal reaction of the ground | N
+
+## Friction
+p-xi-3-60
+= Body just about to slide
+
+p-xi-3-61
+= Body just about to slide (limiting friction)
+
+p-xi-3-62
+= Laws of limiting (and kinetic) friction for dry surfaces
+
+p-xi-3-63
+= Horizontal surface, no other vertical force, no vertical acceleration
+
+p-xi-3-64
+= Block on an incline at θ to the horizontal
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-65
+= R is the total reaction of the surface; λ when friction is limiting
+@ R | resultant of normal reaction and friction (total reaction) | N
+
+p-xi-3-66
+= α is the steepest incline on which the body stays at rest
+
+p-xi-3-67
+= Same surfaces; static friction
+
+p-xi-3-68
+= Block at rest on the incline: friction adjusts to balance mg sin θ
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-69
+= Block on the point of sliding down the incline
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-70
+= Horizontal rough surface; F horizontal and larger than limiting friction
+@ F | horizontal push | N
+
+p-xi-3-71
+= Body sliding on a rough horizontal surface with no applied force
+@ a | acceleration (negative: a retardation) | m s⁻²
+
+p-xi-3-72
+= Body sliding on a rough horizontal surface until it stops
+@ s | stopping distance | m
+@ u | initial speed | m s⁻¹
+
+p-xi-3-73
+= Body sliding on a rough horizontal surface until it stops
+@ t | time to stop | s
+@ u | initial speed | m s⁻¹
+
+p-xi-3-74
+= Block resting on an accelerating horizontal platform; static friction alone accelerates it
+@ a_{max} | greatest acceleration without slipping | m s⁻²
+
+p-xi-3-75
+= Rough incline; block moving up at constant velocity (or just starting to)
+@ F | force along the incline | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-76
+= Rough incline steeper than the angle of friction (tan θ > μ)
+@ F | force along the incline | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-77
+= Rough incline; pull F parallel to the incline, block moving up
+@ a | acceleration up the incline | m s⁻²
+@ F | pull along the incline | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-78
+= Rough incline; horizontal push; block just moving up
+@ F | horizontal force | N
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-79
+= Rough floor; pull at θ above the horizontal; block about to move
+@ F | pull | N
+@ \theta | angle of the pull above the horizontal | rad
+
+p-xi-3-80
+= Push at θ below the horizontal
+@ F | push | N
+@ \theta | angle of the push below the horizontal | rad
+
+p-xi-3-81
+= Rough horizontal floor; least pull is at the angle of friction
+@ F_{min} | least force needed to drag the body | N
+@ \theta | angle of the pull above the horizontal | rad
+
+p-xi-3-82
+= Rough floor; pull at θ above the horizontal, larger than needed to move the body
+@ a | acceleration of the body | m s⁻²
+@ F | pull | N
+@ \theta | angle of the pull above the horizontal | rad
+
+p-xi-3-83
+= Rough incline, block released from rest and sliding down (tan θ > μ)
+@ t | time to slide down | s
+@ l | length of the incline | m
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-84
+= Rough incline, block released from rest at the top
+@ v | speed at the bottom | m s⁻¹
+@ l | length of the incline | m
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-85
+= Same incline length, both starting from rest
+@ t_{rough} | time to slide down the rough incline | s
+@ t_{smooth} | time to slide down the smooth incline | s
+@ \theta | angle of the incline with the horizontal | rad
+
+p-xi-3-86
+= Block pressed against a rough vertical wall by a horizontal force F
+@ F | horizontal force pressing the block | N
+@ N | normal reaction of the wall | N
+
+p-xi-3-87
+= Upper block on a lower block on a smooth floor; force on the lower block
+@ F_{crit} | largest force before the upper block slips | N
+@ m | mass of the upper block | kg
+@ M | mass of the lower block | kg
+@ \mu_s | coefficient of static friction between the blocks | no unit
+
+p-xi-3-88
+= Uniform chain partly hanging over the edge of a rough table
+@ l_{hang} | length hanging when the chain starts to slide | m
+@ L | total length of the chain | m
+
+p-xi-3-90
+= Kinetic friction over a displacement s on a horizontal surface
+@ W_f | work done by friction | J
+@ f | kinetic friction | N
+@ s | displacement | m
+
+p-xi-3-91
+= Level road; braking force is friction alone, μ constant
+@ s | braking distance | m
+@ v | speed when the brakes are applied | m s⁻¹
+
+## Dynamics of Circular Motion
+p-xi-3-116
+= Uniform circular motion
+@ F_c | centripetal force | N
+@ v | speed | m s⁻¹
+@ r | radius of the circle | m
+@ \omega | angular speed | rad s⁻¹
+@ T | time period of one revolution | s
+
+p-xi-3-117
+= The centripetal force is always perpendicular to the displacement
+@ W | work done by the centripetal force | J
+@ \vec F_c | centripetal force | N | v
+@ \vec s | displacement | m | v
+
+p-xi-3-119
+= Stone whirled in a horizontal circle; gravity's effect neglected
+@ v | speed of the stone | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-120
+= Level circular road; friction alone provides the centripetal force
+@ v_{max} | greatest safe speed | m s⁻¹
+@ r | radius of the curve | m
+
+p-xi-3-121
+= Banked road with friction; friction acts down the slope at this speed
+@ v_{max} | greatest safe speed | m s⁻¹
+@ r | radius of the curve | m
+@ \theta | angle of banking | rad
+
+p-xi-3-122
+= Banked road with friction, tan θ > μ; friction acts up the slope
+@ v_{min} | least speed without sliding down | m s⁻¹
+@ r | radius of the curve | m
+@ \theta | angle of banking | rad
+
+p-xi-3-123
+= Banked road without friction (optimum speed)
+@ \theta | angle of banking | rad
+@ v | speed of the vehicle | m s⁻¹
+@ r | radius of the curve | m
+
+p-xi-3-124
+= Banked road with friction f acting down the slope
+@ \theta | angle of banking | rad
+@ v | speed of the vehicle | m s⁻¹
+@ r | radius of the curve | m
+
+p-xi-3-125
+= Small banking angle, so sin θ ≈ tan θ ≈ h/l
+@ \theta | angle of banking | rad
+@ h | height of the outer rail above the inner | m
+@ l | distance between the rails (gauge) | m
+@ v | speed of the train | m s⁻¹
+@ r | radius of the curve | m
+
+p-xi-3-126
+= Cyclist on a level road; θ measured from the vertical
+@ \theta | angle the cyclist leans from the vertical | rad
+@ v | speed of the cyclist | m s⁻¹
+@ r | radius of the turn | m
+
+p-xi-3-127
+= Vehicle on a level curve; enough friction that it doesn't skid first
+@ v_{max} | speed at which the vehicle would overturn | m s⁻¹
+@ r | radius of the curve | m
+@ d | distance between the wheels | m
+@ h | height of the centre of gravity above the road | m
+
+p-xi-3-128
+= Vehicle on a level curve, comparing skidding and overturning
+@ d | distance between the wheels | m
+@ h | height of the centre of gravity above the road | m
+
+p-xi-3-129
+= Vehicle at the top of a convex bridge; contact lost when v reaches √(gr)
+@ N | normal reaction of the bridge | N
+@ v | speed of the vehicle | m s⁻¹
+@ r | radius of curvature of the bridge | m
+
+p-xi-3-130
+= Vehicle at the lowest point of a concave road
+@ N | normal reaction of the road | N
+@ v | speed of the vehicle | m s⁻¹
+@ r | radius of curvature | m
+
+p-xi-3-131
+= Rider on the vertical wall of a rotating drum; friction holds the weight
+@ N | normal reaction of the wall | N
+@ v | speed of the rider | m s⁻¹
+@ r | radius of the drum | m
+
+p-xi-3-132
+= Body on a light string in a vertical circle, at the lowest point
+@ T_B | tension at the lowest point | N
+@ v_B | speed at the lowest point | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-133
+= Body on a light string in a vertical circle, at the highest point
+@ T_T | tension at the highest point | N
+@ v_T | speed at the highest point | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-134
+= Body on a string in a vertical circle; the string stays taut at the top
+@ v_T | speed at the highest point | m s⁻¹
+@ r | radius of the circle | m
+@ T_T | tension at the highest point | N
+
+p-xi-3-135
+= Body on a string completing a vertical circle; air resistance neglected
+@ v_B | speed at the lowest point | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-136
+= Vertical circle with no friction or air resistance (mechanical energy conserved)
+@ v | speed at height h | m s⁻¹
+@ v_B | speed at the lowest point | m s⁻¹
+@ h | height above the lowest point | m
+
+p-xi-3-137
+= Vertical circle with no losses; θ measured from the lowest point
+@ v | speed at angle θ | m s⁻¹
+@ v_B | speed at the lowest point | m s⁻¹
+@ r | radius of the circle | m
+@ \theta | angle of the string from the downward vertical | rad
+
+p-xi-3-138
+= Vertical circle; θ measured from the lowest point
+@ T | tension in the string | N
+@ v | speed at angle θ | m s⁻¹
+@ r | radius of the circle | m
+@ \theta | angle of the string from the downward vertical | rad
+
+p-xi-3-139
+= Body on a string completing a vertical circle with no losses
+@ T_B | tension at the lowest point | N
+@ T_T | tension at the highest point | N
+
+p-xi-3-140
+= Body just completing a vertical circle (least speeds)
+@ T_T | tension at the highest point | N
+@ T_B | tension at the lowest point | N
+
+p-xi-3-141
+= String stays taut while swinging no higher than the level of the centre
+@ v_B | speed at the lowest point | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-142
+= Vertical circle with no losses; string horizontal
+@ T | tension when the string is horizontal | N
+@ v_B | speed at the lowest point | m s⁻¹
+@ r | radius of the circle | m
+
+p-xi-3-143
+= Frictionless loop-the-loop track; released from rest
+@ h_{min} | least release height above the lowest point | m
+@ r | radius of the loop | m
+
+p-xi-3-144
+= Coin or block on a horizontal turntable; static friction provides the centripetal force
+@ \omega | angular speed of the turntable | rad s⁻¹
+@ r | distance from the axis | m
+@ \omega_{max} | greatest angular speed without slipping | rad s⁻¹

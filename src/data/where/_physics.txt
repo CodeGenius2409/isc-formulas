@@ -1,0 +1,29 @@
+# Physics: symbols that mean the same thing in every chapter unless a chapter or formula says otherwise.
+# Format: see scripts/where/lib.mjs. Units as ISC writes them.
+@ m | mass | kg
+@ t | time | s
+@ g | acceleration due to gravity | m s⁻² | k:g
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ e | charge of an electron (magnitude) | C | k:e
+@ G | universal gravitational constant | N m² kg⁻² | k:G
+@ \varepsilon_0 | permittivity of free space | C² N⁻¹ m⁻² | k:eps0
+@ \epsilon_0 | permittivity of free space | C² N⁻¹ m⁻² | k:eps0
+@ \mu_0 | permeability of free space | T m A⁻¹ | k:mu0
+@ N_A | Avogadro constant | mol⁻¹ | k:NA
+@ k_B | Boltzmann constant | J K⁻¹ | k:kB
+@ \theta | angle | rad
+@ v | speed | m s⁻¹
+@ \vec v | velocity | m s⁻¹ | v
+@ u | initial velocity | m s⁻¹
+@ a | acceleration | m s⁻²
+@ \vec a | acceleration | m s⁻² | v
+@ F | force | N
+@ \vec F | force | N | v
+@ s | displacement | m
+@ r | radius | m
+@ \omega | angular velocity | rad s⁻¹
+@ \vec p | linear momentum | kg m s⁻¹ | v
+@ W | work done | J
+@ K | kinetic energy | J
+@ m_1 | mass of the first body | kg
+@ m_2 | mass of the second body | kg

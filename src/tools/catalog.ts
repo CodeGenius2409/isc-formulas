@@ -2,7 +2,7 @@
 // chapter or formula opens them. No tool code lives here, so the contents, search and formula pages
 // can name a tool without loading it. src/sims/registry.ts loads them.
 import type { ClassLevel, SubjectId } from '../data/types';
-import { SIM_PREFILL, SIM_TOOLS } from './catalog-sims';
+import { SIM_TOOLS } from './catalog-sims';
 
 export type ToolId = 'boolean' | 'baseconv' | 'matrices' | 'lines-planes' | 'optics' | 'periodic' | 'titration-lab' | 'salt-analysis';
 
@@ -17,7 +17,7 @@ export interface ToolPlace {
 
 /** The older simulators, upgraded in v10: they have chapters, search words and a syllabus line too. */
 export type SimToolId =
-  | 'atwood' | 'inclined' | 'collision' | 'projectile' | 'spring' | 'shm' | 'wave' | 'circuits' | 'capacitor' | 'lcr' | 'snell' | 'ydse' | 'bohr' | 'photoelectric' | 'radioactive'
+  | 'vernier' | 'atwood' | 'inclined' | 'collision' | 'projectile' | 'spring' | 'shm' | 'wave' | 'circuits' | 'capacitor' | 'lcr' | 'snell' | 'ydse' | 'bohr' | 'photoelectric' | 'radioactive'
   | 'ph' | 'molality' | 'titration' | 'gaslaw' | 'equilibrium' | 'kinetics' | 'arrhenius' | 'nernst'
   | 'binomial' | 'binomialprob' | 'quadratic' | 'complex' | 'trig' | 'combinatorics' | 'derivative' | 'integral' | 'limits' | 'vectors' | 'plotter'
   | 'logic' | 'adder';
@@ -152,53 +152,4 @@ export function toolsForUnit(subject: SubjectId, level: ClassLevel, unit: number
 
 export function toolsForSubject(subject: SubjectId): ToolEntry[] {
   return TOOLS.filter((t) => t.subject === subject || t.places.some((p) => p.subject === subject));
-}
-
-interface FormulaPlace {
-  id: string;
-  subject: SubjectId;
-  classLevel: ClassLevel;
-  unitNumber: number;
-  subtopic: string;
-}
-
-/**
- * Formulas that open a tool already set up. Lens formulas open the bench with a convex lens, mirror
- * formulas with a concave mirror, and so on; anything else in a linked section opens it as it was.
- */
-const PREFILL: Record<string, string> = {
-  'p-xii-6-1': 'el=concave-mirror&f=15&u=-30',
-  'p-xii-6-2': 'el=concave-mirror&f=15&u=-25',
-  'p-xii-6-25': 'el=concave-mirror&f=15&u=-30',
-  'p-xii-6-26': 'el=concave-mirror&f=15&u=-30',
-  'p-xii-6-28': 'el=concave-mirror&f=15&u=-20',
-  'p-xii-6-3': 'el=convex-lens&f=15&u=-30',
-  'p-xii-6-23': 'el=convex-lens&f=15&u=-20',
-  'p-xii-6-48': 'el=convex-lens&f=15&u=-30',
-  'p-xii-6-49': 'el=convex-lens&f=15&u=-20',
-  'p-xii-6-5': 'el=convex-lens&f=25&u=-40',
-  'p-xii-6-140': 'el=convex-lens&f=25&u=-40',
-  'p-xii-6-13': 'el=convex-lens&f=20&u=-40&second=concave-lens&f2=-30&d=0',
-  'p-xii-6-14': 'el=convex-lens&f=20&u=-40&second=concave-lens&f2=-30&d=0',
-  'p-xii-6-56': 'el=convex-lens&f=20&u=-40&second=convex-lens&f2=30&d=0',
-  'p-xii-6-57': 'el=convex-lens&f=20&u=-40&second=convex-lens&f2=30&d=20',
-  'p-xii-6-58': 'el=convex-lens&f=20&u=-40&second=convex-lens&f2=30&d=20',
-  'p-xii-6-127': 'mode=practical',
-  'p-xii-6-128': 'mode=practical',
-  'p-xii-6-129': 'mode=practical',
-};
-
-/** The tool a formula opens, if any, and the query it opens with. */
-export function toolForFormula(f: FormulaPlace): { tool: ToolEntry; query: string } | null {
-  return toolsForFormula(f)[0] ?? null;
-}
-
-/** Every tool a formula opens, the study tools first, each with the query it opens with. */
-export function toolsForFormula(f: FormulaPlace): { tool: ToolEntry; query: string }[] {
-  const out: { tool: ToolEntry; query: string }[] = [];
-  for (const tool of TOOLS) {
-    const place = tool.places.find((p) => p.subject === f.subject && p.level === f.classLevel && p.unit === f.unitNumber && (!p.sections || p.sections.includes(f.subtopic)));
-    if (place) out.push({ tool, query: (tool.id === 'optics' ? PREFILL[f.id] : SIM_PREFILL[tool.id]?.[f.id]) ?? '' });
-  }
-  return out;
 }

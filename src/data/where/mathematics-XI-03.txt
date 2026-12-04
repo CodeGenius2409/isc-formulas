@@ -1,0 +1,808 @@
+# Mathematics XI, 3. Coordinate Geometry
+# Maths symbols carry no units; the unit column is left empty (-).
+
+## Straight Lines
+@ x | x-coordinate of a point on the line | -
+@ y | y-coordinate of a point on the line | -
+@ x_{1} | x-coordinate of the given point | -
+@ y_{1} | y-coordinate of the given point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ m | slope of the line | -
+@ \theta | inclination of the line to the positive x-axis | -
+@ c | intercept on the y-axis (or the constant term) | -
+@ a | intercept on the x-axis (or coefficient of x) | -
+@ b | intercept on the y-axis (or coefficient of y) | -
+@ p | length of the perpendicular from the origin to the line | -
+@ \alpha | angle of that perpendicular with the positive x-axis | -
+@ d | the distance | -
+@ k | a constant | -
+@ h | a constant | -
+@ \Delta | the area of the triangle | -
+@ \lambda | a real parameter | -
+@ a_{1} | coefficient of x in the first line | -
+@ b_{1} | coefficient of y in the first line | -
+@ c_{1} | constant term of the first line | -
+@ a_{2} | coefficient of x in the second line | -
+@ b_{2} | coefficient of y in the second line | -
+@ c_{2} | constant term of the second line | -
+@ a_{3} | coefficient of x in the third line | -
+@ b_{3} | coefficient of y in the third line | -
+@ c_{3} | constant term of the third line | -
+@ m_{1} | slope of the first line | -
+@ m_{2} | slope of the second line | -
+m-xi-3-1
+= x₁ ≠ x₂ (the line is not vertical); θ ≠ 90°
+m-xi-3-2
+= Line through (x₁, y₁) with slope m (not vertical)
+m-xi-3-3
+= Two distinct points with x₁ ≠ x₂ and y₁ ≠ y₂
+m-xi-3-4
+= Any line that is not vertical
+m-xi-3-5
+= a, b ≠ 0: the line does not pass through the origin and is not parallel to an axis
+m-xi-3-6
+= p > 0 and 0 ≤ α < 2π
+m-xi-3-7
+= Line ax + by + c = 0 (a and b not both zero) and point (x₁, y₁)
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-8
+= Neither line vertical and m₁m₂ ≠ −1; gives the acute angle
+m-xi-3-9
+= Points (x₁, y₁) and (x₂, y₂)
+m-xi-3-10
+= m, n > 0: internal division in the ratio m : n
+@ m | ratio part next to the second point | -
+@ n | ratio part next to the first point | -
+m-xi-3-73
+= The coordinate axes
+m-xi-3-74
+= k is the distance (with sign) from the x-axis
+m-xi-3-75
+= h is the distance (with sign) from the y-axis
+m-xi-3-76
+= Any non-vertical line through the origin
+m-xi-3-77
+= θ ≠ 90°
+m-xi-3-78
+= Three points are collinear exactly when the determinant is zero
+@ x | x-coordinate of a point on the line | -
+@ y | y-coordinate of a point on the line | -
+m-xi-3-79
+= x₁ ≠ x₂
+m-xi-3-80
+= m ≠ 0 for the x-intercept
+m-xi-3-81
+= a ≠ 0
+@ a | the common intercept | -
+m-xi-3-82
+= a ≠ 0
+@ a | the intercept on the x-axis | -
+m-xi-3-83
+= a, b, c all non-zero
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-84
+= Normal form with p > 0
+m-xi-3-85
+= Line x cos α + y sin α = p
+m-xi-3-86
+= b ≠ 0 (the line is not vertical)
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-87
+= a, b, c all non-zero
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-88
+= c ≠ 0; choose the sign of the root so that the right side (p) is positive
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-89
+= c ≠ 0; the sign is chosen so that p > 0
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-90
+= Same a and b; k is fixed by one point on the new line
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xi-3-91
+= a and b swapped with one sign changed; k is fixed by one point on the new line
+@ a | coefficient of x in the given line | -
+@ b | coefficient of y in the given line | -
+m-xi-3-92
+= Through (x₁, y₁), parallel to ax + by + c = 0
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xi-3-93
+= Through (x₁, y₁), perpendicular to ax + by + c = 0
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xi-3-94
+= The lines are not parallel: a₁b₂ − a₂b₁ ≠ 0
+m-xi-3-95
+= Three lines, no two of them parallel
+m-xi-3-96
+= Each λ gives a line through the meeting point (the second line itself is missed)
+m-xi-3-97
+= All non-vertical lines through (x₁, y₁)
+m-xi-3-98
+= a and b fixed
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xi-3-99
+= Non-vertical lines
+m-xi-3-100
+= Two parallel lines with the same a and b
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+
+## Points & Coordinates
+@ x | x-coordinate | -
+@ y | y-coordinate | -
+@ x_{1} | x-coordinate of the first point (vertex A) | -
+@ y_{1} | y-coordinate of the first point | -
+@ x_{2} | x-coordinate of the second point (vertex B) | -
+@ y_{2} | y-coordinate of the second point | -
+@ x_{3} | x-coordinate of the third point (vertex C) | -
+@ y_{3} | y-coordinate of the third point | -
+@ x_{4} | x-coordinate of the fourth vertex | -
+@ y_{4} | y-coordinate of the fourth vertex | -
+@ d | the distance | -
+@ M | the midpoint | -
+@ m | ratio part next to the second point | -
+@ n | ratio part next to the first point | -
+@ \lambda | the ratio m : n | -
+@ G | the centroid | -
+@ I | the incentre | -
+@ O | the circumcentre | -
+@ A | vertex A | -
+@ B | vertex B | -
+@ C | vertex C | -
+@ D | vertex D (or the midpoint of BC) | -
+@ \Delta | the area of the triangle | -
+@ m_{AB} | slope of AB | -
+@ m_{BC} | slope of BC | -
+@ a | side BC (opposite A) | -
+@ b | side CA (opposite B) | -
+@ c | side AB (opposite C) | -
+m-xi-3-18
+= Point (x, y)
+m-xi-3-19
+= Point (x, y)
+m-xi-3-20
+= Both points on a line parallel to an axis
+m-xi-3-21
+= Points (x₁, y₁) and (x₂, y₂)
+m-xi-3-22
+= m ≠ n: external division in the ratio m : n
+m-xi-3-23
+= (x, y) on the line through the two points, x₁ ≠ x₂
+m-xi-3-24
+= y₂ ≠ 0; a negative value means external division
+m-xi-3-25
+= x₂ ≠ 0; a negative value means external division
+m-xi-3-26
+= Line ax + by + c = 0; λ > 0 internal, λ < 0 external
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+m-xi-3-27
+= The points dividing the segment in 1 : 2 and 2 : 1
+m-xi-3-28
+= Vertices (x₁, y₁), (x₂, y₂), (x₃, y₃)
+m-xi-3-29
+= a, b, c are the lengths of the sides opposite the vertices
+m-xi-3-30
+= Any triangle ABC
+m-xi-3-31
+= ABCD a parallelogram with diagonal AC
+m-xi-3-32
+= ABCD a parallelogram with diagonals AC and BD
+m-xi-3-33
+= Any quadrilateral ABCD
+m-xi-3-34
+= Quadrilateral with vertices taken in order
+m-xi-3-35
+= Quadrilateral with vertices taken in order
+m-xi-3-36
+= Right angle at B; slopes defined
+m-xi-3-37
+= Triangle ABC
+m-xi-3-38
+= Vertices (x₁, y₁), (x₂, y₂), (x₃, y₃); the modulus makes the area positive
+m-xi-3-39
+= Take the absolute value of the determinant
+m-xi-3-40
+= Third vertex at the origin
+m-xi-3-41
+= Vertices taken in order round the quadrilateral
+m-xi-3-42
+= Vertices taken in order round a simple polygon
+@ A | the area of the polygon | -
+@ n | number of vertices | -
+@ x_{i} | x-coordinate of the ith vertex | -
+@ y_{i} | y-coordinate of the ith vertex | -
+@ x_{i+1} | x-coordinate of the next vertex | -
+@ y_{i+1} | y-coordinate of the next vertex | -
+@ x_{n+1} | taken equal to x₁ | -
+@ y_{n+1} | taken equal to y₁ | -
+m-xi-3-43
+= A(x₁, y₁), B(x₂, y₂), C(x₃, y₃)
+m-xi-3-44
+= No two of the points on a vertical line
+m-xi-3-45
+= B lies between A and C
+m-xi-3-46
+= Equilateral triangle of side a
+@ a | the side | -
+m-xi-3-47 !beyond
+= Any triangle (the circumradius and inradius are not in the syllabus)
+@ R | radius of the circumcircle | -
+@ r | radius of the incircle | -
+@ s | the semi-perimeter | -
+m-xi-3-48
+= Point (x, y)
+m-xi-3-49
+= Point (x, y)
+m-xi-3-50
+= Points not on an axis
+m-xi-3-51 !beyond
+= D the midpoint of BC
+m-xi-3-52 !beyond
+= D the midpoint of BC
+
+## Shifting of Origin
+@ x | old x-coordinate | -
+@ y | old y-coordinate | -
+@ X | new x-coordinate | -
+@ Y | new y-coordinate | -
+@ h | x-coordinate of the new origin | -
+@ k | y-coordinate of the new origin | -
+@ f | the curve's equation f(x, y) = 0 (or a coefficient) | -
+@ O' | the new origin | -
+== Origin moved to O′(h, k); the axes stay parallel to the old ones
+m-xi-3-53
+m-xi-3-54
+m-xi-3-55
+m-xi-3-56
+= a ≠ 0 and b ≠ 0; no xy term
+@ a | coefficient of x² | -
+@ b | coefficient of y² | -
+@ g | half the coefficient of x | -
+@ f | half the coefficient of y | -
+@ c | constant term | -
+m-xi-3-57
+m-xi-3-58
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+
+## Slopes & Angles
+@ m | slope | -
+@ m' | slope of the required line | -
+@ \theta | the angle | -
+@ \alpha | the given angle | -
+@ m_{1} | slope of the first line | -
+@ m_{2} | slope of the second line | -
+@ m_{x\text{-axis}} | slope of the x-axis | -
+@ m_{y\text{-axis}} | slope of the y-axis | -
+@ l_{1} | the first line | -
+@ l_{2} | the second line | -
+@ a_{1} | coefficient of x in the first line | -
+@ b_{1} | coefficient of y in the first line | -
+@ c_{1} | constant term of the first line | -
+@ a_{2} | coefficient of x in the second line | -
+@ b_{2} | coefficient of y in the second line | -
+@ c_{2} | constant term of the second line | -
+m-xi-3-59
+= The x-axis is horizontal; the y-axis is vertical, so its slope is not defined
+m-xi-3-60
+= Inclination measured anticlockwise from the positive x-axis
+m-xi-3-61
+= b ≠ 0
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+m-xi-3-62
+= Both intercepts non-zero
+@ a | intercept on the x-axis | -
+@ b | intercept on the y-axis | -
+m-xi-3-63
+= Neither line vertical
+m-xi-3-64
+= Neither line vertical (or horizontal)
+m-xi-3-65
+= Lines a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 with non-zero coefficients
+m-xi-3-66
+= Lines with non-zero coefficients
+m-xi-3-67
+= Any two lines in general form
+m-xi-3-68
+= a₁a₂ + b₁b₂ ≠ 0 (else the lines are perpendicular)
+m-xi-3-69
+= Neither line vertical, m₁m₂ ≠ −1
+m-xi-3-70
+= θ is the inclination
+m-xi-3-71
+= Both signs give a line; m tan α ≠ ±1
+m-xi-3-72
+= One line vertical, the other of slope m ≠ 0
+
+## Distances & Angle Bisectors
+@ d | the distance | -
+@ a | coefficient of x | -
+@ b | coefficient of y | -
+@ c | constant term | -
+@ c_{1} | constant term of the first line | -
+@ c_{2} | constant term of the second line | -
+@ m | the common slope | -
+@ x | x-coordinate of the foot (or image) | -
+@ y | y-coordinate of the foot (or image) | -
+@ x_{1} | x-coordinate of the given point | -
+@ y_{1} | y-coordinate of the given point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ P | the first point | -
+@ Q | the second point | -
+@ a_{1} | coefficient of x in the first line | -
+@ b_{1} | coefficient of y in the first line | -
+@ a_{2} | coefficient of x in the second line | -
+@ b_{2} | coefficient of y in the second line | -
+@ h | the height | -
+@ \Delta | the area of the triangle | -
+@ B | vertex B | -
+@ C | vertex C | -
+== Line ax + by + c = 0 with a and b not both zero
+m-xi-3-101
+m-xi-3-102
+= Parallel lines with the same a and b
+m-xi-3-103
+= Parallel lines with the same slope m
+m-xi-3-104
+= Foot of the perpendicular from (x₁, y₁)
+m-xi-3-105
+= Image of (x₁, y₁) in the line
+m-xi-3-106
+= Neither point on the line
+m-xi-3-107
+= c ≠ 0 (the line does not pass through the origin)
+m-xi-3-108
+= Two intersecting lines; the two signs give the two bisectors
+@ x | x-coordinate of a point on a bisector | -
+@ y | y-coordinate of a point on a bisector | -
+m-xi-3-109
+= Write both lines with c₁, c₂ > 0 first
+m-xi-3-110
+= Line y = mx + c and point (x₁, y₁)
+m-xi-3-111
+= Height to the side BC of a triangle
+
+## Locus
+@ P | the moving point | -
+@ x | x-coordinate of P | -
+@ y | y-coordinate of P | -
+@ h | x-coordinate of P while working | -
+@ k | y-coordinate of P while working (or a constant) | -
+@ A | a fixed point | -
+@ B | a fixed point | -
+@ C | the fixed centre | -
+@ r | the fixed distance | -
+@ d | the fixed distance | -
+@ a | coefficient of x (or half the constant sum) | -
+@ b | coefficient of y | -
+@ c | constant term | -
+@ F_{1} | the first fixed point (focus) | -
+@ F_{2} | the second fixed point (focus) | -
+@ x_{1} | x-coordinate of A | -
+@ y_{1} | y-coordinate of A | -
+@ x_{2} | x-coordinate of B | -
+@ y_{2} | y-coordinate of B | -
+== The locus is the set of all points satisfying the condition, and only those
+m-xi-3-112
+m-xi-3-113
+m-xi-3-114
+= A(x₁, y₁) and B(x₂, y₂) distinct
+m-xi-3-115
+= r > 0
+m-xi-3-116
+= d > 0
+m-xi-3-117
+= k > 0 and k ≠ 1 (k = 1 gives the perpendicular bisector)
+m-xi-3-118
+= 2a greater than the distance between the fixed points
+m-xi-3-119
+= 2a less than the distance between the fixed points
+m-xi-3-120
+= A and B distinct; P different from A and B
+m-xi-3-121
+= k > 0
+
+## Circles
+@ x | x-coordinate of a point on the circle | -
+@ y | y-coordinate of a point on the circle | -
+@ r | the radius | -
+@ h | x-coordinate of the centre | -
+@ k | y-coordinate of the centre | -
+@ g | half the coefficient of x (centre at x = −g) | -
+@ f | half the coefficient of y (centre at y = −f) | -
+@ c | the constant term | -
+@ c' | the constant term of the second circle | -
+@ \theta | the parameter (angle from the positive x-direction) | -
+@ a | a coefficient (or the radius) | -
+@ b | a coefficient | -
+@ d | distance of the centre from the line (or between centres) | -
+@ m | slope of the line | -
+@ x_{1} | x-coordinate of the given point | -
+@ y_{1} | y-coordinate of the given point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ x_{3} | x-coordinate of the third point | -
+@ y_{3} | y-coordinate of the third point | -
+@ A | an end of the diameter | -
+@ B | the other end | -
+@ S | the circle's equation S = 0 | -
+@ S_{1} | value of the circle's expression at (x₁, y₁) (or the first circle) | -
+@ S_{2} | the second circle's equation | -
+@ L | the line's equation L = 0 | -
+@ \lambda | a real parameter | -
+@ r_{1} | radius of the first circle | -
+@ r_{2} | radius of the second circle | -
+@ g_{1} | g of the first circle | -
+@ f_{1} | f of the first circle | -
+@ c_{1} | c of the first circle | -
+@ g_{2} | g of the second circle | -
+@ f_{2} | f of the second circle | -
+@ c_{2} | c of the second circle | -
+@ C_{1} | centre of the first circle | -
+@ C_{2} | centre of the second circle | -
+@ C | the circumference | -
+== Circle x² + y² + 2gx + 2fy + c = 0 with g² + f² − c > 0
+m-xi-3-122
+= r > 0
+m-xi-3-123
+m-xi-3-124
+m-xi-3-125
+= r > 0
+m-xi-3-126
+= a ≠ 0 and g² + f² − ac > 0
+@ a | the common coefficient of x² and y² | -
+m-xi-3-127
+= General second-degree equation, with g² + f² − ac > 0 for a real circle
+@ a | coefficient of x² | -
+@ b | coefficient of y² | -
+@ h | half the coefficient of xy | -
+m-xi-3-128
+= (x₁, y₁) and (x₂, y₂) are the ends of a diameter
+m-xi-3-129
+= Centre at the origin, 0 ≤ θ < 2π
+m-xi-3-130
+= 0 ≤ θ < 2π
+m-xi-3-131
+= 0 ≤ θ < 2π
+m-xi-3-132
+= Three points not on one line
+m-xi-3-133
+= AB a diameter
+m-xi-3-134
+m-xi-3-135
+= Centre (h, k); the radius is |k|
+m-xi-3-136
+= Centre (h, k); the radius is |h|
+m-xi-3-137
+= Centre (a, a), a > 0 (other quadrants change the signs)
+@ a | the radius | -
+m-xi-3-138
+= f ≠ 0
+m-xi-3-139
+= g² > c (the circle cuts the x-axis)
+m-xi-3-140
+= f² > c (the circle cuts the y-axis)
+m-xi-3-141
+m-xi-3-142
+= d < r; line ax + by + c = 0, centre (h, k)
+@ a | coefficient of x in the line | -
+@ b | coefficient of y in the line | -
+@ c | constant term of the line | -
+m-xi-3-143
+= d is the distance of the centre from the line
+m-xi-3-144 !beyond
+= Tangents to circles are not in the XI syllabus
+@ c | y-intercept of the line | -
+m-xi-3-145
+m-xi-3-146 !beyond
+= Point outside the circle (S₁ > 0)
+m-xi-3-147 !beyond
+= (x₁, y₁) on the circle
+m-xi-3-148 !beyond
+= (x₁, y₁) on the circle
+m-xi-3-149
+= Same centre, different radius
+m-xi-3-150 !beyond
+= The circles meet; λ ≠ −1
+m-xi-3-151 !beyond
+= The circle S = 0 and the line L = 0 meet
+m-xi-3-152 !beyond
+= Two non-concentric circles (coefficients of x² and y² equal to 1)
+m-xi-3-153
+= d is the distance between the centres
+m-xi-3-154
+= d is the distance between the centres
+m-xi-3-155
+= d is the distance between the centres
+m-xi-3-156
+= d is the distance between the centres, r₁ ≠ r₂
+m-xi-3-157
+= d is the distance between the centres
+m-xi-3-158
+= The circles touch
+m-xi-3-159
+= Two circles in general form
+m-xi-3-160
+= Two circles in general form
+m-xi-3-161 !beyond
+= Two circles in general form that cut at right angles
+m-xi-3-162
+@ A | the area | -
+
+## Conic Sections
+@ x | x-coordinate of a point on the curve | -
+@ y | y-coordinate of a point on the curve | -
+@ h | x-coordinate of the centre | -
+@ k | y-coordinate of the centre | -
+@ r | the radius | -
+@ g | half the coefficient of x | -
+@ f | half the coefficient of y | -
+@ c | constant term (or distance of a focus from the centre) | -
+@ a | distance from the vertex to the focus (parabola), or semi-major axis | -
+@ b | semi-minor (or semi-conjugate) axis | -
+@ e | the eccentricity | -
+@ P | a point on the curve | -
+@ F | the focus | -
+@ F_{1} | a focus | -
+@ F_{2} | the other focus | -
+m-xi-3-11
+= r > 0
+m-xi-3-12
+= g² + f² − c > 0
+m-xi-3-13
+= a > 0: opens to the right
+m-xi-3-14
+= a > b > 0: major axis along the x-axis
+m-xi-3-15
+= a, b > 0: transverse axis along the x-axis
+m-xi-3-15b
+= Every point P of the parabola
+m-xi-3-15c
+= Ellipse x²/a² + y²/b² = 1 with a > b
+m-xi-3-15d
+= Every point P of the ellipse; 2a is the major axis
+m-xi-3-15e
+= Every point P of the hyperbola; 2a is the transverse axis
+m-xi-3-15f
+= All parabolas
+
+## Conic Sections (General)
+@ P | a point on the conic | -
+@ S | the focus | -
+@ L | the foot of the perpendicular from P to the directrix | -
+@ e | the eccentricity | -
+@ x | x-coordinate of P | -
+@ y | y-coordinate of P | -
+@ p | x-coordinate of the focus | -
+@ q | y-coordinate of the focus | -
+@ a | coefficient of x in the directrix | -
+@ b | coefficient of y in the directrix | -
+@ c | constant term in the directrix | -
+@ \alpha | semi-vertical angle of the cone | -
+@ \beta | angle between the cutting plane and the axis of the cone | -
+m-xi-3-163
+= Every point of a conic; the ratio e is fixed
+m-xi-3-164
+= Focus (p, q) not on the directrix
+m-xi-3-165
+= The value of e decides the type of conic
+m-xi-3-166
+= Plane not through the vertex of the double cone
+m-xi-3-167
+= Plane through the vertex of the cone
+m-xi-3-168
+= Parabola, ellipse and hyperbola
+
+## Parabola
+@ a | distance from the vertex to the focus (a > 0) | -
+@ x | x-coordinate of a point on the parabola | -
+@ y | y-coordinate of a point on the parabola | -
+@ h | x-coordinate of the vertex | -
+@ k | y-coordinate of the vertex | -
+@ P | a point on the parabola | -
+@ S | the focus | -
+@ L | the foot of the perpendicular from P to the directrix | -
+@ x_{1} | x-coordinate of P | -
+@ y_{1} | y-coordinate of the point | -
+== a > 0
+m-xi-3-172
+m-xi-3-173
+m-xi-3-174
+m-xi-3-175
+m-xi-3-176
+m-xi-3-177
+m-xi-3-178
+m-xi-3-179
+= P(x₁, y₁) on y² = 4ax
+m-xi-3-180
+m-xi-3-181
+m-xi-3-182
+m-xi-3-184
+= k ≠ 0; a = k/4 may be negative, which turns the parabola round
+@ k | the coefficient | -
+m-xi-3-185
+= k ≠ 0
+@ k | the coefficient | -
+m-xi-3-186
+= Focus (p, q) not on the directrix ax + by + c = 0
+@ p | x-coordinate of the focus | -
+@ q | y-coordinate of the focus | -
+@ a | coefficient of x in the directrix | -
+@ b | coefficient of y in the directrix | -
+@ c | constant term in the directrix | -
+m-xi-3-187
+= Parabola y² = 4ax
+m-xi-3-188
+= Vertex at the origin and axis along a coordinate axis
+m-xi-3-189 !beyond
+= Parametric points are not in the syllabus
+@ t_{1} | parameter of one end of the chord | -
+@ t_{2} | parameter of the other end | -
+@ t | parameter of an end | -
+
+## Ellipse
+@ a | semi-axis along x | -
+@ b | semi-axis along y | -
+@ e | the eccentricity (0 < e < 1) | -
+@ c | distance of a focus from the centre | -
+@ x | x-coordinate of a point on the ellipse | -
+@ y | y-coordinate of a point on the ellipse | -
+@ h | x-coordinate of the centre | -
+@ k | y-coordinate of the centre | -
+@ S | a focus | -
+@ S' | the other focus | -
+@ P | a point on the ellipse | -
+@ L | the foot of the perpendicular from P to the directrix | -
+@ x_{1} | x-coordinate of P | -
+@ y_{1} | y-coordinate of the point | -
+@ A | the area | -
+@ p | x-coordinate of the focus | -
+@ q | y-coordinate of the focus | -
+== Ellipse x²/a² + y²/b² = 1 with a, b > 0
+m-xi-3-190
+= a > b: major axis along the x-axis
+m-xi-3-191
+= a > b
+m-xi-3-192
+= a > b
+m-xi-3-193
+= a > b
+m-xi-3-194
+= b > a: major axis along the y-axis
+m-xi-3-195
+= b > a
+m-xi-3-196
+= a is the semi-major axis
+m-xi-3-197
+= a is the semi-major (or semi-transverse) axis
+m-xi-3-198
+= a is the semi-major (or semi-transverse) axis
+m-xi-3-199
+= a > b; S is the focus (ae, 0), S′ is (−ae, 0)
+m-xi-3-200
+= Every point of the ellipse; 2a is the major axis
+m-xi-3-201
+= Axes parallel to the coordinate axes, a > b
+m-xi-3-204 !beyond
+= Needs integration; not in the XI syllabus
+m-xi-3-206
+m-xi-3-207
+= a > b
+m-xi-3-208
+= a = b
+m-xi-3-209
+= Foci (±c, 0) with c < a
+m-xi-3-210
+= Focus (p, q) and directrix ax + by + c = 0, 0 < e < 1
+@ a | coefficient of x in the directrix | -
+@ b | coefficient of y in the directrix | -
+@ c | constant term in the directrix | -
+
+## Hyperbola
+@ a | semi-transverse axis | -
+@ b | semi-conjugate axis | -
+@ e | the eccentricity (e > 1) | -
+@ c | distance of a focus from the centre | -
+@ x | x-coordinate of a point on the hyperbola | -
+@ y | y-coordinate of a point on the hyperbola | -
+@ h | x-coordinate of the centre | -
+@ k | y-coordinate of the centre | -
+@ S | a focus | -
+@ S' | the other focus | -
+@ P | a point on the hyperbola | -
+@ x_{1} | x-coordinate of P | -
+== a, b > 0
+m-xi-3-211
+= Hyperbola x²/a² − y²/b² = 1: transverse axis along the x-axis
+m-xi-3-212
+m-xi-3-213
+m-xi-3-214
+m-xi-3-215
+= Hyperbola y²/a² − x²/b² = 1: transverse axis along the y-axis
+m-xi-3-216
+m-xi-3-217
+= P(x₁, y₁) on the right branch (x₁ ≥ a); S is (ae, 0)
+m-xi-3-218
+= Every point P of the hyperbola
+m-xi-3-224
+= Axes parallel to the coordinate axes
+m-xi-3-226
+= Foci (±c, 0) with c > a
+m-xi-3-227
+= The negative term decides the conjugate axis
+@ a | semi-transverse axis (along y) | -
+@ b | semi-conjugate axis (along x) | -
+m-xi-3-228
+@ a | semi-major or semi-transverse axis | -
+@ b | semi-minor or semi-conjugate axis | -
+
+## 3-D Geometry (Intro)
+@ x | x-coordinate | -
+@ y | y-coordinate | -
+@ z | z-coordinate | -
+@ x_{1} | x-coordinate of the first point | -
+@ y_{1} | y-coordinate of the first point | -
+@ z_{1} | z-coordinate of the first point | -
+@ x_{2} | x-coordinate of the second point | -
+@ y_{2} | y-coordinate of the second point | -
+@ z_{2} | z-coordinate of the second point | -
+@ x_{3} | x-coordinate of the third point | -
+@ y_{3} | y-coordinate of the third point | -
+@ z_{3} | z-coordinate of the third point | -
+@ d | the distance | -
+@ m | ratio part next to the second point | -
+@ n | ratio part next to the first point | -
+@ a | a coordinate | -
+@ b | a coordinate | -
+@ c | a coordinate | -
+@ A | a point | -
+@ B | a point | -
+@ C | a point | -
+@ D | the fourth vertex | -
+== Rectangular coordinates (x, y, z) in space
+m-xi-3-16
+m-xi-3-17
+= m, n > 0: internal division in the ratio m : n
+m-xi-3-229
+m-xi-3-230
+m-xi-3-231
+m-xi-3-232
+m-xi-3-233
+= m ≠ n: external division in the ratio m : n
+m-xi-3-234
+m-xi-3-236
+m-xi-3-237
+m-xi-3-238
+m-xi-3-239
+m-xi-3-240
+m-xi-3-241
+m-xi-3-242
+= A negative ratio means external division
+m-xi-3-243
+= B lies between A and C
+m-xi-3-244
+= ABCD a parallelogram with diagonals AC and BD
+m-xi-3-245
+= The points differ only in z

@@ -1,0 +1,235 @@
+# Computer Science XI, 8. Statements, Scope
+
+## Conditional Statements
+== Java; the condition must be a boolean expression
+cs-xi-8-1
+cs-xi-8-2
+cs-xi-8-3
+cs-xi-8-4
+= Use braces to make the pairing clear
+cs-xi-8-5
+= expr is byte, short, int, char, String (Java 7+) or an enum; case values are constants
+cs-xi-8-6
+cs-xi-8-7
+@ `s` | a String | -
+@ `t` | another String | -
+
+## Loops
+== Java loops
+cs-xi-8-8
+cs-xi-8-9
+cs-xi-8-10
+cs-xi-8-11
+= Leave with break or return
+cs-xi-8-12
+= Inside a loop (break also inside a switch)
+cs-xi-8-14
+= Integers a and b; the loop variable is not changed in the body
+@ `i` | the loop variable | -
+@ `a` | the start value | -
+@ `b` | the end value | -
+cs-xi-8-15
+= Integers a ≤ b and step s > 0; integer division
+@ `i` | the loop variable | -
+@ `a` | the start value | -
+@ `b` | the end value | -
+@ `s` | the step | -
+cs-xi-8-16
+= n ≥ 1
+@ `i` | the loop variable | -
+@ `n` | the limit | -
+cs-xi-8-17
+= The inner loop's count does not depend on the outer, or j runs from 1 to i
+@ `m` | rounds of the outer loop | -
+@ `n` | rounds of the inner loop (or the limit) | -
+
+## Pattern Programs
+== Nested loops: the outer loop counts rows, the inner loop prints each row
+cs-xi-8-18
+@ `n` | the number of rows | -
+cs-xi-8-19
+@ `n` | the number of rows | -
+@ `i` | the row number | -
+cs-xi-8-20
+@ `n` | the number of rows | -
+@ `i` | the row number | -
+cs-xi-8-21
+@ `n` | rows in the upper half | -
+cs-xi-8-22
+@ `i` | the row number | -
+cs-xi-8-23
+= 0 ≤ r ≤ n; long arithmetic, or factorials overflow
+@ `fact` | a factorial method | -
+@ `c` | a method giving nCr | -
+@ `n` | the row number, from 0 | -
+@ `r` | the position in the row, from 0 | -
+
+## Scope of Variables
+== Java scope rules
+cs-xi-8-24
+cs-xi-8-25
+cs-xi-8-26
+cs-xi-8-27
+cs-xi-8-28
+@ `this.x` | the field x of the current object | -
+cs-xi-8-29
+
+## Number Programs
+== Positive whole numbers held in an int (or a long for large values)
+cs-xi-8-30
+= n ≥ 0
+@ `d` | the last digit | -
+@ `n` | the number | -
+cs-xi-8-31
+= n ≥ 1
+@ `n` | the number | -
+cs-xi-8-32
+@ `rev` | the reversed number so far | -
+@ `d` | the next digit | -
+cs-xi-8-33
+@ `reverse` | a method that reverses the digits | -
+cs-xi-8-34
+@ `sum` | the running sum | -
+@ `d` | a digit | -
+@ `k` | the number of digits | -
+@ `n` | the number | -
+cs-xi-8-35
+@ `sum` | the sum of proper divisors | -
+@ `d` | a possible divisor | -
+@ `n` | the number | -
+cs-xi-8-36
+@ `n` | the number tested | -
+@ `i` | a possible divisor | -
+cs-xi-8-37
+@ `n` | the number tested | -
+@ `d` | a divisor | -
+cs-xi-8-38
+@ `gcd` | a method giving the greatest common divisor | -
+cs-xi-8-39
+@ `reverse` | a method that reverses the digits | -
+cs-xi-8-40
+@ `n` | the number | -
+@ `k` | the number of digits of n | -
+cs-xi-8-41
+@ `digitSum` | a method giving the sum of the digits | -
+cs-xi-8-42
+= n ≥ 1
+@ `digitSum` | a method giving the sum of the digits | -
+cs-xi-8-43
+@ `digitSum` | a method giving the sum of the digits | -
+@ `digitProduct` | a method giving the product of the digits | -
+cs-xi-8-44
+@ `fact` | a factorial method | -
+@ `sum` | the running sum | -
+cs-xi-8-45
+cs-xi-8-46
+cs-xi-8-47
+= n > 0
+cs-xi-8-48
+@ `sum` | the running sum | -
+@ `d` | a digit | -
+@ `i` | its position from the left, from 1 | -
+cs-xi-8-49
+= Use long for n * n when n is large
+@ `a` | the left part of n² | -
+@ `b` | the right part of n² | -
+@ `p` | 10 to the power k | -
+cs-xi-8-50
+= n has an even number of digits
+@ `a` | the left half | -
+@ `b` | the right half | -
+cs-xi-8-51
+= Stops at 1 (happy) or enters a cycle (not happy)
+cs-xi-8-53
+= k a whole number
+cs-xi-8-54
+cs-xi-8-55
+cs-xi-8-56
+= Use long beyond the 46th term
+@ `f` | the array of terms | -
+cs-xi-8-58
+= a, b whole numbers, not both zero
+@ `gcd` | the greatest common divisor | -
+cs-xi-8-59
+= a, b positive
+@ `gcd` | a method giving the greatest common divisor | -
+cs-xi-8-60
+= n ≥ 0; long holds up to 20!
+@ `f` | the factorial so far | -
+@ `i` | the loop counter | -
+cs-xi-8-61
+= 0 ≤ r ≤ n; long arithmetic
+@ `fact` | a factorial method | -
+cs-xi-8-62
+= Gregorian calendar
+@ `y` | the year | -
+cs-xi-8-63
+= n ≥ 0
+@ `bin` | the binary digits so far, as a String | -
+cs-xi-8-64
+@ `dec` | the decimal value so far | -
+@ `d` | a binary digit | -
+@ `i` | its position from the right, from 0 | -
+cs-xi-8-65
+= p principal, r rate per cent per year, t years
+@ `si` | the simple interest | -
+@ `a` | the amount | -
+cs-xi-8-66
+= Compounded once a year
+@ `a` | the amount | -
+@ `ci` | the compound interest | -
+cs-xi-8-67
+= total > 0, n > 0
+@ `percent` | the percentage | -
+@ `average` | the average | -
+cs-xi-8-85
+= Gregorian calendar
+cs-xi-8-86
+= Add one day after February in a leap year
+@ `dayNumber` | the day of the year, 1 to 366 | -
+cs-xi-8-87
+= Days numbered 0 to 6
+@ `start` | the day number of the first day | -
+@ `d` | the number of days later | -
+
+## Series and Sums
+== Use double for the terms and the sum
+cs-xi-8-68
+@ `t` | the nth term | -
+@ `s` | the sum of n terms | -
+cs-xi-8-69
+@ `t` | the nth term | -
+@ `s` | the sum of n terms | -
+@ `sInfinite` | the sum to infinity | -
+cs-xi-8-73
+= n a positive integer
+cs-xi-8-74
+= Stop when a term is small enough; the sum tends to e
+@ `t` | the current term | -
+@ `e` | the running sum | -
+@ `k` | the term number | -
+cs-xi-8-75
+= Stop when a term is small enough
+@ `t` | the current term | -
+@ `sum` | the running sum | -
+@ `k` | the term number | -
+cs-xi-8-76
+= x in radians; stop when a term is small enough
+@ `t` | the current term | -
+@ `sum` | the running sum | -
+cs-xi-8-77
+= x in radians; stop when a term is small enough
+@ `t` | the current term | -
+@ `sum` | the running sum | -
+cs-xi-8-78
+= −1 < x ≤ 1
+@ `sign` | +1 or −1 | -
+@ `sum` | the running sum | -
+cs-xi-8-79
+= |x| < 1
+@ `sum` | the running sum | -
+cs-xi-8-80
+@ `h` | the running sum | -
+@ `k` | the term number | -
+cs-xi-8-82
+@ `sign` | +1 or −1 | -

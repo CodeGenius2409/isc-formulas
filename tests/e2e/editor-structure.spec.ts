@@ -11,8 +11,12 @@ const section = (page: Page) => page.getByRole('heading', { name: 'Structure', e
 const editorOpen = (page: Page) => expect(page.getByRole('heading', { name: 'Add a formula' })).toBeVisible();
 
 async function addFromSection(page: Page) {
-  await page.locator('.section-head').first().getByRole('link', { name: /Add a formula/ }).click();
-  await editorOpen(page);
+  // Right after a hash change the unit page can redraw under the click, which is then lost; this test is about
+  // the Structure section, not that race, so the click is tried again until the editor opens.
+  await expect(async () => {
+    await page.locator('.section-head').first().getByRole('link', { name: /Add a formula/ }).click({ timeout: 3000 });
+    await expect(page.getByRole('heading', { name: 'Add a formula' })).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
 }
 
 async function addFromNavigation(page: Page) {
@@ -25,7 +29,7 @@ async function addFromNavigation(page: Page) {
 
 async function fill(page: Page, name: string) {
   await page.getByRole('button', { name: 'LaTeX', exact: true }).click();
-  await page.locator('textarea.field').fill('x=1');
+  await page.locator('textarea.field.num').fill('x=1');
   await page.getByLabel('Name', { exact: true }).fill(name);
 }
 

@@ -4,7 +4,8 @@ import type MiniSearch from 'minisearch';
 import { customStore } from '../custom/store';
 import { loadAllFormulas } from '../data/book';
 import type { Formula } from '../data/types';
-import { TOOL_PREFIX, toolSearchDoc, toSearchDoc, type SearchDoc, type SearchFilters, type SearchHit } from './doc';
+import { DATA_PREFIX, dataSearchDoc, TOOL_PREFIX, toolSearchDoc, toSearchDoc, type SearchDoc, type SearchFilters, type SearchHit } from './doc';
+import { DATA_TABLES, dataRow, type DataRow, type DataTable } from '../data/reference/data-page';
 import { toolById, TOOLS, type ToolEntry } from '../tools/catalog';
 import type { WorkerRequest, WorkerResponse } from './worker';
 
@@ -13,6 +14,8 @@ export interface SearchResults {
   total: number;
   /** Tools whose name, words or chapters match, shown before the formulas. */
   tools: ToolEntry[];
+  /** Rows of the Data page: a constant, an atomic mass, an electrode potential or a common value. */
+  data: { row: DataRow; table: DataTable }[];
 }
 
 let formulas: Map<string, Formula> | null = null;
@@ -44,7 +47,7 @@ export function prepareSearch(): Promise<void> {
   ready ??= (async () => {
     const all = await loadAllFormulas();
     formulas = new Map(all.map((f) => [f.id, f]));
-    const docs = [...all.map(toSearchDoc), ...TOOLS.map(toolSearchDoc)];
+    const docs = [...all.map(toSearchDoc), ...TOOLS.map(toolSearchDoc), ...DATA_TABLES.flatMap((t) => t.rows.map((r) => dataSearchDoc(r, t)))];
     try {
       worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     } catch {
@@ -89,9 +92,11 @@ export async function search(query: string, filters: SearchFilters = {}, limit =
     result = fallback ? fallback(query, filters, limit) : { hits: [], total: 0 };
   }
   const tools = result.hits.flatMap((h) => (h.id.startsWith(TOOL_PREFIX) ? [toolById(h.id.slice(TOOL_PREFIX.length))].filter((t): t is ToolEntry => Boolean(t)) : []));
+  const data = result.hits.flatMap((h) => (h.id.startsWith(DATA_PREFIX) ? [dataRow(h.id.slice(DATA_PREFIX.length))].filter((d): d is { row: DataRow; table: DataTable } => Boolean(d)) : []));
   return {
-    total: result.total - tools.length,
+    total: result.total - tools.length - data.length,
     tools,
+    data,
     hits: result.hits.flatMap((h) => {
       const formula = formulas?.get(h.id);
       return formula ? [{ formula, terms: h.terms }] : [];

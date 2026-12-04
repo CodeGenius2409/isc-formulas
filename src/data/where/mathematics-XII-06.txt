@@ -1,0 +1,90 @@
+# Mathematics XII, 6. Linear Programming
+# Maths symbols carry no units; the unit column is left empty (-).
+@ Z | the objective function | -
+@ x | the first decision variable | -
+@ y | the second decision variable | -
+@ a | coefficient of x in Z (or in a constraint) | -
+@ b | coefficient of y in Z (or in a constraint) | -
+@ c | the right side of a constraint | -
+@ a_{1} | coefficient of x in the first constraint | -
+@ b_{1} | coefficient of y in the first constraint | -
+@ c_{1} | right side of the first constraint (or cost per unit of x) | -
+@ a_{2} | coefficient of x in the second constraint | -
+@ b_{2} | coefficient of y in the second constraint | -
+@ c_{2} | right side of the second constraint (or cost per unit of y) | -
+@ a_{i} | coefficient of x in the ith constraint | -
+@ b_{i} | coefficient of y in the ith constraint | -
+@ c_{i} | right side of the ith constraint | -
+@ p_{1} | profit per unit of x | -
+@ p_{2} | profit per unit of y | -
+@ c_{ij} | cost of carrying one unit from i to j | -
+@ x_{ij} | units carried from i to j | -
+@ x_{i} | x-coordinate of a corner point | -
+@ y_{i} | y-coordinate of a corner point | -
+@ M | the largest value of Z at the corners | -
+@ m | the smallest value of Z at the corners | -
+@ A | a corner point | -
+@ B | an adjacent corner point | -
+@ P | a point of the region | -
+@ Q | a point of the region | -
+@ R | the feasible region | -
+
+## LPP
+m-xii-5-1
+= Linear objective in two decision variables
+
+## LPP Formulation
+== Two decision variables (graphical method), up to three non-trivial constraints
+m-xii-5-2
+m-xii-5-4
+m-xii-5-5
+m-xii-5-6
+m-xii-5-7
+m-xii-5-8
+m-xii-5-9
+m-xii-5-10
+m-xii-5-11
+= Reduced to two variables, x and y, for the graphical method
+m-xii-5-12
+m-xii-5-13
+m-xii-5-14
+
+## LPP Terminology
+== Linear constraints with x, y ≥ 0
+m-xii-5-15
+m-xii-5-16
+m-xii-5-17
+m-xii-5-18
+m-xii-5-19
+m-xii-5-20
+m-xii-5-21
+m-xii-5-22
+
+## LPP Graphical Method
+== Linear objective and constraints in x and y
+m-xii-5-23
+= Shade the side that satisfies the inequality (test with the origin if it is not on the line)
+m-xii-5-24
+= a, b ≠ 0
+m-xii-5-25
+m-xii-5-26
+m-xii-5-27
+= Bounded feasible region (unbounded: apply the half-plane test)
+m-xii-5-28
+m-xii-5-29
+= The lines are not parallel: a₁b₂ ≠ a₂b₁
+m-xii-5-30
+= Unbounded feasible region
+m-xii-5-31
+= Unbounded feasible region
+m-xii-5-32
+= Unbounded feasible region
+m-xii-5-33
+= A and B adjacent corners giving the same optimum
+m-xii-5-34
+= The objective line is parallel to the boundary line a₁x + b₁y = c₁
+m-xii-5-35
+= b ≠ 0
+m-xii-5-36
+m-xii-5-37
+m-xii-5-38

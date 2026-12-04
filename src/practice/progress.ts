@@ -162,6 +162,8 @@ export interface Backup {
   stats: Stats;
   /** Mock paper results. Backups made before mock papers don't have this. */
   papers?: PaperResultLike[];
+  /** Your exam timetable (v11). Kept in IndexedDB, so the backup screen adds it. */
+  exams?: unknown[];
 }
 
 export function exportBackup(): Backup {

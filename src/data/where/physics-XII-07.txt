@@ -1,0 +1,202 @@
+# Physics XII, 7. Dual Nature of Radiation and Matter
+@ h | Planck constant | J s | k:h
+@ \nu | frequency of the light | Hz
+@ \lambda | wavelength | m
+@ \phi | work function of the metal | J
+@ \nu_0 | threshold frequency | Hz
+@ \lambda_0 | threshold wavelength | m
+@ V_0 | stopping potential | V
+@ e | charge of an electron | C | k:e
+@ m | mass of the particle | kg
+@ v | speed of the particle | m s⁻¹
+@ p | momentum | kg m s⁻¹
+@ K | kinetic energy | J
+@ E | energy of a photon | J
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ V | accelerating potential difference | V
+@ K_{\max} | greatest kinetic energy of the photoelectrons | J
+
+## Photoelectric & de Broglie
+p-xii-7-1
+= Light of frequency ν on a clean metal surface; emission only if ν ≥ ν₀
+
+p-xii-7-2
+= Any moving particle (non-relativistic in the second form)
+
+p-xii-7-3
+= Electron accelerated from rest through V volts (non-relativistic); the last form gives λ in Å
+@ m | mass of an electron | kg | k:me
+@ V | accelerating potential difference, in volts | V
+
+p-xii-7-4
+= A photon of light (any electromagnetic radiation)
+
+p-xii-7-8
+= Photoelectric effect: the stopping potential stops the fastest electrons
+
+p-xii-7-10
+= A photon
+
+c-xi-2-35
+= Least energy needed to free an electron from the metal's surface
+@ W_0 | work function | J
+
+## Photons & Quantum of Radiation
+p-xii-7-5
+= Planck's constant; the same dimensions as angular momentum
+@ M | dimension of mass | -
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+p-xii-7-6
+= Practical form from hc ≈ 1240 eV nm: E in eV with λ in nm (or in Å)
+@ E | photon energy, in eV | eV
+@ \lambda | wavelength, in nm (or Å) | nm
+
+p-xii-7-9
+= Monochromatic source radiating power P
+@ N | photons emitted per second | s⁻¹
+@ P | power of the source | W
+
+p-xii-7-11
+= Monochromatic beam falling on area A
+@ I | intensity | W m⁻²
+@ N | number of photons in time t | no unit
+@ A | area | m²
+@ t | time | s
+@ \Phi_\gamma | photons crossing unit area per second (photon flux) | m⁻² s⁻¹
+
+p-xii-7-15
+= Photons: energy inversely proportional to wavelength
+@ \lambda_1 | first wavelength | m
+@ \lambda_2 | second wavelength | m
+@ E_1 | energy at λ₁ | J
+@ E_2 | energy at λ₂ | J
+
+## Photoelectric Effect
+p-xii-7-16
+= Photoelectric effect; with V₀ in volts, K_max comes out in eV
+@ m | mass of an electron | kg | k:me
+@ v_{\max} | greatest speed of the photoelectrons | m s⁻¹
+
+p-xii-7-17
+= Photoelectric effect (non-relativistic)
+@ m | mass of an electron | kg | k:me
+@ v_{\max} | greatest speed of the photoelectrons | m s⁻¹
+
+p-xii-7-18
+= Photoemission only for λ ≤ λ₀
+
+p-xii-7-19
+= Photoemission only for ν ≥ ν₀
+
+p-xii-7-20
+= φ in eV with λ₀ in nm, from hc ≈ 1240 eV nm
+@ \phi | work function, in eV | eV
+@ \lambda_0 | threshold wavelength, in nm | nm
+
+p-xii-7-21
+= Light of wavelength λ shorter than the threshold λ₀
+
+p-xii-7-22
+= Graph of V₀ against ν: a straight line of slope h/e
+
+p-xii-7-23
+= Slope of the V₀–ν graph, from two points on it
+@ V_{01} | stopping potential at ν₁ | V
+@ V_{02} | stopping potential at ν₂ | V
+@ \nu_1 | first frequency | Hz
+@ \nu_2 | second frequency | Hz
+
+p-xii-7-24
+= Intercepts of the V₀–ν graph
+@ \nu | frequency (on the axis) | Hz
+
+p-xii-7-25
+= Graph of K_max against ν
+@ K | greatest kinetic energy (on the axis) | J
+
+p-xii-7-26
+= Same metal at two frequencies
+@ V_{01} | stopping potential at ν₁ | V
+@ V_{02} | stopping potential at ν₂ | V
+@ \nu_1 | first frequency | Hz
+@ \nu_2 | second frequency | Hz
+
+p-xii-7-27
+= Saturation: every emitted electron reaches the anode; proportional to the light's intensity
+@ I_s | saturation current | A
+@ n_e | photoelectrons emitted per second | s⁻¹
+
+p-xii-7-28 !beyond
+= Photoelectrons emitted per photon falling on the metal
+@ \eta | quantum efficiency | no unit
+@ n_e | photoelectrons emitted per second | s⁻¹
+@ N | photons falling per second | s⁻¹
+@ I_s | saturation current | A
+@ P | power of the light | W
+
+p-xii-7-29
+= Photoemission happens only above the threshold, whatever the intensity
+@ \nu | frequency of the light | Hz
+
+p-xii-7-30
+= Photocurrent against anode potential: zero at −V₀, saturating at large positive V
+@ I | photocurrent | A
+@ V | anode potential | V
+@ I_s | saturation current | A
+
+## Matter Waves
+p-xii-7-31
+= Non-relativistic particle of kinetic energy K
+
+p-xii-7-32
+= Particle of charge q accelerated from rest through V (non-relativistic)
+@ q | charge of the particle | C
+
+p-xii-7-33
+= Non-relativistic particle
+
+p-xii-7-34
+= Electron accelerated through V volts; λ in Å
+@ \lambda | wavelength, in Å | Å
+@ V | accelerating potential difference, in volts | V
+
+p-xii-7-35
+= Proton accelerated through V volts; λ in Å
+@ \lambda_p | wavelength of the proton, in Å | Å
+@ V | accelerating potential difference, in volts | V
+
+p-xii-7-36
+= Alpha particle accelerated through V volts; λ in Å
+@ \lambda_\alpha | wavelength of the alpha particle, in Å | Å
+@ V | accelerating potential difference, in volts | V
+
+p-xii-7-37 !beyond
+= Particle in thermal equilibrium, using its mean kinetic energy 3k_BT/2
+@ k_B | Boltzmann constant | J K⁻¹ | k:kB
+@ T | absolute temperature | K
+
+p-xii-7-38
+= Particles with the same kinetic energy, or accelerated through the same V
+@ q | charge of the particle | C
+
+p-xii-7-39
+= Photon and electron with the same wavelength (electron non-relativistic)
+@ E_{\text{photon}} | energy of the photon | J
+@ K_{\text{electron}} | kinetic energy of the electron | J
+@ m | mass of the electron | kg | k:me
+@ v | speed of the electron | m s⁻¹
+
+p-xii-7-41 !beyond
+= Davisson–Germer experiment (qualitative only in the syllabus)
+@ D | spacing of the rows of atoms on the nickel surface | m
+@ \phi | angle of scattering | rad
+
+p-xii-7-42 !beyond
+= Davisson–Germer experiment (qualitative only in the syllabus)
+@ d | spacing of the planes of atoms | m
+@ \theta | glancing angle | rad
+
+p-xii-7-43
+= A body of everyday mass and speed: λ far too small to observe

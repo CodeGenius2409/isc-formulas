@@ -1,0 +1,327 @@
+# Chemistry XII, 6. Haloalkanes and Haloarenes
+@ \Delta | heat | -
+@ h | Planck constant (with ν, a photon of light) | J s | k:h
+@ \nu | frequency of the light | Hz
+
+## Haloalkanes: General & Nomenclature
+c-xii-7-4
+= Classified by the carbon that carries the halogen: bonded to one, two or three other carbons
+
+c-xii-7-5
+= Down the group the halogen atom grows, so the C–X bond gets longer and weaker
+
+c-xii-7-6
+= Same alkyl group; for isomers, more branching gives a lower boiling point
+
+c-xii-7-7
+= Same alkyl group: the weaker C–X bond breaks more easily (I⁻ is the best leaving group)
+
+c-xii-7-8
+= gem: both halogens on one carbon; vic: on neighbouring carbons
+
+## Preparation of Haloalkanes
+c-xii-7-10
+= Free-radical substitution in light or on heating; gives a mixture of products
+
+c-xii-7-13
+= Groove's process: anhydrous ZnCl₂ with concentrated HCl; 3° > 2° > 1° alcohols
+
+c-xii-7-14
+= HBr made in the flask from NaBr and concentrated H₂SO₄
+
+c-xii-7-15
+= Phosphorus pentachloride on an alcohol
+
+c-xii-7-16
+= Phosphorus trichloride on an alcohol
+
+c-xii-7-17
+= Red phosphorus with bromine or iodine makes PBr₃ or PI₃ in the flask
+@ \text{X}_{2} | bromine or iodine | -
+@ \text{RX} | alkyl bromide or iodide | -
+
+c-xii-7-18
+= Thionyl chloride with pyridine (Darzens): the by-products are gases, so the product is pure
+
+c-xii-7-19
+= Finkelstein reaction: NaCl or NaBr is insoluble in dry acetone and precipitates
+@ \text{NaX} | sodium chloride or bromide | -
+
+c-xii-7-20
+= Swarts reaction: metal fluorides AgF, Hg₂F₂, CoF₂ or SbF₃
+
+c-xii-7-21
+= Swarts reaction
+
+c-xii-7-22
+= Hunsdiecker reaction: silver salt of a fatty acid with bromine in CCl₄; the product has one carbon fewer
+
+c-xii-7-23
+= Addition of bromine; the red colour disappears (test for unsaturation)
+
+c-xii-7-24
+= Addition of HCl to an alkene
+
+## Reactions of Haloalkanes
+c-xii-7-25
+= Aqueous alkali: nucleophilic substitution gives an alcohol
+
+c-xii-7-26
+= Tertiary halide: SN1 hydrolysis by water
+
+c-xii-7-27
+= Finkelstein exchange in dry acetone
+
+c-xii-7-28
+= Heated with ethanolic ammonia in a sealed tube; gives a mixture of amines and a quaternary salt
+@ [\text{RNH}_{3}]^{+}\text{X}^{-} | alkylammonium halide | -
+@ \text{NH}_{4}\text{X} | ammonium halide | -
+
+c-xii-7-29
+= A primary amine gives a secondary amine
+@ \text{R'NH}_{2} | primary amine | -
+@ \text{RR'NH} | secondary amine | -
+
+c-xii-7-30
+= A secondary amine gives a tertiary amine
+@ \text{R'}_{2}\text{NH} | secondary amine | -
+@ \text{RR'}_{2}\text{N} | tertiary amine | -
+
+c-xii-7-31
+= KCN is ionic, so it attacks through carbon: alkyl cyanide (nitrile)
+@ \text{KX} | potassium halide | -
+
+c-xii-7-32
+= AgCN is covalent, so it attacks through nitrogen: alkyl isocyanide
+@ \text{AgX} | silver halide | -
+
+c-xii-7-33
+= KNO₂ is ionic and attacks through oxygen: alkyl nitrite
+@ \text{KX} | potassium halide | -
+
+c-xii-7-34
+= AgNO₂ is covalent and attacks through nitrogen: nitroalkane
+@ \text{AgX} | silver halide | -
+
+c-xii-7-35
+= Silver salt of a fatty acid gives an ester
+@ \text{R'COOAg} | silver salt of a carboxylic acid | -
+@ \text{R'COOR} | ester | -
+@ \text{AgX} | silver halide | -
+
+c-xii-7-36
+= Williamson synthesis: sodium alkoxide gives an ether
+@ \text{R'ONa} | sodium alkoxide | -
+@ \text{NaX} | sodium halide | -
+
+c-xii-7-37
+= Reduction by lithium aluminium hydride gives the alkane
+@ \text{LiX} | lithium halide | -
+@ \text{AlX}_{3} | aluminium halide | -
+
+c-xii-7-38
+= Reduction by nascent hydrogen gives the alkane
+@ [\text{H}] | nascent hydrogen, from Zn and HCl | -
+
+c-xii-7-39
+= Saytzeff's rule: alcoholic KOH removes HBr and the more substituted alkene is the main product
+
+c-xii-7-40
+= β-elimination with alcoholic KOH
+
+c-xii-7-44
+= Dry ether, no moisture; reactivity RI > RBr > RCl
+@ \text{R-MgX} | Grignard reagent, an alkylmagnesium halide | -
+
+c-xii-7-45
+= Any trace of water destroys the Grignard reagent, giving the alkane
+@ \text{RMgX} | Grignard reagent, an alkylmagnesium halide | -
+@ \text{Mg(OH)X} | basic magnesium halide | -
+
+c-xii-7-46
+= Compounds with active hydrogen (alcohols, acids, amines) give the alkane
+@ \text{RMgX} | Grignard reagent, an alkylmagnesium halide | -
+@ \text{Mg(OR')X} | alkoxymagnesium halide | -
+
+c-xii-7-47 !beyond
+= Corey–House synthesis: lithium dialkylcuprate with an alkyl halide gives an alkane
+@ \text{R-Li} | alkyllithium | -
+@ \text{LiX} | lithium halide | -
+@ \text{R}_{2}\text{CuLi} | lithium dialkylcuprate (Gilman reagent) | -
+@ \text{R'-X} | a second alkyl halide | -
+@ \text{R-R'} | the alkane formed | -
+@ \text{RCu} | alkylcopper | -
+
+## SN1, SN2 and Elimination
+c-xii-7-48
+= SN2: one step, backside attack; favoured by primary halides
+@ \text{Nu}^{-} | nucleophile | -
+@ \text{Nu} | the incoming nucleophile in the transition state | -
+@ \text{R} | the alkyl group in the transition state | -
+@ \text{X} | the leaving halogen in the transition state | -
+@ \text{Nu-R} | substitution product | -
+
+c-xii-7-49
+= SN1, slow step: the C–X bond breaks to give a carbocation; favoured by tertiary halides
+
+c-xii-7-50
+= SN1, fast step: the nucleophile attacks the carbocation from either side
+@ \text{Nu}^{-} | nucleophile | -
+@ \text{R-Nu} | substitution product | -
+
+c-xii-7-53
+= SN2 at a chiral carbon
+
+c-xii-7-54
+= SN1 at a chiral carbon: the flat carbocation is attacked from both faces
+
+c-xii-7-55
+= SN1 is first order; SN2 is second order (first order in each reactant)
+@ k | rate constant | -
+@ [\text{R-X}] | molar concentration of the alkyl halide | mol L⁻¹
+@ [\text{Nu}^{-}] | molar concentration of the nucleophile | mol L⁻¹
+
+c-xii-7-56
+= E2 depends on both the halide and the base; E1 only on the halide
+@ k | rate constant | -
+@ [\text{R-X}] | molar concentration of the alkyl halide | mol L⁻¹
+
+c-xii-7-57
+= β-elimination (dehydrohalogenation)
+@ \beta | the carbon next to the one carrying the halogen | -
+
+c-xii-7-58
+= A carbon with four different groups is chiral; the compound rotates plane-polarised light
+
+## Haloarenes
+c-xii-7-60
+= Sandmeyer reaction: benzenediazonium chloride with Cu₂Cl₂ in HCl
+
+c-xii-7-61
+= Sandmeyer reaction: benzenediazonium chloride with Cu₂Br₂ in HBr
+
+c-xii-7-62
+= Gattermann reaction: copper powder with HCl in place of the copper(I) salt
+
+c-xii-7-64
+= Iodination needs an oxidising agent such as HNO₃ to remove the HI formed (the reaction is reversible)
+
+c-xii-7-65
+= Electrophilic substitution; Cl directs to ortho and para (para is the main product)
+
+c-xii-7-66
+= Electrophilic substitution; para is the main product
+
+c-xii-7-67 !beyond
+= Friedel–Crafts alkylation of chlorobenzene (anhydrous AlCl₃)
+
+c-xii-7-68 !beyond
+= Friedel–Crafts acylation of chlorobenzene (anhydrous AlCl₃)
+
+c-xii-7-69
+= Dow process: aqueous NaOH at 623 K and 300 atm, then acid
+
+c-xii-7-70
+= Very hard: needs Cu₂O, 473 K and high pressure
+@ p | pressure | atm
+
+c-xii-7-71
+= Nitro groups at ortho and para positions make the substitution much easier
+@ 2,4\text{-(NO}_{2})_{2}\text{C}_{6}\text{H}_{3}\text{Cl} | 1-chloro-2,4-dinitrobenzene | -
+@ 2,4\text{-(NO}_{2})_{2}\text{C}_{6}\text{H}_{3}\text{OH} | 2,4-dinitrophenol | -
+
+c-xii-7-72
+= Reduction with Ni–Al alloy in NaOH
+@ [\text{H}] | nascent hydrogen | -
+
+c-xii-7-74
+= Fittig reaction: two aryl halides with sodium in dry ether give biphenyl
+
+c-xii-7-75
+= Dry ether: phenylmagnesium bromide
+
+c-xii-7-76
+= Halogens withdraw electrons by the −I effect but donate by +R to the ortho and para positions
+@ -\text{X} | halogen attached to the ring | -
+
+c-xii-7-77
+= Why aryl halides resist nucleophilic substitution
+
+c-xii-7-78
+= The para isomer is symmetrical and packs better in the crystal
+@ p | the para isomer | -
+
+## Polyhalogen Compounds
+c-xii-7-79
+= Solvent and paint remover; harms the nervous system
+
+c-xii-7-80
+= Solvent; once used as an anaesthetic
+
+c-xii-7-81
+= Solvent; it reaches the upper atmosphere and depletes ozone
+
+c-xii-7-82
+= Acetone with bleaching powder: chlorination, then the trichloroacetone is split by Ca(OH)₂
+
+c-xii-7-83
+= Chlorination of methane in light also gives the other chloromethanes
+
+c-xii-7-84
+= Chloral is split by alkali, giving pure chloroform
+
+c-xii-7-85
+= In air and light; chloroform is kept in dark bottles filled to the top, with about 1% ethanol
+
+c-xii-7-86
+= Ethanol turns any phosgene into harmless diethyl carbonate
+@ \text{C}_{2}\text{H}_{5}\text{OH} | ethanol | -
+
+c-xii-7-87
+= Chloroform with nitric acid gives chloropicrin
+
+c-xii-7-88
+= Reduction by nascent hydrogen
+@ [\text{H}] | nascent hydrogen, from Zn and HCl | -
+
+c-xii-7-89
+= Alkali gives dichlorocarbene, the reactive species in the Reimer–Tiemann reaction
+@ \text{CCl}_{2} | dichlorocarbene | -
+
+c-xii-7-90
+= Yellow solid with a typical smell; antiseptic
+
+c-xii-7-91
+= Iodoform reaction of ethanol: iodine and alkali
+
+c-xii-7-92
+= Iodoform reaction of acetone: iodine and alkali
+
+c-xii-7-93
+= Iodoform heated with silver powder gives ethyne
+
+c-xii-7-94
+= Swarts reaction with SbCl₅ as catalyst gives Freon-12
+
+c-xii-7-95
+= Chlorofluorocarbons used in refrigerators and aerosols
+
+c-xii-7-96
+= Ultraviolet light in the stratosphere frees chlorine atoms, which destroy ozone in a chain
+@ \text{CF}_{2}\text{Cl} | chlorodifluoromethyl radical | -
+@ \text{Cl} | chlorine atom (a free radical) | -
+@ \text{ClO} | chlorine monoxide radical | -
+
+c-xii-7-97
+= Chlorobenzene and chloral with concentrated H₂SO₄
+@ \text{C}_{6}\text{H}_{5}\text{Cl} | chlorobenzene | -
+@ p\text{-ClC}_{6}\text{H}_{4} | p-chlorophenyl group | -
+@ \text{CH-CCl}_{3} | the CH–CCl₃ part of DDT | -
+
+c-xii-7-98
+= Insecticides that are not biodegradable and build up in food chains
+@ \text{DDT: C}_{14}\text{H}_{9}\text{Cl}_{5} | DDT, p,p′-dichlorodiphenyltrichloroethane | -
+@ \text{BHC (gammexane): C}_{6}\text{H}_{6}\text{Cl}_{6} | BHC (gammexane), hexachlorocyclohexane | -
+
+c-xii-7-99
+= Light and air turn chloroform into poisonous phosgene

@@ -1,0 +1,70 @@
+# Computer Science XI, 11. Basic input/output and Text File Handling
+
+## Scanner and Console I/O
+@ `sc` | the Scanner object | -
+== Java console input and output
+cs-xi-11-1
+= Needs import java.util.Scanner
+cs-xi-11-2
+= The input must match the type asked for
+cs-xi-11-3
+cs-xi-11-4
+= Mixing token reads with nextLine()
+cs-xi-11-5
+cs-xi-11-6
+cs-xi-11-7
+cs-xi-11-8
+cs-xi-11-9
+@ `x` | the value printed | -
+cs-xi-11-10
+= System.out.printf or String.format (Java 5 and later)
+cs-xi-11-11
+= Needs import java.io.*; readLine() throws IOException
+@ `br` | the BufferedReader | -
+@ `InputStreamReader` | turns the byte stream System.in into characters | -
+cs-xi-11-12
+= Values typed after the class name when the program is run
+@ `args` | the array of argument strings | -
+
+## StringTokenizer
+@ `st` | the StringTokenizer | -
+@ `str` | the text to split | -
+@ `delims` | the delimiter characters | -
+== java.util.StringTokenizer
+cs-xi-11-13
+cs-xi-11-14
+cs-xi-11-15
+= Count before any tokens are taken
+cs-xi-11-16
+@ `w` | the next word | -
+cs-xi-11-17
+
+## Text File Handling
+@ `fw` | the FileWriter | -
+@ `fr` | the FileReader | -
+@ `br` | the BufferedReader | -
+@ `line` | the line just read | -
+== Text files in Java; the methods may throw IOException, which must be caught or declared
+cs-xi-11-18
+cs-xi-11-19
+cs-xi-11-20
+cs-xi-11-21
+cs-xi-11-22
+cs-xi-11-23
+@ `ch` | the code of the character read, or −1 | -
+cs-xi-11-24
+cs-xi-11-25
+cs-xi-11-26
+@ `bw` | a BufferedWriter | -
+@ `pw` | a PrintWriter | -
+@ `s` | the text written | -
+cs-xi-11-27
+= java.io.File describes the file, not its contents
+cs-xi-11-28
+cs-xi-11-29
+cs-xi-11-30
+@ `word` | the word searched for | -
+cs-xi-11-31
+@ `words` | the running word count | -
+@ `chars` | the running character count | -
+cs-xi-11-32

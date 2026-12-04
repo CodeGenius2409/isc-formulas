@@ -49,7 +49,7 @@ export function Rail({ route, activeSubject }: Props) {
         <a className="rail-link" href={href('practice')} aria-current={link('practice')}>
           <ListChecks size={20} aria-hidden /> Progress
         </a>
-        <a className="rail-link" href={href('tools')} aria-current={link('tools')}>
+        <a className="rail-link" href={href('tools')} aria-current={link(section === 'data' ? 'data' : 'tools')}>
           <FlaskConical size={20} aria-hidden /> Tools
         </a>
         {workIsSheet && (

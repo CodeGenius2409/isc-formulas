@@ -1,0 +1,515 @@
+# Physics XI, 6. Gravitation
+@ M | mass of the Earth (or planet) | kg
+@ R | radius of the Earth (or planet) | m
+@ r | distance from the centre | m
+@ h | height above the surface | m
+@ g | acceleration due to gravity at the surface | m s⁻² | k:g
+@ m | mass of the body | kg
+@ T | time period of the orbit | s
+@ v_o | orbital speed | m s⁻¹
+@ v_e | escape speed | m s⁻¹
+@ \rho | mean density of the Earth (or planet) | kg m⁻³
+@ V | gravitational potential | J kg⁻¹
+@ U | gravitational potential energy | J
+@ E_g | gravitational field intensity | N kg⁻¹
+@ \vec E_g | gravitational field intensity | N kg⁻¹ | v
+@ E | gravitational field intensity | N kg⁻¹
+@ K | kinetic energy | J
+@ \omega | angular speed | rad s⁻¹
+@ a | semi-major axis of the orbit | m
+@ e | eccentricity of the orbit | no unit
+@ r_p | distance from the Sun at perihelion (nearest) | m
+@ r_a | distance from the Sun at aphelion (farthest) | m
+@ g' | acceleration due to gravity at the satellite's height | m s⁻²
+
+## Universal Law of Gravitation
+p-xi-6-5
+= Two point masses (or uniform spheres, r between centres); always attractive
+@ \vec F_{12} | force on mass 1 due to mass 2 | N | v
+@ r | distance between the masses | m
+@ \hat r_{12} | unit vector from mass 2 towards mass 1 | no unit | v
+
+p-xi-6-10
+= Universal: the same for all bodies everywhere
+
+p-xi-6-13
+= Forces from several masses add as vectors
+@ \vec F | net gravitational force | N | v
+@ \vec F_i | force due to the ith mass | N | v
+
+p-xi-6-15
+= Earth taken as a uniform sphere; rotation neglected
+
+p-xi-6-17
+= Earth taken as a uniform sphere of density ρ
+
+p-xi-6-18
+= Earth taken as a uniform sphere
+
+p-xi-6-19
+= At the Earth's surface, rotation neglected
+@ W | weight | N
+
+p-xi-6-21
+= Planets taken as uniform spheres
+@ g_1 | g on the first planet | m s⁻²
+@ g_2 | g on the second planet | m s⁻²
+@ M_1 | mass of the first planet | kg
+@ M_2 | mass of the second planet | kg
+@ R_1 | radius of the first planet | m
+@ R_2 | radius of the second planet | m
+@ \rho_1 | density of the first planet | kg m⁻³
+@ \rho_2 | density of the second planet | kg m⁻³
+
+p-xi-6-22
+= Uniform spheres touching: their centres are r₁ + r₂ apart
+@ F | force between them | N
+@ r_1 | radius of the first sphere | m
+@ r_2 | radius of the second sphere | m
+
+p-xi-6-23
+= Same two masses at different separations
+@ F | gravitational force | N
+@ r | distance between them | m
+@ F_1 | force at separation r₁ | N
+@ F_2 | force at separation r₂ | N
+@ r_1 | first separation | m
+@ r_2 | second separation | m
+
+p-xi-6-24
+= On the line joining the masses, between them
+@ x | distance from m₁ of the point of zero field | m
+@ d | distance between the masses | m
+
+p-xi-6-25
+= Found equal by experiment, so all bodies fall with the same g
+@ m_g | gravitational mass | kg
+@ m_i | inertial mass | kg
+
+p-xi-6-26
+= Two isolated masses r apart
+@ a_1 | acceleration of m₁ | m s⁻²
+@ a_2 | acceleration of m₂ | m s⁻²
+@ r | distance between them | m
+
+## Acceleration due to Gravity: Variation
+p-xi-6-27
+= Any height above a uniform spherical Earth (rotation neglected)
+@ g_h | acceleration due to gravity at height h | m s⁻²
+
+p-xi-6-28
+= Small heights only, h ≪ R
+@ \Delta g | decrease in g | m s⁻²
+
+p-xi-6-29
+= Exact (from g ∝ 1/(R + h)²)
+@ n | factor by which g is reduced | no unit
+
+p-xi-6-30
+= Exact
+
+p-xi-6-31
+= Small heights only, h ≪ R
+@ \Delta g | decrease in g | m s⁻²
+
+p-xi-6-32
+= Earth of uniform density; d from the surface
+@ g_d | acceleration due to gravity at depth d | m s⁻²
+@ d | depth below the surface | m
+
+p-xi-6-33
+= Inside a uniform Earth (r ≤ R)
+@ g_{in} | acceleration due to gravity inside | m s⁻²
+
+p-xi-6-34
+= Earth of uniform density
+@ d | depth | m
+@ n | factor by which g is reduced | no unit
+
+p-xi-6-35
+= Uniform Earth: g grows linearly with r inside, falls as 1/r² outside
+@ g_{centre} | g at the centre | m s⁻²
+@ g_{max} | greatest g (at the surface) | m s⁻²
+
+p-xi-6-36
+= Effect of the Earth's rotation only (its shape neglected)
+@ g_\lambda | effective g at latitude λ | m s⁻²
+@ \omega | angular speed of the Earth's rotation | rad s⁻¹
+@ \lambda | latitude | rad
+
+p-xi-6-37
+= Effect of rotation only
+@ g_{eq} | effective g at the equator | m s⁻²
+@ g_{pole} | g at the poles | m s⁻²
+@ \omega | angular speed of the Earth's rotation | rad s⁻¹
+
+p-xi-6-38
+= Effect of rotation only
+@ W' | apparent weight | N
+@ \omega | angular speed of the Earth's rotation | rad s⁻¹
+@ \lambda | latitude | rad
+
+p-xi-6-39
+= Apparent weight zero at the equator
+@ \omega | angular speed the Earth would need | rad s⁻¹
+
+p-xi-6-40
+= Apparent weight zero at the equator
+@ T | length of the day that would give it | s
+
+p-xi-6-42
+= Planets taken as uniform spheres
+@ W_p | weight on the planet | N
+@ g_p | g on the planet | m s⁻²
+@ M_p | mass of the planet | kg
+@ R_p | radius of the planet | m
+@ M_E | mass of the Earth | kg
+@ R_E | radius of the Earth | m
+
+p-xi-6-43
+= Same mass, different radius
+
+p-xi-6-44
+= Same density, different radius
+
+## Kepler’s Laws of Planetary Motion
+p-xi-6-117
+= Planets moving under the Sun's gravity alone
+
+p-xi-6-119
+= Planet under the Sun's gravity; M much larger than the planet's mass
+@ M | mass of the Sun | kg
+
+p-xi-6-120
+= Two planets of the same Sun
+@ T_1 | period of the first planet | s
+@ T_2 | period of the second planet | s
+@ a_1 | semi-major axis of the first orbit | m
+@ a_2 | semi-major axis of the second orbit | m
+
+p-xi-6-121
+= Solar system: T in years and a in astronomical units
+
+p-xi-6-122
+= Elliptical orbit
+
+p-xi-6-123
+= Elliptical orbit
+
+p-xi-6-124
+= Elliptical orbit
+
+p-xi-6-125
+= Angular momentum about the Sun is conserved
+@ m | mass of the planet | kg
+@ v_p | speed at perihelion | m s⁻¹
+@ v_a | speed at aphelion | m s⁻¹
+
+p-xi-6-128
+= Elliptical orbit; dA/dt = L/2m is constant
+@ A | area of the ellipse | m²
+@ b | semi-minor axis | m
+@ t | time | s
+@ m | mass of the planet | kg
+@ L | angular momentum of the planet | kg m² s⁻¹
+
+p-xi-6-129 !beyond
+= Elliptical orbit about the Sun
+@ M | mass of the Sun | kg
+@ v_p | speed at perihelion | m s⁻¹
+@ v_a | speed at aphelion | m s⁻¹
+
+p-xi-6-130
+= Circular orbit of radius r
+@ v | orbital speed | m s⁻¹
+@ M | mass of the central body | kg
+
+## Newton’s Law & Satellites
+p-xi-6-1
+= Two point masses, or uniform spheres with r between their centres
+@ F | gravitational force | N
+@ r | distance between the masses | m
+
+p-xi-6-2
+= Outside a uniform sphere (r ≥ R), or a point mass
+@ g | gravitational field intensity (acceleration due to gravity) at distance r | m s⁻²
+
+p-xi-6-3
+= V = 0 at infinity; outside a uniform sphere
+
+p-xi-6-4
+= From the surface; air resistance neglected; independent of mass and direction
+
+p-xi-6-6
+= Circular orbit of radius r
+
+p-xi-6-7
+= Small heights only, h ≪ R
+@ g_h | g at height h | m s⁻²
+
+p-xi-6-8
+= Earth of uniform density
+@ g_d | g at depth d | m s⁻²
+@ d | depth below the surface | m
+
+p-xi-6-9
+= U = 0 when the masses are infinitely far apart
+@ r | distance between the masses | m
+
+p-xi-6-11
+= Planets of the same Sun
+@ a | semi-major axis (radius of a circular orbit) | m
+
+p-xi-6-12
+= Inside an orbiting satellite (free fall)
+@ g_{eff} | effective gravity felt inside | m s⁻²
+
+p-xi-6-14
+= Circular orbit of radius r = R + h
+
+p-xi-6-109
+= Geostationary orbit (T = 24 h)
+
+p-xi-6-20
+= Outside a thin uniform spherical shell (r ≥ R); zero inside
+@ I | gravitational field intensity | N kg⁻¹
+
+## Gravitational Field and Potential
+p-xi-6-45
+= Outside a uniform sphere; the field points towards the centre
+@ \vec F | force on a test mass m | N | v
+@ m | test mass | kg
+@ \hat r | unit vector pointing away from the centre | no unit | v
+
+p-xi-6-46
+= Work done per unit mass in bringing a test mass from infinity to P
+@ W_{\infty\to P} | work done bringing m from infinity to P | J
+@ m | test mass | kg
+
+p-xi-6-47
+= Outside a uniform sphere; obtained by integration
+@ \Delta V | potential difference | J kg⁻¹
+@ V_A | potential at A | J kg⁻¹
+@ V_B | potential at B | J kg⁻¹
+@ r_A | distance of A from the centre | m
+@ r_B | distance of B from the centre | m
+
+p-xi-6-48
+= Field along r; it points towards falling potential
+
+p-xi-6-49
+= Moved slowly (no change in kinetic energy)
+@ W_{A\to B} | external work to move m from A to B | J
+@ V_A | potential at A | J kg⁻¹
+@ V_B | potential at B | J kg⁻¹
+
+p-xi-6-50
+= U = 0 at infinity
+
+p-xi-6-51
+= Approximation for small heights, h ≪ R
+@ \Delta U | increase in potential energy | J
+
+p-xi-6-52
+= Exact, from the surface to height h
+@ W | work done | J
+
+p-xi-6-53
+= At the surface of the Earth, V = 0 at infinity
+@ V_s | potential at the surface | J kg⁻¹
+
+p-xi-6-54
+= Height h above the surface
+@ V_h | potential at height h | J kg⁻¹
+
+p-xi-6-55
+= Potentials of several masses add as scalars
+@ m_i | mass of the ith body | kg
+@ r_i | distance from the ith body | m
+
+p-xi-6-56
+= Three particles; U = 0 when all are infinitely far apart
+@ m_3 | mass of the third particle | kg
+@ r_{12} | distance between particles 1 and 2 | m
+@ r_{23} | distance between particles 2 and 3 | m
+@ r_{31} | distance between particles 3 and 1 | m
+
+p-xi-6-57
+= Every pair counted once
+@ m_i | mass of the ith particle | kg
+@ m_j | mass of the jth particle | kg
+@ r_{ij} | distance between particles i and j | m
+
+p-xi-6-58
+= At the Earth's surface: the field intensity is the acceleration due to gravity
+
+p-xi-6-59
+= On an equipotential surface no work is done, so the field is perpendicular to it
+@ \Delta V | potential difference along the surface | J kg⁻¹
+
+p-xi-6-60
+= Outside a thin uniform spherical shell (r ≥ R)
+@ M | mass of the shell | kg
+@ R | radius of the shell | m
+
+p-xi-6-61
+= Inside a thin uniform spherical shell (r < R)
+@ M | mass of the shell | kg
+@ R | radius of the shell | m
+
+p-xi-6-62
+= Uniform solid sphere
+
+p-xi-6-63 !beyond
+= Inside a uniform solid sphere (r ≤ R)
+
+p-xi-6-64 !beyond
+= At the centre of a uniform solid sphere
+@ V_{centre} | potential at the centre | J kg⁻¹
+
+p-xi-6-72
+= Moved slowly from radius r₁ to r₂
+@ W | work done | J
+@ r_1 | starting distance from the centre | m
+@ r_2 | final distance from the centre | m
+
+## Escape Velocity
+p-xi-6-73
+= From the surface; air resistance neglected; just reaches infinity with zero speed
+
+p-xi-6-74
+= Planet of uniform density ρ
+
+p-xi-6-75
+= Launched from height h; air resistance neglected
+
+p-xi-6-76
+= From the surface
+@ E_{esc} | least energy needed to escape | J
+
+p-xi-6-77
+= Satellite orbiting just above the surface
+
+p-xi-6-78
+= For the Earth
+
+p-xi-6-79
+= Same for any mass and any direction of launch
+
+p-xi-6-80
+= Launched from the surface with v > v_e; air resistance neglected
+@ v_\infty | speed far away | m s⁻¹
+@ v | speed of launch | m s⁻¹
+
+p-xi-6-81
+= Launched straight up with v < v_e; air resistance neglected
+@ h | greatest height reached | m
+@ v | speed of launch | m s⁻¹
+
+p-xi-6-82
+= Launched straight up with half the escape speed
+@ h | greatest height reached | m
+
+p-xi-6-83
+= Two planets taken as uniform spheres
+@ v_{e1} | escape speed of the first planet | m s⁻¹
+@ v_{e2} | escape speed of the second planet | m s⁻¹
+@ M_1 | mass of the first planet | kg
+@ M_2 | mass of the second planet | kg
+@ R_1 | radius of the first planet | m
+@ R_2 | radius of the second planet | m
+@ \rho_1 | density of the first planet | kg m⁻³
+@ \rho_2 | density of the second planet | kg m⁻³
+
+p-xi-6-84
+= Falling from rest at a great distance; air resistance neglected
+@ v | speed on reaching the surface | m s⁻¹
+
+p-xi-6-85
+= From the surface to height h, coming to rest there
+
+## Satellites
+== Satellite in a circular orbit of radius r = R + h about the Earth (or planet)
+p-xi-6-86
+p-xi-6-87
+= Orbit just above the surface (h ≪ R); air resistance neglected
+p-xi-6-88
+= Gravity provides the centripetal force
+p-xi-6-89
+p-xi-6-90
+p-xi-6-91
+= Orbit just above the surface (h ≪ R)
+p-xi-6-92
+= Orbit just above the surface of a uniform planet
+p-xi-6-93
+p-xi-6-94
+= Circular orbit; gravity provides the centripetal force
+p-xi-6-95
+= Circular orbits about the same planet
+@ v | orbital speed | m s⁻¹
+p-xi-6-96
+= Two satellites of the same planet
+@ T_1 | period of the first satellite | s
+@ T_2 | period of the second satellite | s
+@ r_1 | orbit radius of the first | m
+@ r_2 | orbit radius of the second | m
+p-xi-6-97
+@ m | mass of the satellite | kg
+p-xi-6-98
+= U = 0 at infinity
+@ m | mass of the satellite | kg
+p-xi-6-99
+= Total energy negative: the satellite is bound
+@ E | total energy of the satellite | J
+@ m | mass of the satellite | kg
+p-xi-6-100
+@ E_B | binding energy | J
+@ m | mass of the satellite | kg
+p-xi-6-101
+= From rest on the surface (the Earth's rotation neglected) to an orbit of radius r
+@ \Delta E | energy needed | J
+@ m | mass of the satellite | kg
+p-xi-6-102
+= From one circular orbit to a larger one, r₂ > r₁
+@ \Delta E | energy needed | J
+@ m | mass of the satellite | kg
+@ r_1 | radius of the lower orbit | m
+@ r_2 | radius of the higher orbit | m
+p-xi-6-103
+@ L | angular momentum of the satellite | kg m² s⁻¹
+@ m | mass of the satellite | kg
+p-xi-6-104
+= Small drag: the satellite loses energy and spirals slowly inward
+@ r | orbit radius | m
+@ v | orbital speed | m s⁻¹
+@ E | total energy | J
+p-xi-6-105
+= Speed needed at the orbit to escape from it
+@ v_{esc} | escape speed from the orbit | m s⁻¹
+p-xi-6-106
+= Everything in the satellite falls together (free fall)
+@ N | normal reaction (apparent weight) | N
+@ a_c | centripetal acceleration | m s⁻²
+p-xi-6-107
+= Geostationary: equatorial orbit, west to east, period equal to the Earth's rotation
+@ T | period | s
+p-xi-6-108
+= Geostationary orbit, T = 24 h
+@ r | radius of the orbit from the Earth's centre | m
+p-xi-6-110
+= Geostationary orbit
+@ v | orbital speed | m s⁻¹
+p-xi-6-111
+= Geostationary orbit: one turn in 24 h (86 400 s)
+p-xi-6-112
+= At the geostationary orbit
+@ r | radius of the orbit | m
+p-xi-6-113
+= Polar satellites, typical values
+@ h | height above the surface | m
+@ T | period | s
+p-xi-6-114
+= The Moon's orbit taken as a circle
+@ v_{Moon} | orbital speed of the Moon | m s⁻¹
+@ d_{EM} | distance from the Earth to the Moon | m
+@ T_M | period of the Moon's orbit | s

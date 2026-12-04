@@ -33,6 +33,8 @@ const FormulaEditor = lazyRetry(() => import('./views/FormulaEditor'));
 const ToolsView = lazyRetry(() => import('./views/ToolsView'));
 const GeneratorView = lazyRetry(() => import('./views/GeneratorView'));
 const SearchView = lazyRetry(() => import('./views/SearchView'));
+const ExamsView = lazyRetry(() => import('./views/ExamsView'));
+const DataView = lazyRetry(() => import('./views/DataView'));
 const FindPalette = lazyRetry<object>(() => import('./components/FindPalette').then((m) => ({ default: m.FindPalette })));
 // The first-visit tour, loaded once the first screen is drawn and the browser is idle, or when someone asks for it.
 const Tour = lazyRetry<{ asked: number }>(() => import('./tour/Tour'));
@@ -101,6 +103,10 @@ function View({ route, place, scrollRef }: { route: Route; place: BookPlace; scr
       return <ToolsView toolId={a ?? null} visit={route.navigation} />;
     case 'find':
       return <SearchView scrollRef={scrollRef} />;
+    case 'exams':
+      return <ExamsView />;
+    case 'data':
+      return <DataView />;
     default:
       return <NotFound />;
   }

@@ -1,0 +1,99 @@
+# Physics XII, 5. Electromagnetic Waves (qualitative ideas only in the 2028 syllabus)
+@ c | speed of light in vacuum | m s⁻¹ | k:c
+@ E | electric field of the wave | V m⁻¹
+@ B | magnetic field of the wave | T
+@ \lambda | wavelength | m
+@ f | frequency | Hz
+@ \gamma | gamma rays | -
+@ \mu_0 | permeability of free space | T m A⁻¹ | k:mu0
+@ \Phi_E | electric flux | V m
+@ I_d | displacement current | A
+@ I_c | conduction current | A
+@ t | time | s
+
+## Maxwell & EM Spectrum
+p-xii-5-1
+= Electromagnetic waves in vacuum
+
+p-xii-5-2
+= Plane electromagnetic wave in vacuum; E and B in phase
+
+p-xii-5-4 !beyond
+= Plane wave in vacuum, averaged over a cycle
+@ I | intensity | W m⁻²
+@ E_0 | amplitude of the electric field | V m⁻¹
+
+## Displacement Current & Maxwell's Equations
+p-xii-5-5
+= A changing electric flux acts as a current, even in vacuum
+
+p-xii-5-6
+= Ampere's law with Maxwell's displacement current added
+@ \vec B | magnetic field | T | v
+@ \vec l | displacement round the loop (d\vec l: a small step) | m | v
+
+p-xii-5-7
+= Between the plates of a charging capacitor: the current is continuous
+@ Q | charge on the capacitor | C
+
+p-xii-5-8 !beyond
+= Displacement current per unit area
+@ J_d | displacement current density | A m⁻²
+@ E | electric field | V m⁻¹
+
+p-xii-5-10
+= Vacuum
+@ L | dimension of length | -
+@ T | dimension of time | -
+
+## EM Wave Properties
+p-xii-5-11
+= Electromagnetic waves in vacuum
+@ \omega | angular frequency | rad s⁻¹
+@ k | angular wave number | rad m⁻¹
+
+p-xii-5-12 !beyond
+= Electromagnetic waves in a medium
+@ v | speed in the medium | m s⁻¹
+@ \mu | permeability of the medium | T m A⁻¹
+@ \varepsilon | permittivity of the medium | C² N⁻¹ m⁻²
+@ \mu_r | relative permeability | no unit
+@ \varepsilon_r | relative permittivity | no unit
+
+p-xii-5-13 !beyond
+= Non-magnetic media: n ≈ √ε_r
+@ n | refractive index | no unit
+@ v | speed in the medium | m s⁻¹
+@ \mu_r | relative permeability | no unit
+@ \varepsilon_r | relative permittivity | no unit
+
+p-xii-5-15
+= Plane wave in vacuum (in a medium the ratio is v)
+@ E_0 | amplitude of the electric field | V m⁻¹
+@ B_0 | amplitude of the magnetic field | T
+
+p-xii-5-16
+= Transverse wave: E, B and the direction of travel are mutually perpendicular
+@ \hat k | unit vector in the direction of travel | no unit | v
+@ \hat E | unit vector along E | no unit | v
+@ \hat B | unit vector along B | no unit | v
+
+p-xii-5-20 !beyond
+= Isotropic point source of power P, no absorption
+@ I | intensity | W m⁻²
+@ P | power of the source | W
+@ r | distance from the source | m
+@ E_0 | amplitude of the electric field | V m⁻¹
+
+## EM Spectrum
+== Approximate ranges in vacuum; band edges overlap and vary between books
+p-xii-5-24
+= In order of increasing frequency and decreasing wavelength
+p-xii-5-25
+p-xii-5-26
+p-xii-5-27
+p-xii-5-28
+p-xii-5-29
+p-xii-5-30
+p-xii-5-31
+p-xii-5-32
