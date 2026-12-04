@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Search, Wrench, X } from 'lucide-react';
 import type { ToolEntry } from '../tools/catalog';
 import { getSubject, manifest, unitTitle } from '../data/book';
@@ -10,6 +10,11 @@ import { getFormula, prepareSearch, search } from '../search/client';
 import { matchQuantities, parseQuantityQuery, type QuantityMatch } from '../search/quantity';
 import { closePalette, paletteStore } from '../state/ui';
 import { Math as MathTex } from './Math';
+
+// What Find shows before you type, loaded the first time it opens empty.
+const FindStart = lazy(() => import('./FindStart'));
+/** Keeps a search in your recent searches. The list's code loads with it, not with the page. */
+const remember = (q: string) => void import('../state/searches').then((m) => m.noteSearch(q));
 
 type Option =
   | { kind: 'quantity'; key: string; match: QuantityMatch; formula: Formula | undefined }
@@ -105,6 +110,7 @@ export function FindPalette() {
 
   const choose = useCallback((option: Option | undefined) => {
     if (!option) return;
+    remember(query);
     closePalette();
     if (option.kind === 'quantity') {
       navigateToSolver(option.match.entry.id, option.match.unknown);
@@ -113,7 +119,7 @@ export function FindPalette() {
     } else {
       navigate(`f/${option.formula.id}`);
     }
-  }, []);
+  }, [query]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
@@ -200,16 +206,22 @@ export function FindPalette() {
         </div>
       </div>
 
-      <div className="palette-results" id={listId} role="listbox" aria-label="Results" ref={listRef}>
-        {!trimmed && (
-          <div className="palette-hint">
-            <p>Search by name, topic, symbol or note. Spelling mistakes are fine.</p>
-            <p className="mt-2">
-              Or say what you have and want: <button type="button" className="underline" onClick={() => setQuery('have v, u, t want s')}>have v, u, t want s</button>, <button type="button" className="underline" onClick={() => setQuery('find f from v lambda')}>find f from v lambda</button>
-            </p>
-            {preparing && <p className="mt-2 text-ink-3">Preparing the index</p>}
-          </div>
-        )}
+      {open && !trimmed && (
+        <div className="palette-results">
+          <Suspense fallback={<p className="palette-hint">Search by name, topic, symbol or note.</p>}>
+            <FindStart
+              level={3}
+              onPick={(q) => {
+                setQuery(q);
+                inputRef.current?.focus();
+              }}
+              onNavigate={closePalette}
+            />
+          </Suspense>
+          {preparing && <p className="palette-hint pt-0 text-ink-3">Preparing the index</p>}
+        </div>
+      )}
+      <div className="palette-results" id={listId} role="listbox" aria-label="Results" ref={listRef} hidden={!trimmed}>
         {trimmed && !options.length && (
           <p className="palette-hint">
             {preparing ? 'Preparing the index' : parseQuantityQuery(trimmed) ? 'No solvable formula uses those quantities. Check the symbols, or try their names.' : `Nothing matches "${trimmed}". Try fewer words, or remove a filter.`}
@@ -238,7 +250,14 @@ export function FindPalette() {
           ),
         )}
         {!quantityMode && total > options.length && trimmed && (
-          <a className="palette-all" href={href('find', { q: trimmed })} onClick={closePalette}>
+          <a
+            className="palette-all"
+            href={href('find', { q: trimmed })}
+            onClick={() => {
+              remember(trimmed);
+              closePalette();
+            }}
+          >
             See all {total} results
           </a>
         )}
