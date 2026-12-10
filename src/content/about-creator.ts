@@ -13,7 +13,7 @@
 
 export const ABOUT = {
   // Your name, shown large under the box's heading.
-  name: 'Devam [SURNAME or delete]',
+  name: 'Devam Mehta',
 
   // One line about you, shown under your name.
   line: 'ISC Class [XI/XII] student, batch of 2028, in Dubai.',
@@ -25,7 +25,7 @@ export const ABOUT = {
   forWho: 'ISC students, especially those taking the board exams in 2028, and anyone teaching them.',
 
   // Under "Why I made it": your reason for making the app.
-  why: '[WRITE YOUR MOTIVATION HERE]',
+  why: 'My Physics teacher would always tell us to make a chart in front of your table with all the formulas and one day I was bored at home so I decided to make this. At first, it was nothing more than a gimick but as I improved it day by day, it turned out to be useful.',
 
   // Under "The problem it solves": one bullet point per line. Add or remove lines as you like;
   // each line needs its quotes and a comma at the end.
