@@ -5,6 +5,7 @@ import { contrastStore, motionStore, themeStore, type ContrastChoice, type Motio
 import { OfflineStatus } from '../components/OfflineStatus';
 import { PythonOffline } from '../components/PythonOffline';
 import { TourSettings } from '../tour/TourSettings';
+import { AboutCreator } from '../components/AboutCreator';
 import { cleanGap, ensureFactHistory, factGapStore, resetFactHistory, seenFactsStore } from '../practice/fact-history';
 import '../styles/motion-later.css';
 
@@ -186,6 +187,8 @@ export default function Settings() {
           </p>
           <p className="mt-2 text-ink-2">Keyboard: press <kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to find a formula.</p>
         </section>
+
+        <AboutCreator />
       </div>
     </div>
   );
